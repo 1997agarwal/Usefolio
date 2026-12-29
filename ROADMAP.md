@@ -37,10 +37,10 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [x] A story for each: 12-month chart, what moves it, how the estimate is worked out, and the listed companies that deal in it
 
 ### Data
-- [x] Fundamentals and 12 months of weekly prices for 81 companies (50 behind the brands, the rest are competitors), from `scripts/fetch_fundamentals.py` (yfinance)
+- [x] Fundamentals and 12 months of weekly prices for 89 companies (56 behind the brands, the rest are competitors), from `scripts/fetch_fundamentals.py` (yfinance)
 - [x] Non-INR reporters converted to rupees, with the rate and currency recorded
 - [x] Missing values shown as "n/a", never guessed
-- [x] 50 brands across 8 categories, each mapped to a listed company (with competitors)
+- [x] 56 brands across 8 categories, each mapped to a listed company (with competitors)
 
 ### Repository
 - [x] MIT LICENSE

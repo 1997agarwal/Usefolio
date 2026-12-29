@@ -125,7 +125,7 @@ Tracks `checkedOn`, `source`, and `{ name, isin }` for all **89** tickers. `chec
 ## 7. Testing & Quality Gates
 
 - **Typecheck & build:** `npm run build` (`tsc --noEmit && vite build`).
-- **Frontend/data unit tests:** `npm test` — bundles `tests/core.test.ts` with Vite SSR and runs the tests via Node's built-in test runner covering `brands.ts`, `competitors.ts`, `peers.ts`, `watchlist.ts`, `formatCrore`, `cautionsFor`, `isFinancial`, `lessons.ts`, `fmtDay`, `companyNotes.ts`, `priceRange.ts`, `checklist.ts`, `compare.ts`, `business.ts`, and `segments.ts`.
+- **Frontend/data unit tests:** `npm test` — bundles `tests/core.test.ts` with Vite SSR and runs the tests via Node's built-in test runner covering `brands.ts`, `competitors.ts`, `peers.ts`, `watchlist.ts`, `formatCrore`, `cautionsFor`, `isFinancial`, `lessons.ts`, `fmtDay`, `companyNotes.ts`, `priceRange.ts`, `checklist.ts`, `compare.ts`, `business.ts`, `segments.ts`, `lenders.ts`, and `owners.ts`.
 - **Python script tests:** `python -m unittest discover -s scripts` — offline tests for refresh merge/failure thresholds, PPAC fuel parsing, city staleness, tax estimates, payout/split extraction, and ticker verification.
 - **CI enforcement:** `deploy.yml` runs `npm test` before `npm run build`. `refresh-data.yml` runs `check_tickers.py`, `fetch_fundamentals.py`, and `fetch_commodities.py` weekdays at 17:07 IST.
 

@@ -2,6 +2,8 @@
 
 > **Invest in what you use.**
 
+**Live app:** https://harshit.buzz/Usefolio/
+
 Usefolio helps beginner investors start from products they already use. Tick the
 everyday brands in your life (toothpaste, biscuits, your bank app, your mobile
 network, your bike). Usefolio shows the listed Indian companies behind them,
@@ -38,9 +40,8 @@ npm run preview  # serve the built dist/
 
 ## Deploy
 
-The Vite config uses `base: "./"`, so the built `dist/` folder works on GitHub
-Pages under any repository name. Upload `dist/` through a GitHub Actions workflow
-or a `gh-pages` branch.
+Every push to `main` builds the app and publishes it to GitHub Pages
+(`.github/workflows/deploy.yml`).
 
 ## Data
 

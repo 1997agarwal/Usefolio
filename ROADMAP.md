@@ -61,7 +61,7 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 ## Phase 4: Accounts and publishing
 
 - [ ] Server-side accounts with proper password storage (needs a backend, so this is a decision to make first)
-- [ ] Deploy to GitHub Pages and put the live link in the README
+- [x] Deploy to GitHub Pages and put the live link in the README
 - [ ] Screenshots and a short demo video for the portfolio
 
 ## Before public launch

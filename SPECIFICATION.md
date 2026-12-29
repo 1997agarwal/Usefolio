@@ -119,7 +119,9 @@ Tracks `checkedOn`, `source`, and `{ name, isin }` for all **89** tickers. `chec
 ## 6. Design System & Accessibility
 
 - **Brand identity:** Original geometric **shopping tote + rising chart** SVG mark (`src/components/BrandMark.tsx`, `public/favicon.svg`) in teal (`#0f766e` / `#0d9488`) → indigo (`#4f46e5`) with warm amber peak spark (`#f59e0b`).
-- **Surface language:** Light 2026 editorial-fintech theme (`#f6f7fb` canvas with subtle radial aurora gradients and CSS dot-grid texture, frosted translucent top bar and cards via `backdrop-filter`).
+- **Themes:** Light and dark. `public/theme.js` sets `data-theme` before the page is drawn: the device's setting, or the choice saved in `usefolio.theme`. Every colour is a variable at the top of `src/styles.css`.
+- **Background:** faint chart paper that fades out down the page.
+- **Home row:** search bar, Compare, then Edit routine, each with its own icon (`SearchBar.tsx`, `Icons.tsx`).
 - **Typography:** Native geometric system stack (`"Inter", ui-sans-serif, system-ui, ...`) with zero external font CDN calls.
 - **Accessibility & responsiveness:** Wide two-pane layout (`≥900px`) / mobile card feed & full-screen dialogs (`<900px`), `100dvh` fallbacks for mobile toolbars, sticky first column on comparison tables, `:focus-visible` outlines, Escape layering, focus restoration on sheet close, and `prefers-reduced-motion` guards.
 

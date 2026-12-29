@@ -34,7 +34,7 @@ export const COMMODITIES: Commodity[] = [
   { id: "petrol", name: "Petrol", emoji: "⛽", unit: "per litre", hook: "What you pay at the pump", moves: FUEL_MOVES, companies: FUEL_SELLERS },
   { id: "diesel", name: "Diesel", emoji: "🚚", unit: "per litre", hook: "It moves trucks, so it touches the price of most things", moves: FUEL_MOVES, companies: FUEL_SELLERS },
   {
-    id: "gold", name: "Gold", emoji: "🪙", unit: "per 10 g, 24K", hook: "The one your family already tracks",
+    id: "gold", name: "Gold", emoji: "🥇", unit: "per 10 g, 24K", hook: "The one your family already tracks",
     moves: [
       "The world price: gold trades around the globe in US dollars.",
       "The rupee: a weaker rupee makes the same gold cost more here.",

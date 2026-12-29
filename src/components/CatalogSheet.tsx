@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 import { BRANDS, CATEGORIES, type Brand, type CategoryId } from "../data/brands";
+import { searchBrands } from "../lib/catalog";
 import { Avatar, brandShort } from "./StockBits";
 
 interface Props {
+  initialQuery: string;
   routineTickers: ReadonlySet<string>;
   onPick: (brand: Brand) => void;
   onClose: () => void;
@@ -11,23 +13,11 @@ interface Props {
 const SUGGEST_URL =
   "https://github.com/1997agarwal/Usefolio/issues/new?title=Add+brand:+&body=Brand+name:%0AListed+company+(if+known):%0ANSE+ticker+(checked+on+nseindia.com):";
 
-export default function CatalogSheet({ routineTickers, onPick, onClose }: Props) {
-  const [query, setQuery] = useState("");
+export default function CatalogSheet({ initialQuery, routineTickers, onPick, onClose }: Props) {
+  const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<"all" | CategoryId>("all");
 
-  const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return BRANDS.filter((b) => {
-      if (category !== "all" && b.category !== category) return false;
-      if (!q) return true;
-      return (
-        b.brand.toLowerCase().includes(q) ||
-        b.company.toLowerCase().includes(q) ||
-        b.ticker.toLowerCase().includes(q) ||
-        b.whatYouUse.toLowerCase().includes(q)
-      );
-    }).sort((a, b) => a.brand.localeCompare(b.brand));
-  }, [query, category]);
+  const results = useMemo(() => searchBrands(query, category), [query, category]);
 
   return (
     <div className="gz-sheet-backdrop catalog-backdrop" onClick={onClose}>

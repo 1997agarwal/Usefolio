@@ -69,7 +69,9 @@ Usefolio/
 │   │   ├── AccountSheet.tsx  # "You": name, setup, progress, saved tags and notes, email account, delete
 │   │   ├── Onboarding.tsx    # persona, starter pack, five routine steps and review
 │   │   ├── GenZFeed.tsx      # home: list + story side by side when wide, card feed on phones
-│   │   ├── CatalogSheet.tsx  # Browse: search every brand, in the routine or not
+│   │   ├── SearchBar.tsx     # search on the home page; opens the full list too
+│   │   ├── Icons.tsx         # search, compare, routine and theme icons
+│   │   ├── CatalogSheet.tsx  # the full list of brands, by category
 │   │   ├── BrandMark.tsx     # logo (public/favicon.svg) and wordmark
 │   │   ├── CompareSheet.tsx  # up to three companies in one category, never ranked
 │   │   ├── CompanyStory.tsx  # one company: price chart, numbers to decode, expandable competitors, tag
@@ -120,6 +122,7 @@ Usefolio/
 ## Conventions
 
 - **Copy is plain English for a beginner.** Explain a term the first time it appears, and say what a number means, not just its value.
+- **Colours are variables** at the top of `src/styles.css`, with a light and a dark value. Never write a colour inside a rule or component, and check every change in both themes.
 - **Money in the data is in crore.** Non-INR reporting companies are converted to rupees with the rate stored in `fxRateToInr`.
 - **Tags are user data.** `currentTags` converts the old Track/Hold/Buy/Sell labels. They live in the profile (`tags`) and are saved only in the browser.
 - **Only email, first name, picks and the product-email choice may go to the server.** Everything else stays in the browser. If that changes, change `privacy.html` first.

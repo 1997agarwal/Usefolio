@@ -129,6 +129,8 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 
 - [x] Sign up first, then onboarding. Guests see a glimpse (owner's decision, 29 Dec 2026). Old saved picks carry over
 - [x] Website: home, how to use it, the numbers, about, privacy
+- [x] Light and dark theme, and a search bar, Compare and Edit routine on the home page
+- [ ] New icon that shows everyday products and stocks (the owner is choosing)
 - [x] New logo (a label being turned over) and tagline
 - [x] Email accounts built: one-time code, no password, 18+, delete my account
 - [x] Switch on email accounts, with Supabase in Mumbai and Resend for the codes: [docs/ACCOUNTS.md](docs/ACCOUNTS.md)

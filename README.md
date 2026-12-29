@@ -43,9 +43,10 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
 - **Gold, silver & crude oil:** Estimated rupee prices converted from international futures (clearly labelled **estimate, not MCX**), shown alongside one NSE-traded gold/silver fund as a real rupee reference.
 - Each item opens a story with a **1M / 6M / 12M** chart, what moves the price, how the estimate is worked out, and linked listed companies.
 
-### 3. Your Day, Browse & Compare
+### 3. Your Day, Search & Compare
 - **Two-pane desktop / card feed mobile** grouped by part of the day, with part filters and a short dismissal card: *a good product is not always a good share*.
-- **Browse all 56 brands:** Search by brand, company, ticker, or product across 8 categories—even outside your routine—with a GitHub link to suggest missing brands.
+- **Light and dark theme:** follows your device until you switch it.
+- **Search all 56 brands** from the home page by brand, company, ticker, or product across 8 categories—even outside your routine—with a GitHub link to suggest missing brands.
 - **Compare side by side:** Pick up to **3 unique companies** in any category with neutral layout (no winner highlights, no ranking) and the same cautions shown on each company's page.
 
 ### 4. Company Story & Decoding

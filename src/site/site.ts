@@ -1,9 +1,11 @@
 // Small helpers for the website pages. They work without this script too, apart from the label on the home page.
 import { BRANDS } from "../data/brands";
 import { loadProfile, moveOldAccount } from "../lib/account";
+import { switchTheme } from "../lib/theme";
 import { formatCrore, loadFundamentals, yearEndLabel, type FundamentalsFile } from "../lib/fundamentals";
 
 moveOldAccount();
+document.querySelector(".theme-btn")?.addEventListener("click", switchTheme);
 
 // Someone who has been here before goes back to their own list.
 if (loadProfile()?.completedAt) {

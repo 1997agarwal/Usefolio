@@ -6,6 +6,7 @@ import { buildWatchlist } from "../lib/watchlist";
 import CityPicker from "./CityPicker";
 import { Avatar, brandShort } from "./StockBits";
 import BrandMark from "./BrandMark";
+import { ThemeButton } from "./Icons";
 import { NAME_MAX } from "../lib/account";
 
 interface Props {
@@ -96,11 +97,14 @@ export default function Onboarding({ initialName, signedIn, initialSelections, i
     <div className="onboard-shell">
       <div className="onboard-top">
         <BrandMark size="md" />
-        {onCancel && (
-          <button className="link" type="button" onClick={onCancel}>
-            Back to home
-          </button>
-        )}
+        <div className="gz-top-actions">
+          {onCancel && (
+            <button className="link" type="button" onClick={onCancel}>
+              Back to home
+            </button>
+          )}
+          <ThemeButton />
+        </div>
       </div>
 
       {stage === "steps" && (

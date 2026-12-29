@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { MY_TAGS, type MyTag } from "../lib/account";
 import { CHECKLIST_QUESTIONS, knownChecks, type ChecklistId } from "../data/checklist";
 import { companyNoteFor, newListingNote, oneOffFor } from "../data/companyNotes";
@@ -78,7 +79,7 @@ export default function CompanyStory({
 
   return (
     <article className="story" aria-label={item.company}>
-      <header className="story-hero" style={{ background: `linear-gradient(135deg, hsl(${hue} 80% 93%), hsl(${(hue + 50) % 360} 85% 95%))` }}>
+      <header className="story-hero" style={{ "--hue": hue } as CSSProperties}>
         <span className="gz-chip on-hero">
           {onSignUp ? item.reasons.join(" + ") || "In a typical day" : inRoutine ? `You use ${item.reasons.join(" + ").toLowerCase()}` : "Not in your routine"}
         </span>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { clearDevice, joinPicks, type Picks } from "../lib/account";
 import { cleanEmail, sendCode, signIn, type SavedAccount } from "../lib/cloud";
 import BrandMark from "./BrandMark";
+import { ThemeButton } from "./Icons";
 
 // Signing up or in with an emailed code. Only shown when this build has email accounts.
 
@@ -102,7 +103,7 @@ function OnThisDevice() {
 export function SignUpScreen({ onGuest, ...form }: FormProps & { onGuest: () => void }) {
   return (
     <div className="onboard-shell">
-      <div className="onboard-top"><BrandMark size="md" /></div>
+      <div className="onboard-top"><BrandMark size="md" /><ThemeButton /></div>
       <section className="onboard-card signup-card">
         <p className="eyebrow">Know who's behind what you use</p>
         <h1>Sign up to start your day.</h1>

@@ -1,4 +1,5 @@
 // Small pieces shared by the feed and the company story.
+import type { CSSProperties } from "react";
 import type { Brand } from "../data/brands";
 import type { StockFundamentals } from "../lib/fundamentals";
 
@@ -46,7 +47,7 @@ export function headline(brand: Brand): string {
 export function Avatar({ ticker, label }: { ticker: string; label: string }) {
   const hue = hueFor(ticker);
   return (
-    <span className="gz-avatar" aria-hidden="true" style={{ background: `hsl(${hue} 70% 90%)`, color: `hsl(${hue} 50% 28%)` }}>
+    <span className="gz-avatar" aria-hidden="true" style={{ "--hue": hue } as CSSProperties}>
       {label.charAt(0)}
     </span>
   );

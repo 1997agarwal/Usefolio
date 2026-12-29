@@ -15,6 +15,8 @@ import BrandMark from "./BrandMark";
 import CatalogSheet from "./CatalogSheet";
 import CompareSheet from "./CompareSheet";
 import CompanyStory from "./CompanyStory";
+import { CompareIcon, RoutineIcon, ThemeButton } from "./Icons";
+import SearchBar from "./SearchBar";
 import { LockIcon } from "./SignUp";
 import { Avatar, brandShort, fmtPct, fmtPrice, headline, pctChange, Spark, toneOf } from "./StockBits";
 
@@ -76,9 +78,9 @@ export default function GenZFeed(props: Props) {
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedPart, setSelectedPart] = useState<string | null>(null);
   const [commodityId, setCommodityId] = useState<CommodityId | null>(null); // open instead of a company
-  const [catalogOpen, setCatalogOpen] = useState(false);
+  const [catalogQuery, setCatalogQuery] = useState<string | null>(null); // the full list is open, starting with this search
+  const catalogOpen = catalogQuery != null;
   const [compareState, setCompareState] = useState<{ category?: CategoryId; ticker?: string } | null>(null);
-  const browseBtnRef = useRef<HTMLButtonElement>(null);
   const compareBtnRef = useRef<HTMLButtonElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   const [previewBrand, setPreviewBrand] = useState<Brand | null>(null);
@@ -117,15 +119,15 @@ export default function GenZFeed(props: Props) {
     setSelected(ticker);
     setSelectedPart(fromPart ?? null);
   }
-  function openCatalog() {
-    restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : browseBtnRef.current;
-    setCatalogOpen(true);
+  function openCatalog(query: string) {
+    restoreFocusRef.current = document.querySelector<HTMLElement>(".gz-search input");
+    setCatalogQuery(query);
   }
   function closeCatalog() {
-    setCatalogOpen(false);
-    // Return focus to whatever opened Browse so keyboard users keep their place.
-    const target = restoreFocusRef.current?.isConnected ? restoreFocusRef.current : browseBtnRef.current;
-    requestAnimationFrame(() => target?.focus());
+    setCatalogQuery(null);
+    // Return focus to the search bar so keyboard users keep their place.
+    const target = restoreFocusRef.current;
+    requestAnimationFrame(() => target?.isConnected && target.focus());
   }
   function openCompare(next: { category?: CategoryId; ticker?: string }) {
     restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : compareBtnRef.current;
@@ -137,7 +139,7 @@ export default function GenZFeed(props: Props) {
     requestAnimationFrame(() => target?.focus());
   }
   function openFromCatalog(brand: Brand) {
-    setCatalogOpen(false);
+    setCatalogQuery(null);
     if (routineTickers.has(brand.ticker)) {
       openCompany(brand.ticker);
       return;
@@ -233,35 +235,8 @@ export default function GenZFeed(props: Props) {
           <BrandMark size="sm" />
         </button>
 
-        <nav className="gz-nav" aria-label="Primary">
-          <button ref={browseBtnRef} type="button" className="gz-nav-btn" data-tip={locked ? "Sign up to browse" : undefined} onClick={onSignUp ? () => onSignUp("Browse every company in Usefolio, not only the ones in this typical day.") : openCatalog}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-            <span>Browse</span>{locked && <LockIcon />}
-          </button>
-          <button ref={compareBtnRef} type="button" className="gz-nav-btn" data-tip={locked ? "Sign up to compare" : undefined} onClick={onSignUp ? () => onSignUp("Put up to three companies side by side.") : () => openCompare({})}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="4" y="10" width="4" height="10" rx="1" />
-              <rect x="10" y="4" width="4" height="16" rx="1" />
-              <rect x="16" y="13" width="4" height="7" rx="1" />
-            </svg>
-            <span>Compare</span>{locked && <LockIcon />}
-          </button>
-          <button type="button" className="gz-nav-btn" data-tip={locked ? "Sign up to pick your own" : undefined} onClick={edit}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="4" y1="6" x2="20" y2="6" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="18" x2="20" y2="18" />
-              <circle cx="9" cy="6" r="2" fill="#fff" />
-              <circle cx="15" cy="12" r="2" fill="#fff" />
-              <circle cx="8" cy="18" r="2" fill="#fff" />
-            </svg>
-            <span>Edit<span className="gz-nav-extra"> routine</span></span>{locked && <LockIcon />}
-          </button>
-        </nav>
-
+        <div className="gz-top-actions">
+        <ThemeButton />
         {onSignUp ? (
           <button type="button" className="gz-signup-btn" onClick={() => onSignUp("Save your own day and unlock every feature.")}>Sign up</button>
         ) : (
@@ -277,6 +252,7 @@ export default function GenZFeed(props: Props) {
           <span className="gz-you-label">You</span>
         </button>
         )}
+        </div>
       </header>
 
       {fundamentalsStatus === "loading" && <p className="gz-notice">Loading company numbers…</p>}
@@ -318,6 +294,20 @@ export default function GenZFeed(props: Props) {
         )}
       </div>
 
+      <div className="gz-tools">
+        <SearchBar
+          onPick={openFromCatalog}
+          onBrowse={openCatalog}
+          onLocked={onSignUp ? () => onSignUp("Search every company in Usefolio, not only the ones in this typical day.") : undefined}
+        />
+        <button ref={compareBtnRef} type="button" className="gz-tool" data-tip={locked ? "Sign up to compare" : undefined} onClick={onSignUp ? () => onSignUp("Put up to three companies side by side.") : () => openCompare({})}>
+          <span className="gz-tool-icon compare"><CompareIcon /></span>Compare{locked && <LockIcon />}
+        </button>
+        <button type="button" className="gz-tool" data-tip={locked ? "Sign up to pick your own" : undefined} onClick={edit}>
+          <span className="gz-tool-icon routine"><RoutineIcon /></span>Edit routine{locked && <LockIcon />}
+        </button>
+      </div>
+
       {showIntro && (
         <section className="intro-card" aria-label="Before you start">
           <div>
@@ -333,7 +323,7 @@ export default function GenZFeed(props: Props) {
       )}
 
       {sections.length === 0 ? (
-        <p className="gz-notice">Nothing picked yet. Tap Edit to add your routine.</p>
+        <p className="gz-notice">Nothing picked yet. Tap Edit routine to add your routine.</p>
       ) : (
         <>
           <div className="gz-filters" role="group" aria-label="Parts of your day">
@@ -383,8 +373,9 @@ export default function GenZFeed(props: Props) {
         </div>
       )}
 
-      {catalogOpen && (
+      {catalogQuery != null && (
         <CatalogSheet
+          initialQuery={catalogQuery}
           routineTickers={routineTickers}
           onPick={openFromCatalog}
           onClose={closeCatalog}

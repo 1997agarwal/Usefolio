@@ -1,5 +1,5 @@
 import { MY_TAGS, type MyTag } from "../lib/account";
-import { cautionsFor, debtShort, formatCrore, formatPercent, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
+import { cautionsFor, debtShort, formatCrore, formatPercent, isFinancial, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
 import { competitorsFor, type ListedCompetitor } from "../lib/peers";
 import type { WatchItem } from "../lib/watchlist";
 import type { LessonId } from "../data/lessons";
@@ -26,15 +26,18 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
   const brand = item.brands[0];
   const pct = pctChange(data);
   const hue = hueFor(item.ticker);
-  const years = Object.entries(data?.netIncomeCrore ?? {}).sort(([a], [b]) => a.localeCompare(b));
-  const latest = years[years.length - 1];
-  const maxProfit = Math.max(1, ...years.map(([, v]) => Math.abs(v)));
-  const hasLoss = years.some(([, v]) => v < 0);
+  const profitEntries = Object.entries(data?.netIncomeCrore ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  const revenueEntries = Object.entries(data?.revenueCrore ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  const latestProfit = profitEntries[profitEntries.length - 1] ?? null;
+  const latestRevenue = revenueEntries[revenueEntries.length - 1] ?? null;
+  const financial = isFinancial(item.ticker);
 
-  const tiles: { id: LessonId; label: string; value: string }[] = [
+  const tiles: { id: LessonId; label: string; value: string; note?: string }[] = [
     { id: "pe", label: "P/E", value: data?.peRatio != null ? data.peRatio.toFixed(1) : "n/a" },
-    { id: "debt", label: "Debt-to-equity", value: debtShort(data?.debtToEquity) },
-    { id: "profit", label: latest ? `Profit ${latest[0]}` : "Profit", value: latest ? formatCrore(latest[1]) : "n/a" },
+    { id: "debt", label: "Debt-to-equity", value: debtShort(data?.debtToEquity), note: financial ? "Works differently for lenders" : undefined },
+    { id: "profit", label: latestProfit ? `Profit ${latestProfit[0]}` : "Profit", value: latestProfit ? formatCrore(latestProfit[1]) : "n/a" },
+    { id: "revenue", label: latestRevenue ? `Revenue ${latestRevenue[0]}` : "Revenue", value: latestRevenue ? formatCrore(latestRevenue[1]) : "n/a" },
+    { id: "roe", label: "ROE", value: data?.returnOnEquity != null ? formatPercent(data.returnOnEquity) : "n/a" },
   ];
 
   return (
@@ -53,7 +56,7 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
 
       <PriceChart points={data?.priceHistory} title="Share price" />
 
-      {cautionsFor(data).map((c) => (
+      {cautionsFor(data, item.ticker).map((c) => (
         <p key={c} className="gz-caution">{c}</p>
       ))}
 
@@ -64,6 +67,7 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
             <button key={t.id} type="button" className={`tile ${learnedHere.includes(t.id) ? "done" : ""}`} onClick={() => onDecode(t.id)}>
               <span className="tile-label">{t.label}</span>
               <strong>{t.value}</strong>
+              {t.note && <span className="tile-note">{t.note}</span>}
               <span className="tile-cta">{learnedHere.includes(t.id) ? "✓ Decoded" : "What's this?"}</span>
             </button>
           ))}
@@ -72,30 +76,20 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
 
       <Competition item={item} stocks={stocks} />
 
-      {years.length > 0 && (
+      {(revenueEntries.length > 0 || profitEntries.length > 0) && (
         <details className="fold">
-          <summary>Profit, year by year</summary>
-          <div className={`bars ${hasLoss ? "signed" : ""}`}>
-            {years.map(([year, v]) => {
-              const barPx = Math.max(4, (Math.abs(v) / maxProfit) * (hasLoss ? 64 : 100));
-              return (
-                <div key={year} className="bar-col">
-                  <span className="bar-value">{formatCrore(v)}</span>
-                  <div className="bar-plot">
-                    <div className="bar-half pos">
-                      {v >= 0 && <div className="bar" style={{ height: `${barPx}px` }} />}
-                    </div>
-                    {hasLoss && (
-                      <div className="bar-half neg">
-                        {v < 0 && <div className="bar neg" style={{ height: `${barPx}px` }} />}
-                      </div>
-                    )}
-                  </div>
-                  <span className="bar-label">{year}</span>
-                </div>
-              );
-            })}
+          <summary>Revenue and profit, year by year</summary>
+          <div className="mini-charts">
+            {revenueEntries.length > 0 && (
+              <YearBars title="Revenue" entries={revenueEntries} tone="rev" />
+            )}
+            {profitEntries.length > 0 && (
+              <YearBars title="Profit" entries={profitEntries} tone="prof" />
+            )}
           </div>
+          {revenueEntries.length > 0 && profitEntries.length > 0 && (
+            <p className="fine-print">Each chart uses its own scale so the profit trend stays readable.</p>
+          )}
         </details>
       )}
 
@@ -119,6 +113,38 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
         Not investment advice.
       </p>
     </article>
+  );
+}
+
+function YearBars({ title, entries, tone }: { title: string; entries: [string, number][]; tone: "rev" | "prof" }) {
+  const max = Math.max(1, ...entries.map(([, v]) => Math.abs(v)));
+  const hasLoss = tone === "prof" && entries.some(([, v]) => v < 0);
+  const scalePx = hasLoss ? 64 : 88;
+  return (
+    <div className="mini-chart">
+      <h4>{title}</h4>
+      <div className={`bars ${hasLoss ? "signed" : ""}`}>
+        {entries.map(([year, v]) => {
+          const barPx = Math.max(4, (Math.abs(v) / max) * scalePx);
+          return (
+            <div key={year} className="bar-col">
+              <span className="bar-value">{formatCrore(v)}</span>
+              <div className="bar-plot">
+                <div className="bar-half pos">
+                  {v >= 0 && <div className={`bar ${tone === "rev" ? "rev" : ""}`} style={{ height: `${barPx}px` }} />}
+                </div>
+                {hasLoss && (
+                  <div className="bar-half neg">
+                    {v < 0 && <div className="bar neg" style={{ height: `${barPx}px` }} />}
+                  </div>
+                )}
+              </div>
+              <span className="bar-label">{year}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -205,7 +231,7 @@ function Rival({ rival, ownName, own, data, scale }: {
             ))}
           </tbody>
         </table>
-        {cautionsFor(data).map((c) => <p key={c} className="gz-caution">{c}</p>)}
+        {cautionsFor(data, rival.ticker).map((c) => <p key={c} className="gz-caution">{c}</p>)}
         <p className="fine-print">
           NSE: {rival.ticker}. {label !== rival.company && `Numbers cover all of ${rival.company}, not just ${label}. `}
           A lower share price does not mean a cheaper company.

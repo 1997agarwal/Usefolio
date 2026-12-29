@@ -29,7 +29,7 @@ This file governs any AI agent (coding assistant, bot or script) that changes th
 2. Never commit secrets, tokens, `.env` files or personal data. The repository contains a public demo only.
 3. Do not send a user's details to any external service, except the email, first name, picks and product-email choice of someone who signed up. **Tags, notes, checks, city and "about you" answers never leave the device.** To save anything more, get the owner's yes and change `privacy.html` first.
 4. Guests must always be able to use the whole app. Nobody under 18 may be asked for an email.
-5. `privacy.html` must stay true for both builds, with and without accounts. No analytics or tracking.
+5. `privacy.html` must stay true for both builds, with and without accounts. Do not add analytics or tracking. Cloudflare, in front of harshit.buzz, adds its own visit counter, and the page says so.
 
 ## 4. Tool boundaries
 

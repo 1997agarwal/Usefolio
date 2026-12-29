@@ -1,0 +1,42 @@
+# AGENTS.md — Rules for AI agents working on Usefolio
+
+> *"Invest in what you use."* Usefolio is a learning tool for beginners. It shows the listed companies behind everyday products. It never tells anyone what to buy or sell.
+
+This file governs any AI agent (coding assistant, bot or script) that changes this repository.
+
+---
+
+## 1. Non-negotiable product rules
+
+1. **No investment advice.** Never add copy, a score, a rating, a ranking or a colour that tells a user to buy, sell or hold a share. The app describes numbers. It does not judge them.
+2. **User tags stay user-set.** The Track / Hold / Buy / Sell tags are labels a user picks for themselves. The app must never assign, suggest or pre-select a tag.
+3. **Keep the disclaimer.** The footer disclaimer in `src/components/Dashboard.tsx` and the "Not investment advice" note in company details must stay on every screen that shows company numbers.
+4. **Say where numbers come from.** Every number shown should carry its source or date, or a plain warning when it is missing or misleading (see `cautionsFor` in `src/lib/fundamentals.ts`).
+5. **Missing is not zero.** If data is unavailable, show "n/a" or "not available". Never guess or fill a gap.
+
+## 2. Data and sources
+
+1. Company data is fetched only by `scripts/fetch_fundamentals.py`, from Yahoo Finance via `yfinance`. Do not add a second data source, a paid API, or a runtime call to a third-party service from the browser.
+2. Do not commit a changed `public/data/fundamentals.json` that was produced by hand. Regenerate it with the script, so the `generatedAt` and `source` fields stay honest.
+3. Do not invent tickers. A ticker must be checked on NSE before it is added to `src/data/brands.ts`.
+4. Do not copy another app's branding, logos, or proprietary text or assets.
+
+## 3. Security and privacy
+
+1. Accounts are a browser-only demo. Passwords are hashed with SHA-256 in `src/lib/account.ts`, but this is not secure storage. Do not describe it as secure, and do not add a backend without an explicit request.
+2. Never commit secrets, tokens, `.env` files or personal data. The repository contains a public demo only.
+3. Do not send a user's email or personal details to any external service.
+
+## 4. Tool boundaries
+
+- Agents may edit source files, the data script, and docs in this repository.
+- Agents must not run `git push`, create GitHub repositories, or publish a page without an explicit instruction from the repository owner.
+- Agents must not delete or overwrite files outside this repository.
+- The `node_modules` folder may contain links to packages from other projects in the sandbox. Do not delete those links unless asked. Run a clean `npm install` once the registry is reachable.
+
+## 5. Working rules
+
+- Run `npm run build` (typecheck plus production build) before reporting a change as done.
+- Check UI changes in a browser. Do not report a UI change as verified from code alone.
+- Keep changes small and scoped. Match the existing style: plain-language copy, no new dependencies without a clear reason.
+- When a rule here conflicts with a request, stop and ask the owner. Do not silently break a rule in section 1.

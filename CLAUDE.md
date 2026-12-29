@@ -1,0 +1,87 @@
+# CLAUDE.md — Developer and agent guide for Usefolio
+
+Single reference for commands, layout and conventions. For the rules agents must follow, see [AGENTS.md](AGENTS.md).
+
+---
+
+## Key commands
+
+```bash
+# Install dependencies (Vite, React, TypeScript)
+npm install
+
+# Start the dev server (http://localhost:5173 by default)
+npm run dev
+
+# Typecheck and build the static site into dist/ (base path "./", for GitHub Pages)
+npm run build
+
+# Serve the production build locally
+npm run preview
+```
+
+### Company data (Python)
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r scripts/requirements.txt
+
+# Writes public/data/fundamentals.json: P/E, debt-to-equity, profit by year, and 12 months of weekly prices
+python scripts/fetch_fundamentals.py
+```
+
+The script calls Yahoo Finance once or more per ticker and pauses 1.5 seconds between tickers. It retries on HTTP 429. A full run takes a few minutes. Missing tickers are recorded with an `error` field, not dropped.
+
+---
+
+## Layout
+
+```
+Usefolio/
+├── index.html
+├── src/
+│   ├── main.tsx              # entry point
+│   ├── App.tsx               # screen flow: auth -> onboard -> dashboard
+│   ├── styles.css            # all styles (one file, plain CSS)
+│   ├── components/
+│   │   ├── AuthScreen.tsx    # sign up / log in
+│   │   ├── Onboarding.tsx    # the five routine steps and review
+│   │   └── Dashboard.tsx     # tabs per part of the day, company rows, detail popup
+│   ├── data/
+│   │   ├── brands.ts         # products -> listed company, ticker, competitors (the source of truth)
+│   │   └── routines.ts       # routine steps and options, and the typical-day defaults
+│   └── lib/
+│       ├── account.ts        # local accounts, profile, user tags
+│       ├── watchlist.ts      # routine choices -> companies, grouped by ticker
+│       ├── peers.ts          # competitor names -> listed companies (matched by name)
+│       └── fundamentals.ts   # loads the JSON, formats numbers, plain-language cautions
+├── scripts/
+│   ├── fetch_fundamentals.py # Yahoo Finance -> public/data/fundamentals.json
+│   └── requirements.txt
+└── public/data/fundamentals.json   # generated, do not hand-edit
+```
+
+---
+
+## Conventions
+
+- **Copy is plain English for a beginner.** Explain a term the first time it appears, and say what a number means, not just its value.
+- **Money in the data is in crore.** Non-INR reporting companies are converted to rupees with the rate stored in `fxRateToInr`.
+- **Tags are user data.** They live in the profile (`tags`) and are saved only in the browser.
+- **Competitor matching is by name** (`src/lib/peers.ts`). A competitor that cannot be matched is listed as "not tracked", never guessed.
+- **Ratios that mislead get a caution,** not a hidden value (see `cautionsFor`).
+- **Adding a product:** see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## Verifying a change
+
+1. `npm run build` must pass.
+2. Open the app in a browser, sign up, pick a few routine steps, check the tabs, a company row, the detail popup and the price chart.
+3. Check a user with no routine picks (the typical-day path).
+
+## Known limits
+
+- Accounts exist only in the browser. There is no server.
+- Yahoo Finance data is unofficial, can be late, and is not licensed for redistribution.
+- Tickers in `brands.ts` still need checking against NSE.

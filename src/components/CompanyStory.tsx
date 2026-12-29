@@ -29,6 +29,7 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
   const years = Object.entries(data?.netIncomeCrore ?? {}).sort(([a], [b]) => a.localeCompare(b));
   const latest = years[years.length - 1];
   const maxProfit = Math.max(1, ...years.map(([, v]) => Math.abs(v)));
+  const hasLoss = years.some(([, v]) => v < 0);
 
   const tiles: { id: LessonId; label: string; value: string }[] = [
     { id: "pe", label: "P/E", value: data?.peRatio != null ? data.peRatio.toFixed(1) : "n/a" },
@@ -74,14 +75,26 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
       {years.length > 0 && (
         <details className="fold">
           <summary>Profit, year by year</summary>
-          <div className="bars">
-            {years.map(([year, v]) => (
-              <div key={year} className="bar-col">
-                <span className="bar-value">{formatCrore(v)}</span>
-                <div className={`bar ${v < 0 ? "neg" : ""}`} style={{ height: `${Math.max(4, (Math.abs(v) / maxProfit) * 100)}px` }} />
-                <span className="bar-label">{year}</span>
-              </div>
-            ))}
+          <div className={`bars ${hasLoss ? "signed" : ""}`}>
+            {years.map(([year, v]) => {
+              const barPx = Math.max(4, (Math.abs(v) / maxProfit) * (hasLoss ? 64 : 100));
+              return (
+                <div key={year} className="bar-col">
+                  <span className="bar-value">{formatCrore(v)}</span>
+                  <div className="bar-plot">
+                    <div className="bar-half pos">
+                      {v >= 0 && <div className="bar" style={{ height: `${barPx}px` }} />}
+                    </div>
+                    {hasLoss && (
+                      <div className="bar-half neg">
+                        {v < 0 && <div className="bar neg" style={{ height: `${barPx}px` }} />}
+                      </div>
+                    )}
+                  </div>
+                  <span className="bar-label">{year}</span>
+                </div>
+              );
+            })}
           </div>
         </details>
       )}
@@ -146,9 +159,13 @@ function Competition({ item, stocks }: { item: WatchItem; stocks: Record<string,
 
 function PeBar({ pe, scale }: { pe?: number | null; scale: number }) {
   const has = pe != null && pe > 0;
+  const over = has && pe > scale;
   return (
     <span className="pe">
-      <span className="pe-track">{has && <span className="pe-fill" style={{ width: `${Math.min(1, pe / scale) * 100}%` }} />}</span>
+      <span className="pe-track-wrap">
+        <span className="pe-track">{has && <span className="pe-fill" style={{ width: `${Math.min(1, pe / scale) * 100}%` }} />}</span>
+        {over && <span className="pe-over">▸ beyond {scale.toFixed(0)}</span>}
+      </span>
       <b>{has ? pe.toFixed(1) : "n/a"}</b>
     </span>
   );

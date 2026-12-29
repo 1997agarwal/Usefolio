@@ -21,6 +21,7 @@ interface Props {
   selections: string[];
   assumedDefaults: boolean;
   fundamentals: FundamentalsFile | null;
+  fundamentalsStatus: "loading" | "ready" | "error";
   commodities: CommoditiesFile | null;
   persona?: Persona;
   city?: City;
@@ -52,10 +53,11 @@ function partName(step: RoutineStep): string {
 }
 
 export default function GenZFeed(props: Props) {
-  const { account, selections, assumedDefaults, fundamentals, commodities, persona, city, onCity, tags, learned, onTag, onLearned, onEdit, onLogout } = props;
+  const { account, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, onTag, onLearned, onEdit, onLogout } = props;
   const wide = useIsWide();
   const [part, setPart] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
+  const [selectedPart, setSelectedPart] = useState<string | null>(null);
   const [commodityId, setCommodityId] = useState<CommodityId | null>(null); // open instead of a company
   const [lesson, setLesson] = useState<{ id: LessonId; ticker: string } | null>(null);
 
@@ -80,14 +82,16 @@ export default function GenZFeed(props: Props) {
   const lessonItem = lesson && watchlist.find((w) => w.ticker === lesson.ticker);
   const fullScreen = !wide && (story != null || commodity != null);
 
-  function openCompany(ticker: string) {
+  function openCompany(ticker: string, fromPart?: string) {
     setCommodityId(null);
     if (!inPart(ticker)) setPart("all");
     setSelected(ticker);
+    setSelectedPart(fromPart ?? null);
   }
   function closeStory() {
     setCommodityId(null);
     setSelected(null);
+    setSelectedPart(null);
   }
 
   useEffect(() => {
@@ -134,6 +138,11 @@ export default function GenZFeed(props: Props) {
     />
   );
 
+  // Keep only one row highlighted when the same company appears in multiple parts of the day.
+  const activePart = selectedPart && visible.some((s) => s.step.id === selectedPart && s.items.some((i) => i.ticker === storyTicker))
+    ? selectedPart
+    : visible.find((s) => s.items.some((i) => i.ticker === storyTicker))?.step.id ?? null;
+
   return (
     <div className="gz">
       <header className="gz-top-bar">
@@ -145,7 +154,8 @@ export default function GenZFeed(props: Props) {
 
       {assumedDefaults && <p className="gz-notice">Typical day, not yours. Tap Edit to make it yours.</p>}
       {onUntouchedPack && <p className="gz-notice">This is the <strong>{packName(persona)}</strong> starter pack. Tap Edit to make it yours.</p>}
-      {!fundamentals && <p className="gz-notice">Company numbers have not loaded.</p>}
+      {fundamentalsStatus === "loading" && <p className="gz-notice">Loading company numbers…</p>}
+      {fundamentalsStatus === "error" && <p className="gz-notice">Company numbers could not be loaded.</p>}
 
       <div className="gz-hello">
         <div>
@@ -187,8 +197,8 @@ export default function GenZFeed(props: Props) {
                         item={item}
                         data={fundamentals?.stocks[item.ticker]}
                         tag={tags[item.ticker]}
-                        active={wide && !commodity && item.ticker === storyTicker}
-                        onOpen={() => openCompany(item.ticker)}
+                        active={wide && !commodity && item.ticker === storyTicker && s.step.id === activePart}
+                        onOpen={() => openCompany(item.ticker, s.step.id)}
                       />
                     );
                   })}

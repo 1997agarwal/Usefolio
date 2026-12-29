@@ -31,10 +31,6 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
-import xlrd
-import yfinance as yf
-from pypdf import PdfReader
-
 from fuel_tax import STATES, price_before_tax, pump_price
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -133,6 +129,8 @@ def download(url: str) -> bytes:
 
 
 def fetch_fuel(today: date) -> dict[str, dict]:
+    from pypdf import PdfReader  # imported here so the offline tests run without it
+
     page = download(PPAC_PAGE).decode("utf-8", "replace")
     link = re.search(r"""["']([^"']+Metro[^"']*\.pdf)["']""", page)
     if not link:
@@ -154,6 +152,8 @@ def fetch_fuel(today: date) -> dict[str, dict]:
 
 def read_tax_table(content: bytes) -> dict[str, tuple[str, str]]:
     """{state: (petrol wording, diesel wording)} from the PPAC spreadsheet."""
+    import xlrd  # imported here so the offline tests run without it
+
     sheet = xlrd.open_workbook(file_contents=content).sheet_by_index(0)
     out: dict[str, tuple[str, str]] = {}
     last = ""
@@ -197,6 +197,8 @@ def fetch_tax_table() -> dict[str, tuple[str, str]]:
 
 
 def yahoo_daily(symbol: str) -> Series:
+    import yfinance as yf  # imported here so the offline tests run without it
+
     closes = yf.Ticker(symbol).history(period="1y")["Close"].dropna()
     if len(closes) < 200:
         raise ValueError(f"only {len(closes)} days of prices for {symbol}")

@@ -30,11 +30,15 @@ export default function App() {
     return p?.completedAt ? "dashboard" : "onboard";
   });
   const [fundamentals, setFundamentals] = useState<FundamentalsFile | null>(null);
+  const [fundamentalsStatus, setFundamentalsStatus] = useState<"loading" | "ready" | "error">("loading");
 
   const [commodities, setCommodities] = useState<CommoditiesFile | null>(null);
 
   useEffect(() => {
-    loadFundamentals().then(setFundamentals);
+    loadFundamentals().then((data) => {
+      setFundamentals(data);
+      setFundamentalsStatus(data ? "ready" : "error");
+    });
     loadCommodities().then(setCommodities);
   }, []);
 
@@ -123,6 +127,7 @@ export default function App() {
       selections={profile?.selections ?? []}
       assumedDefaults={profile?.assumedDefaults ?? false}
       fundamentals={fundamentals}
+      fundamentalsStatus={fundamentalsStatus}
       commodities={commodities}
       persona={profile?.persona}
       city={profile?.city}

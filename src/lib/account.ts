@@ -26,6 +26,8 @@ export interface Profile {
   city?: City; // only used to pick petrol and diesel prices
   tags?: Record<string, MyTag>; // ticker -> the user's own label
   learned?: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
+  notes?: Record<string, string>; // ticker -> the user's own short note, kept only in this browser
+  checks?: Record<string, string[]>; // ticker -> checklist ids the user ticked themselves (see data/checklist.ts)
 }
 
 const ACCOUNTS_KEY = "usefolio.accounts";

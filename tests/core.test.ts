@@ -14,6 +14,9 @@ import { cautionsFor, formatCrore, isFinancial, FINANCIAL_TICKERS, type StockFun
 import { fmtDay } from "../src/lib/commodities";
 import { COMPANY_NOTES, companyNoteFor } from "../src/data/companyNotes";
 import { rangePctChange, slicePriceRange } from "../src/lib/priceRange";
+import { CHECKLIST_QUESTIONS, knownChecks } from "../src/data/checklist";
+import { brandsInCategory, buildCompareRows } from "../src/lib/compare";
+import { CATEGORIES } from "../src/data/brands";
 
 const allCompetitorNames = new Set(BRANDS.flatMap((b) => b.competitors));
 const knownTickers = new Set([...BRANDS.map((b) => b.ticker), ...Object.values(COMPETITOR_LISTINGS).map((l) => l.ticker)]);
@@ -190,4 +193,53 @@ test("slicePriceRange: empty and single-point input never crash", () => {
   assert.equal(one.partial, true);
   assert.equal(rangePctChange(one), null);
   assert.equal(rangePctChange({ points: [{ close: 0 }, { close: 5 }], partial: false }), null);
+});
+
+test("checklist: four unique, neutral prompts, and unknown saved ids are dropped", () => {
+  assert.equal(CHECKLIST_QUESTIONS.length, 4);
+  assert.deepEqual(CHECKLIST_QUESTIONS.map((q) => q.id), ["profit", "debt", "valuation", "risks"]);
+  for (const q of CHECKLIST_QUESTIONS) {
+    assert.ok(q.label.trim() && q.hint.trim(), `${q.id} is empty`);
+    assert.doesNotMatch(`${q.label} ${q.hint}`, /\b(buy|sell|hold|avoid|strong|weak|safe|risky|good|bad|score)\b/i, `${q.id} judges`);
+  }
+  assert.deepEqual(knownChecks(["debt", "old-id", "debt", "risks"]), ["debt", "risks"]);
+  assert.deepEqual(knownChecks(undefined), []);
+});
+
+test("brandsInCategory: every brand lands in exactly its own category", () => {
+  const total = CATEGORIES.reduce((n, c) => n + brandsInCategory(c.id).length, 0);
+  assert.equal(total, BRANDS.length);
+  for (const c of CATEGORIES) assert.ok(brandsInCategory(c.id).every((b) => b.category === c.id));
+});
+
+test("buildCompareRows: fixed rows, missing stays missing, losses keep their sign", () => {
+  const full: StockFundamentals = {
+    ticker: "A",
+    price: 1234.5,
+    peRatio: 22.24,
+    debtToEquity: 0.4,
+    returnOnEquity: 0.18,
+    profitMargin: 0.1,
+    marketCapCrore: 250000,
+    priceHistory: weekly(53),
+  };
+  const odd: StockFundamentals = { ticker: "B", debtToEquity: -3, marketCapCrore: -4154, priceHistory: weekly(24) };
+  const rows = buildCompareRows([{ ticker: "A", data: full }, { ticker: "B", data: odd }, { ticker: "C" }]);
+  assert.deepEqual(rows.map((r) => r.label), ["Share price", "Last 12 months", "P/E", "Debt-to-equity", "ROE", "Profit margin", "Company size"]);
+  const get = (label: string) => rows.find((r) => r.label === label)!.values;
+  assert.ok(rows.every((r) => r.values.length === 3));
+
+  assert.equal(get("Share price")[0], "₹1,234.5");
+  assert.equal(get("Last 12 months")[0], "+52.0%");
+  assert.equal(get("P/E")[0], "22.2");
+  assert.equal(get("ROE")[0], "18.0%");
+  assert.equal(get("Company size")[0], "₹2.50 lakh crore");
+
+  assert.equal(get("Last 12 months")[1], "n/a"); // 24 weeks is not a year
+  assert.equal(get("Debt-to-equity")[1], "not meaningful");
+  assert.equal(get("Company size")[1], "−₹4.2k crore");
+
+  // No data at all: every cell says so, none is a zero.
+  for (const r of rows) assert.match(r.values[2], /^(n\/a|not available)$/, `${r.label} for C`);
+  assert.ok(rows.every((r) => r.values.every((v) => !/^₹?0(\.0+)?%?$/.test(v))));
 });

@@ -14,8 +14,9 @@ Who is working on what, so Claude and Antigravity do not overwrite each other. T
 | Phase 1.5 core fixes | `fix/core-1.5` | none | Merged | 2026-12-29 |
 | Phase 1.5 UI fixes | `fix/ui-1.5` | none | Merged | 2026-12-29 |
 | Phase 2 core and UI | `feat/phase2-core`, `feat/phase2-ui` | none | Merged | 2026-12-29 |
+| Phase 3B core and UI, branding, JPL ticker | `main` | none | Merged | 2026-12-29 |
 
-Notes for Claude: none yet.
+Notes for Claude: Rebased Phase 3B (checklist, local notes, category compare, shopping tote + graph logo, aurora dot-grid background) cleanly onto `origin/main` (`8480a0e`), keeping `"What's inside this share"` (`.inside-note`). Updated Jio to `JPL` (Jio Platforms Limited, ISIN `INE0BJO01010`), recorded via `scripts/check_tickers.py --record` (80/80). Pushed to `main` per Harshit's explicit instruction. Next weekday refresh will fetch `JPL` numbers into `public/data/fundamentals.json`.
 
 ## Claude
 

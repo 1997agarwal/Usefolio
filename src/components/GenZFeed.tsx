@@ -8,9 +8,12 @@ import { packFor, packName, type Persona } from "../data/personas";
 import { COMMODITIES, type CommodityId } from "../data/commodities";
 import type { City } from "../data/cities";
 import type { CommoditiesFile } from "../lib/commodities";
-import type { Brand } from "../data/brands";
+import type { Brand, CategoryId } from "../data/brands";
+import type { ChecklistId } from "../data/checklist";
 import { CommodityStory, CommodityStrip } from "./Commodities";
+import BrandMark from "./BrandMark";
 import CatalogSheet from "./CatalogSheet";
+import CompareSheet from "./CompareSheet";
 import CompanyStory from "./CompanyStory";
 import { Avatar, brandShort, fmtPct, fmtPrice, headline, pctChange, Spark, toneOf } from "./StockBits";
 
@@ -30,8 +33,12 @@ interface Props {
   onCity: (city: City) => void;
   tags: Record<string, MyTag>;
   learned: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
+  notes: Record<string, string>; // ticker -> user's short note
+  checks: Record<string, string[]>; // ticker -> checklist ids ticked
   onTag: (ticker: string, tag: MyTag | null) => void;
   onLearned: (ticker: string, lesson: LessonId) => void;
+  onNote: (ticker: string, text: string) => void;
+  onToggleCheck: (ticker: string, id: ChecklistId) => void;
   onEdit: () => void;
   onLogout: () => void;
 }
@@ -55,14 +62,17 @@ function partName(step: RoutineStep): string {
 }
 
 export default function GenZFeed(props: Props) {
-  const { account, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, onTag, onLearned, onEdit, onLogout } = props;
+  const { account, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, onTag, onLearned, onNote, onToggleCheck, onEdit, onLogout } = props;
   const wide = useIsWide();
   const [part, setPart] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedPart, setSelectedPart] = useState<string | null>(null);
   const [commodityId, setCommodityId] = useState<CommodityId | null>(null); // open instead of a company
   const [catalogOpen, setCatalogOpen] = useState(false);
+  const [compareState, setCompareState] = useState<{ category?: CategoryId; ticker?: string } | null>(null);
   const browseBtnRef = useRef<HTMLButtonElement>(null);
+  const compareBtnRef = useRef<HTMLButtonElement>(null);
+  const restoreFocusRef = useRef<HTMLElement | null>(null);
   const [previewBrand, setPreviewBrand] = useState<Brand | null>(null);
   const [lesson, setLesson] = useState<{ id: LessonId; ticker: string } | null>(null);
 
@@ -99,10 +109,24 @@ export default function GenZFeed(props: Props) {
     setSelected(ticker);
     setSelectedPart(fromPart ?? null);
   }
+  function openCatalog() {
+    restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : browseBtnRef.current;
+    setCatalogOpen(true);
+  }
   function closeCatalog() {
     setCatalogOpen(false);
-    // Return focus to the button that opened Browse so keyboard users keep their place.
-    requestAnimationFrame(() => browseBtnRef.current?.focus());
+    // Return focus to whatever opened Browse so keyboard users keep their place.
+    const target = restoreFocusRef.current?.isConnected ? restoreFocusRef.current : browseBtnRef.current;
+    requestAnimationFrame(() => target?.focus());
+  }
+  function openCompare(next: { category?: CategoryId; ticker?: string }) {
+    restoreFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : compareBtnRef.current;
+    setCompareState(next);
+  }
+  function closeCompare() {
+    setCompareState(null);
+    const target = restoreFocusRef.current?.isConnected ? restoreFocusRef.current : compareBtnRef.current;
+    requestAnimationFrame(() => target?.focus());
   }
   function openFromCatalog(brand: Brand) {
     setCatalogOpen(false);
@@ -126,20 +150,21 @@ export default function GenZFeed(props: Props) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       if (lesson) setLesson(null);
+      else if (compareState) closeCompare();
       else if (catalogOpen) closeCatalog();
       else if (fullScreen) closeStory();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [lesson, catalogOpen, fullScreen]);
+  }, [lesson, compareState, catalogOpen, fullScreen]);
 
-  // Stop the feed scrolling behind the full-screen story or catalog sheet.
+  // Stop the feed scrolling behind the full-screen story or sheets.
   useEffect(() => {
-    document.body.style.overflow = fullScreen || catalogOpen ? "hidden" : "";
+    document.body.style.overflow = fullScreen || catalogOpen || compareState ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [fullScreen, catalogOpen]);
+  }, [fullScreen, catalogOpen, compareState]);
 
   const onUntouchedPack = persona != null && [...packFor(persona)].sort().join() === [...selections].sort().join();
   const termCount = new Set(Object.values(learned).flat()).size;
@@ -163,7 +188,12 @@ export default function GenZFeed(props: Props) {
       inRoutine={storyInRoutine}
       learnedHere={learned[story.ticker] ?? []}
       tag={tags[story.ticker]}
+      note={notes[story.ticker]}
+      checked={checks[story.ticker]}
       onTag={(t) => onTag(story.ticker, t)}
+      onNote={(text) => onNote(story.ticker, text)}
+      onToggleCheck={(id) => onToggleCheck(story.ticker, id)}
+      onCompare={(category, ticker) => openCompare({ category, ticker })}
       onDecode={(id) => setLesson({ id, ticker: story.ticker })}
     />
   );
@@ -176,11 +206,14 @@ export default function GenZFeed(props: Props) {
   return (
     <div className="gz">
       <header className="gz-top-bar">
-        <span className="gz-brand">Usefolio</span>
+        <BrandMark size="sm" />
         <span className="gz-level">{level.name}</span>
-        <button ref={browseBtnRef} type="button" className="gz-link" onClick={() => setCatalogOpen(true)}>Browse</button>
-        <button type="button" className="gz-link" onClick={onEdit}>Edit</button>
-        <button type="button" className="gz-link" onClick={onLogout}>Log out</button>
+        <nav className="gz-nav" aria-label="Primary">
+          <button ref={browseBtnRef} type="button" className="gz-link" onClick={openCatalog}>Browse</button>
+          <button ref={compareBtnRef} type="button" className="gz-link" onClick={() => openCompare({})}>Compare</button>
+          <button type="button" className="gz-link" onClick={onEdit}>Edit</button>
+          <button type="button" className="gz-link" onClick={onLogout}>Log out</button>
+        </nav>
       </header>
 
       {assumedDefaults && <p className="gz-notice">Typical day, not yours. Tap Edit to make it yours.</p>}
@@ -190,6 +223,7 @@ export default function GenZFeed(props: Props) {
 
       <div className="gz-hello">
         <div>
+          <span className="gz-eyebrow">everyday brands · updated weekdays</span>
           <h1>hey {account.name.split(" ")[0].toLowerCase()} 👋</h1>
           <p>You already use these. Here's who's behind them.</p>
         </div>
@@ -258,6 +292,15 @@ export default function GenZFeed(props: Props) {
           routineTickers={routineTickers}
           onPick={openFromCatalog}
           onClose={closeCatalog}
+        />
+      )}
+
+      {compareState && (
+        <CompareSheet
+          initialCategory={compareState.category}
+          initialTicker={compareState.ticker}
+          fundamentals={fundamentals}
+          onClose={closeCompare}
         />
       )}
 

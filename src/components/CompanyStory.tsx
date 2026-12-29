@@ -1,5 +1,7 @@
 import { MY_TAGS, type MyTag } from "../lib/account";
+import { CHECKLIST_QUESTIONS, knownChecks, type ChecklistId } from "../data/checklist";
 import { companyNoteFor } from "../data/companyNotes";
+import type { CategoryId } from "../data/brands";
 import { cautionsFor, debtShort, formatCrore, formatPercent, isFinancial, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
 import { competitorsFor, type ListedCompetitor } from "../lib/peers";
 import type { WatchItem } from "../lib/watchlist";
@@ -16,17 +18,36 @@ interface Props {
   inRoutine?: boolean;
   learnedHere: string[];
   tag?: MyTag;
+  note?: string;
+  checked?: string[];
   onTag: (tag: MyTag | null) => void;
+  onNote: (text: string) => void;
+  onToggleCheck: (id: ChecklistId) => void;
+  onCompare: (category: CategoryId, ticker: string) => void;
   onDecode: (lesson: LessonId) => void;
 }
 
 const PE_SCALE_CAP = 100; // one extreme P/E should not flatten every other bar
 
-export default function CompanyStory({ item, fundamentals, inRoutine = true, learnedHere, tag, onTag, onDecode }: Props) {
+export default function CompanyStory({
+  item,
+  fundamentals,
+  inRoutine = true,
+  learnedHere,
+  tag,
+  note = "",
+  checked,
+  onTag,
+  onNote,
+  onToggleCheck,
+  onCompare,
+  onDecode,
+}: Props) {
   const stocks = fundamentals?.stocks ?? {};
   const data = stocks[item.ticker];
   const brand = item.brands[0];
-  const note = companyNoteFor(item.ticker);
+  const companyNote = companyNoteFor(item.ticker);
+  const checkedIds = knownChecks(checked);
   const pct = pctChange(data);
   const hue = hueFor(item.ticker);
   const profitEntries = Object.entries(data?.netIncomeCrore ?? {}).sort(([a], [b]) => a.localeCompare(b));
@@ -65,10 +86,10 @@ export default function CompanyStory({ item, fundamentals, inRoutine = true, lea
         <p key={c} className="gz-caution">{c}</p>
       ))}
 
-      {note?.whatElse && (
+      {companyNote?.whatElse && (
         <section className="inside-note" aria-label="What's inside this share">
           <h3>What's inside this share</h3>
-          <p>{note.whatElse}</p>
+          <p>{companyNote.whatElse}</p>
         </section>
       )}
 
@@ -86,7 +107,7 @@ export default function CompanyStory({ item, fundamentals, inRoutine = true, lea
         </div>
       </section>
 
-      <Competition item={item} stocks={stocks} />
+      <Competition item={item} stocks={stocks} onCompare={() => onCompare(brand.category, item.ticker)} />
 
       {(revenueEntries.length > 0 || profitEntries.length > 0) && (
         <details className="fold">
@@ -105,6 +126,44 @@ export default function CompanyStory({ item, fundamentals, inRoutine = true, lea
         </details>
       )}
 
+      <details className="fold">
+        <summary>
+          Quick check &amp; personal note
+          {checkedIds.length > 0 && <span className="check-count">{checkedIds.length} of {CHECKLIST_QUESTIONS.length} checked</span>}
+        </summary>
+        <div className="check-list">
+          {CHECKLIST_QUESTIONS.map((q) => {
+            const on = checkedIds.includes(q.id);
+            return (
+              <button
+                key={q.id}
+                type="button"
+                aria-pressed={on}
+                className={`check-item ${on ? "on" : ""}`}
+                onClick={() => onToggleCheck(q.id)}
+              >
+                <span className="tick" aria-hidden="true">{on ? "✓" : ""}</span>
+                <span>
+                  <strong>{q.label}</strong>
+                  <small>{q.hint}</small>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <label className="note-field">
+          <span>Your own note</span>
+          <textarea
+            value={note}
+            maxLength={500}
+            rows={2}
+            placeholder="Write what stood out to you (optional)…"
+            onChange={(e) => onNote(e.target.value)}
+          />
+          <small className="fine-print">Saved only on this device. Not scored by Usefolio.</small>
+        </label>
+      </details>
+
       <section>
         <h3>Your tag</h3>
         <div className="tag-buttons">
@@ -118,7 +177,7 @@ export default function CompanyStory({ item, fundamentals, inRoutine = true, lea
       </section>
 
       <p className="fine-print">
-        {note?.dataNote ? `${note.dataNote} ` : ""}
+        {companyNote?.dataNote ? `${companyNote.dataNote} ` : ""}
         {fundamentals ? `Numbers from ${new Date(data?.asOf ?? fundamentals.generatedAt).toLocaleDateString("en-IN")}, ${fundamentals.source}. ` : ""}
         {data?.fxRateToInr && data.reportedCurrency !== "INR"
           ? `Profit is reported in ${data.reportedCurrency} and converted at ₹${data.fxRateToInr.toFixed(2)}, so older years are approximate. `
@@ -161,7 +220,7 @@ function YearBars({ title, entries, tone }: { title: string; entries: [string, n
   );
 }
 
-function Competition({ item, stocks }: { item: WatchItem; stocks: Record<string, StockFundamentals> }) {
+function Competition({ item, stocks, onCompare }: { item: WatchItem; stocks: Record<string, StockFundamentals>; onCompare: () => void }) {
   const { listed, other } = competitorsFor(item.ticker, item.brands);
   const own = stocks[item.ticker];
   const ownName = brandShort(item.brands[0]);
@@ -170,7 +229,12 @@ function Competition({ item, stocks }: { item: WatchItem; stocks: Record<string,
 
   return (
     <section>
-      <h3>The competition</h3>
+      <div className="section-head">
+        <h3>The competition</h3>
+        <button type="button" className="gz-link small-btn" onClick={onCompare}>
+          Compare in category →
+        </button>
+      </div>
       {listed.length > 0 && (
         <>
           <p className="muted small">What people pay for ₹1 of yearly profit (P/E). Tap a rival to compare.</p>

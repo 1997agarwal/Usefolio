@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { logIn, signUp, type Account } from "../lib/account";
+import BrandMark from "./BrandMark";
 
 interface Props {
   onAuthenticated: (account: Account, isNew: boolean) => void;
@@ -35,7 +36,10 @@ export default function AuthScreen({ onAuthenticated }: Props) {
   return (
     <div className="auth-shell">
       <div className="auth-card">
-        <p className="brand-mark">Usefolio</p>
+        <div className="auth-brand">
+          <BrandMark size="lg" />
+          <span className="auth-pill">Invest in what you use</span>
+        </div>
         <h1>{mode === "signup" ? "Create your account" : "Welcome back"}</h1>
         <p className="muted">
           {mode === "signup"

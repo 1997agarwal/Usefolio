@@ -93,6 +93,28 @@ export default function App() {
     }));
   }
 
+  function setNote(ticker: string, text: string) {
+    const clean = text.slice(0, 500);
+    updateProfile((p) => {
+      const notes = { ...p.notes };
+      if (clean.trim()) notes[ticker] = clean;
+      else delete notes[ticker];
+      return { notes };
+    });
+  }
+
+  function toggleCheck(ticker: string, id: string) {
+    updateProfile((p) => {
+      const current = new Set(p.checks?.[ticker] ?? []);
+      if (current.has(id)) current.delete(id);
+      else current.add(id);
+      const checks = { ...p.checks };
+      if (current.size > 0) checks[ticker] = [...current];
+      else delete checks[ticker];
+      return { checks };
+    });
+  }
+
   function handleLogout() {
     logOut();
     setAccount(null);
@@ -134,8 +156,12 @@ export default function App() {
       onCity={(city) => updateProfile(() => ({ city }))}
       tags={profile?.tags ?? {}}
       learned={profile?.learned ?? {}}
+      notes={profile?.notes ?? {}}
+      checks={profile?.checks ?? {}}
       onTag={setTag}
       onLearned={markLearned}
+      onNote={setNote}
+      onToggleCheck={toggleCheck}
       onEdit={() => setScreen("edit")}
       onLogout={handleLogout}
     />

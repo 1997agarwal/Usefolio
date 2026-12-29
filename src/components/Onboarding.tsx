@@ -5,6 +5,7 @@ import { packFor, packName, WORK_OPTIONS, type Persona } from "../data/personas"
 import { buildWatchlist } from "../lib/watchlist";
 import CityPicker from "./CityPicker";
 import { Avatar, brandShort } from "./StockBits";
+import BrandMark from "./BrandMark";
 
 interface Props {
   firstName: string;
@@ -85,7 +86,7 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
   return (
     <div className="onboard-shell">
       <div className="onboard-top">
-        <span className="brand-mark">Usefolio</span>
+        <BrandMark size="md" />
         {onCancel && (
           <button className="link" type="button" onClick={onCancel}>
             Back to home

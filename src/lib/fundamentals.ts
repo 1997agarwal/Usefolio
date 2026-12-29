@@ -25,6 +25,7 @@ export interface StockFundamentals {
   netIncomeCrore?: Record<string, number>;
   revenueCrore?: Record<string, number>;
   priceHistory?: { date: string; close: number }[]; // weekly closes, last 12 months, in rupees
+  priceHistory5y?: { date: string; close: number }[]; // optional weekly closes, up to 5 years
   asOf?: string | null; // when this company was last fetched; older than generatedAt if a refresh failed for it
   error?: string | null;
 }
@@ -34,6 +35,7 @@ export interface FundamentalsFile {
   currency: string;
   unitNote: string;
   source: string;
+  niftyHistory?: { date: string; close: number }[]; // optional ^NSEI weekly closes for comparison
   stocks: Record<string, StockFundamentals>;
 }
 

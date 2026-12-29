@@ -351,6 +351,14 @@ button.cx-company:hover { border-color: #a5b4fc; }
 .facts dt { color: #475569; }
 .facts dd { margin: 0; text-align: right; font-weight: 600; }
 .inside-note p { margin: 0; font-size: 0.9rem; color: #334155; }
+.risk-box { background: rgba(248, 250, 252, 0.9); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; gap: 10px; }
+.risk-box h3 { margin: 0; font-size: 0.98rem; font-weight: 800; }
+.risk-facts { grid-template-columns: 1fr; gap: 8px; }
+.risk-facts div { flex-direction: column; gap: 2px; }
+.risk-facts dd { text-align: left; }
+.risk-detail { color: #475569; font-weight: 400; font-size: 0.86rem; }
+.risk-implied { margin: 0; color: #334155; padding-top: 8px; border-top: 1px solid var(--line); }
+.risk-box .fine-print { margin: 0; }
 
 .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .tile { grid-column: span 2; display: grid; gap: 2px; align-content: start; text-align: left; color: var(--ink); background: #eef2ff; border: 1px solid transparent; border-radius: 16px; padding: 12px; }

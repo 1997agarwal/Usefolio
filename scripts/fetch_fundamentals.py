@@ -170,12 +170,12 @@ def optional(read, fallback=None):
         return fallback
 
 
-def price_history(t) -> list[dict]:
-    """Weekly closing prices for the last 12 months, in rupees: [{'date': '2026-01-05', 'close': 1234.5}, ...].
+def price_history(t, period: str = "1y") -> list[dict]:
+    """Weekly closing prices in rupees: [{'date': '2026-01-05', 'close': 1234.5}, ...].
 
     Returns [] if Yahoo has no history. This never fails the whole ticker."""
     try:
-        hist = t.history(period="1y", interval="1wk")
+        hist = t.history(period=period, interval="1wk")
         if hist is None or hist.empty:
             return []
         out = []
@@ -186,6 +186,13 @@ def price_history(t) -> list[dict]:
         return out
     except Exception:  # noqa: BLE001
         return []
+
+
+def fetch_nifty_history() -> list[dict]:
+    """Weekly Nifty 50 (^NSEI) closes for up to 5 years, used for neutral benchmark context."""
+    import yfinance as yf  # imported here so the offline tests run without it
+
+    return price_history(yf.Ticker("^NSEI"), period="5y")
 
 
 def fetch_one(symbol: str) -> dict:
@@ -263,6 +270,7 @@ def fetch_one(symbol: str) -> dict:
                 "nextResults": optional(lambda: next_results(t.calendar, today)),
                 "website": info.get("website"),
                 "priceHistory": price_history(t),
+                "priceHistory5y": optional(lambda: price_history(t, period="5y"), []),
                 "error": None,
             }
         except Exception as exc:  # noqa: BLE001 - we want to keep going on any failure
@@ -347,11 +355,13 @@ def main() -> int:
         print(f"Fewer than {MIN_FRESH_SHARE:.0%} of tickers refreshed. Nothing written.")
         return 1
 
+    nifty_history = optional(fetch_nifty_history, []) or previous.get("niftyHistory") or []
     payload = {
         "generatedAt": now,
         "currency": "INR",
         "unitNote": "Money is in crore (1 crore = 10 million rupees). Ratios are plain numbers.",
         "source": "Yahoo Finance via yfinance (unofficial, not for redistribution)",
+        "niftyHistory": nifty_history,
         "stocks": stocks,
     }
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)

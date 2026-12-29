@@ -7,15 +7,29 @@ const monthLabel = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${
 
 const dayLabel = (date: string) => `${Number(date.slice(8, 10))} ${MONTHS[Number(date.slice(5, 7)) - 1]}`;
 
-// Weekly prices with a 1M / 6M / 12M toggle. `neutral` drops the up/down colours.
-export default function PriceChart({ points, title, neutral }: { points?: PricePoint[]; title: string; neutral?: boolean }) {
+// Weekly prices with 1M / 6M / 12M (and 5Y when available) toggle. `neutral` drops the up/down colours.
+export default function PriceChart({
+  points,
+  points5y,
+  title,
+  neutral,
+}: {
+  points?: PricePoint[];
+  points5y?: PricePoint[];
+  title: string;
+  neutral?: boolean;
+}) {
   const [range, setRange] = useState<PriceRange>("12m");
   if (!points || points.length < 2) return <p className="muted small">No price history yet.</p>;
 
-  const slice = slicePriceRange(points, range);
+  const has5y = (points5y?.length ?? 0) > 60;
+  const availableRanges = has5y ? PRICE_RANGES : PRICE_RANGES.filter((r) => r.id !== "5y");
+  const activeId: PriceRange = range === "5y" && !has5y ? "12m" : range;
+  const source = activeId === "5y" && has5y ? points5y! : points;
+  const slice = slicePriceRange(source, activeId);
   const shown = slice.points;
   const pct = rangePctChange(slice);
-  const activeRange = PRICE_RANGES.find((r) => r.id === range)!;
+  const activeRange = PRICE_RANGES.find((r) => r.id === activeId)!;
 
   const W = 640;
   const H = 210;
@@ -44,12 +58,12 @@ export default function PriceChart({ points, title, neutral }: { points?: PriceP
           )}
         </figcaption>
         <div className="range-pills" role="group" aria-label="Chart range">
-          {PRICE_RANGES.map((r) => (
+          {availableRanges.map((r) => (
             <button
               key={r.id}
               type="button"
-              aria-pressed={range === r.id}
-              className={`range-pill ${range === r.id ? "on" : ""}`}
+              aria-pressed={activeId === r.id}
+              className={`range-pill ${activeId === r.id ? "on" : ""}`}
               onClick={() => setRange(r.id)}
             >
               {r.label}

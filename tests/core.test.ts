@@ -22,6 +22,7 @@ import { COMPANY_NOTES, companyNoteFor, newListingNote, oneOffFor } from "../src
 import { rangePctChange, slicePriceRange } from "../src/lib/priceRange";
 import { CHECKLIST_QUESTIONS, knownChecks } from "../src/data/checklist";
 import { brandsInCategory, buildCompareRows } from "../src/lib/compare";
+import { benchmarkCompare, impliedGrowth, maxDrawdown, sizeBand } from "../src/lib/risk";
 import { CATEGORIES } from "../src/data/brands";
 
 const allCompetitorNames = new Set(BRANDS.flatMap((b) => b.competitors));
@@ -365,4 +366,61 @@ test("buildCompareRows: fixed rows, missing stays missing, losses keep their sig
   // No data at all: every cell says so, none is a zero.
   for (const r of rows) assert.match(r.values[2], /^(n\/a|not available)$/, `${r.label} for C`);
   assert.ok(rows.every((r) => r.values.every((v) => !/^₹?0(\.0+)?%?$/.test(v))));
+});
+
+test("maxDrawdown: finds the largest peak-to-trough fall and ignores too-short input", () => {
+  assert.equal(maxDrawdown([]), null);
+  assert.equal(maxDrawdown([{ date: "2026-01-01", close: 100 }]), null);
+  const dd = maxDrawdown([
+    { date: "2026-01-01", close: 100 },
+    { date: "2026-02-01", close: 150 },
+    { date: "2026-03-01", close: 90 },
+    { date: "2026-04-01", close: 130 },
+  ]);
+  assert.ok(dd);
+  assert.equal(dd.peakDate, "2026-02-01");
+  assert.equal(dd.troughDate, "2026-03-01");
+  assert.equal(Math.round(dd.dropPct), -40);
+  const rising = maxDrawdown([
+    { date: "2026-01-01", close: 100 },
+    { date: "2026-02-01", close: 120 },
+  ]);
+  assert.equal(rising?.dropPct, 0);
+});
+
+test("sizeBand: rough crore thresholds and missing values", () => {
+  assert.equal(sizeBand(null), null);
+  assert.equal(sizeBand(0), null);
+  assert.equal(sizeBand(150000)?.label, "Large company");
+  assert.equal(sizeBand(50000)?.label, "Mid-sized company");
+  assert.equal(sizeBand(8000)?.label, "Smaller company");
+});
+
+test("impliedGrowth: simple arithmetic for higher P/Es only", () => {
+  assert.equal(impliedGrowth(null), null);
+  assert.equal(impliedGrowth(20), null);
+  const g = impliedGrowth(80, 20, 5);
+  assert.ok(g);
+  assert.equal(g.multiple, 4);
+  assert.ok(g.annualPct > 31 && g.annualPct < 33);
+});
+
+test("benchmarkCompare: compares matching windows and hides partial histories", () => {
+  const full = weekly(53);
+  const bench = full.map((p, i) => ({ date: p.date, close: 200 + i }));
+  const cmp = benchmarkCompare(full, bench, "12m");
+  assert.ok(cmp);
+  assert.equal(Math.round(cmp.stockPct), 52);
+  assert.equal(Math.round(cmp.benchmarkPct), 26);
+  assert.equal(Math.round(cmp.diffPct), 26);
+  assert.equal(benchmarkCompare(weekly(20), bench, "12m"), null);
+  assert.equal(benchmarkCompare(full, [], "12m"), null);
+});
+
+test("slicePriceRange: supports 5y toggle when history is available", () => {
+  const fiveY = weekly(261);
+  const s = slicePriceRange(fiveY, "5y");
+  assert.equal(s.partial, false);
+  assert.ok(s.points.length >= 260);
+  assert.equal(slicePriceRange(weekly(53), "5y").partial, true);
 });

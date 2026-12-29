@@ -29,7 +29,7 @@ All products live in [`src/data/brands.ts`](src/data/brands.ts). Each entry is a
 }
 ```
 
-To make a product appear during onboarding, add an option to a step in [`src/data/routines.ts`](src/data/routines.ts) with the brand's `id` in `brandIds`.
+To make a product appear during onboarding, add an option to a step in [`src/data/routines.ts`](src/data/routines.ts) with the brand's `id` in `brandIds`. Also add an entry explaining how the company makes money and what its costs depend on in [`src/data/business.ts`](src/data/business.ts) (enforced by `npm test`).
 
 Before you open a pull request:
 
@@ -43,9 +43,11 @@ Before you open a pull request:
 
 ## Code changes
 
-- Run `npm run build` and make sure it passes.
+- Run `npm test` and `npm run build` and make sure both pass.
+- For script or data changes, run `python -m unittest discover -s scripts` inside the Python venv (`pip install -r scripts/requirements.txt`).
 - Check the change in a browser: sign up, pick a few routine steps, check a company story and an expanded competitor, at a wide and a phone width.
 - Keep the style consistent: plain CSS in `src/styles.css`, no new dependencies without a clear reason.
+- Read [SPECIFICATION.md](SPECIFICATION.md) for data contracts and [HANDOFF.md](HANDOFF.md) before starting work.
 - Do not commit secrets, `.env` files or `node_modules`.
 
 ## Pull requests

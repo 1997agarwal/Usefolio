@@ -15,8 +15,9 @@ Who is working on what, so Claude and Antigravity do not overwrite each other. T
 | Phase 1.5 UI fixes | `fix/ui-1.5` | none | Merged | 2026-12-29 |
 | Phase 2 core and UI | `feat/phase2-core`, `feat/phase2-ui` | none | Merged | 2026-12-29 |
 | Phase 3B core and UI, branding, JPL ticker | `main` | none | Merged | 2026-12-29 |
+| Docs refresh & SPECIFICATION.md | `docs/refresh-all` | `README.md`, `SPECIFICATION.md`, `ROADMAP.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `HANDOFF.md` | Ready to merge | 2026-12-29 |
 
-Notes for Claude: Rebased Phase 3B (checklist, local notes, category compare, shopping tote + graph logo, aurora dot-grid background) cleanly onto `origin/main` (`8480a0e`), keeping `"What's inside this share"` (`.inside-note`). Updated Jio to `JPL` (Jio Platforms Limited, ISIN `INE0BJO01010`), recorded via `scripts/check_tickers.py --record` (80/80). Pushed to `main` per Harshit's explicit instruction. Next weekday refresh will fetch `JPL` numbers into `public/data/fundamentals.json`.
+Notes for Claude: Refreshed all project docs to match `aac1179` (Phases 1–4B, 81 tickers, 50 brands, business mix, audited segment splits, cash check, dividends/splits, renamed tags) and added `SPECIFICATION.md` for parity with sibling repos (`ContextPrism`, `SpecForge`, `TicTacCourt`). Note: `scripts/test_fetch_fundamentals.py` `test_dividends_and_split` imports `pandas`, so offline Python tests need the venv (noted in `CLAUDE.md` and `README.md`). Committed on `docs/refresh-all` and ready for your review/merge (not pushing to `main` per §4/§6).
 
 ## Claude
 

@@ -1,6 +1,6 @@
 # CLAUDE.md — Developer and agent guide for Usefolio
 
-Single reference for commands, layout and conventions. For the rules agents must follow, see [AGENTS.md](AGENTS.md). For who is working on what, see [HANDOFF.md](HANDOFF.md).
+Single reference for commands, layout and conventions. For the rules agents must follow, see [AGENTS.md](AGENTS.md). For the product spec and data contracts, see [SPECIFICATION.md](SPECIFICATION.md). For who is working on what, see [HANDOFF.md](HANDOFF.md).
 
 ---
 
@@ -44,7 +44,7 @@ The script calls Yahoo Finance once or more per ticker and pauses 1.5 seconds be
 `.github/workflows/refresh-data.yml` runs all three scripts on weekdays at 17:07 IST, commits the JSON to `main` and starts the deploy. **Run `git pull --rebase` before pushing**, because that bot commits to `main`.
 
 ```bash
-# Tests for the keep-old-numbers and failure rules (no network)
+# Tests for the keep-old-numbers and failure rules (no network; run inside the venv because test_dividends_and_split imports pandas)
 python -m unittest discover -s scripts
 ```
 
@@ -70,7 +70,7 @@ Usefolio/
 │   │   ├── BusinessBits.tsx  # company page: how it earns, what is inside, growth and cash, dividends and links
 │   │   ├── CityPicker.tsx    # state and city dropdown
 │   │   ├── Commodities.tsx   # everyday prices: the strip on home and one story each
-│   │   ├── PriceChart.tsx    # 12-month price chart
+│   │   ├── PriceChart.tsx    # 1M / 6M / 12M weekly price chart
 │   │   └── StockBits.tsx     # shared sparkline, avatar and formatting helpers
 │   ├── data/
 │   │   ├── cities.ts         # states and cities in the picker, official or estimated

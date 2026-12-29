@@ -37,21 +37,21 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [x] A story for each: 12-month chart, what moves it, how the estimate is worked out, and the listed companies that deal in it
 
 ### Data
-- [x] Fundamentals and 12 months of weekly prices for 80 companies (50 behind the brands, the rest are competitors), from `scripts/fetch_fundamentals.py` (yfinance)
+- [x] Fundamentals and 12 months of weekly prices for 81 companies (50 behind the brands, the rest are competitors), from `scripts/fetch_fundamentals.py` (yfinance)
 - [x] Non-INR reporters converted to rupees, with the rate and currency recorded
 - [x] Missing values shown as "n/a", never guessed
 - [x] 50 brands across 8 categories, each mapped to a listed company (with competitors)
 
 ### Repository
 - [x] MIT LICENSE
-- [x] AGENTS.md, CLAUDE.md, CONTRIBUTING.md, README.md
+- [x] AGENTS.md, CLAUDE.md, CONTRIBUTING.md, HANDOFF.md, README.md, SPECIFICATION.md
 - [x] Build passes (`npm run build`)
 
 ---
 
 ## Phase 2: Data you can trust
 
-- [x] Check every NSE ticker against NSE. All 79 checked on 29 Dec 2026 (`scripts/nse_checked.json`). One was out of date: ICICI Prudential Life became ICICI Life (`ICICILIFE`) on 23 Oct 2026. Jio now points to Jio Platforms (`JPL`), listed on 28 Oct 2026, instead of Reliance.
+- [x] Check every NSE ticker against NSE. All 81 checked on 29 Dec 2026 (`scripts/nse_checked.json`). ICICI Prudential Life became ICICI Life (`ICICILIFE`) on 23 Oct 2026, Jio now points to Jio Platforms (`JPL`, listed 28 Oct 2026), and Patanjali links to Patanjali Foods (`PATANJALI`).
 - [x] Repeat that check with every weekday refresh, so a renamed share turns the run red
 - [x] A real rupee price beside the gold and silver estimates: one NSE-traded fund for each
 - [ ] Commit `package-lock.json` once `npm install` runs with normal network access

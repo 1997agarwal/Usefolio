@@ -1,69 +1,152 @@
-# Usefolio
+<p align="center">
+  <img src="./public/favicon.svg" alt="Usefolio logo" width="72" height="72" />
+</p>
 
-> **Invest in what you use.**
+<h1 align="center">Usefolio</h1>
 
-**Live app:** https://harshit.buzz/Usefolio/
+<p align="center">
+  <strong>Invest in what you use.</strong><br />
+  Start from everyday brands you already use in India and learn about the listed companies behind them—in plain English.
+</p>
 
-Usefolio helps beginner investors start from products they already use. Tick the
-everyday brands in your life (toothpaste, biscuits, your bank app, your mobile
-network, your bike). Usefolio shows the listed Indian companies behind them,
-what each company does, who its competitors are, and what key numbers such as
-P/E, profit, debt and return on equity mean in plain language.
+<p align="center">
+  <a href="https://harshit.buzz/Usefolio/"><img src="https://img.shields.io/badge/Live_App-harshit.buzz%2FUsefolio-0f766e?style=flat-square" alt="Live App" /></a>
+  <img src="https://img.shields.io/badge/React_18-TypeScript-4f46e5?style=flat-square" alt="React 18 + TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-6-0d9488?style=flat-square" alt="Vite 6" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155?style=flat-square" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Educational_Only-Not_Advice-92400e?style=flat-square" alt="Educational Only" />
+</p>
 
-**Educational only. Not investment advice.**
+> **Educational only. Not investment advice.** Usefolio describes numbers and businesses. It never scores, ranks, or tells you to buy, sell, or hold any share.
 
-## What it does (phase 1)
+---
 
-1. **Create an account** (saved in your browser for now).
-2. **Who are you?** Student, corporate employee or business owner, plus optional questions on marriage and kids. The answers pick a starter pack of everyday products and stay in your browser. They are not used to judge which shares suit you. You can also add your city, used only for petrol and diesel prices.
-3. **Edit the pack,** or skip it and pick products yourself in five steps: morning, noon, evening, daily and miscellaneous. If you skip everything, we assume a typical day that you can edit.
-4. **Prices around you:** petrol and diesel where you live (official prices for Delhi, Mumbai, Chennai and Kolkata, and estimates from state tax for the rest of India's major cities), plus estimated gold, silver and crude prices in rupees, with 12-month charts and what moves each one. The estimates are not MCX prices.
-5. **Your day:** the companies behind your routine, grouped by part of the day. On a wide screen the list sits on the left and the selected company on the right. On a phone it is a feed of cards.
-6. **Each company** shows its share price chart, P/E, debt-to-equity, revenue, profit and return on equity. Tap a number to decode it in plain words. Each number says which period it covers, and a "Read these numbers with care" box explains anything that can mislead. Banks, insurers and lenders show price-to-book instead of debt-to-equity. Each page also explains how the company makes money, how much of it is the product you use, whether profit turns into cash, and when the next results are due.
-7. **Competitors** sit below, and each one expands into a side-by-side comparison.
+## Why Usefolio
 
-Numbers come from `scripts/fetch_fundamentals.py` (Yahoo Finance via `yfinance`) and are stored in `public/data/fundamentals.json`.
+Beginner investors often hit a wall of candlesticks, jargon, and screeners full of unfamiliar tickers. Usefolio flips the starting point: tick the everyday products in your life—toothpaste, biscuits, food delivery, your bank app, your mobile network, your fuel—and explore the listed Indian companies behind them, with plain-language explanations and honest caveats wherever a ratio can mislead.
 
-## Not yet
+---
 
-- Real accounts with a server (the current login lives only in this browser).
-- Buy or sell recommendations, by design.
+## What It Does
 
-## Run locally
+### 1. Routine-based Onboarding *(browser-only)*
+- **Local demo account** stored only in your browser's `localStorage` (not secure server auth).
+- **Who are you?** Student, corporate employee, or business owner, plus optional marriage and kids questions to pre-fill an editable starter pack of everyday products—never used to recommend shares.
+- **City picker (optional):** Used only to show petrol and diesel prices near you.
+- **Five optional routine steps** (morning, noon, evening, daily, miscellaneous) with a review screen and a labelled *typical day* fallback if you skip everything.
+
+### 2. Prices Around You
+- **Petrol & diesel:** Official daily Indian Oil pump prices from **PPAC (Government of India)** for Delhi, Mumbai, Chennai, and Kolkata, plus transparent state-tax estimates for **32 states and union territories** (`scripts/fuel_tax.py`).
+- **Gold, silver & crude oil:** Estimated rupee prices converted from international futures (clearly labelled **estimate, not MCX**), shown alongside one NSE-traded gold/silver fund as a real rupee reference.
+- Each item opens a story with a **1M / 6M / 12M** chart, what moves the price, how the estimate is worked out, and linked listed companies.
+
+### 3. Your Day, Browse & Compare
+- **Two-pane desktop / card feed mobile** grouped by part of the day, with part filters and a short dismissal card: *a good product is not always a good share*.
+- **Browse all 50 brands:** Search by brand, company, ticker, or product across 8 categories—even outside your routine—with a GitHub link to suggest missing brands.
+- **Compare side by side:** Pick up to **3 unique companies** in any category with neutral layout (no winner highlights, no ranking) and the same cautions shown on each company's page.
+
+### 4. Company Story & Decoding
+- **1M / 6M / 12M price chart** (weekly closes; day labels on `1M`; honest partial-history notice with no fake 12M % on newer listings).
+- **5 interactive Decode lessons** with saved progress: **P/E**, **Debt-to-equity** (replaced by **price-to-book** for banks, insurers, and lenders), **Revenue**, **Profit**, and **Return on equity (ROE)**—plus **price-to-sales** and sales growth for loss-making companies.
+- **Period labels & "Read these numbers with care":** Every metric names its period. Cautions flag negative equity, profit swings, loss-to-profit turnarounds, extreme P/Es, large gaps between trailing and full-year P/E, lease-heavy debt (showing debt-to-equity with and without leases), cyclical industries, and sourced one-off profits.
+- **Separate Revenue & Profit charts** with independent scales and a signed zero baseline for losses.
+
+### 5. Understand the Business *(Phase 4B)*
+- **How it makes money** and what its costs depend on for all **50 everyday brands**.
+- **What's inside this share:** Business-mix notes for multi-business companies and **audited segment splits** (share of sales and profit, with filing links) for **9 companies** (`ITC`, `HINDUNILVR`, `TITAN`, `ETERNAL`, `SWIGGY`, `TATACONSUM`, `APOLLOHOSP`, `NYKAA`, `BHARTIARTL`).
+- **Growth & cash check:** 2–4 year average sales/profit growth and operating cash vs. profit (excluded where customer money distorts it: banks, insurers, lenders, `PAYTM`).
+- **Dividends, bonus/splits, next results date** (estimates marked), and direct links to the **NSE quote page** (shareholding pattern & filings) and company website.
+
+### 6. Personal Learning Tools *(all local, never scored)*
+- **Quick check & personal note:** 4 neutral reflection prompts (*Profit trend*, *Debt in context*, *Price vs. profit*, *What could go wrong*) plus a 500-character private note per company.
+- **Self-set study tags:** **`Curious`**, **`Studying`**, **`I own this`**, and **`Not for me`** (older `Track / Hold / Buy / Sell` saved tags migrate automatically). Usefolio never assigns or suggests a tag.
+
+---
+
+## Architecture
+
+```
+  [ Yahoo Finance (yfinance) ]        [ PPAC Gov. of India ]        [ NSE EQUITY_L.csv ]
+               │                                │                            │
+               ▼                                ▼                            ▼
+   scripts/fetch_fundamentals.py    scripts/fetch_commodities.py   scripts/check_tickers.py
+        (81 companies, FX,               (+ scripts/fuel_tax.py)   (name & ISIN guard,
+      size/P/E cross-check)                                          nse_checked.json)
+               │                                │
+               ▼                                ▼
+  public/data/fundamentals.json    public/data/commodities.json
+               └───────────────┬────────────────┘
+                               ▼
+              GitHub Actions (.github/workflows/)
+     refresh-data.yml (weekdays 17:07 IST) ──► deploy.yml (npm test + build -> Pages)
+                               │
+                               ▼
+        Static React 18 + TypeScript + Vite SPA (zero runtime 3P API calls)
+   Auth/Profile/Tags/Notes/Checks ◄──► Browser localStorage (nothing sent to a server)
+```
+
+---
+
+## Run Locally
 
 ```bash
 npm install
-npm run dev      # local dev server
-npm test         # data tables and plain-language helpers
-npm run build    # type-check and production build into dist/
+npm run dev      # local dev server (http://localhost:5173)
+npm test         # 33 offline unit tests for data tables & helpers (Vite SSR + node:test)
+npm run build    # type-check (tsc --noEmit) and production build into dist/
 npm run preview  # serve the built dist/
 ```
 
-## Deploy
+### Refreshing Data (Python)
 
-Every push to `main` builds the app and publishes it to GitHub Pages
-(`.github/workflows/deploy.yml`).
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r scripts/requirements.txt
 
-## Data
+python scripts/fetch_fundamentals.py      # updates public/data/fundamentals.json
+python scripts/fetch_commodities.py       # updates public/data/commodities.json
+python scripts/check_tickers.py           # verifies every ticker against NSE's list
+python -m unittest discover -s scripts    # offline Python tests (no network)
+```
 
-- The brand-to-company map lives in `src/data/brands.ts`, and competitor tickers in `src/data/competitors.ts`. Both are hand-curated.
-- Starter packs live in `src/data/personas.ts`. They are hand-made guesses about products, not stock picks.
-- Routine options and the default "typical day" live in `src/data/routines.ts`.
-- Numbers refresh automatically on weekday evenings (India time), after NSE closes (`.github/workflows/refresh-data.yml`). If Yahoo fails for a company, its last good numbers stay, with their own date.
-- Refresh by hand with `python scripts/fetch_fundamentals.py` (needs `pip install -r scripts/requirements.txt`).
-- Petrol and diesel prices are published by the Petroleum Planning & Analysis Cell (PPAC), Government of India. Gold, silver and crude are our estimates from international prices (`scripts/fetch_commodities.py`). Gold and silver also show a fund that trades on NSE, as a real rupee price to compare with. MCX prices are not used, because MCX does not allow them to be copied without its consent.
-- **Every NSE ticker is checked against NSE's own list** (`scripts/check_tickers.py`), once by a person when it is
-  added and again with every refresh. Companies rename and demerge (for example, Zomato is now Eternal).
-- Brands whose parent company is not listed on NSE or BSE (such as Parle, Amul,
-  Flipkart and PhonePe) are left out on purpose. Competitors that are unlisted are
-  still named, marked "(unlisted)", so the user knows they cannot buy the stock.
+*(Note: `test_fetch_fundamentals.py` includes a payout test that imports `pandas`, so run the Python suite inside the venv with `requirements.txt` installed.)*
+
+---
+
+## Data, Coverage & Guardrails
+
+- **50 brands** across **8 categories** and **81 NSE-verified companies** (`brands.ts` + explicit `competitors.ts` table, checked against NSE's official `EQUITY_L.csv` and recorded in `scripts/nse_checked.json`). Includes recent corporate changes such as **Eternal** (formerly Zomato), **ICICI Life** (`ICICILIFE`, formerly `ICICIPRULI`), **Jio Platforms** (`JPL`), and **Patanjali Foods** (`PATANJALI`).
+- **Missing is never zero:** Unavailable values display `"n/a"` or `"not available"`. If a ticker fails during refresh, its previous numbers stay with their original `asOf` date; if fewer than 90% refresh, nothing is overwritten.
+- **Unlisted competitors** (e.g., Parle, Amul, PhonePe) are named and marked `(unlisted)` so users know they cannot buy the share. BSE-only competitors (e.g., SpiceJet) are labelled accordingly.
+- **Automated weekday refresh:** `.github/workflows/refresh-data.yml` runs weekdays at 17:07 IST after NSE closes, checks tickers, updates JSON files, commits to `main`, and triggers `.github/workflows/deploy.yml`.
+- **Sources & licensing:** Company data comes from Yahoo Finance via `yfinance` (unofficial, not licensed for redistribution). Official petrol/diesel prices are credited to **PPAC, Government of India**. MCX and IBJA prices are intentionally not copied.
+
+---
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [SPECIFICATION.md](./SPECIFICATION.md) | Master PRD, architecture, data contracts, safety invariants, and UI spec |
+| [ROADMAP.md](./ROADMAP.md) | Shipped milestones (Phases 1–4B), upcoming work (4C–4D), and launch checklist |
+| [AGENTS.md](./AGENTS.md) | Non-negotiable product, data, privacy, and multi-agent review rules |
+| [CLAUDE.md](./CLAUDE.md) | Developer commands, repo layout, conventions, and known limits |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | How to add brands/companies, verify NSE tickers, and submit PRs |
+| [HANDOFF.md](./HANDOFF.md) | Active branch coordination log between agents |
+
+---
+
+## Known Limits & Not Yet
+
+- **Browser-only accounts:** No server backend; clearing site data removes your account, tags, notes, and learning progress.
+- **Unlicensed stock data source:** Yahoo Finance terms must be reviewed before any commercial/public launch.
+- **SEBI 30-day price-data review:** See [ROADMAP.md](./ROADMAP.md#before-public-launch) for open pre-launch legal and data-delay decisions.
+- **No buy/sell recommendations**, trading, or portfolio syncing—by design.
 
 ## Disclaimer
 
-Usefolio is for learning only. Company names and numbers are for education.
-Past performance does not predict future results. Before investing, do your own
-research or talk to a SEBI-registered investment adviser.
+Usefolio is for learning only. Company names and numbers are for education. Past performance does not predict future results. Before investing, do your own research or talk to a SEBI-registered investment adviser.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](./LICENSE).

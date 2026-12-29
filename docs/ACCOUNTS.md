@@ -1,6 +1,6 @@
 # Turning on email accounts
 
-Guests need none of this. Without the two settings below, the site is guest-only and calls no outside server.
+Without the two settings below, the site has no login, locks nothing and calls no outside server. With them, people sign up before the onboarding, and guests see a glimpse with the main features locked.
 
 You need a [Supabase](https://supabase.com) project (the free plan is enough to start) and a company that sends the emails. Supabase's own email service only writes to your project's team, about 2 emails an hour, so it is for testing only.
 
@@ -53,7 +53,7 @@ Run the **Deploy to GitHub Pages** workflow. The sign-up form and the matching p
 
 ## Good to know
 
-- The free plan pauses a project after a week without activity. Guests are not affected, but sign-in stops until you restart it in Supabase.
+- The free plan pauses a project after a week without activity. Guests can still look around, but nobody new can sign up or sign in until you restart it in Supabase.
 - To see who asked for product emails, run this in the SQL Editor. Email nobody else.
 
 ```sql

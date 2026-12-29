@@ -46,7 +46,7 @@ Before you open a pull request:
 
 - Run `npm test` and `npm run build` and make sure both pass.
 - For script or data changes, run `python -m unittest discover -s scripts` inside the Python venv (`pip install -r scripts/requirements.txt`).
-- Check the change in a browser: start as a guest, pick a few routine steps, check a company story and an expanded competitor, at a wide and a phone width.
+- Check the change in a browser: pick a few routine steps, check a company story and an expanded competitor, at a wide and a phone width.
 - Keep the style consistent: plain CSS in `src/styles.css`, no new dependencies without a clear reason.
 - Read [SPECIFICATION.md](SPECIFICATION.md) for data contracts and [HANDOFF.md](HANDOFF.md) before starting work.
 - Do not commit secrets, `.env` files or `node_modules`.

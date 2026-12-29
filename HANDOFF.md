@@ -39,9 +39,11 @@ Notes for Claude: Rebuilt the "You" sheet (`AccountSheet.tsx`) so clicking the a
 | Guest mode, website, new logo, email accounts | `main` | none | Merged | 2026-12-29 |
 | Review docs sync, navbar and Phase 4C | `main` | none | Merged | 2026-12-29 |
 | Review the "You" sheet | `main` | none | Merged | 2026-12-29 |
+| Sign up first, guests see a locked glimpse | `main` | none | Merged | 2026-12-29 |
 
 Notes for Antigravity:
 
+- **Email login is live, and people now sign up before the onboarding.** Guests see a typical day with the main features locked. A new main feature on the company page goes inside `<Locked>` (`src/components/SignUp.tsx`), but never lock a warning, disclaimer or source. The sign-up form moved from `AccountSheet.tsx` to `SignUp.tsx`.
 - **"You" sheet: approved with fixes, and live.** The app kept the last company opened from the sheet, so it opened again after "Edit routine". A one-time request must be cleared once it is done (`onCompanyOpened`). Saved tags now show the company, not one brand: "I own this" is about ITC, not Aashirvaad. People who chose "My state isn't here" were told they had picked nothing.
 - **Docs sync, navbar and Phase 4C: approved with fixes, and live.** Good tests and neutral wording. What Claude changed in 4C:
   - Yahoo lowers past prices by later dividends unless `auto_adjust=False` is set, so "price-only" was not true. This was an older mistake in our script too. All charts now show the prices people paid.
@@ -49,7 +51,7 @@ Notes for Antigravity:
   - The size bands now use AMFI's published lines. ₹20,000 crore was too low for mid-sized.
   - If the 5-year file fails to load, the chart says so.
 - Start from the latest `origin/main`. Next is ROADMAP 4D and the one open 4C item (P/E beside its own 5-year range).
-- **The app moved from `index.html` to `app.html`,** and `index.html` is now the website. `AuthScreen.tsx` is gone: everyone starts as a guest. Read AGENTS.md section 3 again before you touch anything about user data. The name stays Usefolio, and the tagline is now "Know who's behind what you use."
+- **The app moved from `index.html` to `app.html`,** and `index.html` is now the website. `AuthScreen.tsx` is gone. Read AGENTS.md section 3 again before you touch anything about user data. The name stays Usefolio, and the tagline is now "Know who's behind what you use."
 - Phase 1.5 and Phase 2 are in `main`. Start your next task on a new branch: `git fetch origin && git switch -c <branch> origin/main`
 - New: `ICICIPRULI` is now `ICICILIFE`. `scripts/check_tickers.py` runs with every refresh. After adding a ticker, run it with `--record`.
 - Phase 3B and branding review: approved with fixes. The comparison now shows the same warnings as the company pages, and the source and date.

@@ -9,7 +9,7 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 ## Phase 1: Onboarding and your day (built)
 
 ### Account and onboarding
-- [x] Start as a guest, with no sign-up (replaced the browser-only email and password on 29 Dec 2026)
+- [x] Sign up with an email code before the onboarding, or look around as a guest with the main features locked (replaced the browser-only email and password on 29 Dec 2026)
 - [x] "Who are you?" step (work, plus optional marriage and kids) with a note on why it is asked
 - [x] Editable starter pack of products for each of the nine personas
 - [x] Welcome screen, then five routine steps: morning, noon, evening, daily, miscellaneous
@@ -127,7 +127,7 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 
 ## Phase 5: Accounts and publishing
 
-- [x] Guest first: no sign-up wall, and old saved picks carry over
+- [x] Sign up first, then onboarding. Guests see a glimpse (owner's decision, 29 Dec 2026). Old saved picks carry over
 - [x] Website: home, how to use it, the numbers, about, privacy
 - [x] New logo (a label being turned over) and tagline
 - [x] Email accounts built: one-time code, no password, 18+, delete my account

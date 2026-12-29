@@ -15,6 +15,7 @@ import BrandMark from "./BrandMark";
 import CatalogSheet from "./CatalogSheet";
 import CompareSheet from "./CompareSheet";
 import CompanyStory from "./CompanyStory";
+import { LockIcon } from "./SignUp";
 import { Avatar, brandShort, fmtPct, fmtPrice, headline, pctChange, Spark, toneOf } from "./StockBits";
 
 // The home screen. Wide screens: companies on the left, one company's story on the right.
@@ -41,6 +42,7 @@ interface Props {
   onLearned: (ticker: string, lesson: LessonId) => void;
   onNote: (ticker: string, text: string) => void;
   onToggleCheck: (ticker: string, id: ChecklistId) => void;
+  onSignUp?: (why: string) => void; // set for a guest looking around: the main features are locked
   onEdit: () => void;
   onAccount: () => void;
   companyToOpen: string | null;
@@ -66,8 +68,10 @@ function partName(step: RoutineStep): string {
 }
 
 export default function GenZFeed(props: Props) {
-  const { name, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onLearned, onNote, onToggleCheck, onEdit, onAccount, companyToOpen, onCompanyOpened } = props;
+  const { name, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onLearned, onNote, onToggleCheck, onSignUp, onEdit, onAccount, companyToOpen, onCompanyOpened } = props;
   const wide = useIsWide();
+  const locked = onSignUp != null;
+  const edit = onSignUp ? () => onSignUp("Pick the products you really use, and see the companies behind your own day.") : onEdit;
   const [part, setPart] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedPart, setSelectedPart] = useState<string | null>(null);
@@ -194,6 +198,7 @@ export default function GenZFeed(props: Props) {
   ) : story && (
     <CompanyStory
       key={story.ticker}
+      onSignUp={onSignUp}
       item={story}
       fundamentals={fundamentals}
       inRoutine={storyInRoutine}
@@ -229,22 +234,22 @@ export default function GenZFeed(props: Props) {
         </button>
 
         <nav className="gz-nav" aria-label="Primary">
-          <button ref={browseBtnRef} type="button" className="gz-nav-btn" onClick={openCatalog}>
+          <button ref={browseBtnRef} type="button" className="gz-nav-btn" data-tip={locked ? "Sign up to browse" : undefined} onClick={onSignUp ? () => onSignUp("Browse every company in Usefolio, not only the ones in this typical day.") : openCatalog}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
-            <span>Browse</span>
+            <span>Browse</span>{locked && <LockIcon />}
           </button>
-          <button ref={compareBtnRef} type="button" className="gz-nav-btn" onClick={() => openCompare({})}>
+          <button ref={compareBtnRef} type="button" className="gz-nav-btn" data-tip={locked ? "Sign up to compare" : undefined} onClick={onSignUp ? () => onSignUp("Put up to three companies side by side.") : () => openCompare({})}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="4" y="10" width="4" height="10" rx="1" />
               <rect x="10" y="4" width="4" height="16" rx="1" />
               <rect x="16" y="13" width="4" height="7" rx="1" />
             </svg>
-            <span>Compare</span>
+            <span>Compare</span>{locked && <LockIcon />}
           </button>
-          <button type="button" className="gz-nav-btn" onClick={onEdit}>
+          <button type="button" className="gz-nav-btn" data-tip={locked ? "Sign up to pick your own" : undefined} onClick={edit}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="4" y1="6" x2="20" y2="6" />
               <line x1="4" y1="12" x2="20" y2="12" />
@@ -253,10 +258,13 @@ export default function GenZFeed(props: Props) {
               <circle cx="15" cy="12" r="2" fill="#fff" />
               <circle cx="8" cy="18" r="2" fill="#fff" />
             </svg>
-            <span>Edit<span className="gz-nav-extra"> routine</span></span>
+            <span>Edit<span className="gz-nav-extra"> routine</span></span>{locked && <LockIcon />}
           </button>
         </nav>
 
+        {onSignUp ? (
+          <button type="button" className="gz-signup-btn" onClick={() => onSignUp("Save your own day and unlock every feature.")}>Sign up</button>
+        ) : (
         <button type="button" className="gz-you-btn" aria-label="You and your data" onClick={onAccount}>
           <span className="gz-you-avatar" aria-hidden="true">
             {initial || (
@@ -268,6 +276,7 @@ export default function GenZFeed(props: Props) {
           </span>
           <span className="gz-you-label">You</span>
         </button>
+        )}
       </header>
 
       {fundamentalsStatus === "loading" && <p className="gz-notice">Loading company numbers…</p>}
@@ -277,7 +286,7 @@ export default function GenZFeed(props: Props) {
         <div className="gz-hello-main">
           <h1>hey {name.split(" ")[0].toLowerCase() || "there"} 👋</h1>
           <p className="gz-hello-sub">
-            You already use these. Here's who's behind them.
+            {locked && assumedDefaults ? "A typical day, and who's behind it." : "You already use these. Here's who's behind them."}
             <span className="gz-meta-dot" aria-hidden="true"> · </span>
             <span className="gz-meta">updated weekdays</span>
           </p>
@@ -288,10 +297,16 @@ export default function GenZFeed(props: Props) {
                   ? "Showing a typical day, not yours."
                   : <>Using the <strong>{packName(persona)}</strong> starter pack.</>}
               </span>
-              <button type="button" className="gz-context-btn" onClick={onEdit}>Make it yours →</button>
+              <button type="button" className="gz-context-btn" onClick={edit}>Make it yours →</button>
             </div>
           )}
         </div>
+        {onSignUp ? (
+          <div className="gz-learned">
+            <strong>You're looking around as a guest</strong>
+            <p>Sign up to pick your own products, compare companies and learn what the numbers mean.</p>
+          </div>
+        ) : (
         <div className="gz-learned">
           <div className="gz-learned-head">
             <span className="gz-level-pill">{level.name}</span>
@@ -300,6 +315,7 @@ export default function GenZFeed(props: Props) {
           <div className="gz-progress"><div className="gz-progress-bar" style={{ width: `${(termCount / LESSONS.length) * 100}%` }} /></div>
           <p>{level.note}</p>
         </div>
+        )}
       </div>
 
       {showIntro && (
@@ -338,6 +354,7 @@ export default function GenZFeed(props: Props) {
                     return (
                       <Item
                         key={item.ticker}
+                        guest={locked}
                         item={item}
                         data={fundamentals?.stocks[item.ticker]}
                         tag={tags[item.ticker]}
@@ -404,6 +421,7 @@ interface ItemProps {
   data?: StockFundamentals;
   tag?: MyTag;
   active: boolean;
+  guest: boolean; // a typical day, so it cannot say "you use"
   onOpen: () => void;
 }
 
@@ -426,7 +444,7 @@ function ListRow({ item, data, tag, active, onOpen }: ItemProps) {
   );
 }
 
-function FeedCard({ item, data, tag, onOpen }: ItemProps) {
+function FeedCard({ item, data, tag, guest, onOpen }: ItemProps) {
   const brand = item.brands[0];
   const pct = pctChange(data);
   // Keep the feed-card heads-up for unusual numbers only, not the general bank/insurer/lender note.
@@ -434,7 +452,7 @@ function FeedCard({ item, data, tag, onOpen }: ItemProps) {
   return (
     <button type="button" className="gz-card" onClick={onOpen}>
       <span className="gz-card-top">
-        <span className="gz-chip">You use {item.reasons[0].toLowerCase()}</span>
+        <span className="gz-chip">{guest ? item.reasons[0] : `You use ${item.reasons[0].toLowerCase()}`}</span>
         {tag && <span className="my-tag">{tag}</span>}
         <Avatar ticker={item.ticker} label={brandShort(brand)} />
       </span>
@@ -449,7 +467,7 @@ function FeedCard({ item, data, tag, onOpen }: ItemProps) {
         <span><b>Size</b> {formatCrore(data?.marketCapCrore)}</span>
         {cautions > 0 && <span className="gz-heads-up">Heads-up: read before trusting these</span>}
       </span>
-      <span className="gz-more">See the story + rivals →</span>
+      <span className="gz-more">{guest ? "See the story →" : "See the story + rivals →"}</span>
     </button>
   );
 }

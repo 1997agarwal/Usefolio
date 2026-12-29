@@ -28,7 +28,7 @@ This file governs any AI agent (coding assistant, bot or script) that changes th
 1. Guest data is in `localStorage`, which is not secure storage. Email accounts use Supabase, with one-time codes and no passwords. Each person can reach only their own row (`supabase/schema.sql`). Never use or commit a secret key.
 2. Never commit secrets, tokens, `.env` files or personal data. The repository contains a public demo only.
 3. Do not send a user's details to any external service, except the email, first name, picks and product-email choice of someone who signed up. **Tags, notes, checks, city and "about you" answers never leave the device.** To save anything more, get the owner's yes and change `privacy.html` first.
-4. Guests must always be able to use the whole app. Nobody under 18 may be asked for an email.
+4. With email accounts on, people sign up first, then do the onboarding. "Look around as a guest" must always stay: a typical day with the main features locked (the owner decided this on 29 Dec 2026). Warnings, disclaimers and sources are never locked. A build without accounts locks nothing. Accounts are only for people aged 18 or older, and every sign-up form must say so.
 5. `privacy.html` must stay true for both builds, with and without accounts. Do not add analytics or tracking. Cloudflare, in front of harshit.buzz, adds its own visit counter, and the page says so.
 
 ## 4. Tool boundaries

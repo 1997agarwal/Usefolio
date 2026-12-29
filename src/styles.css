@@ -700,3 +700,39 @@ summary.rival-row::after, .fold summary::after { content: "+"; color: var(--mute
 .health small, .facts small { font-weight: 500; color: #475569; }
 .fold .segs { margin-top: 12px; }
 .fold a, .health a { color: var(--accent-ink); font-weight: 700; }
+
+/* Sign up first, or look around as a guest with the main features locked */
+.signup-card { width: 100%; max-width: 480px; margin-inline: auto; }
+.signup-card .form { margin-top: 18px; }
+.signup-card a, .signup-sheet a { color: var(--accent-ink); font-weight: 600; }
+.signup-guest { width: 100%; }
+.signup-or { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--muted); font-size: 0.85rem; }
+.signup-or::before, .signup-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.signup-device { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.signup-sheet { max-height: 100dvh; overflow-y: auto; }
+.gz-signup-btn { justify-self: end; border: none; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 0.86rem; padding: 9px 16px; white-space: nowrap; }
+.gz-signup-btn:hover { background: var(--accent-ink); }
+.gz-learned > strong { font-size: 0.9rem; }
+
+.locked { position: relative; min-height: 120px; max-height: 190px; overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: #fff; }
+.locked-content { display: grid; gap: 18px; padding: 14px; filter: blur(5px); user-select: none; -webkit-user-select: none; }
+.locked-cover {
+  position: absolute; inset: 0; width: 100%; border: none; cursor: pointer; padding: 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(255, 255, 255, 0.62); color: var(--ink); transition: background 0.2s ease;
+}
+.locked-title { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; font-size: 1rem; }
+.locked-ask { background: var(--ink); color: #fff; font-weight: 700; font-size: 0.86rem; border-radius: 999px; padding: 8px 16px; }
+.locked-cover:hover, .locked-cover:focus-visible { background: rgba(255, 255, 255, 0.8); }
+.locked-cover:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.gz-nav-btn .lock-icon { width: 11px; height: 11px; opacity: 0.6; }
+.gz-nav-btn[data-tip] { position: relative; }
+/* A mouse asks on hover. A touch screen has no hover, so there the ask always shows. */
+@media (hover: hover) {
+  .locked-ask { opacity: 0; transform: translateY(4px); transition: opacity 0.2s ease, transform 0.2s ease; }
+  .locked-cover:hover .locked-ask, .locked-cover:focus-visible .locked-ask { opacity: 1; transform: none; }
+  .gz-nav-btn[data-tip]:hover::after, .gz-nav-btn[data-tip]:focus-visible::after {
+    content: attr(data-tip); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 2;
+    background: var(--ink); color: #fff; font-size: 0.76rem; font-weight: 600; padding: 6px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none;
+  }
+}

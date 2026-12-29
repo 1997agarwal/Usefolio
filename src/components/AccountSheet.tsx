@@ -5,28 +5,25 @@ import { placeFor, type City } from "../data/cities";
 import { COMPETITOR_LISTINGS } from "../data/competitors";
 import { LESSONS, LEVELS, STAND_IN_LESSONS } from "../data/lessons";
 import { packName } from "../data/personas";
-import { clearDevice, joinPicks, MY_TAGS, NAME_MAX, type MyTag, type Picks, type Profile } from "../lib/account";
-import { accountsOpen, cleanEmail, deleteAccount, sendCode, setProductEmails, signIn, signOut, type SavedAccount } from "../lib/cloud";
+import { MY_TAGS, NAME_MAX, type MyTag, type Profile } from "../lib/account";
+import { deleteAccount, setProductEmails, signOut } from "../lib/cloud";
 import { buildWatchlist } from "../lib/watchlist";
 import CityPicker from "./CityPicker";
+import { ClearDevice, messageOf } from "./SignUp";
 
 interface Props {
   name: string;
   profile: Profile | null;
-  picks: Picks | null;
   email: string | null; // signed in with this address
   productEmails: boolean | null; // null until it has been read from the account
   onName: (name: string) => void;
   onCity: (city: City) => void;
   onEdit: () => void;
   onOpenCompany?: (ticker: string) => void;
-  onSignedIn: (saved: SavedAccount) => void;
   onSignedOut: () => void;
   onProductEmails: (on: boolean) => void;
   onClose: () => void;
 }
-
-const messageOf = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong. Please try again.");
 
 const BRAND_BY_TICKER = new Map<string, (typeof BRANDS)[number]>();
 for (const b of BRANDS) {
@@ -97,7 +94,7 @@ export default function AccountSheet(props: Props) {
             <span className="profile-avatar" aria-hidden="true">{initial || <PersonIcon />}</span>
             <div className="profile-identity-text">
               <h3>{name.trim() || "You"}</h3>
-              <p className="muted small">{email ? `Signed in as ${email}` : accountsOpen ? "Not signed in" : "Saved only in this browser"}</p>
+              <p className="muted small">{email ? `Signed in as ${email}` : "Saved only in this browser"}</p>
             </div>
           </div>
           <button ref={closeRef} type="button" className="gz-link" onClick={onClose}>Close</button>
@@ -146,7 +143,12 @@ export default function AccountSheet(props: Props) {
 
         <section className="profile-section profile-data-section" aria-label="Your data">
           <h4 className="profile-section-title">Your data</h4>
-          {email ? <SignedIn {...props} email={email} /> : <Guest {...props} />}
+          {email ? <SignedIn {...props} email={email} /> : (
+            <p className="small">
+              This copy of Usefolio has no login. Your name, picks, tags and notes are saved only in this browser. Clearing your
+              browser data removes them, and they do not show up on your other devices.
+            </p>
+          )}
           <ClearDevice />
           <p className="fine-print">
             <a href="./privacy.html">Privacy: what is kept, where and why</a>
@@ -391,97 +393,6 @@ function SavedCompaniesSection({
   );
 }
 
-function Guest({ name, picks, onSignedIn }: Props) {
-  const [step, setStep] = useState<"email" | "code">("email");
-  const [email, setEmail] = useState("");
-  const [firstName, setFirstName] = useState(name);
-  const [adult, setAdult] = useState(false);
-  const [updates, setUpdates] = useState(false);
-  const [code, setCode] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function run(work: () => Promise<void>) {
-    setError(null);
-    setBusy(true);
-    try {
-      await work();
-    } catch (e) {
-      setError(messageOf(e));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const sendIt = () => run(async () => {
-    await sendCode(email);
-    setCode("");
-    setStep("code");
-  });
-
-  function submitEmail(e: FormEvent) {
-    e.preventDefault();
-    if (adult) void sendIt();
-  }
-
-  function submitCode(e: FormEvent) {
-    e.preventDefault();
-    void run(async () => onSignedIn(await signIn(email, code, { name: firstName.trim(), picks, productEmails: updates }, joinPicks)));
-  }
-
-  if (!accountsOpen) {
-    return (
-      <p className="small">
-        Usefolio has no login yet. Your name, picks, tags and notes are saved only in this browser. Clearing your browser
-        data removes them, and they do not show up on your other devices.
-      </p>
-    );
-  }
-
-  if (step === "code") {
-    return (
-      <form className="form" onSubmit={submitCode}>
-        <p>We sent a code to <strong>{cleanEmail(email)}</strong>. It can take a minute. Check spam too.</p>
-        <label className="field">
-          <span>Code from the email</span>
-          <input value={code} onChange={(e) => setCode(e.target.value)} inputMode="numeric" autoComplete="one-time-code" maxLength={12} required autoFocus />
-        </label>
-        {error && <p className="error" role="alert">{error}</p>}
-        <button className="primary" type="submit" disabled={busy || !code.trim()}>{busy ? "Checking…" : "Save my picks"}</button>
-        <div className="account-row">
-          <button type="button" className="gz-link" disabled={busy} onClick={() => { setError(null); setStep("email"); }}>Change email</button>
-          <button type="button" className="gz-link" disabled={busy} onClick={sendIt}>Send a new code</button>
-        </div>
-      </form>
-    );
-  }
-
-  return (
-    <form className="form" onSubmit={submitEmail}>
-      <p>You are not signed in, and you don't have to be. To see your picks on any device, save them with your email. Been here before? Use the same email.</p>
-      <label className="field">
-        <span>Email</span>
-        <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" required />
-      </label>
-      <label className="field">
-        <span>First name <em className="optional">· optional</em></span>
-        <input value={firstName} onChange={(e) => setFirstName(e.target.value)} maxLength={NAME_MAX} autoComplete="given-name" />
-      </label>
-      <label className="tick-row">
-        <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} />
-        <span>I am 18 or older, and I agree to my email, name and picks being saved as the <a href="./privacy.html" target="_blank" rel="noreferrer">privacy page</a> says.</span>
-      </label>
-      <label className="tick-row">
-        <input type="checkbox" checked={updates} onChange={(e) => setUpdates(e.target.checked)} />
-        <span>Email me when Usefolio adds something new. <em className="optional">Optional</em></span>
-      </label>
-      {error && <p className="error" role="alert">{error}</p>}
-      <button className="primary" type="submit" disabled={busy || !adult}>{busy ? "Sending…" : "Email me a code"}</button>
-      <p className="fine-print">No password. Your tags, notes and city stay on this device. Under 18? Keep using Usefolio without signing in.</p>
-    </form>
-  );
-}
-
 function SignedIn({ email, productEmails, onSignedOut, onProductEmails }: Props & { email: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -534,22 +445,6 @@ function SignedIn({ email, productEmails, onSignedOut, onProductEmails }: Props 
           <button type="button" className="gz-link danger-link" onClick={() => setSure(true)}>Delete my account</button>
         </div>
       )}
-    </div>
-  );
-}
-
-function ClearDevice() {
-  const [sure, setSure] = useState(false);
-  if (!sure) {
-    return <button type="button" className="gz-link danger-link account-clear" onClick={() => setSure(true)}>Clear everything on this device</button>;
-  }
-  return (
-    <div className="account-confirm">
-      <p>This removes your picks, tags, notes and learning progress from this browser. It does not delete an email account.</p>
-      <div className="account-row">
-        <button type="button" className="ghost" onClick={() => setSure(false)}>Keep them</button>
-        <button type="button" className="danger" onClick={() => { clearDevice(); location.reload(); }}>Yes, clear this device</button>
-      </div>
     </div>
   );
 }

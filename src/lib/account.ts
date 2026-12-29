@@ -1,5 +1,5 @@
 // What Usefolio keeps on this device: a first name, picks, tags, notes and learning progress.
-// Nothing here is sent anywhere. The optional email account (cloud.ts) copies only the name and picks.
+// Nothing here is sent anywhere. The email account (cloud.ts) copies only the name and picks.
 
 import type { City } from "../data/cities";
 import type { Persona } from "../data/personas";

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import AccountSheet from "./components/AccountSheet";
 import Onboarding from "./components/Onboarding";
 import GenZFeed from "./components/GenZFeed";
+import { SignUpScreen, SignUpSheet } from "./components/SignUp";
 import {
   loadName,
   loadProfile,
@@ -11,7 +12,7 @@ import {
   type MyTag,
   type Profile,
 } from "./lib/account";
-import { savePicks, signedInEmail, syncPicks, type SavedAccount } from "./lib/cloud";
+import { accountsOpen, savePicks, signedInEmail, syncPicks, type SavedAccount } from "./lib/cloud";
 import { loadFundamentals, type FundamentalsFile } from "./lib/fundamentals";
 import { loadCommodities, type CommoditiesFile } from "./lib/commodities";
 import { DEFAULT_SELECTIONS } from "./data/routines";
@@ -20,6 +21,9 @@ import type { Persona } from "./data/personas";
 
 type Screen = "onboard" | "edit" | "dashboard";
 
+// What a guest with nothing saved looks at. It is never written to the device or the account.
+const TYPICAL_DAY: Profile = { selections: DEFAULT_SELECTIONS, assumedDefaults: true, completedAt: null };
+
 moveOldAccount();
 
 export default function App() {
@@ -27,6 +31,12 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null>(loadProfile);
   const [screen, setScreen] = useState<Screen>(() => (profile?.completedAt ? "dashboard" : "onboard"));
   const [email, setEmail] = useState(signedInEmail); // null for a guest
+  // With email accounts on, the full app is for people who signed in. A build without accounts locks nothing.
+  const locked = accountsOpen && email == null;
+  const [guest, setGuest] = useState(() => new URLSearchParams(location.search).has("guest"));
+  const [glimpse, setGlimpse] = useState<Profile>(TYPICAL_DAY);
+  const [signUpFor, setSignUpFor] = useState<string | null>(null); // the locked feature a guest tapped
+  const closeSignUp = useCallback(() => setSignUpFor(null), []);
   const [productEmails, setProductEmails] = useState<boolean | null>(null);
   const [accountOpen, setAccountOpen] = useState(false);
   const [companyToOpen, setCompanyToOpen] = useState<string | null>(null); // asked for in the "You" sheet, cleared once it is open
@@ -48,7 +58,7 @@ export default function App() {
   // A new screen starts at the top, not where the last one was scrolled to.
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [screen]);
+  }, [screen, locked, guest]);
 
   // Signed in: pick up what was changed on another device.
   useEffect(() => {
@@ -88,7 +98,14 @@ export default function App() {
     setScreen((s) => (s === "onboard" ? "dashboard" : s));
   }
 
+  function lookAround(on: boolean) {
+    history.replaceState(null, "", on ? "?guest" : location.pathname); // so a reload stays where it was
+    setGuest(on);
+  }
+
   function handleSignedIn(saved: SavedAccount) {
+    lookAround(false);
+    setSignUpFor(null);
     setEmail(signedInEmail());
     setProductEmails(saved.productEmails);
     takePicks(saved);
@@ -112,7 +129,10 @@ export default function App() {
 
   // Save a change that builds on the latest profile.
   function updateProfile(change: (current: Profile) => Partial<Profile>) {
-    if (!profile) return;
+    if (!profile) {
+      if (locked) setGlimpse((g) => ({ ...g, ...change(g) }));
+      return;
+    }
     keep({ ...profile, ...change(profile) });
   }
 
@@ -162,21 +182,22 @@ export default function App() {
     <AccountSheet
       name={name}
       profile={profile}
-      picks={profile}
       email={email}
       productEmails={productEmails}
       onName={handleName}
       onCity={(city) => updateProfile(() => ({ city }))}
       onEdit={() => setScreen("edit")}
       onOpenCompany={screen === "dashboard" ? setCompanyToOpen : undefined}
-      onSignedIn={handleSignedIn}
-      onSignedOut={() => setEmail(null)}
+      onSignedOut={() => { setAccountOpen(false); setEmail(null); }}
       onProductEmails={setProductEmails}
       onClose={closeAccount}
     />
   );
 
-  if (screen === "onboard" || screen === "edit") {
+  const signUp = { name, picks: profile, onSignedIn: handleSignedIn };
+  if (locked && !guest) return <SignUpScreen {...signUp} onGuest={() => lookAround(true)} />;
+
+  if (!locked && (screen === "onboard" || screen === "edit")) {
     const isEditing = screen === "edit";
     const initial = profile?.selections ?? [];
     return (
@@ -185,7 +206,6 @@ export default function App() {
         key={isEditing ? "edit" : "new"}
         initialName={name}
         signedIn={email != null}
-        onAccount={() => setAccountOpen(true)}
         initialSelections={isEditing ? initial : []}
         initialPersona={isEditing ? profile?.persona : undefined}
         initialCity={isEditing ? profile?.city : undefined}
@@ -198,23 +218,25 @@ export default function App() {
     );
   }
 
+  const shown = profile ?? (locked ? glimpse : null);
   return (
     <>
     <GenZFeed
+      onSignUp={locked ? setSignUpFor : undefined}
       name={name}
-      selections={profile?.selections ?? []}
-      assumedDefaults={profile?.assumedDefaults ?? false}
+      selections={shown?.selections ?? []}
+      assumedDefaults={shown?.assumedDefaults ?? false}
       fundamentals={fundamentals}
       fundamentalsStatus={fundamentalsStatus}
       commodities={commodities}
-      persona={profile?.persona}
-      city={profile?.city}
+      persona={shown?.persona}
+      city={shown?.city}
       onCity={(city) => updateProfile(() => ({ city }))}
-      tags={profile?.tags ?? {}}
-      learned={profile?.learned ?? {}}
-      notes={profile?.notes ?? {}}
-      checks={profile?.checks ?? {}}
-      showIntro={!profile?.introSeen}
+      tags={shown?.tags ?? {}}
+      learned={shown?.learned ?? {}}
+      notes={shown?.notes ?? {}}
+      checks={shown?.checks ?? {}}
+      showIntro={!shown?.introSeen}
       onIntroSeen={() => updateProfile(() => ({ introSeen: true }))}
       onTag={setTag}
       onLearned={markLearned}
@@ -225,7 +247,8 @@ export default function App() {
       companyToOpen={companyToOpen}
       onCompanyOpened={() => setCompanyToOpen(null)}
     />
-    {accountSheet}
+    {!locked && accountSheet}
+    {locked && signUpFor && <SignUpSheet {...signUp} feature={signUpFor} onClose={closeSignUp} />}
     </>
   );
 }

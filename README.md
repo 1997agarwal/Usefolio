@@ -29,9 +29,10 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
 
 ## What It Does
 
-### 1. Start as a Guest
-- **No sign-up.** Picks, tags and notes are saved in your browser (`localStorage`).
-- **Optional email account** (one-time code, no password, 18+) to see your picks on any device. Only the email, first name, picks and one email choice leave the device. It is on at harshit.buzz/Usefolio. In your own copy it stays off until you connect a Supabase project: see [docs/ACCOUNTS.md](./docs/ACCOUNTS.md).
+### 1. Sign Up, or Look Around
+- **Sign up with your email** (one-time code, no password, 18+), then tell it about your day. Your picks show up on any device.
+- **Look around as a guest:** a typical day and a glimpse of each company, with the main features locked.
+- **What leaves the device:** Only the email, first name, picks and one email choice leave the device. Tags and notes stay in your browser (`localStorage`). Your own copy has no login and locks nothing until you connect a Supabase project: see [docs/ACCOUNTS.md](./docs/ACCOUNTS.md).
 - **Website** with a how-to guide, data sources and a privacy page, in front of the app.
 - **Who are you?** Student, corporate employee, or business owner, plus optional marriage and kids questions to pre-fill an editable starter pack of everyday products—never used to recommend shares.
 - **City picker (optional):** Used only to show petrol and diesel prices near you.
@@ -89,7 +90,7 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
                                ▼
         Static React 18 + TypeScript + Vite SPA (no 3P calls for guests)
    Picks/Tags/Notes/Checks ◄──► Browser localStorage
-   Email/Name/Picks (optional) ◄──► Supabase, only after someone signs up
+   Email/Name/Picks (optional) ◄──► Supabase, only for people who sign up
 ```
 
 ---

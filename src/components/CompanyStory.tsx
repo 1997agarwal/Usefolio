@@ -10,6 +10,7 @@ import { brandShort, fmtPct, fmtPrice, headline, hueFor, pctChange, Spark, toneO
 import { GrowthAndCash, HowItEarns, InsideShare, LendingOrClaims, PayoutsAndDates, WhoOwnsIt } from "./BusinessBits";
 import { PriceAndRisk } from "./RiskBits";
 import PriceChart from "./PriceChart";
+import { Locked } from "./SignUp";
 
 // Everything about one company: price, numbers to decode, and its competitors.
 // It describes. It never says buy, sell or hold.
@@ -27,6 +28,7 @@ interface Props {
   onToggleCheck: (id: ChecklistId) => void;
   onCompare: (category: CategoryId, ticker: string) => void;
   onDecode: (lesson: LessonId) => void;
+  onSignUp?: (why: string) => void; // set for a guest: the parts inside <Locked> are blurred
 }
 
 const PE_SCALE_CAP = 100; // one extreme P/E should not flatten every other bar
@@ -44,6 +46,7 @@ export default function CompanyStory({
   onToggleCheck,
   onCompare,
   onDecode,
+  onSignUp,
 }: Props) {
   const stocks = fundamentals?.stocks ?? {};
   const data = stocks[item.ticker];
@@ -77,7 +80,7 @@ export default function CompanyStory({
     <article className="story" aria-label={item.company}>
       <header className="story-hero" style={{ background: `linear-gradient(135deg, hsl(${hue} 80% 93%), hsl(${(hue + 50) % 360} 85% 95%))` }}>
         <span className="gz-chip on-hero">
-          {inRoutine ? `You use ${item.reasons.join(" + ").toLowerCase()}` : "Not in your routine"}
+          {onSignUp ? item.reasons.join(" + ") || "In a typical day" : inRoutine ? `You use ${item.reasons.join(" + ").toLowerCase()}` : "Not in your routine"}
         </span>
         <h2>{headline(brand)}</h2>
         <p className="story-sub">NSE: {item.ticker} · {brand.whatYouUse}</p>
@@ -91,7 +94,9 @@ export default function CompanyStory({
 
       <PriceChart points={data?.priceHistory} ticker={item.ticker} has5y={fundamentals?.has5y} title="Share price" />
 
-      <PriceAndRisk ticker={item.ticker} data={data} niftyHistory={fundamentals?.niftyHistory} />
+      <Locked title="Price and risk" why="See how far the price has moved, and how bumpy the ride has been." onSignUp={onSignUp}>
+        <PriceAndRisk ticker={item.ticker} data={data} niftyHistory={fundamentals?.niftyHistory} />
+      </Locked>
 
       {cautions.length > 0 && (
         <section className="gz-caution care" aria-label="Read these numbers with care">
@@ -112,97 +117,105 @@ export default function CompanyStory({
       <HowItEarns ticker={item.ticker} />
       <InsideShare ticker={item.ticker} brand={brandShort(brand)} note={companyNote} data={data} />
 
-      <section>
-        <h3>Decode the numbers</h3>
-        <div className="tiles">
-          {tiles.map((t) => (
-            <button key={t.id} type="button" className={`tile ${learnedHere.includes(t.id) ? "done" : ""}`} onClick={() => onDecode(t.id)}>
-              <span className="tile-label">{t.label}</span>
-              <strong>{t.value}</strong>
-              {t.note && <span className="tile-note">{t.note}</span>}
-              <span className="tile-cta">{learnedHere.includes(t.id) ? "✓ Decoded" : "What's this?"}</span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <LendingOrClaims ticker={item.ticker} />
-
-      <GrowthAndCash ticker={item.ticker} data={data} hasOneOff={oneOff.length > 0} />
-
-      <Competition item={item} stocks={stocks} onCompare={() => onCompare(brand.category, item.ticker)} />
-
-      {(revenueEntries.length > 0 || profitEntries.length > 0) && (
-        <details className="fold">
-          <summary>Revenue and profit, year by year</summary>
-          <div className="mini-charts">
-            {revenueEntries.length > 0 && (
-              <YearBars title="Revenue" entries={revenueEntries} tone="rev" />
-            )}
-            {profitEntries.length > 0 && (
-              <YearBars title="Profit" entries={profitEntries} tone="prof" />
-            )}
-          </div>
-          <p className="fine-print">
-            {yearEnd && `Full financial years. The newest one ended in ${yearEnd}. `}
-            {revenueEntries.length > 0 && profitEntries.length > 0 && "Each chart uses its own scale so the profit trend stays readable."}
-          </p>
-        </details>
-      )}
-
-      <WhoOwnsIt ticker={item.ticker} />
-
-      <PayoutsAndDates ticker={item.ticker} data={data} />
-
-      <details className="fold">
-        <summary>
-          Quick check &amp; personal note
-          {checkedIds.length > 0 && <span className="check-count">{checkedIds.length} of {CHECKLIST_QUESTIONS.length} checked</span>}
-        </summary>
-        <div className="check-list">
-          {CHECKLIST_QUESTIONS.map((q) => {
-            const on = checkedIds.includes(q.id);
-            return (
-              <button
-                key={q.id}
-                type="button"
-                aria-pressed={on}
-                className={`check-item ${on ? "on" : ""}`}
-                onClick={() => onToggleCheck(q.id)}
-              >
-                <span className="tick" aria-hidden="true">{on ? "✓" : ""}</span>
-                <span>
-                  <strong>{q.label}</strong>
-                  <small>{q.hint}</small>
-                </span>
+      <Locked title="Decode the numbers" why="Tap any number to learn what it means, using this company as the example." onSignUp={onSignUp}>
+        <section>
+          <h3>Decode the numbers</h3>
+          <div className="tiles">
+            {tiles.map((t) => (
+              <button key={t.id} type="button" className={`tile ${learnedHere.includes(t.id) ? "done" : ""}`} onClick={() => onDecode(t.id)}>
+                <span className="tile-label">{t.label}</span>
+                <strong>{t.value}</strong>
+                {t.note && <span className="tile-note">{t.note}</span>}
+                <span className="tile-cta">{learnedHere.includes(t.id) ? "✓ Decoded" : "What's this?"}</span>
               </button>
-            );
-          })}
-        </div>
-        <label className="note-field">
-          <span>Your own note</span>
-          <textarea
-            value={note}
-            maxLength={500}
-            rows={2}
-            placeholder="Write what stood out to you (optional)…"
-            onChange={(e) => onNote(e.target.value)}
-          />
-          <small className="fine-print">Saved only on this device. Not scored by Usefolio.</small>
-        </label>
-      </details>
+            ))}
+          </div>
+        </section>
+      </Locked>
 
-      <section>
-        <h3>Your tag</h3>
-        <div className="tag-buttons">
-          {MY_TAGS.map((t) => (
-            <button key={t} type="button" aria-pressed={tag === t} className={`my-tag-btn ${tag === t ? "on" : ""}`} onClick={() => onTag(tag === t ? null : t)}>
-              {t}
-            </button>
-          ))}
-        </div>
-        <p className="fine-print">Your own note, saved in this browser. Usefolio never picks one for you.</p>
-      </section>
+      <Locked title="Growth and cash" why="See whether sales and profit are growing, and whether the profit turns into cash." onSignUp={onSignUp}>
+        <LendingOrClaims ticker={item.ticker} />
+
+        <GrowthAndCash ticker={item.ticker} data={data} hasOneOff={oneOff.length > 0} />
+      </Locked>
+
+      <Locked title="The competition" why="See this company next to its listed rivals." onSignUp={onSignUp}>
+        <Competition item={item} stocks={stocks} onCompare={() => onCompare(brand.category, item.ticker)} />
+      </Locked>
+
+      <Locked title="Owners, payouts and your own notes" why="See year-by-year results and who owns the company, and keep your own tags and notes." onSignUp={onSignUp}>
+        {(revenueEntries.length > 0 || profitEntries.length > 0) && (
+          <details className="fold">
+            <summary>Revenue and profit, year by year</summary>
+            <div className="mini-charts">
+              {revenueEntries.length > 0 && (
+                <YearBars title="Revenue" entries={revenueEntries} tone="rev" />
+              )}
+              {profitEntries.length > 0 && (
+                <YearBars title="Profit" entries={profitEntries} tone="prof" />
+              )}
+            </div>
+            <p className="fine-print">
+              {yearEnd && `Full financial years. The newest one ended in ${yearEnd}. `}
+              {revenueEntries.length > 0 && profitEntries.length > 0 && "Each chart uses its own scale so the profit trend stays readable."}
+            </p>
+          </details>
+        )}
+
+        <WhoOwnsIt ticker={item.ticker} />
+
+        <PayoutsAndDates ticker={item.ticker} data={data} />
+
+        <details className="fold">
+          <summary>
+            Quick check &amp; personal note
+            {checkedIds.length > 0 && <span className="check-count">{checkedIds.length} of {CHECKLIST_QUESTIONS.length} checked</span>}
+          </summary>
+          <div className="check-list">
+            {CHECKLIST_QUESTIONS.map((q) => {
+              const on = checkedIds.includes(q.id);
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  aria-pressed={on}
+                  className={`check-item ${on ? "on" : ""}`}
+                  onClick={() => onToggleCheck(q.id)}
+                >
+                  <span className="tick" aria-hidden="true">{on ? "✓" : ""}</span>
+                  <span>
+                    <strong>{q.label}</strong>
+                    <small>{q.hint}</small>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <label className="note-field">
+            <span>Your own note</span>
+            <textarea
+              value={note}
+              maxLength={500}
+              rows={2}
+              placeholder="Write what stood out to you (optional)…"
+              onChange={(e) => onNote(e.target.value)}
+            />
+            <small className="fine-print">Saved only on this device. Not scored by Usefolio.</small>
+          </label>
+        </details>
+
+        <section>
+          <h3>Your tag</h3>
+          <div className="tag-buttons">
+            {MY_TAGS.map((t) => (
+              <button key={t} type="button" aria-pressed={tag === t} className={`my-tag-btn ${tag === t ? "on" : ""}`} onClick={() => onTag(tag === t ? null : t)}>
+                {t}
+              </button>
+            ))}
+          </div>
+          <p className="fine-print">Your own note, saved in this browser. Usefolio never picks one for you.</p>
+        </section>
+      </Locked>
 
       <p className="fine-print">
         {companyNote?.dataNote ? `${companyNote.dataNote} ` : ""}

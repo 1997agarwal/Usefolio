@@ -1,5 +1,5 @@
-// The optional email account. It is off unless the site is built with a Supabase address and public key
-// (see docs/ACCOUNTS.md), so a fork or a local copy is guest-only and calls nobody.
+// The email account. It is off unless the site is built with a Supabase address and public key
+// (see docs/ACCOUNTS.md), so a fork or a local copy has no login, locks nothing and calls nobody.
 //
 // Only these leave the device: email, first name, picks, and whether the person wants product emails.
 // Tags ("I own this"), notes, checks, city and the "about you" answers stay in the browser.

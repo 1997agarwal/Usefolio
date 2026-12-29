@@ -65,6 +65,7 @@ Usefolio/
 │   ├── App.tsx               # screen flow: onboard -> home; saves tags and learning progress
 │   ├── styles.css            # all styles (one file, plain CSS)
 │   ├── components/
+│   │   ├── SignUp.tsx        # sign-up screen and sheet, and `Locked`, which blurs features for guests
 │   │   ├── AccountSheet.tsx  # "You": name, setup, progress, saved tags and notes, email account, delete
 │   │   ├── Onboarding.tsx    # persona, starter pack, five routine steps and review
 │   │   ├── GenZFeed.tsx      # home: list + story side by side when wide, card feed on phones
@@ -94,7 +95,7 @@ Usefolio/
 │   │   └── routines.ts       # routine steps and options, and the typical-day defaults
 │   └── lib/
 │       ├── account.ts        # what is saved on the device: name, profile, user tags
-│       ├── cloud.ts          # optional email account (Supabase); off without its two settings
+│       ├── cloud.ts          # email account (Supabase); off without its two settings
 │       ├── business.ts       # growth, cash check, bonus and split wording
 │       ├── commodities.ts    # loads commodities.json, picks the price for a city
 │       ├── watchlist.ts      # routine choices -> companies, grouped by ticker
@@ -147,14 +148,14 @@ Usefolio/
 ## Verifying a change
 
 1. `npm test` and `npm run build` must pass.
-2. Open the app in a browser, start as a guest, pick a few routine steps, check the part-of-day filters, a company story, its price chart and an expanded competitor. Do this at a wide and a phone width.
+2. Open the app in a browser, pick a few routine steps, check the part-of-day filters, a company story, its price chart and an expanded competitor. Do this at a wide and a phone width.
 3. Check the persona step: pick a starter pack, drop a product, and edit it later from home.
 4. Check the everyday prices: change the city, open petrol and gold.
 5. Check a user with no routine picks (the typical-day path).
 
 ## Known limits
 
-- Email accounts are on for the live site, through the GitHub variables `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` ([docs/ACCOUNTS.md](docs/ACCOUNTS.md)). A build without them has no login, so check both.
+- Email accounts are on for the live site, through the GitHub variables `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` ([docs/ACCOUNTS.md](docs/ACCOUNTS.md)). A build without them has no login and locks nothing, so check both.
 - The screenshots in `public/site/` are taken by hand. Retake them when the app changes a lot.
 - Yahoo Finance data is unofficial, can be late, and is not licensed for redistribution.
 - Official petrol and diesel prices cover Delhi, Mumbai, Chennai and Kolkata only. Other places are estimates from state tax, usually up to ₹3 low because freight is not included. Ladakh, Lakshadweep, Puducherry, and Dadra and Nagar Haveli and Daman and Diu are left out. There are no MCX prices and no city prices for gold or silver.

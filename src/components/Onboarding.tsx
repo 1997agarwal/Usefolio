@@ -7,12 +7,10 @@ import CityPicker from "./CityPicker";
 import { Avatar, brandShort } from "./StockBits";
 import BrandMark from "./BrandMark";
 import { NAME_MAX } from "../lib/account";
-import { accountsOpen } from "../lib/cloud";
 
 interface Props {
   initialName: string;
   signedIn: boolean;
-  onAccount: () => void;
   initialSelections: string[];
   initialPersona?: Persona;
   initialCity?: City;
@@ -23,12 +21,13 @@ interface Props {
 
 type Stage = "welcome" | "persona" | "pack" | "steps";
 
+// Someone who just signed up starts at "who are you". The welcome screen is for builds without accounts.
 // Welcome -> who are you -> starter pack -> done, or fine-tune in the routine steps.
 // Within "steps", screens 1..N are the routine steps and N+1 is the review.
-export default function Onboarding({ initialName, signedIn, onAccount, initialSelections, initialPersona, initialCity, isEditing, onFinish, onCancel }: Props) {
+export default function Onboarding({ initialName, signedIn, initialSelections, initialPersona, initialCity, isEditing, onFinish, onCancel }: Props) {
   const steps = ROUTINE_STEPS;
   const reviewIndex = steps.length + 1;
-  const [stage, setStage] = useState<Stage>(isEditing ? "steps" : "welcome");
+  const [stage, setStage] = useState<Stage>(isEditing ? "steps" : signedIn ? "persona" : "welcome");
   const [screen, setScreen] = useState(1);
   const [persona, setPersona] = useState<Partial<Persona>>(initialPersona ?? {});
   const [name, setName] = useState(initialName);
@@ -124,7 +123,7 @@ export default function Onboarding({ initialName, signedIn, onAccount, initialSe
             <li>You can change your answers any time</li>
           </ul>
           <div className="actions">
-            {accountsOpen && !signedIn ? <button type="button" className="ghost" onClick={onAccount}>I saved my picks before</button> : <span />}
+            <span />
             <button className="primary" type="button" onClick={() => setStage("persona")}>
               Start
             </button>

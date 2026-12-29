@@ -34,11 +34,14 @@ python scripts/fetch_fundamentals.py
 
 # Writes public/data/commodities.json: petrol, diesel, gold, silver and crude
 python scripts/fetch_commodities.py
+
+# Compares every ticker with NSE's list of shares. After adding one, read its NSE name and run with --record
+python scripts/check_tickers.py
 ```
 
 The script calls Yahoo Finance once or more per ticker and pauses 1.5 seconds between tickers. It retries on HTTP 429. A full run takes a few minutes. A ticker that fails keeps its previous numbers and `asOf` date. If fewer than 90% refresh, nothing is written and the script exits with an error.
 
-`.github/workflows/refresh-data.yml` runs both scripts on weekdays at 17:07 IST, commits the JSON to `main` and starts the deploy. **Run `git pull --rebase` before pushing**, because that bot commits to `main`.
+`.github/workflows/refresh-data.yml` runs all three scripts on weekdays at 17:07 IST, commits the JSON to `main` and starts the deploy. **Run `git pull --rebase` before pushing**, because that bot commits to `main`.
 
 ```bash
 # Tests for the keep-old-numbers and failure rules (no network)
@@ -83,6 +86,8 @@ Usefolio/
 │   ├── fetch_fundamentals.py # Yahoo Finance -> public/data/fundamentals.json
 │   ├── fetch_commodities.py  # PPAC and Yahoo Finance -> public/data/commodities.json
 │   ├── fuel_tax.py           # state fuel taxes and the pump price estimate
+│   ├── check_tickers.py      # NSE's share list vs brands.ts and competitors.ts
+│   ├── nse_checked.json      # NSE name and ISIN of each ticker when last checked by a person
 │   ├── test_*.py             # no network
 │   └── requirements.txt
 └── public/data/*.json        # generated, do not hand-edit
@@ -96,7 +101,7 @@ Usefolio/
 - **Money in the data is in crore.** Non-INR reporting companies are converted to rupees with the rate stored in `fxRateToInr`.
 - **Tags are user data.** They live in the profile (`tags`) and are saved only in the browser.
 - **Starter packs are lists of products, not stock picks.** Never use a persona to say which shares suit someone.
-- **Gold, silver and crude are estimates:** world price x exchange rate x import duty. The duty rates are in `IMPORT_DUTY` in `fetch_commodities.py` and mentioned in `src/data/commodities.ts`. Update both when the government changes them.
+- **Gold, silver and crude are estimates:** world price x exchange rate x import duty. Gold and silver also show one NSE-traded fund (`FUNDS`) as a real rupee price to compare with. The duty rates are in `IMPORT_DUTY` in `fetch_commodities.py` and mentioned in `src/data/commodities.ts`. Update both when the government changes them.
 - **State fuel tax lives in `scripts/fuel_tax.py`,** next to the exact PPAC wording. If the refresh run fails with "the tax wording changed", update that state's wording and numbers together.
 - **Competitors are linked by an explicit table** (`src/data/competitors.ts`), never by fuzzy matching. A name that is not in the table is shown as having no NSE share.
 - **Ratios that mislead get a caution,** not a hidden value (see `cautionsFor`).
@@ -118,4 +123,4 @@ Usefolio/
 - Yahoo Finance data is unofficial, can be late, and is not licensed for redistribution.
 - Official petrol and diesel prices cover Delhi, Mumbai, Chennai and Kolkata only. Other places are estimates from state tax, usually up to ₹3 low because freight is not included. Ladakh, Lakshadweep, Puducherry, and Dadra and Nagar Haveli and Daman and Diu are left out. There are no MCX prices and no city prices for gold or silver.
 - The import duty rates come from news and tax-firm reports, not yet checked against the government notification.
-- Tickers in `brands.ts` still need checking against NSE.
+- A renamed share keeps answering on Yahoo with a frozen price. `check_tickers.py` catches this, but only warns if NSE cannot be reached.

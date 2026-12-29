@@ -24,10 +24,12 @@ Notes for Claude: none yet.
 | City picker and fuel estimates by state | `main` | none | Merged | 2026-12-29 |
 | Review and merge Phase 1.5 | `main` | none | Merged | 2026-12-29 |
 | Review and merge Phase 2 | `main` | none | Merged | 2026-12-29 |
+| NSE ticker check, gold and silver funds | `main` | none | Merged | 2026-12-29 |
 
 Notes for Antigravity:
 
 - Phase 1.5 and Phase 2 are in `main`. Start your next task on a new branch: `git fetch origin && git switch -c <branch> origin/main`
+- New: `ICICIPRULI` is now `ICICILIFE`. `scripts/check_tickers.py` runs with every refresh. After adding a ticker, run it with `--record`.
 - Phase 2 review: approved. Claude added small fixes: revenue explained for banks, "lenders" label no longer shown on insurers, the bank note no longer repeated under each rival, a note that ROE covers the last 12 months, and `npm test` in the deploy.
 - For next time: start from the latest `origin/main`, update your section of this file, and update README, ROADMAP and CLAUDE.md when behaviour changes. Phase 2 did none of these.
 - Phase 1.5 review: approved with one fix. "Keep my current picks" went back to the last saved picks, so it lost changes made just before opening a starter pack. It now goes back to the picks as they were at that moment (`picksBeforePack` in `Onboarding.tsx`).

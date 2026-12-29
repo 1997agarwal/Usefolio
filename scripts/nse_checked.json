@@ -1,0 +1,322 @@
+{
+  "checkedOn": "2026-12-29",
+  "source": "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv",
+  "tickers": {
+    "ABFRL": {
+      "name": "Aditya Birla Fashion and Retail Limited",
+      "isin": "INE647O01011"
+    },
+    "APOLLOHOSP": {
+      "name": "Apollo Hospitals Enterprise Limited",
+      "isin": "INE437A01024"
+    },
+    "ASIANPAINT": {
+      "name": "Asian Paints Limited",
+      "isin": "INE021A01026"
+    },
+    "AXISBANK": {
+      "name": "Axis Bank Limited",
+      "isin": "INE238A01034"
+    },
+    "BAJAJ-AUTO": {
+      "name": "Bajaj Auto Limited",
+      "isin": "INE917I01010"
+    },
+    "BAJAJCON": {
+      "name": "Bajaj Consumer Care Limited",
+      "isin": "INE933K01021"
+    },
+    "BAJAJFINSV": {
+      "name": "Bajaj Finserv Limited",
+      "isin": "INE918I01026"
+    },
+    "BAJFINANCE": {
+      "name": "Bajaj Finance Limited",
+      "isin": "INE296A01032"
+    },
+    "BANKBARODA": {
+      "name": "Bank of Baroda",
+      "isin": "INE028A01039"
+    },
+    "BERGEPAINT": {
+      "name": "Berger Paints (I) Limited",
+      "isin": "INE463A01038"
+    },
+    "BHARTIARTL": {
+      "name": "Bharti Airtel Limited",
+      "isin": "INE397D01024"
+    },
+    "BPCL": {
+      "name": "Bharat Petroleum Corporation Limited",
+      "isin": "INE029A01011"
+    },
+    "BRITANNIA": {
+      "name": "Britannia Industries Limited",
+      "isin": "INE216A01030"
+    },
+    "CIPLA": {
+      "name": "Cipla Limited",
+      "isin": "INE059A01026"
+    },
+    "COLPAL": {
+      "name": "Colgate Palmolive (India) Limited",
+      "isin": "INE259A01022"
+    },
+    "DABUR": {
+      "name": "Dabur India Limited",
+      "isin": "INE016A01026"
+    },
+    "DEVYANI": {
+      "name": "Devyani International Limited",
+      "isin": "INE872J01023"
+    },
+    "DMART": {
+      "name": "Avenue Supermarts Limited",
+      "isin": "INE192R01011"
+    },
+    "DRREDDY": {
+      "name": "Dr. Reddy's Laboratories Limited",
+      "isin": "INE089A01031"
+    },
+    "EIHOTEL": {
+      "name": "EIH Limited",
+      "isin": "INE230A01023"
+    },
+    "ETERNAL": {
+      "name": "ETERNAL LIMITED",
+      "isin": "INE758T01015"
+    },
+    "FORTIS": {
+      "name": "Fortis Healthcare Limited",
+      "isin": "INE061F01013"
+    },
+    "GODREJCP": {
+      "name": "Godrej Consumer Products Limited",
+      "isin": "INE102D01028"
+    },
+    "HDFCBANK": {
+      "name": "HDFC Bank Limited",
+      "isin": "INE040A01034"
+    },
+    "HDFCLIFE": {
+      "name": "HDFC Life Insurance Company Limited",
+      "isin": "INE795G01014"
+    },
+    "HEROMOTOCO": {
+      "name": "Hero MotoCorp Limited",
+      "isin": "INE158A01026"
+    },
+    "HINDPETRO": {
+      "name": "Hindustan Petroleum Corporation Limited",
+      "isin": "INE094A01015"
+    },
+    "HINDUNILVR": {
+      "name": "Hindustan Unilever Limited",
+      "isin": "INE030A01027"
+    },
+    "HYUNDAI": {
+      "name": "Hyundai Motor India Limited",
+      "isin": "INE0V6F01027"
+    },
+    "ICICIBANK": {
+      "name": "ICICI Bank Limited",
+      "isin": "INE090A01021"
+    },
+    "ICICIGI": {
+      "name": "ICICI Lombard General Insurance Company Limited",
+      "isin": "INE765G01017"
+    },
+    "ICICILIFE": {
+      "name": "ICICI Life Insurance Limited",
+      "isin": "INE726G01019"
+    },
+    "IDEA": {
+      "name": "Vodafone Idea Limited",
+      "isin": "INE669E01016"
+    },
+    "INDHOTEL": {
+      "name": "The Indian Hotels Company Limited",
+      "isin": "INE053A01029"
+    },
+    "INDIGO": {
+      "name": "InterGlobe Aviation Limited",
+      "isin": "INE646L01027"
+    },
+    "INDUSINDBK": {
+      "name": "IndusInd Bank Limited",
+      "isin": "INE095A01012"
+    },
+    "INFY": {
+      "name": "Infosys Limited",
+      "isin": "INE009A01021"
+    },
+    "IOC": {
+      "name": "Indian Oil Corporation Limited",
+      "isin": "INE242A01010"
+    },
+    "IRCTC": {
+      "name": "Indian Railway Catering And Tourism Corporation Limited",
+      "isin": "INE335Y01020"
+    },
+    "ITC": {
+      "name": "ITC Limited",
+      "isin": "INE154A01025"
+    },
+    "ITCHOTELS": {
+      "name": "ITC Hotels Limited",
+      "isin": "INE379A01028"
+    },
+    "JUBLFOOD": {
+      "name": "Jubilant Foodworks Limited",
+      "isin": "INE797F01020"
+    },
+    "KALYANKJIL": {
+      "name": "Kalyan Jewellers India Limited",
+      "isin": "INE303R01014"
+    },
+    "KANSAINER": {
+      "name": "Kansai Nerolac Paints Limited",
+      "isin": "INE531A01024"
+    },
+    "KOTAKBANK": {
+      "name": "Kotak Mahindra Bank Limited",
+      "isin": "INE237A01036"
+    },
+    "LICI": {
+      "name": "Life Insurance Corporation Of India",
+      "isin": "INE0J1Y01017"
+    },
+    "LUXIND": {
+      "name": "Lux Industries Limited",
+      "isin": "INE150G01020"
+    },
+    "MARICO": {
+      "name": "Marico Limited",
+      "isin": "INE196A01026"
+    },
+    "MARUTI": {
+      "name": "Maruti Suzuki India Limited",
+      "isin": "INE585B01010"
+    },
+    "MAXHEALTH": {
+      "name": "Max Healthcare Institute Limited",
+      "isin": "INE027H01010"
+    },
+    "NESTLEIND": {
+      "name": "Nestle India Limited",
+      "isin": "INE239A01024"
+    },
+    "NIVABUPA": {
+      "name": "Niva Bupa Health Insurance Company Limited",
+      "isin": "INE995S01015"
+    },
+    "NYKAA": {
+      "name": "FSN E-Commerce Ventures Limited",
+      "isin": "INE388Y01029"
+    },
+    "PAGEIND": {
+      "name": "Page Industries Limited",
+      "isin": "INE761H01022"
+    },
+    "PAYTM": {
+      "name": "One 97 Communications Limited",
+      "isin": "INE982J01020"
+    },
+    "RBA": {
+      "name": "Restaurant Brands Asia Limited",
+      "isin": "INE07T201019"
+    },
+    "RELIANCE": {
+      "name": "Reliance Industries Limited",
+      "isin": "INE002A01018"
+    },
+    "RUPA": {
+      "name": "Rupa & Company Limited",
+      "isin": "INE895B01021"
+    },
+    "SAPPHIRE": {
+      "name": "Sapphire Foods India Limited",
+      "isin": "INE806T01020"
+    },
+    "SAREGAMA": {
+      "name": "Saregama India Limited",
+      "isin": "INE979A01025"
+    },
+    "SBICARD": {
+      "name": "SBI Cards and Payment Services Limited",
+      "isin": "INE018E01016"
+    },
+    "SBILIFE": {
+      "name": "SBI Life Insurance Company Limited",
+      "isin": "INE123W01016"
+    },
+    "SBIN": {
+      "name": "State Bank of India",
+      "isin": "INE062A01020"
+    },
+    "SHRIRAMFIN": {
+      "name": "Shriram Finance Limited",
+      "isin": "INE721A01047"
+    },
+    "STARHEALTH": {
+      "name": "Star Health and Allied Insurance Company Limited",
+      "isin": "INE575P01011"
+    },
+    "SUNPHARMA": {
+      "name": "Sun Pharmaceutical Industries Limited",
+      "isin": "INE044A01036"
+    },
+    "SUNTV": {
+      "name": "Sun TV Network Limited",
+      "isin": "INE424H01027"
+    },
+    "SWIGGY": {
+      "name": "Swiggy Limited",
+      "isin": "INE00H001014"
+    },
+    "TATACONSUM": {
+      "name": "TATA CONSUMER PRODUCTS LIMITED",
+      "isin": "INE192A01025"
+    },
+    "TCS": {
+      "name": "Tata Consultancy Services Limited",
+      "isin": "INE467B01029"
+    },
+    "TIPSMUSIC": {
+      "name": "Tips Music Limited",
+      "isin": "INE716B01029"
+    },
+    "TITAN": {
+      "name": "Titan Company Limited",
+      "isin": "INE280A01028"
+    },
+    "TMPV": {
+      "name": "Tata Motors Passenger Vehicles Limited",
+      "isin": "INE155A01022"
+    },
+    "TRENT": {
+      "name": "Trent Limited",
+      "isin": "INE849A01020"
+    },
+    "TVSMOTOR": {
+      "name": "TVS Motor Company Limited",
+      "isin": "INE494B01023"
+    },
+    "VBL": {
+      "name": "Varun Beverages Limited",
+      "isin": "INE200M01039"
+    },
+    "WESTLIFE": {
+      "name": "WESTLIFE FOODWORLD LIMITED",
+      "isin": "INE274F01020"
+    },
+    "WIPRO": {
+      "name": "Wipro Limited",
+      "isin": "INE075A01022"
+    },
+    "ZEEL": {
+      "name": "Zee Entertainment Enterprises Limited",
+      "isin": "INE256A01028"
+    }
+  }
+}

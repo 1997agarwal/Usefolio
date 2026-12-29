@@ -1,6 +1,6 @@
 import { placeFor, type City } from "../data/cities";
 import { COMMODITIES, type Commodity, type CommodityId } from "../data/commodities";
-import { fmtDay, priceOf, type CommoditiesFile, type EstimateItem } from "../lib/commodities";
+import { fmtDay, priceOf, type CommoditiesFile, type EstimateItem, type FundItem } from "../lib/commodities";
 import type { FundamentalsFile } from "../lib/fundamentals";
 import CityPicker from "./CityPicker";
 import PriceChart from "./PriceChart";
@@ -81,7 +81,8 @@ export function CommodityStory({ commodity: c, file, city, fundamentals, canOpen
         <p className="gz-caution">
           <strong>This is our estimate, not the MCX price.</strong> MCX is India's commodity exchange, and we don't have its prices.{" "}
           {c.id === "crude" ? "" : "Your jeweller's price will also be higher, and can differ by city. "}
-          Check <a href="https://www.mcxindia.com/" target="_blank" rel="noreferrer">MCX</a> for the exchange price.
+          Check <a href="https://www.mcxindia.com/" target="_blank" rel="noreferrer">MCX</a> for the exchange price
+          {c.id === "crude" ? "." : <>, or <a href="https://ibjarates.com/" target="_blank" rel="noreferrer">IBJA</a> for the daily rate from India's bullion trade body.</>}
         </p>
       )}
 
@@ -98,6 +99,8 @@ export function CommodityStory({ commodity: c, file, city, fundamentals, canOpen
         title={delhi ? `The trend in Delhi (official prices), ₹ ${c.unit}` : `${c.name}${where}, ₹ ${c.unit}`}
         neutral
       />
+
+      {data?.estimate?.fund && <OnNse name={c.name} e={data.estimate} fund={data.estimate.fund} />}
 
       <section>
         <h3>What moves it</h3>
@@ -141,6 +144,32 @@ export function CommodityStory({ commodity: c, file, city, fundamentals, canOpen
         Not investment advice.
       </p>
     </article>
+  );
+}
+
+// A price people really paid in rupees, so readers can judge our estimate. Not a suggestion to buy the fund.
+function OnNse({ name, e, fund }: { name: string; e: EstimateItem; fund: FundItem }) {
+  const metal = name.toLowerCase();
+  return (
+    <section>
+      <h3>A real {metal} price from NSE</h3>
+      <p>
+        Some funds hold real {metal} and trade on NSE like a share. Their price should move roughly in step with {metal}, so you can use one to check our estimate.
+      </p>
+      <table className="versus">
+        <thead>
+          <tr><th scope="col"><span className="sr-only">Price</span></th><th scope="col">Latest</th><th scope="col">12 months</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">{fund.name}, one unit</th><td>{fmtPrice(fund.price)}</td><td>{fmtPct(pctChange(fund))}</td></tr>
+          <tr><th scope="row">Our estimate</th><td>~{fmtPrice(Math.round(e.price))}</td><td>{fmtPct(pctChange(e))}</td></tr>
+        </tbody>
+      </table>
+      <p className="muted small">
+        NSE: {fund.ticker}, last traded {fmtDay(fund.asOf)}. One unit is a tiny slice of {metal}, so compare the change, not the price.
+        They won't match exactly: the fund charges fees and trades at different hours. It's here as a reference, not a suggestion to buy it.
+      </p>
+    </section>
   );
 }
 

@@ -1,7 +1,7 @@
 // Curated brand -> listed company map.
 // IMPORTANT: every `ticker` must be verified against NSE before publishing.
 // Companies rename and demerge (e.g. Zomato is now Eternal), so check these.
-// Run `scripts/fetch_fundamentals.py`: tickers that return no data are the first place to look.
+// `scripts/check_tickers.py` compares them with NSE's list, and runs with every refresh.
 // Brands whose parent is not listed on NSE/BSE are not included on purpose.
 
 export type CategoryId =
@@ -114,7 +114,7 @@ export const BRANDS: Brand[] = [
   { id: "sun-pharma", brand: "Sun Pharma medicines", company: "Sun Pharmaceutical Industries", ticker: "SUNPHARMA", category: "health-lending", whatYouUse: "Medicines from the chemist", competitors: ["Dr. Reddy's", "Cipla"] },
   { id: "apollo", brand: "Apollo Hospitals, Apollo Pharmacy", company: "Apollo Hospitals Enterprise", ticker: "APOLLOHOSP", category: "health-lending", whatYouUse: "Hospitals, clinics and pharmacies", competitors: ["Max Healthcare", "Fortis Healthcare"] },
   { id: "lic", brand: "LIC", company: "Life Insurance Corporation of India", ticker: "LICI", category: "health-lending", whatYouUse: "Life insurance and policies", competitors: ["HDFC Life", "SBI Life"] },
-  { id: "hdfc-life", brand: "HDFC Life", company: "HDFC Life Insurance", ticker: "HDFCLIFE", category: "health-lending", whatYouUse: "Life insurance and savings plans", competitors: ["SBI Life", "ICICI Prudential Life"] },
+  { id: "hdfc-life", brand: "HDFC Life", company: "HDFC Life Insurance", ticker: "HDFCLIFE", category: "health-lending", whatYouUse: "Life insurance and savings plans", competitors: ["SBI Life", "ICICI Life (was ICICI Prudential Life)"] },
   { id: "star-health", brand: "Star Health", company: "Star Health and Allied Insurance", ticker: "STARHEALTH", category: "health-lending", whatYouUse: "Health insurance", competitors: ["Niva Bupa", "ICICI Lombard"] },
   { id: "bajaj-finance", brand: "Bajaj Finance", company: "Bajaj Finance", ticker: "BAJFINANCE", category: "health-lending", whatYouUse: "Personal loans, EMI and consumer finance", competitors: ["Bajaj Finserv", "Shriram Finance"] },
   { id: "sbi-card", brand: "SBI Card", company: "SBI Cards and Payment Services", ticker: "SBICARD", category: "health-lending", whatYouUse: "Credit cards", competitors: ["Axis Bank cards", "ICICI Bank cards"] },

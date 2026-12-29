@@ -51,9 +51,9 @@ Every push to `main` builds the app and publishes it to GitHub Pages
 - Routine options and the default "typical day" live in `src/data/routines.ts`.
 - Numbers refresh automatically on weekday evenings (India time), after NSE closes (`.github/workflows/refresh-data.yml`). If Yahoo fails for a company, its last good numbers stay, with their own date.
 - Refresh by hand with `python scripts/fetch_fundamentals.py` (needs `pip install -r scripts/requirements.txt`).
-- Petrol and diesel prices are published by the Petroleum Planning & Analysis Cell (PPAC), Government of India. Gold, silver and crude are our estimates from international prices (`scripts/fetch_commodities.py`).
-- **Every NSE ticker must be verified before publishing.** Companies rename and
-  demerge (for example, Zomato is now Eternal), so check each symbol on NSE.
+- Petrol and diesel prices are published by the Petroleum Planning & Analysis Cell (PPAC), Government of India. Gold, silver and crude are our estimates from international prices (`scripts/fetch_commodities.py`). Gold and silver also show a fund that trades on NSE, as a real rupee price to compare with. MCX prices are not used, because MCX does not allow them to be copied without its consent.
+- **Every NSE ticker is checked against NSE's own list** (`scripts/check_tickers.py`), once by a person when it is
+  added and again with every refresh. Companies rename and demerge (for example, Zomato is now Eternal).
 - Brands whose parent company is not listed on NSE or BSE (such as Parle, Amul,
   Flipkart and PhonePe) are left out on purpose. Competitors that are unlisted are
   still named, marked "(unlisted)", so the user knows they cannot buy the stock.

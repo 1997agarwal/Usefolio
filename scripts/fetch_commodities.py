@@ -15,6 +15,8 @@ Sources
 - Gold, silver, crude: international futures prices from Yahoo Finance via
   `yfinance`, converted to rupees. These are ESTIMATES. They are not MCX prices
   and not a jeweller's or city price, and the site must say so.
+- Gold and silver funds: the price of one unit of a fund that trades on NSE,
+  also from Yahoo Finance. A real rupee price, shown beside our estimate.
 
 If one item fails, its previous numbers are kept with their original date, the
 others are still saved, and the script exits with an error so the run shows red.
@@ -54,6 +56,10 @@ METALS_AND_OIL = {
     "silver": ("SI=F", 1000 / OUNCE_IN_GRAMS, True),  # US$ per ounce -> per kg
     "crude": ("BZ=F", 1.0, False),  # Brent, US$ per barrel
 }
+
+# One NSE-traded fund per metal, as a real rupee price to compare with our estimate.
+FUNDS = {"gold": ("GOLDBEES", "Nippon India ETF Gold BeES"), "silver": ("SILVERBEES", "Nippon India Silver ETF")}
+FUND_MAX_AGE_DAYS = 10
 
 Series = list[tuple[date, float]]  # oldest first
 
@@ -230,6 +236,15 @@ def fetch_estimate(item: str, fx: Series) -> dict:
     }
 
 
+def fetch_fund(item: str, today: date) -> dict:
+    ticker, name = FUNDS[item]
+    series = yahoo_daily(f"{ticker}.NS")
+    day, price = series[-1]
+    if (today - day).days > FUND_MAX_AGE_DAYS:  # a renamed fund keeps its last price for ever
+        raise ValueError(f"{ticker} last traded on {day}")
+    return {"ticker": ticker, "name": name, "asOf": day.isoformat(), "price": round(price, 2), "priceHistory": weekly(series)}
+
+
 def main() -> int:
     previous = json.loads(OUT_FILE.read_text(encoding="utf-8")) if OUT_FILE.exists() else {}
     items: dict[str, dict] = dict(previous.get("items", {}))
@@ -254,9 +269,17 @@ def main() -> int:
     else:
         for item in METALS_AND_OIL:
             try:
-                items[item] = fetch_estimate(item, fx)
+                fund = items.get(item, {}).get("fund")
+                items[item] = {**fetch_estimate(item, fx), **({"fund": fund} if fund else {})}
             except Exception as exc:  # noqa: BLE001
                 failures.append(f"{item}: {exc}")
+    for item in FUNDS:
+        if item not in items:
+            continue
+        try:
+            items[item] = {**items[item], "fund": fetch_fund(item, date.today())}
+        except Exception as exc:  # noqa: BLE001
+            failures.append(f"{item} fund: {exc}")
 
     for name, data in items.items():
         if "states" in data:

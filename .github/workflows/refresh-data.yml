@@ -33,6 +33,12 @@ jobs:
       - name: Test the refresh rules
         run: python -m unittest discover -s scripts
 
+      # A renamed share keeps an old, frozen price on Yahoo, so look for renames on NSE's own list.
+      - name: Check tickers against NSE
+        id: tickers
+        continue-on-error: true
+        run: python -u scripts/check_tickers.py
+
       # Each fetch keeps its old numbers if it fails, so one failing must not block the other.
       - name: Fetch company numbers
         id: companies
@@ -66,8 +72,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - name: Report a failed fetch
-        if: steps.companies.outcome == 'failure' || steps.commodities.outcome == 'failure'
+      - name: Report a failed check or fetch
+        if: steps.tickers.outcome == 'failure' || steps.companies.outcome == 'failure' || steps.commodities.outcome == 'failure'
         run: |
-          echo "Companies: ${{ steps.companies.outcome }}. Fuel, gold, silver and crude: ${{ steps.commodities.outcome }}. See the steps above."
+          echo "Tickers: ${{ steps.tickers.outcome }}. Companies: ${{ steps.companies.outcome }}. Fuel, gold, silver and crude: ${{ steps.commodities.outcome }}. See the steps above."
           exit 1

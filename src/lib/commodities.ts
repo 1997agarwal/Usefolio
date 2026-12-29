@@ -14,6 +14,15 @@ interface FuelByState {
   states: Record<string, { petrol: number; diesel: number }>;
 }
 
+// One unit of a gold or silver fund that trades on NSE: a real rupee price to compare with our estimate.
+export interface FundItem {
+  ticker: string;
+  name: string;
+  asOf: string;
+  price: number;
+  priceHistory: PricePointData[];
+}
+
 export interface EstimateItem {
   asOf: string;
   price: number; // rupees, in the unit shown
@@ -21,6 +30,7 @@ export interface EstimateItem {
   usdInr: number;
   dutyPercent: number;
   priceHistory: PricePointData[];
+  fund?: FundItem; // gold and silver only
 }
 
 export interface CommoditiesFile {

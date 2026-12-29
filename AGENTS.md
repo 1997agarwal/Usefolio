@@ -16,10 +16,10 @@ This file governs any AI agent (coding assistant, bot or script) that changes th
 
 ## 2. Data and sources
 
-1. Company data is fetched only by `scripts/fetch_fundamentals.py`, from Yahoo Finance via `yfinance`. Everyday prices are fetched only by `scripts/fetch_commodities.py`: petrol and diesel from PPAC (Government of India), and gold, silver and crude from Yahoo Finance. Do not add another data source, a paid API, or a runtime call to a third-party service from the browser.
+1. Company data is fetched only by `scripts/fetch_fundamentals.py`, from Yahoo Finance via `yfinance`. Everyday prices are fetched only by `scripts/fetch_commodities.py`: petrol and diesel from PPAC (Government of India), and gold, silver, crude and the two NSE-traded metal funds from Yahoo Finance. `scripts/check_tickers.py` reads NSE's public list of shares, only to check tickers. MCX and IBJA prices may be linked to but not copied: their terms do not allow it. Do not add another data source, a paid API, or a runtime call to a third-party service from the browser.
 2. Do not commit a changed file in `public/data/` that was produced by hand. Regenerate it with its script, so the `generatedAt` and `source` fields stay honest.
-3. Do not invent tickers. A ticker must be checked on NSE before it is added to `src/data/brands.ts`.
-4. Gold, silver and crude prices are estimates converted from international prices. Always label them as estimates and "not MCX". Never present them as MCX, city or jeweller prices.
+3. Do not invent tickers. A ticker must be on NSE's list before it is added to `brands.ts` or `competitors.ts`. Read the name NSE gives, then save it with `python scripts/check_tickers.py --record`.
+4. Gold, silver and crude prices are estimates converted from international prices. Always label them as estimates and "not MCX". Never present them as MCX, city or jeweller prices. The gold and silver funds are a reference for the estimate: never present them as something to buy.
 5. Keep the PPAC credit wherever petrol and diesel prices are explained. Its terms require it. Other cities show an estimate built only from PPAC figures (`scripts/fuel_tax.py`). Always label it as an estimate, and show nothing if a state's tax wording has changed.
 6. Do not copy another app's branding, logos, or proprietary text or assets.
 

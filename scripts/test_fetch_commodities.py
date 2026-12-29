@@ -67,6 +67,22 @@ class EstimateTests(unittest.TestCase):
         self.assertEqual((len(points), points[0]["date"], points[-1]["date"]), (53, "2025-12-30", "2026-12-29"))
 
 
+class FundTests(unittest.TestCase):
+    def series(self, last):
+        return [(last - timedelta(days=i), 100.0 + i) for i in range(300)][::-1]
+
+    def test_fund_price_and_date(self):
+        with mock.patch.object(fc, "yahoo_daily", return_value=self.series(date(2026, 12, 29))) as yahoo:
+            fund = fc.fetch_fund("gold", date(2026, 12, 30))
+        yahoo.assert_called_once_with("GOLDBEES.NS")
+        self.assertEqual((fund["price"], fund["asOf"]), (100.0, "2026-12-29"))
+
+    def test_fund_that_stopped_trading_is_rejected(self):
+        with mock.patch.object(fc, "yahoo_daily", return_value=self.series(date(2026, 10, 23))):
+            with self.assertRaises(ValueError):
+                fc.fetch_fund("gold", date(2026, 12, 29))
+
+
 class StateTaxTests(unittest.TestCase):
     delhi = {"petrol": 102.12, "diesel": 95.20}  # PPAC, 29 Dec 2026
     table = {name: (petrol, diesel) for name, petrol, _, diesel, _ in ft.STATES.values()}

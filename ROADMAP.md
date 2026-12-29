@@ -51,11 +51,13 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 
 ## Phase 2: Data you can trust
 
-- [ ] Check every NSE ticker against NSE. Eternal, Tata Consumer and others are not yet verified. Record the date of each check.
+- [x] Check every NSE ticker against NSE. All 79 checked on 29 Dec 2026 (`scripts/nse_checked.json`). One was out of date: ICICI Prudential Life became ICICI Life (`ICICILIFE`) on 23 Oct 2026.
+- [x] Repeat that check with every weekday refresh, so a renamed share turns the run red
+- [x] A real rupee price beside the gold and silver estimates: one NSE-traded fund for each
 - [ ] Commit `package-lock.json` once `npm install` runs with normal network access
 - [x] Link competitors to listed companies with an explicit table instead of name matching
 - [x] Weekday data refresh with a scheduled GitHub Action that commits the updated JSON. Each company shows the date of its numbers.
-- [ ] MCX prices, and gold and silver by city (needs a licensed, probably paid, source)
+- [ ] MCX prices, and gold and silver by city (MCX and IBJA do not allow their prices to be copied without permission or a paid licence)
 - [x] Petrol and diesel estimates for 32 states and territories, from official state tax rates
 - [ ] Official city prices beyond the four metros (needs a source that allows it)
 - [ ] Check the gold and silver import duty against the government notification

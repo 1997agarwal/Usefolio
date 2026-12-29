@@ -53,7 +53,7 @@ export const COMPETITOR_LISTINGS: Record<string, CompetitorListing> = {
   "IndusInd Bank": { ticker: "INDUSINDBK", company: "IndusInd Bank" },
   "HDFC Life": { ticker: "HDFCLIFE", company: "HDFC Life Insurance" },
   "SBI Life": { ticker: "SBILIFE", company: "SBI Life Insurance" },
-  "ICICI Prudential Life": { ticker: "ICICIPRULI", company: "ICICI Prudential Life Insurance" },
+  "ICICI Life (was ICICI Prudential Life)": { ticker: "ICICILIFE", company: "ICICI Life Insurance" },
   "Niva Bupa": { ticker: "NIVABUPA", company: "Niva Bupa Health Insurance" },
   "ICICI Lombard": { ticker: "ICICIGI", company: "ICICI Lombard General Insurance" },
   "Bajaj Finserv": { ticker: "BAJAJFINSV", company: "Bajaj Finserv" },

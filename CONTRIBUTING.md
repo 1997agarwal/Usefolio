@@ -33,7 +33,7 @@ To make a product appear during onboarding, add an option to a step in [`src/dat
 
 Before you open a pull request:
 
-1. **Check the ticker on NSE.** Companies rename and demerge. Say in the PR which page you checked.
+1. **Check the ticker on NSE.** Companies rename and demerge. Then run `python scripts/check_tickers.py --record`, read the name NSE gives for your ticker, and commit `scripts/nse_checked.json`.
 2. **Run the data script** and confirm the new ticker returns data: `python scripts/fetch_fundamentals.py`. Commit the regenerated `public/data/fundamentals.json` only if you ran the script yourself.
 3. **Do not list an unlisted parent.** Brands whose parent is not listed on NSE or BSE are left out on purpose. Mention them in `competitors` as "(unlisted)" instead.
 4. **Competitors** are free text. Write the name as customers would recognise it, with the parent in brackets if it helps, e.g. `"Pepsodent (HUL)"`. If the parent is listed on NSE, also add the exact same text to [`src/data/competitors.ts`](src/data/competitors.ts) with its ticker.

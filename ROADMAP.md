@@ -30,6 +30,12 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [x] Your own tag (Track, Hold, Buy, Sell), saved in the browser. The app never sets or recommends a tag.
 - [x] Disclaimer on every screen with company numbers
 
+### Prices around you
+- [x] Petrol and diesel for Delhi, Mumbai, Chennai and Kolkata, from PPAC (Government of India)
+- [x] Gold, silver and crude in rupees, estimated from international prices and labelled "not MCX"
+- [x] City question in onboarding (optional), and a city switcher on the home page
+- [x] A story for each: 12-month chart, what moves it, how the estimate is worked out, and the listed companies that deal in it
+
 ### Data
 - [x] Fundamentals and 12 months of weekly prices for 79 companies (50 behind the brands, the rest are competitors), from `scripts/fetch_fundamentals.py` (yfinance)
 - [x] Non-INR reporters converted to rupees, with the rate and currency recorded
@@ -49,6 +55,9 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [ ] Commit `package-lock.json` once `npm install` runs with normal network access
 - [x] Link competitors to listed companies with an explicit table instead of name matching
 - [x] Weekday data refresh with a scheduled GitHub Action that commits the updated JSON. Each company shows the date of its numbers.
+- [ ] MCX prices, and gold and silver by city (needs a licensed, probably paid, source)
+- [ ] Petrol and diesel for more cities (PPAC publishes four)
+- [ ] Check the gold and silver import duty against the government notification
 - [x] Automatic check that fails the refresh when too many tickers return no data
 - [ ] Add a unit test for the competitor links in `src/data/competitors.ts` and the warnings in `src/lib/fundamentals.ts`
 

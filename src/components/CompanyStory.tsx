@@ -3,7 +3,8 @@ import { cautionsFor, debtShort, formatCrore, formatPercent, type FundamentalsFi
 import { competitorsFor, type ListedCompetitor } from "../lib/peers";
 import type { WatchItem } from "../lib/watchlist";
 import type { LessonId } from "../data/lessons";
-import { brandShort, fmtPct, fmtPrice, headline, hueFor, pctChange, Spark, toneOf, type PricePoint } from "./StockBits";
+import { brandShort, fmtPct, fmtPrice, headline, hueFor, pctChange, Spark, toneOf } from "./StockBits";
+import PriceChart from "./PriceChart";
 
 // Everything about one company: price, numbers to decode, and its competitors.
 // It describes. It never says buy, sell or hold.
@@ -49,7 +50,7 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
 
       {(!data || data.error) && <p className="gz-caution">We have no numbers for this company yet.</p>}
 
-      <PriceChart points={data?.priceHistory} />
+      <PriceChart points={data?.priceHistory} title="Share price" />
 
       {cautionsFor(data).map((c) => (
         <p key={c} className="gz-caution">{c}</p>
@@ -194,46 +195,5 @@ function Rival({ rival, ownName, own, data, scale }: {
         </p>
       </div>
     </details>
-  );
-}
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const monthLabel = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${date.slice(2, 4)}`;
-
-function PriceChart({ points }: { points?: PricePoint[] }) {
-  if (!points || points.length < 2) return <p className="muted small">No price history for this company yet.</p>;
-  const W = 640;
-  const H = 210;
-  const PAD = { top: 14, right: 12, bottom: 28, left: 58 };
-  const closes = points.map((p) => p.close);
-  const min = Math.min(...closes);
-  const max = Math.max(...closes);
-  const span = max - min || 1;
-  const base = H - PAD.bottom;
-  const x = (i: number) => PAD.left + (i / (points.length - 1)) * (W - PAD.left - PAD.right);
-  const y = (v: number) => base - ((v - min) / span) * (base - PAD.top);
-  const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.close).toFixed(1)}`).join(" ");
-  const last = points.length - 1;
-  const ticks = [0, Math.floor(last / 2), last];
-  const label = (v: number) => `₹${v.toLocaleString("en-IN", { maximumFractionDigits: v < 100 ? 1 : 0 })}`;
-
-  return (
-    <figure className={`chart ${closes[last] >= closes[0] ? "up" : "down"}`}>
-      <figcaption>Share price, {monthLabel(points[0].date)} to {monthLabel(points[last].date)}</figcaption>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Weekly share price, from ${label(closes[0])} to ${label(closes[last])}`}>
-        {[max, min].map((v, i) => (
-          <g key={i}>
-            <line x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} className="grid" />
-            <text x={PAD.left - 8} y={y(v) + 4} textAnchor="end" className="axis">{label(v)}</text>
-          </g>
-        ))}
-        <path d={`${line} L${x(last)},${base} L${x(0)},${base} Z`} className="area" />
-        <path d={line} className="line" />
-        <circle cx={x(last)} cy={y(closes[last])} r="4.5" className="dot" />
-        {ticks.map((i, k) => (
-          <text key={i} x={x(i)} y={H - 6} textAnchor={k === 0 ? "start" : k === 2 ? "end" : "middle"} className="axis">{monthLabel(points[i].date)}</text>
-        ))}
-      </svg>
-    </figure>
   );
 }

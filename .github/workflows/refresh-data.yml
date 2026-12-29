@@ -1,4 +1,4 @@
-name: Refresh company data
+name: Refresh prices and company data
 
 on:
   schedule:
@@ -33,20 +33,41 @@ jobs:
       - name: Test the refresh rules
         run: python -m unittest discover -s scripts
 
-      - name: Fetch the latest numbers
+      # Each fetch keeps its old numbers if it fails, so one failing must not block the other.
+      - name: Fetch company numbers
+        id: companies
+        continue-on-error: true
         run: python -u scripts/fetch_fundamentals.py
 
+      - name: Fetch fuel, gold, silver and crude prices
+        id: commodities
+        continue-on-error: true
+        run: python -u scripts/fetch_commodities.py
+
       - name: Commit and push
+        id: commit
         run: |
+          git add public/data
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/fundamentals.json
-          git commit -m "Refresh company data"
+          git commit -m "Refresh prices and company data"
           git pull --rebase origin main
           git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
 
       # A push made with GITHUB_TOKEN does not start other workflows, so start the deploy here.
       - name: Start the deploy
+        if: steps.commit.outputs.changed == 'true'
         run: gh workflow run deploy.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Report a failed fetch
+        if: steps.companies.outcome == 'failure' || steps.commodities.outcome == 'failure'
+        run: |
+          echo "Companies: ${{ steps.companies.outcome }}. Fuel, gold, silver and crude: ${{ steps.commodities.outcome }}. See the steps above."
+          exit 1

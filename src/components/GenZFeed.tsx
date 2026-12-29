@@ -5,6 +5,10 @@ import { cautionsFor, formatCrore, type FundamentalsFile, type StockFundamentals
 import { ROUTINE_STEPS, type RoutineStep } from "../data/routines";
 import { LESSONS, LEVELS, type Lesson, type LessonId } from "../data/lessons";
 import { packFor, packName, type Persona } from "../data/personas";
+import { COMMODITIES, type CommodityId } from "../data/commodities";
+import type { City } from "../data/cities";
+import type { CommoditiesFile } from "../lib/commodities";
+import { CommodityStory, CommodityStrip } from "./Commodities";
 import CompanyStory from "./CompanyStory";
 import { Avatar, brandShort, fmtPct, fmtPrice, headline, pctChange, Spark, toneOf } from "./StockBits";
 
@@ -17,7 +21,10 @@ interface Props {
   selections: string[];
   assumedDefaults: boolean;
   fundamentals: FundamentalsFile | null;
+  commodities: CommoditiesFile | null;
   persona?: Persona;
+  city?: City;
+  onCity: (city: City) => void;
   tags: Record<string, MyTag>;
   learned: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
   onTag: (ticker: string, tag: MyTag | null) => void;
@@ -45,10 +52,11 @@ function partName(step: RoutineStep): string {
 }
 
 export default function GenZFeed(props: Props) {
-  const { account, selections, assumedDefaults, fundamentals, persona, tags, learned, onTag, onLearned, onEdit, onLogout } = props;
+  const { account, selections, assumedDefaults, fundamentals, commodities, persona, city, onCity, tags, learned, onTag, onLearned, onEdit, onLogout } = props;
   const wide = useIsWide();
   const [part, setPart] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
+  const [commodityId, setCommodityId] = useState<CommodityId | null>(null); // open instead of a company
   const [lesson, setLesson] = useState<{ id: LessonId; ticker: string } | null>(null);
 
   const watchlist = useMemo(() => buildWatchlist(selections), [selections]);
@@ -64,17 +72,29 @@ export default function GenZFeed(props: Props) {
   const visible = part === "all" ? sections : sections.filter((s) => s.step.id === part);
 
   // Wide screens always show a story, so fall back to the first company in view.
-  const inView = visible.some((s) => s.items.some((i) => i.ticker === selected));
+  const inPart = (ticker: string | null) => visible.some((s) => s.items.some((i) => i.ticker === ticker));
+  const inView = inPart(selected);
   const storyTicker = wide ? (inView ? selected : visible[0]?.items[0].ticker ?? null) : selected;
-  const story = watchlist.find((w) => w.ticker === storyTicker) ?? null;
+  const commodity = commodities && COMMODITIES.find((c) => c.id === commodityId) || null;
+  const story = commodity ? null : watchlist.find((w) => w.ticker === storyTicker) ?? null;
   const lessonItem = lesson && watchlist.find((w) => w.ticker === lesson.ticker);
-  const fullScreen = !wide && story != null;
+  const fullScreen = !wide && (story != null || commodity != null);
+
+  function openCompany(ticker: string) {
+    setCommodityId(null);
+    if (!inPart(ticker)) setPart("all");
+    setSelected(ticker);
+  }
+  function closeStory() {
+    setCommodityId(null);
+    setSelected(null);
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       if (lesson) setLesson(null);
-      else if (fullScreen) setSelected(null);
+      else if (fullScreen) closeStory();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -92,7 +112,17 @@ export default function GenZFeed(props: Props) {
   const termCount = new Set(Object.values(learned).flat()).size;
   const level = [...LEVELS].reverse().find((l) => termCount >= l.at) ?? LEVELS[0];
 
-  const storyView = story && (
+  const storyView = commodity && commodities ? (
+    <CommodityStory
+      key={commodity.id}
+      commodity={commodity}
+      file={commodities}
+      city={city}
+      fundamentals={fundamentals}
+      canOpen={(ticker) => watchlist.some((w) => w.ticker === ticker)}
+      onOpenCompany={openCompany}
+    />
+  ) : story && (
     <CompanyStory
       key={story.ticker}
       item={story}
@@ -128,13 +158,17 @@ export default function GenZFeed(props: Props) {
         </div>
       </div>
 
+      {commodities && (
+        <CommodityStrip file={commodities} city={city} active={commodityId} onOpen={setCommodityId} onCity={onCity} />
+      )}
+
       {sections.length === 0 ? (
         <p className="gz-notice">Nothing picked yet. Tap Edit to add your routine.</p>
       ) : (
         <>
           <div className="gz-filters" role="group" aria-label="Parts of your day">
             {[{ id: "all", name: "All", count: watchlist.length }, ...sections.map((s) => ({ id: s.step.id as string, name: partName(s.step), count: s.items.length }))].map((f) => (
-              <button key={f.id} type="button" aria-pressed={part === f.id} className={`gz-filter ${part === f.id ? "on" : ""}`} onClick={() => setPart(f.id)}>
+              <button key={f.id} type="button" aria-pressed={part === f.id} className={`gz-filter ${part === f.id ? "on" : ""}`} onClick={() => { setPart(f.id); setCommodityId(null); }}>
                 {f.name} <span>{f.count}</span>
               </button>
             ))}
@@ -153,27 +187,27 @@ export default function GenZFeed(props: Props) {
                         item={item}
                         data={fundamentals?.stocks[item.ticker]}
                         tag={tags[item.ticker]}
-                        active={wide && item.ticker === storyTicker}
-                        onOpen={() => setSelected(item.ticker)}
+                        active={wide && !commodity && item.ticker === storyTicker}
+                        onOpen={() => openCompany(item.ticker)}
                       />
                     );
                   })}
                 </section>
               ))}
             </div>
-            {wide && <div className="gz-pane" key={storyTicker}>{storyView}</div>}
+            {wide && <div className="gz-pane" key={commodity?.id ?? storyTicker}>{storyView}</div>}
           </div>
         </>
       )}
 
       <p className="gz-foot">
-        For learning only. Not advice, and nothing here tells you to buy or sell. Numbers come from a free, unofficial
-        source and can be late or wrong. Check NSE or the company's filings, and talk to a SEBI-registered adviser before you invest.
+        For learning only. Not advice, and nothing here tells you to buy or sell. Company numbers come from a free, unofficial
+        source and can be late or wrong. Petrol and diesel prices are from PPAC, Government of India. Gold, silver and crude are our estimates. Check NSE or the company's filings, and talk to a SEBI-registered adviser before you invest.
       </p>
 
       {fullScreen && (
-        <div className="gz-full" role="dialog" aria-modal="true" aria-label={story.company}>
-          <button type="button" className="gz-back" onClick={() => setSelected(null)} autoFocus>← Back</button>
+        <div className="gz-full" key={commodity?.id ?? storyTicker} role="dialog" aria-modal="true" aria-label={commodity?.name ?? story?.company}>
+          <button type="button" className="gz-back" onClick={closeStory} autoFocus>← Back</button>
           {storyView}
         </div>
       )}

@@ -12,7 +12,9 @@ import {
   type Profile,
 } from "./lib/account";
 import { loadFundamentals, type FundamentalsFile } from "./lib/fundamentals";
+import { loadCommodities, type CommoditiesFile } from "./lib/commodities";
 import { DEFAULT_SELECTIONS } from "./data/routines";
+import type { City } from "./data/cities";
 import type { Persona } from "./data/personas";
 
 type Screen = "auth" | "onboard" | "edit" | "dashboard";
@@ -29,9 +31,17 @@ export default function App() {
   });
   const [fundamentals, setFundamentals] = useState<FundamentalsFile | null>(null);
 
+  const [commodities, setCommodities] = useState<CommoditiesFile | null>(null);
+
   useEffect(() => {
     loadFundamentals().then(setFundamentals);
+    loadCommodities().then(setCommodities);
   }, []);
+
+  // A new screen starts at the top, not where the last one was scrolled to.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [screen]);
 
   function handleAuth(acc: Account, isNew: boolean) {
     setAccount(acc);
@@ -40,7 +50,7 @@ export default function App() {
     setScreen(!isNew && existing?.completedAt ? "dashboard" : "onboard");
   }
 
-  function finishOnboarding(selections: string[], persona?: Persona) {
+  function finishOnboarding(selections: string[], persona?: Persona, city?: City) {
     if (!account) return;
     const skippedAll = selections.length === 0;
     const next: Profile = {
@@ -48,6 +58,7 @@ export default function App() {
       selections: skippedAll ? DEFAULT_SELECTIONS : selections,
       assumedDefaults: skippedAll,
       persona,
+      city,
       completedAt: new Date().toISOString(),
     };
     saveProfile(account.email, next);
@@ -98,6 +109,7 @@ export default function App() {
         firstName={account.name.split(" ")[0]}
         initialSelections={isEditing ? initial : []}
         initialPersona={isEditing ? profile?.persona : undefined}
+        initialCity={isEditing ? profile?.city : undefined}
         isEditing={isEditing}
         onFinish={finishOnboarding}
         onCancel={isEditing ? () => setScreen("dashboard") : undefined}
@@ -111,7 +123,10 @@ export default function App() {
       selections={profile?.selections ?? []}
       assumedDefaults={profile?.assumedDefaults ?? false}
       fundamentals={fundamentals}
+      commodities={commodities}
       persona={profile?.persona}
+      city={profile?.city}
+      onCity={(city) => updateProfile(() => ({ city }))}
       tags={profile?.tags ?? {}}
       learned={profile?.learned ?? {}}
       onTag={setTag}

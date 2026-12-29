@@ -13,7 +13,7 @@ export function hueFor(text: string): number {
 const MIN_DAYS = 330; // shorter histories (new listings, renamed tickers) must not be shown as a 12-month change
 
 // Percent change over the last 12 months, or null when the history does not cover them.
-export function pctChange(data?: StockFundamentals): number | null {
+export function pctChange(data?: Pick<StockFundamentals, "priceHistory">): number | null {
   const pts = data?.priceHistory ?? [];
   if (pts.length < 2 || pts[0].close === 0) return null;
   const days = (Date.parse(pts[pts.length - 1].date) - Date.parse(pts[0].date)) / 86_400_000;

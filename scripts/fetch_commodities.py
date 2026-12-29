@@ -1,0 +1,212 @@
+"""
+Fetch gold, silver, crude oil, petrol and diesel prices and write them to
+public/data/commodities.json for the static site.
+
+Usage (from the project root):
+    pip install -r scripts/requirements.txt
+    python scripts/fetch_commodities.py
+
+Sources
+- Petrol and diesel: daily pump prices (Indian Oil) published by the Petroleum
+  Planning & Analysis Cell (PPAC), Government of India. Four metros only. Its
+  terms allow reproduction if the source is acknowledged.
+- Gold, silver, crude: international futures prices from Yahoo Finance via
+  `yfinance`, converted to rupees. These are ESTIMATES. They are not MCX prices
+  and not a jeweller's or city price, and the site must say so.
+
+If one item fails, its previous numbers are kept with their original date, the
+others are still saved, and the script exits with an error so the run shows red.
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import re
+import sys
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urljoin
+
+import yfinance as yf
+from pypdf import PdfReader
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_FILE = ROOT / "public" / "data" / "commodities.json"
+
+PPAC_PAGE = (
+    "https://ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/"
+    "rsp-of-petrol-and-diesel-in-metro-cities-since-16-6-2017"
+)
+CITIES = ["delhi", "mumbai", "chennai", "kolkata"]  # column order in the PPAC table
+FUEL_MAX_AGE_DAYS = 10
+
+OUNCE_IN_GRAMS = 31.1034768
+# Import duty on gold and silver by start date: basic customs duty + AIDC. Update when the government changes it.
+IMPORT_DUTY = [(date(2024, 7, 24), 6.0), (date(2026, 5, 13), 15.0)]
+
+METALS_AND_OIL = {
+    # id: (Yahoo symbol, multiplier from the quoted unit to the unit we show, import duty applies)
+    "gold": ("GC=F", 10 / OUNCE_IN_GRAMS, True),  # US$ per ounce -> per 10 grams
+    "silver": ("SI=F", 1000 / OUNCE_IN_GRAMS, True),  # US$ per ounce -> per kg
+    "crude": ("BZ=F", 1.0, False),  # Brent, US$ per barrel
+}
+
+Series = list[tuple[date, float]]  # oldest first
+
+
+def duty_on(day: date) -> float:
+    rate = IMPORT_DUTY[0][1]
+    for start, percent in IMPORT_DUTY:
+        if day >= start:
+            rate = percent
+    return rate
+
+
+def weekly(series: Series) -> list[dict]:
+    """One point per week for the last 12 months, always ending on the latest day."""
+    if not series:
+        return []
+    by_day = dict(series)
+    days = sorted(by_day)
+    latest, start = days[-1], days[-1] - timedelta(days=364)
+    out = []
+    target = latest
+    while target >= start:
+        earlier = [d for d in days if target - timedelta(days=6) <= d <= target]
+        if earlier:
+            out.append({"date": earlier[-1].isoformat(), "close": round(by_day[earlier[-1]], 2)})
+        target -= timedelta(days=7)
+    return out[::-1]
+
+
+def in_rupees(usd: Series, fx: Series, multiplier: float, dutiable: bool) -> Series:
+    """Convert each day with that day's exchange rate (or the last one before it) and that day's duty."""
+    out = []
+    i = -1
+    for day, price in usd:
+        while i + 1 < len(fx) and fx[i + 1][0] <= day:
+            i += 1
+        if i < 0:
+            continue
+        duty = duty_on(day) if dutiable else 0.0
+        out.append((day, price * multiplier * fx[i][1] * (1 + duty / 100)))
+    return out
+
+
+def parse_fuel(text: str) -> dict[str, dict[str, Series]]:
+    """Read the PPAC table: date, petrol in four cities, date, diesel in four cities."""
+    header = " ".join(c.capitalize() for c in CITIES)
+    if f"{header} {header}" not in re.sub(r"\s+", " ", text):
+        raise ValueError("the PPAC table no longer has the expected city columns")
+    number = r"\s+(\d+\.\d+)"
+    day = r"(\d{1,2}-[A-Z][a-z]{2}-\d{2})"
+    rows = re.findall(rf"{day}{number * 4}\s+{day}{number * 4}", text)
+    out: dict[str, dict[str, Series]] = {f: {c: [] for c in CITIES} for f in ("petrol", "diesel")}
+    for row in rows:
+        for fuel, cells in (("petrol", row[:5]), ("diesel", row[5:])):
+            when = datetime.strptime(cells[0], "%d-%b-%y").date()
+            for city, value in zip(CITIES, cells[1:]):
+                price = float(value)
+                if not 30 < price < 300:
+                    raise ValueError(f"unlikely {fuel} price {price} in {city} on {when}")
+                out[fuel][city].append((when, price))
+    for by_city in out.values():
+        for series in by_city.values():
+            series.sort()
+            if len(series) < 300:
+                raise ValueError(f"only {len(series)} days of prices found in the PPAC table")
+    return out
+
+
+def download(url: str) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; daily-price-reader)"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        return response.read()
+
+
+def fetch_fuel(today: date) -> dict[str, dict]:
+    page = download(PPAC_PAGE).decode("utf-8", "replace")
+    link = re.search(r"""["']([^"']+Metro[^"']*\.pdf)["']""", page)
+    if not link:
+        raise ValueError("no metro price PDF linked from the PPAC page")
+    reader = PdfReader(io.BytesIO(download(urljoin(PPAC_PAGE, link.group(1)))))
+    # Newest first, about 100 days per page, so six pages cover more than a year.
+    table = parse_fuel("\n".join(p.extract_text() for p in reader.pages[:6]))
+    out = {}
+    for fuel, by_city in table.items():
+        latest = by_city[CITIES[0]][-1][0]
+        if (today - latest).days > FUEL_MAX_AGE_DAYS:
+            raise ValueError(f"the newest PPAC price is from {latest}")
+        out[fuel] = {
+            "asOf": latest.isoformat(),
+            "byCity": {c: {"price": s[-1][1], "priceHistory": weekly(s)} for c, s in by_city.items()},
+        }
+    return out
+
+
+def yahoo_daily(symbol: str) -> Series:
+    closes = yf.Ticker(symbol).history(period="1y")["Close"].dropna()
+    if len(closes) < 200:
+        raise ValueError(f"only {len(closes)} days of prices for {symbol}")
+    return [(idx.date(), float(v)) for idx, v in closes.items()]
+
+
+def fetch_estimate(item: str, fx: Series) -> dict:
+    symbol, multiplier, dutiable = METALS_AND_OIL[item]
+    usd = yahoo_daily(symbol)
+    rupees = in_rupees(usd, fx, multiplier, dutiable)
+    day, price = rupees[-1]
+    return {
+        "asOf": day.isoformat(),
+        "price": round(price, 2),
+        "usdPrice": round(usd[-1][1], 2),
+        "usdInr": round([rate for d, rate in fx if d <= day][-1], 2),
+        "dutyPercent": duty_on(day) if dutiable else 0.0,
+        "priceHistory": weekly(rupees),
+    }
+
+
+def main() -> int:
+    previous = json.loads(OUT_FILE.read_text(encoding="utf-8")) if OUT_FILE.exists() else {}
+    items: dict[str, dict] = dict(previous.get("items", {}))
+    failures: list[str] = []
+
+    try:
+        items.update(fetch_fuel(date.today()))
+    except Exception as exc:  # noqa: BLE001 - one source failing must not lose the others
+        failures.append(f"petrol and diesel: {exc}")
+    try:
+        fx = yahoo_daily("INR=X")
+    except Exception as exc:  # noqa: BLE001
+        failures.append(f"gold, silver and crude (exchange rate): {exc}")
+    else:
+        for item in METALS_AND_OIL:
+            try:
+                items[item] = fetch_estimate(item, fx)
+            except Exception as exc:  # noqa: BLE001
+                failures.append(f"{item}: {exc}")
+
+    for name, data in items.items():
+        shown = data.get("price") or {c: v["price"] for c, v in data["byCity"].items()}
+        print(f"  {name:<7} {data['asOf']}  {shown}")
+    for failure in failures:
+        print(f"FAILED {failure}. Older numbers are kept where we have them.")
+
+    if items != previous.get("items"):
+        payload = {
+            "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "sources": {
+                "fuel": "Petroleum Planning & Analysis Cell (PPAC), Government of India. Indian Oil pump prices.",
+                "estimates": "International futures prices from Yahoo Finance (unofficial), converted to rupees. Not MCX prices.",
+            },
+            "items": items,
+        }
+        OUT_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"Wrote {OUT_FILE.relative_to(ROOT)}")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

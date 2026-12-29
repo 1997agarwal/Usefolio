@@ -11,6 +11,7 @@ export interface Account {
   createdAt: string;
 }
 
+import type { City } from "../data/cities";
 import type { Persona } from "../data/personas";
 
 // A label the user sets for themselves. Usefolio never sets these and never recommends one.
@@ -22,6 +23,7 @@ export interface Profile {
   assumedDefaults: boolean; // true when the user skipped everything
   completedAt: string | null;
   persona?: Persona; // who the user said they are; only used to pre-fill products
+  city?: City; // only used to pick petrol and diesel prices
   tags?: Record<string, MyTag>; // ticker -> the user's own label
   learned?: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
 }

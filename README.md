@@ -15,11 +15,12 @@ P/E, profit, debt and return on equity mean in plain language.
 ## What it does (phase 1)
 
 1. **Create an account** (saved in your browser for now).
-2. **Who are you?** Student, corporate employee or business owner, plus optional questions on marriage and kids. The answers pick a starter pack of everyday products and stay in your browser. They are not used to judge which shares suit you.
+2. **Who are you?** Student, corporate employee or business owner, plus optional questions on marriage and kids. The answers pick a starter pack of everyday products and stay in your browser. They are not used to judge which shares suit you. You can also add your city, used only for petrol and diesel prices.
 3. **Edit the pack,** or skip it and pick products yourself in five steps: morning, noon, evening, daily and miscellaneous. If you skip everything, we assume a typical day that you can edit.
-4. **Your day:** the companies behind your routine, grouped by part of the day. On a wide screen the list sits on the left and the selected company on the right. On a phone it is a feed of cards.
-5. **Each company** shows its share price chart, P/E, debt-to-equity and yearly profit. Tap a number to decode it in plain words. Warnings appear when a number can mislead.
-6. **Competitors** sit below, and each one expands into a side-by-side comparison.
+4. **Prices around you:** petrol and diesel in your city (Delhi, Mumbai, Chennai or Kolkata), plus estimated gold, silver and crude prices in rupees, with 12-month charts and what moves each one. The estimates are not MCX prices.
+5. **Your day:** the companies behind your routine, grouped by part of the day. On a wide screen the list sits on the left and the selected company on the right. On a phone it is a feed of cards.
+6. **Each company** shows its share price chart, P/E, debt-to-equity and yearly profit. Tap a number to decode it in plain words. Warnings appear when a number can mislead.
+7. **Competitors** sit below, and each one expands into a side-by-side comparison.
 
 Numbers come from `scripts/fetch_fundamentals.py` (Yahoo Finance via `yfinance`) and are stored in `public/data/fundamentals.json`.
 
@@ -49,6 +50,7 @@ Every push to `main` builds the app and publishes it to GitHub Pages
 - Routine options and the default "typical day" live in `src/data/routines.ts`.
 - Numbers refresh automatically on weekday evenings (India time), after NSE closes (`.github/workflows/refresh-data.yml`). If Yahoo fails for a company, its last good numbers stay, with their own date.
 - Refresh by hand with `python scripts/fetch_fundamentals.py` (needs `pip install -r scripts/requirements.txt`).
+- Petrol and diesel prices are published by the Petroleum Planning & Analysis Cell (PPAC), Government of India. Gold, silver and crude are our estimates from international prices (`scripts/fetch_commodities.py`).
 - **Every NSE ticker must be verified before publishing.** Companies rename and
   demerge (for example, Zomato is now Eternal), so check each symbol on NSE.
 - Brands whose parent company is not listed on NSE or BSE (such as Parle, Amul,

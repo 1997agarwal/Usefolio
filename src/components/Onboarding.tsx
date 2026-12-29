@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ROUTINE_STEPS } from "../data/routines";
+import { CITY_OPTIONS, type City } from "../data/cities";
 import { packFor, packName, WORK_OPTIONS, type Persona } from "../data/personas";
 import { buildWatchlist } from "../lib/watchlist";
 import { Avatar, brandShort } from "./StockBits";
@@ -8,8 +9,9 @@ interface Props {
   firstName: string;
   initialSelections: string[];
   initialPersona?: Persona;
+  initialCity?: City;
   isEditing: boolean;
-  onFinish: (selections: string[], persona?: Persona) => void;
+  onFinish: (selections: string[], persona?: Persona, city?: City) => void;
   onCancel?: () => void;
 }
 
@@ -17,13 +19,18 @@ type Stage = "welcome" | "persona" | "pack" | "steps";
 
 // Welcome -> who are you -> starter pack -> done, or fine-tune in the routine steps.
 // Within "steps", screens 1..N are the routine steps and N+1 is the review.
-export default function Onboarding({ firstName, initialSelections, initialPersona, isEditing, onFinish, onCancel }: Props) {
+export default function Onboarding({ firstName, initialSelections, initialPersona, initialCity, isEditing, onFinish, onCancel }: Props) {
   const steps = ROUTINE_STEPS;
   const reviewIndex = steps.length + 1;
   const [stage, setStage] = useState<Stage>(isEditing ? "steps" : "welcome");
   const [screen, setScreen] = useState(1);
   const [persona, setPersona] = useState<Partial<Persona>>(initialPersona ?? {});
+  const [city, setCity] = useState<City | undefined>(initialCity);
   const [selected, setSelected] = useState<Set<string>>(new Set(initialSelections));
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [stage, screen]);
 
   const current = stage === "steps" && screen <= steps.length ? steps[screen - 1] : null;
   // A persona only counts once the user has said what they do.
@@ -44,7 +51,7 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
   }
 
   function finish() {
-    onFinish([...selected], fullPersona);
+    onFinish([...selected], fullPersona, city);
   }
 
   function openPack() {
@@ -136,9 +143,17 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
             value={persona.kids}
             onPick={(kids) => setPersona((p) => ({ ...p, kids: p.kids === kids ? undefined : kids }))}
           />
+          <Choice
+            label="Where do you live?"
+            optional
+            options={CITY_OPTIONS}
+            value={city}
+            onPick={(c) => setCity(city === c ? undefined : c)}
+          />
           <p className="persona-note">
             <strong>Why we ask:</strong> to guess the products in your day, so your list starts close to real life.
-            It stays in this browser. We don't use it to judge which shares suit you, and this isn't investment advice.
+            Your city is only used to show petrol and diesel prices, and we have official prices for these four so far.
+            It all stays in this browser. We don't use it to judge which shares suit you, and this isn't investment advice.
           </p>
           <div className="actions">
             <button type="button" className="ghost" onClick={pickMyself}>

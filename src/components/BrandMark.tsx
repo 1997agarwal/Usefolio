@@ -2,7 +2,7 @@ interface Props {
   size?: "sm" | "md" | "lg";
 }
 
-// The logo is public/favicon.svg: a product label with one corner turned over. Change it there only.
+// The logo is public/favicon.svg: a shopping basket with chart bars rising out of it. Change it there only.
 export default function BrandMark({ size = "md" }: Props) {
   const px = size === "lg" ? 38 : size === "sm" ? 26 : 30;
   return (

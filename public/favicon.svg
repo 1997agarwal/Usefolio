@@ -1,14 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- A product label with one corner turned over, to see who is behind it. -->
-  <defs>
-    <linearGradient id="bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0f766e"/>
-      <stop offset=".55" stop-color="#0d9488"/>
-      <stop offset="1" stop-color="#4338ca"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#bg)"/>
-  <path d="M11 18a7 7 0 0 1 7-7h28a7 7 0 0 1 7 7v20L38 53H18a7 7 0 0 1-7-7Z" fill="#fff"/>
-  <path d="M53 38 38 53V43a5 5 0 0 1 5-5Z" fill="#fbbf24"/>
-  <path d="M21.5 20v8.5a7.5 7.5 0 0 0 15 0V20" stroke="#0f766e" stroke-width="5.6" stroke-linecap="round"/>
+  <!-- A shopping basket with chart bars rising out of it: everyday products, and the shares behind them. -->
+  <defs><linearGradient id="bg" x1="4" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#0d9488"/><stop offset="1" stop-color="#0b5e58"/></linearGradient></defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)"/>
+  <g fill="#fbbf24"><rect x="18.5" y="23" width="7" height="13" rx="2.5"/><rect x="28.5" y="16.5" width="7" height="20" rx="2.5"/><rect x="38.5" y="10" width="7" height="26" rx="2.5"/></g>
+  <path d="M10 31.5h44l-4.7 18.3a4.5 4.5 0 0 1-4.4 3.4H19.100a4.5 4.5 0 0 1-4.4-3.4Z" fill="#fff"/>
+  <g stroke="#0f766e" stroke-width="3" stroke-linecap="round"><path d="M24 38.5v7.5M32 38.5v7.5M40 38.5v7.5"/></g>
 </svg>

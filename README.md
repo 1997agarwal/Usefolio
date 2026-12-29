@@ -1,0 +1,63 @@
+# Usefolio
+
+> **Invest in what you use.**
+
+Usefolio helps beginner investors start from products they already use. Tick the
+everyday brands in your life (toothpaste, biscuits, your bank app, your mobile
+network, your bike). Usefolio shows the listed Indian companies behind them,
+what each company does, who its competitors are, and what key numbers such as
+P/E, profit, debt and return on equity mean in plain language.
+
+**Educational only. Not investment advice.**
+
+## What it does (phase 1)
+
+1. **Create an account** (saved in your browser for now).
+2. **Five-step routine:** morning, noon, evening, daily, and an optional miscellaneous step. Every step can be skipped.
+3. **Skip everything?** We assume a typical day and show it to you so you can edit it.
+4. **Your watchlist:** the listed companies behind your routine, ranked by how many of your choices lead to each one.
+5. **Each company** shows its share price, P/E, debt-to-equity, return on equity, profit margin and profit over the years, each explained in plain words. Warnings appear when a number can mislead (negative equity, big one-off profit swings, very high or very low P/E).
+
+Numbers come from `scripts/fetch_fundamentals.py` (Yahoo Finance via `yfinance`) and are stored in `public/data/fundamentals.json`.
+
+## Not yet
+
+- Real accounts with a server (the current login lives only in this browser).
+- Automatic daily data refresh (a GitHub Action is planned).
+- Buy or sell recommendations, by design.
+
+## Run locally
+
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # type-check and production build into dist/
+npm run preview  # serve the built dist/
+```
+
+## Deploy
+
+The Vite config uses `base: "./"`, so the built `dist/` folder works on GitHub
+Pages under any repository name. Upload `dist/` through a GitHub Actions workflow
+or a `gh-pages` branch.
+
+## Data
+
+- The brand-to-company map lives in `src/data/brands.ts`. It is hand-curated.
+- Routine options and the default "typical day" live in `src/data/routines.ts`.
+- Refresh the numbers with `python scripts/fetch_fundamentals.py` (needs `pip install -r scripts/requirements.txt`).
+- **Every NSE ticker must be verified before publishing.** Companies rename and
+  demerge (for example, Zomato is now Eternal), so check each symbol on NSE.
+- Brands whose parent company is not listed on NSE or BSE (such as Parle, Amul,
+  Flipkart and PhonePe) are left out on purpose. Competitors that are unlisted are
+  still named, marked "(unlisted)", so the user knows they cannot buy the stock.
+
+## Disclaimer
+
+Usefolio is for learning only. Company names and numbers are for education.
+Past performance does not predict future results. Before investing, do your own
+research or talk to a SEBI-registered investment adviser.
+
+## License
+
+MIT (to be added before the first public release).

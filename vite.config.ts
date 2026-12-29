@@ -27,6 +27,7 @@ function sitePages(accounts: boolean): Plugin {
           .replace(/<!-- accounts:(on|off) -->([\s\S]*?)<!-- \/accounts -->/g, (_, when, text) => ((when === "on") === accounts ? text : ""))
           .replace("<!-- site:head -->", `
     <meta name="theme-color" content="#0f766e" />
+    <script>if (location.protocol === "http:" && location.hostname === "usefolio.harshit.buzz") location.protocol = "https:"; // a sign-in is kept per address</script>
     <script vite-ignore src="./theme.js"></script>
     <link rel="icon" type="image/svg+xml" href="./logo.svg" />
     <link rel="apple-touch-icon" href="./site/logo-180.png" />

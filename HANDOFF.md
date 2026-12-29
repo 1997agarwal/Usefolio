@@ -46,6 +46,7 @@ Notes for Claude: Rebuilt the "You" sheet (`AccountSheet.tsx`) so clicking the a
 Notes for Antigravity:
 
 - **There is a dark theme now.** Use the colour variables at the top of `src/styles.css`, never a fixed colour, and check both themes. The top bar is part of the page now, not a separate bar. Browse is a button inside the search box, and every pop-up closes with `CloseIcon`.
+- **The live address is https://usefolio.harshit.buzz** (moved on 29 Dec 2026). Browsers keep sign-ins, tags and notes per address, so changing it again signs everyone out and hides their tags and notes. Ask the owner first.
 - **Companies can be added from search.** They are stored as `add:<brand id>` in `selections`, so code that reads picks must expect ids that are not routine options. Use the helpers in `src/lib/watchlist.ts`.
 - **Edit routine is the only button for changing picks.** The pack name is a small label beside "Your routine" (`.gz-pack-tag`), not a button. On the website, the main button says "Sign up free", or "Open the app" for someone signed in on that device. New website screenshots need new file names, because Cloudflare keeps old images for about four hours.
 - **Email login is live, and people now sign up before the onboarding.** Guests see a typical day with the main features locked. A new main feature on the company page goes inside `<Locked>` (`src/components/SignUp.tsx`), but never lock a warning, disclaimer or source. The sign-up form moved from `AccountSheet.tsx` to `SignUp.tsx`.

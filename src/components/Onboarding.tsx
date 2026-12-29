@@ -28,6 +28,7 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
   const [persona, setPersona] = useState<Partial<Persona>>(initialPersona ?? {});
   const [city, setCity] = useState<City | undefined>(initialCity);
   const [selected, setSelected] = useState<Set<string>>(new Set(initialSelections));
+  const [picksBeforePack, setPicksBeforePack] = useState(selected); // to go back to after looking at a starter pack
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -63,7 +64,7 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
 
   function pickMyself() {
     setPersona(initialPersona ?? {}); // nothing was applied, so keep what was saved
-    setSelected(new Set(isEditing ? initialSelections : [])); // undo a previewed starter pack
+    setSelected(isEditing ? picksBeforePack : new Set()); // undo a previewed starter pack
     setScreen(1);
     setStage("steps");
   }
@@ -226,7 +227,7 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
 
           <div className="actions">
             {isEditing && screen === 1 ? (
-              <button type="button" className="ghost" onClick={() => setStage("persona")}>
+              <button type="button" className="ghost" onClick={() => { setPicksBeforePack(selected); setStage("persona"); }}>
                 Try a starter pack
               </button>
             ) : (

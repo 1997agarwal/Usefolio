@@ -11,8 +11,8 @@ Who is working on what, so Claude and Antigravity do not overwrite each other. T
 
 | Task | Branch | Files in use | Status | Updated |
 |---|---|---|---|---|
-| Phase 1.5 core fixes | `fix/core-1.5` | `scripts/fetch_*.py`, `Onboarding.tsx`, `lib/fundamentals.ts` | Committed, waits for the UI part (filled in by Claude from git, please correct) | 2026-12-29 |
-| Phase 1.5 UI fixes | `fix/ui-1.5` | `App.tsx`, `CompanyStory.tsx`, `GenZFeed.tsx`, `data/brands.ts`, `styles.css` | In progress, not committed (filled in by Claude from git, please correct) | 2026-12-29 |
+| Phase 1.5 core fixes | `fix/core-1.5` | none | Merged | 2026-12-29 |
+| Phase 1.5 UI fixes | `fix/ui-1.5` | none | Merged | 2026-12-29 |
 
 Notes for Claude: none yet.
 
@@ -21,10 +21,10 @@ Notes for Claude: none yet.
 | Task | Branch | Files in use | Status | Updated |
 |---|---|---|---|---|
 | City picker and fuel estimates by state | `main` | none | Merged | 2026-12-29 |
-| Merge Phase 1.5 into `main` | `main` | none until Phase 1.5 is ready | Waiting for Antigravity | 2026-12-29 |
+| Review and merge Phase 1.5 | `main` | none | Merged | 2026-12-29 |
 
 Notes for Antigravity:
 
-- Please commit the UI work on `fix/ui-1.5` when it is done and set it to "Ready to merge". No need to merge `main` first.
-- `main` has moved on since your branch started: it now has a city picker and fuel estimates (`CityPicker.tsx`, `data/cities.ts`, `scripts/fuel_tax.py`).
-- A trial merge had one conflict, the imports at the top of `scripts/fetch_commodities.py`. Claude will resolve it and keep your lazy imports.
+- Phase 1.5 is in `main`. Start your next task on a new branch: `git fetch origin && git switch -c <branch> origin/main`
+- Review result: approved with one fix. "Keep my current picks" went back to the last saved picks, so it lost changes made just before opening a starter pack. It now goes back to the picks as they were at that moment (`picksBeforePack` in `Onboarding.tsx`).
+- New since your branch started: a city picker and fuel estimates (`CityPicker.tsx`, `data/cities.ts`, `scripts/fuel_tax.py`).

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T08:00:04+00:00",
+  "generatedAt": "2026-12-29T09:09:59+00:00",
   "currency": "INR",
   "unitNote": "Money is in crore (1 crore = 10 million rupees). Ratios are plain numbers.",
   "source": "Yahoo Finance via yfinance (unofficial, not for redistribution)",
@@ -7,14 +7,14 @@
     "COLPAL": {
       "ticker": "COLPAL",
       "name": "COLGATE PALMOLIVE LTD.",
-      "price": 1589.3,
+      "price": 1583.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 43226.68,
-      "peRatio": 31.8,
+      "marketCapCrore": 43077.08,
+      "peRatio": 31.6,
       "profitLast12mCrore": 1361.83,
-      "priceToSales": 6.8,
-      "priceToBook": 26.7,
+      "priceToSales": 6.7,
+      "priceToBook": 26.6,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.03,
@@ -33,6 +33,19 @@
         "2024": 5680.43,
         "2023": 5226.2
       },
+      "operatingCashCrore": {
+        "2026": 1806.3,
+        "2025": 1394.46,
+        "2024": 1198.96,
+        "2023": 1176.26
+      },
+      "dividendLast12m": 48.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://www.colgatepalmolive.co.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -244,20 +257,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1589.3
+          "close": 1583.8
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "HINDUNILVR": {
       "ticker": "HINDUNILVR",
       "name": "HINDUSTAN UNILEVER LTD.",
-      "price": 2148.4,
+      "price": 2141.4,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 504786.16,
-      "peRatio": 47.7,
+      "marketCapCrore": 503141.47,
+      "peRatio": 47.5,
       "profitLast12mCrore": 10585.0,
       "priceToSales": 7.4,
       "priceToBook": 10.3,
@@ -279,6 +292,19 @@
         "2024": 61896.0,
         "2023": 60580.0
       },
+      "operatingCashCrore": {
+        "2026": 10999.0,
+        "2025": 11886.0,
+        "2024": 15469.0,
+        "2023": 9991.0
+      },
+      "dividendLast12m": 41.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-18",
+        "estimate": true
+      },
+      "website": "https://www.hul.co.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -490,23 +516,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2148.1
+          "close": 2141.4
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "DABUR": {
       "ticker": "DABUR",
       "name": "DABUR INDIA LTD",
-      "price": 379.5,
+      "price": 374.55,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 67338.81,
-      "peRatio": 33.3,
+      "marketCapCrore": 66460.48,
+      "peRatio": 32.9,
       "profitLast12mCrore": 2024.95,
       "priceToSales": 4.8,
-      "priceToBook": 5.9,
+      "priceToBook": 5.8,
       "leaseShareOfDebt": 0.17,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.11,
@@ -525,6 +551,19 @@
         "2024": 12404.01,
         "2023": 11529.89
       },
+      "operatingCashCrore": {
+        "2026": 2578.62,
+        "2025": 1986.75,
+        "2024": 2013.47,
+        "2023": 1488.43
+      },
+      "dividendLast12m": 9.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://www.dabur.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -736,20 +775,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 379.5
+          "close": 374.55
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "GODREJCP": {
       "ticker": "GODREJCP",
       "name": "GODREJ CONSUMER PRODUCTS",
-      "price": 838.0,
+      "price": 837.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 85766.14,
-      "peRatio": 43.4,
+      "marketCapCrore": 85735.43,
+      "peRatio": 43.3,
       "profitLast12mCrore": 1977.12,
       "priceToSales": 5.2,
       "priceToBook": 6.8,
@@ -771,6 +810,19 @@
         "2024": 14096.11,
         "2023": 13315.97
       },
+      "operatingCashCrore": {
+        "2026": 2488.46,
+        "2025": 2576.75,
+        "2024": 2069.95,
+        "2023": 2150.65
+      },
+      "dividendLast12m": 20.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-22",
+        "estimate": true
+      },
+      "website": "https://www.godrejcp.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -982,23 +1034,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 838.0
+          "close": 837.7
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "MARICO": {
       "ticker": "MARICO",
       "name": "MARICO LIMITED",
-      "price": 943.8,
+      "price": 942.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 122513.51,
-      "peRatio": 60.7,
+      "marketCapCrore": 122344.77,
+      "peRatio": 60.6,
       "profitLast12mCrore": 2018.0,
       "priceToSales": 8.3,
-      "priceToBook": 25.9,
+      "priceToBook": 25.8,
       "leaseShareOfDebt": 0.36,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.13,
@@ -1017,6 +1069,19 @@
         "2024": 9653.0,
         "2023": 9764.0
       },
+      "operatingCashCrore": {
+        "2026": 2084.0,
+        "2025": 1363.0,
+        "2024": 1387.0,
+        "2023": 1419.0
+      },
+      "dividendLast12m": 4.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-29",
+        "estimate": true
+      },
+      "website": "https://marico.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -1228,23 +1293,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 943.35
+          "close": 942.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "BRITANNIA": {
       "ticker": "BRITANNIA",
       "name": "BRITANNIA INDUSTRIES LTD",
-      "price": 4691.7,
+      "price": 4702.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 113008.18,
-      "peRatio": 41.9,
+      "marketCapCrore": 113268.31,
+      "peRatio": 42.4,
       "profitLast12mCrore": 2670.62,
       "priceToSales": 5.6,
-      "priceToBook": 26.6,
+      "priceToBook": 26.7,
       "leaseShareOfDebt": 0.02,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.27,
@@ -1263,6 +1328,19 @@
         "2024": 16769.27,
         "2023": 16300.55
       },
+      "operatingCashCrore": {
+        "2026": 2611.6,
+        "2025": 2490.62,
+        "2024": 2572.98,
+        "2023": 2526.21
+      },
+      "dividendLast12m": 90.5,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-09",
+        "estimate": true
+      },
+      "website": "https://britannia.co.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -1474,23 +1552,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 4691.7
+          "close": 4702.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "NESTLEIND": {
       "ticker": "NESTLEIND",
       "name": "NESTLE INDIA LIMITED",
-      "price": 1281.8,
+      "price": 1282.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 247171.36,
+      "marketCapCrore": 247229.19,
       "peRatio": 61.2,
       "profitLast12mCrore": 4077.61,
       "priceToSales": 9.7,
-      "priceToBook": 42.7,
+      "priceToBook": 42.8,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.08,
@@ -1508,6 +1586,21 @@
         "2022": 16896.96,
         "2021": 14740.59
       },
+      "operatingCashCrore": {
+        "2025": 2934.53,
+        "2022": 2737.43,
+        "2021": 2236.0
+      },
+      "dividendLast12m": 14.0,
+      "lastSplit": {
+        "date": "2025-08-08",
+        "ratio": 2.0
+      },
+      "nextResults": {
+        "date": "2027-01-29",
+        "estimate": true
+      },
+      "website": "https://www.nestle.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -1719,23 +1812,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1281.8
+          "close": 1282.1
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "TATACONSUM": {
       "ticker": "TATACONSUM",
       "name": "TATA CONSUMER PRODUCT LTD",
-      "price": 1083.3,
+      "price": 1089.3,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 107215.6,
-      "peRatio": 63.1,
+      "marketCapCrore": 107819.32,
+      "peRatio": 63.4,
       "profitLast12mCrore": 1699.97,
       "priceToSales": 5.0,
-      "priceToBook": 4.8,
+      "priceToBook": 4.9,
       "leaseShareOfDebt": 0.25,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.13,
@@ -1754,6 +1847,19 @@
         "2024": 15205.85,
         "2023": 13783.16
       },
+      "operatingCashCrore": {
+        "2026": 2421.85,
+        "2025": 2056.65,
+        "2024": 1936.68,
+        "2023": 1461.29
+      },
+      "dividendLast12m": 10.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-27",
+        "estimate": true
+      },
+      "website": "https://www.tataconsumer.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -1965,20 +2071,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1083.3
+          "close": 1089.4
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "ITC": {
       "ticker": "ITC",
       "name": "ITC LTD",
-      "price": 297.1,
+      "price": 296.75,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 372354.53,
-      "peRatio": 19.7,
+      "marketCapCrore": 371915.86,
+      "peRatio": 19.9,
       "profitLast12mCrore": 18881.69,
       "priceToSales": 4.8,
       "priceToBook": 5.2,
@@ -2000,6 +2106,19 @@
         "2024": 73891.43,
         "2023": 76518.21
       },
+      "operatingCashCrore": {
+        "2026": 18464.31,
+        "2025": 17627.04,
+        "2024": 17178.86,
+        "2023": 18877.55
+      },
+      "dividendLast12m": 14.5,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://www.itcportal.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -2211,22 +2330,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 297.1
+          "close": 296.75
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "VBL": {
       "ticker": "VBL",
       "name": "VARUN BEVERAGES LIMITED",
-      "price": 415.75,
+      "price": 416.05,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 140629.63,
-      "peRatio": 40.5,
+      "marketCapCrore": 140731.1,
+      "peRatio": 40.6,
       "profitLast12mCrore": 3470.5,
-      "priceToSales": 5.4,
+      "priceToSales": 5.5,
       "priceToBook": 6.5,
       "leaseShareOfDebt": 0.19,
       "fiscalYearEnd": "2025-12-31",
@@ -2246,6 +2365,22 @@
         "2023": 16321.06,
         "2022": 13390.56
       },
+      "operatingCashCrore": {
+        "2025": 3509.31,
+        "2024": 3381.1,
+        "2023": 2390.78,
+        "2022": 1790.03
+      },
+      "dividendLast12m": 2.0,
+      "lastSplit": {
+        "date": "2024-09-12",
+        "ratio": 2.5
+      },
+      "nextResults": {
+        "date": "2027-02-02",
+        "estimate": true
+      },
+      "website": "https://www.varunbeverages.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -2457,20 +2592,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 415.8
+          "close": 416.05
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "ETERNAL": {
       "ticker": "ETERNAL",
       "name": "ETERNAL LIMITED",
-      "price": 409.3,
+      "price": 409.45,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 377078.83,
-      "peRatio": 772.3,
+      "marketCapCrore": 377217.06,
+      "peRatio": 772.5,
       "profitLast12mCrore": 493.0,
       "priceToSales": 4.8,
       "priceToBook": 11.7,
@@ -2492,6 +2627,19 @@
         "2024": 12114.0,
         "2023": 7079.0
       },
+      "operatingCashCrore": {
+        "2026": 632.0,
+        "2025": 308.0,
+        "2024": 646.0,
+        "2023": -844.0
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-21",
+        "estimate": true
+      },
+      "website": "https://www.eternal.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -2703,19 +2851,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 409.3
+          "close": 409.45
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "SWIGGY": {
       "ticker": "SWIGGY",
       "name": "SWIGGY LIMITED",
-      "price": 209.11,
+      "price": 209.13,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 54846.44,
+      "marketCapCrore": 54856.94,
       "peRatio": null,
       "profitLast12mCrore": -3578.0,
       "priceToSales": 2.0,
@@ -2738,6 +2886,16 @@
         "2024": 11247.39,
         "2023": 8264.6
       },
+      "operatingCashCrore": {
+        "2026": -2898.0,
+        "2025": -2169.0,
+        "2024": -1312.73,
+        "2023": -4059.91
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://www.swiggy.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -2949,23 +3107,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 209.11
+          "close": 209.13
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "JUBLFOOD": {
       "ticker": "JUBLFOOD",
       "name": "JUBILANT FOODWORKS LTD",
-      "price": 403.65,
+      "price": 406.45,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 26547.03,
-      "peRatio": 71.4,
+      "marketCapCrore": 26731.18,
+      "peRatio": 71.8,
       "profitLast12mCrore": 374.68,
       "priceToSales": 2.6,
-      "priceToBook": 10.7,
+      "priceToBook": 10.8,
       "leaseShareOfDebt": 0.64,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 2.14,
@@ -2984,6 +3142,19 @@
         "2024": 5655.09,
         "2023": 5158.25
       },
+      "operatingCashCrore": {
+        "2026": 1893.55,
+        "2025": 1657.86,
+        "2024": 1009.64,
+        "2023": 1026.16
+      },
+      "dividendLast12m": 1.2,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-02",
+        "estimate": true
+      },
+      "website": "https://www.jubilantfoodworks.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -3195,23 +3366,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 403.65
+          "close": 406.45
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "DEVYANI": {
       "ticker": "DEVYANI",
       "name": "DEVYANI INTERNATIONAL LTD",
-      "price": 117.25,
+      "price": 118.74,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 14456.22,
+      "marketCapCrore": 14639.93,
       "peRatio": null,
       "profitLast12mCrore": -8.59,
       "priceToSales": 2.4,
-      "priceToBook": 9.0,
+      "priceToBook": 9.1,
       "leaseShareOfDebt": 0.65,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 2.45,
@@ -3230,6 +3401,19 @@
         "2024": 3556.32,
         "2023": 2997.72
       },
+      "operatingCashCrore": {
+        "2026": 919.21,
+        "2025": 900.22,
+        "2024": 592.47,
+        "2023": 637.0
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-04",
+        "estimate": true
+      },
+      "website": "https://www.dil-rjcorp.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -3441,23 +3625,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 117.13
+          "close": 118.74
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "SAPPHIRE": {
       "ticker": "SAPPHIRE",
       "name": "SAPPHIRE FOODS INDIA LTD",
-      "price": 188.88,
+      "price": 190.01,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 6077.37,
+      "marketCapCrore": 6113.72,
       "peRatio": null,
       "profitLast12mCrore": -4.85,
       "priceToSales": 1.8,
-      "priceToBook": 4.0,
+      "priceToBook": 4.1,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 1.02,
@@ -3476,6 +3660,19 @@
         "2024": 2594.28,
         "2023": 2265.57
       },
+      "operatingCashCrore": {
+        "2026": 507.03,
+        "2025": 508.0,
+        "2024": 448.89,
+        "2023": 381.82
+      },
+      "dividendLast12m": 0,
+      "lastSplit": {
+        "date": "2024-09-05",
+        "ratio": 5.0
+      },
+      "nextResults": null,
+      "website": "https://www.sapphirefoods.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -3687,20 +3884,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 188.88
+          "close": 190.01
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "DMART": {
       "ticker": "DMART",
       "name": "AVENUE SUPERMARTS LIMITED",
-      "price": 3406.5,
+      "price": 3404.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 222217.42,
-      "peRatio": 71.2,
+      "marketCapCrore": 222106.54,
+      "peRatio": 71.6,
       "profitLast12mCrore": 3116.69,
       "priceToSales": 3.0,
       "priceToBook": 8.5,
@@ -3722,6 +3919,19 @@
         "2024": 50788.83,
         "2023": 42839.56
       },
+      "operatingCashCrore": {
+        "2026": 3466.74,
+        "2025": 2462.97,
+        "2024": 2745.84,
+        "2023": 2630.27
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-07",
+        "estimate": true
+      },
+      "website": "https://www.dmartindia.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -3933,20 +4143,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 3405.0
+          "close": 3404.8
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "TRENT": {
       "ticker": "TRENT",
       "name": "TRENT LTD",
-      "price": 3254.6,
+      "price": 3248.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 173545.79,
-      "peRatio": 91.5,
+      "marketCapCrore": 173231.16,
+      "peRatio": 92.1,
       "profitLast12mCrore": 1895.88,
       "priceToSales": 7.9,
       "priceToBook": 22.3,
@@ -3968,6 +4178,22 @@
         "2024": 12375.11,
         "2023": 8242.02
       },
+      "operatingCashCrore": {
+        "2026": 2667.62,
+        "2025": 1660.9,
+        "2024": 1348.98,
+        "2023": 594.88
+      },
+      "dividendLast12m": 4.0,
+      "lastSplit": {
+        "date": "2026-06-04",
+        "ratio": 1.5
+      },
+      "nextResults": {
+        "date": "2027-02-04",
+        "estimate": true
+      },
+      "website": "https://trentlimited.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -4179,23 +4405,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 3254.6
+          "close": 3248.8
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "NYKAA": {
       "ticker": "NYKAA",
       "name": "FSN E COMMERCE VENTURES",
-      "price": 373.05,
+      "price": 371.6,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 106901.41,
-      "peRatio": 333.1,
+      "marketCapCrore": 106500.23,
+      "peRatio": 326.0,
       "profitLast12mCrore": 322.51,
-      "priceToSales": 9.5,
-      "priceToBook": 64.9,
+      "priceToSales": 9.4,
+      "priceToBook": 64.7,
       "leaseShareOfDebt": 0.4,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.86,
@@ -4214,6 +4440,19 @@
         "2024": 6385.62,
         "2023": 5143.8
       },
+      "operatingCashCrore": {
+        "2026": 644.3,
+        "2025": 466.63,
+        "2024": 0.25,
+        "2023": -140.24
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-04",
+        "estimate": true
+      },
+      "website": "https://www.nykaa.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -4425,20 +4664,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 373.05
+          "close": 371.65
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "TITAN": {
       "ticker": "TITAN",
       "name": "TITAN COMPANY LIMITED",
-      "price": 4752.0,
+      "price": 4747.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 421650.81,
-      "peRatio": 60.0,
+      "marketCapCrore": 421287.01,
+      "peRatio": 59.9,
       "profitLast12mCrore": 7032.0,
       "priceToSales": 4.5,
       "priceToBook": 23.1,
@@ -4460,6 +4699,19 @@
         "2024": 51084.0,
         "2023": 40575.0
       },
+      "operatingCashCrore": {
+        "2026": 5590.0,
+        "2025": -541.0,
+        "2024": 1695.0,
+        "2023": 1370.0
+      },
+      "dividendLast12m": 15.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-10",
+        "estimate": true
+      },
+      "website": "https://www.titancompany.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -4671,23 +4923,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 4752.0
+          "close": 4747.9
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "PAGEIND": {
       "ticker": "PAGEIND",
       "name": "PAGE INDUSTRIES LTD",
-      "price": 29185.0,
+      "price": 29100.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 32552.58,
-      "peRatio": 42.6,
+      "marketCapCrore": 32457.77,
+      "peRatio": 42.5,
       "profitLast12mCrore": 763.62,
       "priceToSales": 5.9,
-      "priceToBook": 21.6,
+      "priceToBook": 21.5,
       "leaseShareOfDebt": 0.96,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.18,
@@ -4706,6 +4958,19 @@
         "2024": 4569.23,
         "2023": 4714.19
       },
+      "operatingCashCrore": {
+        "2026": 794.4,
+        "2025": 1203.59,
+        "2024": 1080.47,
+        "2023": -1.61
+      },
+      "dividendLast12m": 625.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-04",
+        "estimate": true
+      },
+      "website": "https://www.pageind.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -4717,7 +4982,7 @@
         },
         {
           "date": "2026-01-12",
-          "close": 33755.93
+          "close": 33755.92
         },
         {
           "date": "2026-01-19",
@@ -4773,7 +5038,7 @@
         },
         {
           "date": "2026-04-20",
-          "close": 37131.57
+          "close": 37131.58
         },
         {
           "date": "2026-04-27",
@@ -4809,7 +5074,7 @@
         },
         {
           "date": "2026-06-22",
-          "close": 40528.77
+          "close": 40528.76
         },
         {
           "date": "2026-06-29",
@@ -4821,7 +5086,7 @@
         },
         {
           "date": "2026-07-13",
-          "close": 39489.57
+          "close": 39489.56
         },
         {
           "date": "2026-07-20",
@@ -4833,7 +5098,7 @@
         },
         {
           "date": "2026-08-03",
-          "close": 39489.57
+          "close": 39489.56
         },
         {
           "date": "2026-08-10",
@@ -4917,20 +5182,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 29185.0
+          "close": 29100.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "ASIANPAINT": {
       "ticker": "ASIANPAINT",
       "name": "ASIAN PAINTS LIMITED",
-      "price": 2447.7,
+      "price": 2443.6,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 234603.36,
-      "peRatio": 48.7,
+      "marketCapCrore": 234210.41,
+      "peRatio": 48.4,
       "profitLast12mCrore": 4838.87,
       "priceToSales": 6.1,
       "priceToBook": 10.8,
@@ -4952,6 +5217,19 @@
         "2024": 35395.42,
         "2023": 34388.71
       },
+      "operatingCashCrore": {
+        "2026": 7088.18,
+        "2025": 4423.96,
+        "2024": 6103.6,
+        "2023": 4193.43
+      },
+      "dividendLast12m": 28.75,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-19",
+        "estimate": true
+      },
+      "website": "https://www.asianpaints.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -4987,7 +5265,7 @@
         },
         {
           "date": "2026-02-23",
-          "close": 2350.21
+          "close": 2350.2
         },
         {
           "date": "2026-03-02",
@@ -5163,19 +5441,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2447.7
+          "close": 2443.6
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "HDFCBANK": {
       "ticker": "HDFCBANK",
       "name": "HDFC BANK LTD",
-      "price": 846.9,
+      "price": 847.25,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1307312.13,
+      "marketCapCrore": 1307852.35,
       "peRatio": 18.5,
       "profitLast12mCrore": 80102.13,
       "priceToSales": 4.3,
@@ -5198,6 +5476,22 @@
         "2024": 198693.43,
         "2023": 120537.5
       },
+      "operatingCashCrore": {
+        "2026": 111855.99,
+        "2025": 119561.74,
+        "2024": 102232.24,
+        "2023": 47720.06
+      },
+      "dividendLast12m": 13.0,
+      "lastSplit": {
+        "date": "2025-08-26",
+        "ratio": 2.0
+      },
+      "nextResults": {
+        "date": "2027-01-16",
+        "estimate": true
+      },
+      "website": "https://www.hdfc.bank.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -5409,20 +5703,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 846.9
+          "close": 846.95
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "ICICIBANK": {
       "ticker": "ICICIBANK",
       "name": "ICICI BANK LTD.",
-      "price": 1643.6,
+      "price": 1640.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1181326.77,
-      "peRatio": 20.2,
+      "marketCapCrore": 1179026.82,
+      "peRatio": 20.1,
       "profitLast12mCrore": 59066.28,
       "priceToSales": 5.6,
       "priceToBook": 3.0,
@@ -5444,6 +5738,19 @@
         "2024": 161210.2,
         "2023": 135581.16
       },
+      "operatingCashCrore": {
+        "2026": 67325.42,
+        "2025": 122805.26,
+        "2024": 157284.48,
+        "2023": -3771.19
+      },
+      "dividendLast12m": 12.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-14",
+        "estimate": true
+      },
+      "website": "https://www.icici.bank.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -5655,19 +5962,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1643.4
+          "close": 1640.8
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "SBIN": {
       "ticker": "SBIN",
       "name": "STATE BANK OF INDIA",
-      "price": 1080.4,
+      "price": 1079.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 997275.99,
+      "marketCapCrore": 996722.13,
       "peRatio": 11.0,
       "profitLast12mCrore": 90434.14,
       "priceToSales": 2.5,
@@ -5690,6 +5997,19 @@
         "2024": 226913.82,
         "2023": 192109.73
       },
+      "operatingCashCrore": {
+        "2026": 38097.39,
+        "2025": 45484.01,
+        "2024": 21632.43,
+        "2023": -86013.68
+      },
+      "dividendLast12m": 17.35,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-04",
+        "estimate": true
+      },
+      "website": "https://sbi.bank.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -5901,19 +6221,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1080.4
+          "close": 1079.7
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "KOTAKBANK": {
       "ticker": "KOTAKBANK",
       "name": "KOTAK MAHINDRA BANK LTD",
-      "price": 513.4,
+      "price": 514.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 510842.79,
+      "marketCapCrore": 511539.26,
       "peRatio": 23.8,
       "profitLast12mCrore": 21473.28,
       "priceToSales": 6.8,
@@ -5936,6 +6256,22 @@
         "2024": 61837.54,
         "2023": 45022.25
       },
+      "operatingCashCrore": {
+        "2026": 41726.51,
+        "2025": 16915.73,
+        "2024": 15685.0,
+        "2023": -1242.43
+      },
+      "dividendLast12m": 0.65,
+      "lastSplit": {
+        "date": "2026-01-14",
+        "ratio": 5.0
+      },
+      "nextResults": {
+        "date": "2027-01-23",
+        "estimate": true
+      },
+      "website": "https://www.kotak.bank.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -6147,23 +6483,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 513.4
+          "close": 514.1
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "PAYTM": {
       "ticker": "PAYTM",
       "name": "ONE 97 COMMUNICATIONS LTD",
-      "price": 1617.6,
+      "price": 1611.2,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 103941.93,
-      "peRatio": 122.7,
+      "marketCapCrore": 103530.69,
+      "peRatio": 122.2,
       "profitLast12mCrore": 855.0,
-      "priceToSales": 10.9,
-      "priceToBook": 6.3,
+      "priceToSales": 10.8,
+      "priceToBook": 6.2,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.01,
@@ -6182,6 +6518,19 @@
         "2024": 9977.8,
         "2023": 7990.3
       },
+      "operatingCashCrore": {
+        "2026": -743.0,
+        "2025": -121.0,
+        "2024": 650.8,
+        "2023": 415.6
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://paytm.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -6393,20 +6742,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1617.7
+          "close": 1611.9
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "SUNPHARMA": {
       "ticker": "SUNPHARMA",
       "name": "SUN PHARMACEUTICAL IND L",
-      "price": 2159.7,
+      "price": 2156.2,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 518184.34,
-      "peRatio": 47.7,
+      "marketCapCrore": 517344.59,
+      "peRatio": 47.2,
       "profitLast12mCrore": 10966.16,
       "priceToSales": 8.4,
       "priceToBook": 5.8,
@@ -6428,6 +6777,19 @@
         "2024": 48496.85,
         "2023": 43885.68
       },
+      "operatingCashCrore": {
+        "2026": 12419.18,
+        "2025": 14072.09,
+        "2024": 12134.98,
+        "2023": 4959.33
+      },
+      "dividendLast12m": 16.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://sunpharma.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -6639,19 +7001,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2159.7
+          "close": 2156.7
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "APOLLOHOSP": {
       "ticker": "APOLLOHOSP",
       "name": "APOLLO HOSPITALS ENTER. L",
-      "price": 9423.5,
+      "price": 9424.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 135495.47,
+      "marketCapCrore": 135509.85,
       "peRatio": 60.3,
       "profitLast12mCrore": 2237.5,
       "priceToSales": 4.9,
@@ -6674,6 +7036,19 @@
         "2024": 19059.2,
         "2023": 16612.5
       },
+      "operatingCashCrore": {
+        "2026": 2855.7,
+        "2025": 2136.4,
+        "2024": 1920.2,
+        "2023": 1376.9
+      },
+      "dividendLast12m": 20.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-10",
+        "estimate": true
+      },
+      "website": "https://www.apollohospitals.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -6885,19 +7260,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 9423.5
+          "close": 9424.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "LICI": {
       "ticker": "LICI",
       "name": "LIFE INSURA CORP OF INDIA",
-      "price": 402.2,
+      "price": 401.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 508782.82,
+      "marketCapCrore": 507264.82,
       "peRatio": 8.2,
       "profitLast12mCrore": 67361.75,
       "priceToSales": 0.5,
@@ -6920,6 +7295,17 @@
         "2024": 849030.87,
         "2023": 785217.08
       },
+      "operatingCashCrore": {},
+      "dividendLast12m": 10.0,
+      "lastSplit": {
+        "date": "2026-05-29",
+        "ratio": 2.0
+      },
+      "nextResults": {
+        "date": "2027-02-04",
+        "estimate": true
+      },
+      "website": "https://www.licindia.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -7131,19 +7517,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 402.2
+          "close": 401.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "HDFCLIFE": {
       "ticker": "HDFCLIFE",
       "name": "HDFC LIFE INS CO LTD",
-      "price": 584.5,
+      "price": 584.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 126973.6,
+      "marketCapCrore": 126886.7,
       "peRatio": 61.7,
       "profitLast12mCrore": 2048.47,
       "priceToSales": 1.2,
@@ -7166,6 +7552,14 @@
         "2024": 95823.27,
         "2023": 70246.32
       },
+      "operatingCashCrore": {},
+      "dividendLast12m": 2.1,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-14",
+        "estimate": true
+      },
+      "website": "https://www.hdfclife.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -7377,23 +7771,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 584.5
+          "close": 584.1
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "STARHEALTH": {
       "ticker": "STARHEALTH",
       "name": "STAR HEALTH & AL INS CO L",
-      "price": 649.95,
+      "price": 649.25,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 38243.29,
-      "peRatio": 36.4,
+      "marketCapCrore": 38202.1,
+      "peRatio": 36.3,
       "profitLast12mCrore": 921.19,
       "priceToSales": 2.1,
-      "priceToBook": 4.5,
+      "priceToBook": 3.7,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.06,
@@ -7412,6 +7806,14 @@
         "2024": 14413.32,
         "2023": 12241.1
       },
+      "operatingCashCrore": {},
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-29",
+        "estimate": true
+      },
+      "website": "https://www.starhealth.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -7623,22 +8025,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 649.95
+          "close": 649.25
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "BAJFINANCE": {
       "ticker": "BAJFINANCE",
       "name": "BAJAJ FINANCE LIMITED",
-      "price": 1091.6,
+      "price": 1084.6,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 691861.51,
-      "peRatio": 31.4,
+      "marketCapCrore": 687424.88,
+      "peRatio": 31.2,
       "profitLast12mCrore": 21694.37,
-      "priceToSales": 14.0,
+      "priceToSales": 13.9,
       "priceToBook": 5.5,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
@@ -7658,6 +8060,22 @@
         "2024": 54973.89,
         "2023": 41418.26
       },
+      "operatingCashCrore": {
+        "2026": -65789.8,
+        "2025": -67791.64,
+        "2024": -69843.31,
+        "2023": -42111.79
+      },
+      "dividendLast12m": 6.0,
+      "lastSplit": {
+        "date": "2025-06-16",
+        "ratio": 2.0
+      },
+      "nextResults": {
+        "date": "2027-01-27",
+        "estimate": true
+      },
+      "website": "https://www.aboutbajajfinserv.com/finance-about-us",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -7869,19 +8287,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1091.6
+          "close": 1084.6
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "SBICARD": {
       "ticker": "SBICARD",
       "name": "SBI CARDS & PAY SER LTD",
-      "price": 529.3,
+      "price": 527.95,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 50375.24,
+      "marketCapCrore": 50246.76,
       "peRatio": 19.3,
       "profitLast12mCrore": 2608.03,
       "priceToSales": 3.8,
@@ -7904,6 +8322,19 @@
         "2024": 16968.42,
         "2023": 13666.64
       },
+      "operatingCashCrore": {
+        "2026": 493.03,
+        "2025": -2140.46,
+        "2024": -5653.38,
+        "2023": -6670.51
+      },
+      "dividendLast12m": 2.5,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://www.sbicard.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -8115,19 +8546,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 529.3
+          "close": 527.95
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "BHARTIARTL": {
       "ticker": "BHARTIARTL",
       "name": "BHARTI AIRTEL LIMITED",
-      "price": 1941.0,
+      "price": 1940.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1211076.86,
+      "marketCapCrore": 1210952.08,
       "peRatio": 38.2,
       "profitLast12mCrore": 31010.5,
       "priceToSales": 5.3,
@@ -8150,6 +8581,19 @@
         "2024": 149982.4,
         "2023": 139144.8
       },
+      "operatingCashCrore": {
+        "2026": 122229.6,
+        "2025": 98332.2,
+        "2024": 78898.2,
+        "2023": 65324.6
+      },
+      "dividendLast12m": 24.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-03",
+        "estimate": false
+      },
+      "website": "https://www.airtel.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -8361,22 +8805,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1941.0
+          "close": 1940.8
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "JPL": {
       "ticker": "JPL",
       "name": "JIO PLATFORMS LIMITED",
-      "price": 1375.0,
+      "price": 1372.4,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1266241.71,
-      "peRatio": 39.9,
+      "marketCapCrore": 1263847.39,
+      "peRatio": 39.8,
       "profitLast12mCrore": 31724.3,
-      "priceToSales": 8.2,
+      "priceToSales": 8.1,
       "priceToBook": 3.5,
       "leaseShareOfDebt": 0.16,
       "fiscalYearEnd": "2026-03-31",
@@ -8394,6 +8838,15 @@
         "2025": 128218.4,
         "2024": 109558.1
       },
+      "operatingCashCrore": {
+        "2026": 77556.3,
+        "2025": 68155.7,
+        "2024": 57661.6
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://www.jio.com",
       "priceHistory": [
         {
           "date": "2026-10-26",
@@ -8433,19 +8886,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1375.0
+          "close": 1374.6
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "IDEA": {
       "ticker": "IDEA",
       "name": "VODAFONE IDEA LIMITED",
-      "price": 10.61,
+      "price": 10.58,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 114843.62,
+      "marketCapCrore": 114626.93,
       "peRatio": 3.1,
       "profitLast12mCrore": 36955.0,
       "priceToSales": 2.5,
@@ -8468,6 +8921,19 @@
         "2024": 42651.7,
         "2023": 42177.2
       },
+      "operatingCashCrore": {
+        "2026": 19411.0,
+        "2025": 9290.0,
+        "2024": 20826.1,
+        "2023": 18868.7
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-27",
+        "estimate": true
+      },
+      "website": "https://www.myvi.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -8679,22 +9145,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 10.61
+          "close": 10.58
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "SAREGAMA": {
       "ticker": "SAREGAMA",
       "name": "SAREGAMA INDIA LIMITED",
-      "price": 548.75,
+      "price": 551.45,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 10533.78,
-      "peRatio": 43.6,
+      "marketCapCrore": 10585.61,
+      "peRatio": 43.8,
       "profitLast12mCrore": 242.81,
-      "priceToSales": 9.3,
+      "priceToSales": 9.4,
       "priceToBook": 5.8,
       "leaseShareOfDebt": 0.03,
       "fiscalYearEnd": "2026-03-31",
@@ -8714,6 +9180,16 @@
         "2024": 803.0,
         "2023": 736.62
       },
+      "operatingCashCrore": {
+        "2026": 100.01,
+        "2025": 331.2,
+        "2024": 93.25,
+        "2023": 93.43
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://www.saregama.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -8925,20 +9401,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 548.75
+          "close": 551.45
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "ZEEL": {
       "ticker": "ZEEL",
       "name": "ZEE ENTERTAINMENT ENT LTD",
-      "price": 57.65,
+      "price": 57.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 5537.39,
-      "peRatio": 31.5,
+      "marketCapCrore": 5561.41,
+      "peRatio": 31.6,
       "profitLast12mCrore": 177.0,
       "priceToSales": 0.7,
       "priceToBook": 0.4,
@@ -8960,6 +9436,19 @@
         "2024": 8637.2,
         "2023": 8087.9
       },
+      "operatingCashCrore": {
+        "2026": 708.1,
+        "2025": 1186.0,
+        "2024": 714.4,
+        "2023": 129.0
+      },
+      "dividendLast12m": 2.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-21",
+        "estimate": true
+      },
+      "website": "https://www.zee.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -9171,20 +9660,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 57.65
+          "close": 57.9
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "SUNTV": {
       "ticker": "SUNTV",
       "name": "SUN TV NETWORK LIMITED",
-      "price": 541.15,
+      "price": 541.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 21325.89,
-      "peRatio": 13.8,
+      "marketCapCrore": 21319.98,
+      "peRatio": 14.0,
       "profitLast12mCrore": 1539.28,
       "priceToSales": 5.1,
       "priceToBook": 1.6,
@@ -9206,6 +9695,19 @@
         "2024": 4282.1,
         "2023": 3772.05
       },
+      "operatingCashCrore": {
+        "2026": 1801.64,
+        "2025": 1664.51,
+        "2024": 2171.3,
+        "2023": 2095.51
+      },
+      "dividendLast12m": 12.5,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://www.suntv.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -9417,21 +9919,21 @@
         },
         {
           "date": "2026-12-28",
-          "close": 541.15
+          "close": 541.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "INFY": {
       "ticker": "INFY",
       "name": "INFOSYS LIMITED",
       "price": 1078.5,
       "reportedCurrency": "USD",
-      "fxRateToInr": 93.5775,
+      "fxRateToInr": 93.5225,
       "marketCapCrore": 436863.68,
       "peRatio": 14.4,
-      "profitLast12mCrore": 30908.65,
+      "profitLast12mCrore": 30890.48,
       "priceToSales": 2.3,
       "priceToBook": 4.5,
       "leaseShareOfDebt": 1.0,
@@ -9441,17 +9943,30 @@
       "returnOnEquity": 0.3,
       "profitMargin": 0.162,
       "netIncomeCrore": {
-        "2026": 31002.23,
-        "2025": 29551.77,
-        "2024": 29635.99,
-        "2023": 27895.45
+        "2026": 30984.0,
+        "2025": 29534.41,
+        "2024": 29618.58,
+        "2023": 27879.06
       },
       "revenueCrore": {
-        "2026": 188633.52,
-        "2025": 180389.35,
-        "2024": 173698.56,
-        "2023": 170423.34
+        "2026": 188522.66,
+        "2025": 180283.32,
+        "2024": 173596.46,
+        "2023": 170323.18
       },
+      "operatingCashCrore": {
+        "2026": 37773.74,
+        "2025": 40691.64,
+        "2024": 29440.88,
+        "2023": 26681.97
+      },
+      "dividendLast12m": 51.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-13",
+        "estimate": false
+      },
+      "website": "https://www.infosys.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -9663,22 +10178,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1078.2
+          "close": 1078.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "TCS": {
       "ticker": "TCS",
       "name": "TATA CONSULTANCY SERV LT",
-      "price": 2466.4,
+      "price": 2455.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 892365.02,
-      "peRatio": 17.3,
+      "marketCapCrore": 888493.68,
+      "peRatio": 17.2,
       "profitLast12mCrore": 51608.0,
-      "priceToSales": 3.2,
+      "priceToSales": 3.1,
       "priceToBook": 7.5,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
@@ -9698,6 +10213,19 @@
         "2024": 240893.0,
         "2023": 225458.0
       },
+      "operatingCashCrore": {
+        "2026": 52094.0,
+        "2025": 48908.0,
+        "2024": 44338.0,
+        "2023": 41965.0
+      },
+      "dividendLast12m": 112.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-12",
+        "estimate": false
+      },
+      "website": "https://www.tcs.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -9729,7 +10257,7 @@
         },
         {
           "date": "2026-02-16",
-          "close": 2621.88
+          "close": 2621.87
         },
         {
           "date": "2026-02-23",
@@ -9909,19 +10437,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2465.7
+          "close": 2455.7
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "WIPRO": {
       "ticker": "WIPRO",
       "name": "WIPRO LTD",
-      "price": 181.88,
+      "price": 181.97,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 179959.39,
+      "marketCapCrore": 180048.43,
       "peRatio": 14.3,
       "profitLast12mCrore": 13173.4,
       "priceToSales": 1.9,
@@ -9944,6 +10472,22 @@
         "2024": 89760.3,
         "2023": 90487.6
       },
+      "operatingCashCrore": {
+        "2026": 14931.6,
+        "2025": 16942.6,
+        "2024": 17621.6,
+        "2023": 13060.1
+      },
+      "dividendLast12m": 8.0,
+      "lastSplit": {
+        "date": "2024-12-03",
+        "ratio": 2.0
+      },
+      "nextResults": {
+        "date": "2027-01-15",
+        "estimate": true
+      },
+      "website": "https://www.wipro.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -10155,23 +10699,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 181.88
+          "close": 181.97
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "MARUTI": {
       "ticker": "MARUTI",
       "name": "MARUTI SUZUKI INDIA LTD.",
-      "price": 13064.0,
+      "price": 12948.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 410735.5,
-      "peRatio": 30.5,
+      "marketCapCrore": 407088.42,
+      "peRatio": 30.3,
       "profitLast12mCrore": 13451.1,
       "priceToSales": 2.0,
-      "priceToBook": 3.8,
+      "priceToBook": 3.7,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.0,
@@ -10190,6 +10734,19 @@
         "2024": 141858.2,
         "2023": 118409.9
       },
+      "operatingCashCrore": {
+        "2026": 19099.9,
+        "2025": 16180.0,
+        "2024": 16801.1,
+        "2023": 10814.6
+      },
+      "dividendLast12m": 140.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://www.marutisuzuki.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -10401,20 +10958,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 13064.0
+          "close": 12948.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "HYUNDAI": {
       "ticker": "HYUNDAI",
       "name": "HYUNDAI MOTOR INDIA LTD",
-      "price": 1794.7,
+      "price": 1811.3,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 145826.75,
-      "peRatio": 31.9,
+      "marketCapCrore": 147175.57,
+      "peRatio": 32.2,
       "profitLast12mCrore": 4574.82,
       "priceToSales": 2.0,
       "priceToBook": 7.2,
@@ -10436,6 +10993,16 @@
         "2024": 69829.06,
         "2023": 60307.58
       },
+      "operatingCashCrore": {
+        "2026": 7321.13,
+        "2025": 4344.92,
+        "2024": 9251.95,
+        "2023": 6564.26
+      },
+      "dividendLast12m": 21.0,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://www.hyundai.com/in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -10647,19 +11214,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1794.7
+          "close": 1811.3
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "HEROMOTOCO": {
       "ticker": "HEROMOTOCO",
       "name": "HERO MOTOCORP LIMITED",
-      "price": 5248.0,
+      "price": 5240.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 105044.93,
+      "marketCapCrore": 104884.8,
       "peRatio": 17.5,
       "profitLast12mCrore": 6001.24,
       "priceToSales": 2.0,
@@ -10682,6 +11249,19 @@
         "2024": 37788.62,
         "2023": 34158.38
       },
+      "operatingCashCrore": {
+        "2026": 8314.62,
+        "2025": 4297.39,
+        "2024": 4923.07,
+        "2023": 2613.84
+      },
+      "dividendLast12m": 185.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://www.heromotocorp.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -10893,19 +11473,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 5248.0
+          "close": 5240.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "IOC": {
       "ticker": "IOC",
       "name": "INDIAN OIL CORP LTD",
-      "price": 146.75,
+      "price": 146.95,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 207229.17,
+      "marketCapCrore": 207511.59,
       "peRatio": 4.3,
       "profitLast12mCrore": 47242.13,
       "priceToSales": 0.2,
@@ -10928,6 +11508,19 @@
         "2024": 881235.45,
         "2023": 951409.94
       },
+      "operatingCashCrore": {
+        "2026": 76142.08,
+        "2025": 34452.4,
+        "2024": 71146.41,
+        "2023": 29643.72
+      },
+      "dividendLast12m": 3.25,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-04",
+        "estimate": true
+      },
+      "website": "https://www.iocl.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -11139,11 +11732,11 @@
         },
         {
           "date": "2026-12-28",
-          "close": 146.75
+          "close": 146.95
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "BPCL": {
       "ticker": "BPCL",
@@ -11174,6 +11767,22 @@
         "2024": 506992.6,
         "2023": 533547.29
       },
+      "operatingCashCrore": {
+        "2026": 50768.99,
+        "2025": 23677.79,
+        "2024": 35969.63,
+        "2023": 12465.6
+      },
+      "dividendLast12m": 10.0,
+      "lastSplit": {
+        "date": "2024-06-21",
+        "ratio": 2.0
+      },
+      "nextResults": {
+        "date": "2027-01-21",
+        "estimate": true
+      },
+      "website": "https://www.bharatpetroleum.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -11389,19 +11998,19 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "IRCTC": {
       "ticker": "IRCTC",
       "name": "INDIAN RAIL TOUR CORP LTD",
-      "price": 430.9,
+      "price": 427.75,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 34472.0,
-      "peRatio": 26.2,
+      "marketCapCrore": 34220.0,
+      "peRatio": 26.0,
       "profitLast12mCrore": 1314.45,
       "priceToSales": 6.1,
-      "priceToBook": 7.1,
+      "priceToBook": 7.0,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.02,
@@ -11420,6 +12029,19 @@
         "2024": 4260.21,
         "2023": 3541.47
       },
+      "operatingCashCrore": {
+        "2026": 1273.0,
+        "2025": 833.39,
+        "2024": 882.17,
+        "2023": 811.73
+      },
+      "dividendLast12m": 4.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-11",
+        "estimate": true
+      },
+      "website": "https://www.irctc.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -11631,23 +12253,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 430.9
+          "close": 427.75
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "INDIGO": {
       "ticker": "INDIGO",
       "name": "INTERGLOBE AVIATION LTD",
-      "price": 5329.0,
+      "price": 5297.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 206055.16,
+      "marketCapCrore": 204837.16,
       "peRatio": null,
       "profitLast12mCrore": -4102.7,
       "priceToSales": 2.2,
-      "priceToBook": 41.3,
+      "priceToBook": 41.0,
       "leaseShareOfDebt": 0.98,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 11.15,
@@ -11666,6 +12288,19 @@
         "2024": 68904.3,
         "2023": 54446.45
       },
+      "operatingCashCrore": {
+        "2026": 23469.9,
+        "2025": 24151.3,
+        "2024": 21217.6,
+        "2023": 12727.94
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-21",
+        "estimate": true
+      },
+      "website": "https://www.goindigo.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -11877,20 +12512,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 5329.0
+          "close": 5297.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "INDHOTEL": {
       "ticker": "INDHOTEL",
       "name": "THE INDIAN HOTELS CO. LTD",
-      "price": 909.05,
+      "price": 908.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 129397.1,
-      "peRatio": 59.9,
+      "marketCapCrore": 129261.87,
+      "peRatio": 58.5,
       "profitLast12mCrore": 2210.48,
       "priceToSales": 12.1,
       "priceToBook": 9.5,
@@ -11912,6 +12547,19 @@
         "2024": 6768.75,
         "2023": 5809.91
       },
+      "operatingCashCrore": {
+        "2026": 2471.41,
+        "2025": 2194.37,
+        "2024": 1935.14,
+        "2023": 1618.99
+      },
+      "dividendLast12m": 3.25,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-14",
+        "estimate": true
+      },
+      "website": "https://www.ihcltata.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -12123,20 +12771,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 909.05
+          "close": 908.05
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "PATANJALI": {
       "ticker": "PATANJALI",
       "name": "PATANJALI FOODS LIMITED",
-      "price": 291.7,
+      "price": 292.15,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 31740.13,
-      "peRatio": 16.9,
+      "marketCapCrore": 31789.09,
+      "peRatio": 17.0,
       "profitLast12mCrore": 1872.92,
       "priceToSales": 0.7,
       "priceToBook": 2.4,
@@ -12158,6 +12806,22 @@
         "2024": 31721.35,
         "2023": 31524.66
       },
+      "operatingCashCrore": {
+        "2026": -332.63,
+        "2025": 197.1,
+        "2024": 1746.25,
+        "2023": -339.34
+      },
+      "dividendLast12m": 5.3,
+      "lastSplit": {
+        "date": "2025-09-11",
+        "ratio": 3.0
+      },
+      "nextResults": {
+        "date": "2027-02-11",
+        "estimate": true
+      },
+      "website": "https://www.patanjalifoods.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -12369,20 +13033,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 291.7
+          "close": 292.15
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "BAJAJCON": {
       "ticker": "BAJAJCON",
       "name": "BAJAJ CONSUMER CARE LTD",
-      "price": 325.2,
+      "price": 324.95,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 4247.71,
-      "peRatio": 17.1,
+      "marketCapCrore": 4244.44,
+      "peRatio": 16.6,
       "profitLast12mCrore": 250.51,
       "priceToSales": 3.3,
       "priceToBook": 4.7,
@@ -12404,6 +13068,16 @@
         "2024": 1028.79,
         "2023": 997.94
       },
+      "operatingCashCrore": {
+        "2026": 196.92,
+        "2025": 65.1,
+        "2024": 116.33,
+        "2023": 101.45
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://bajajconsumercare.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -12615,23 +13289,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 325.2
+          "close": 324.95
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "BERGEPAINT": {
       "ticker": "BERGEPAINT",
       "name": "BERGER PAINTS (I) LTD",
-      "price": 422.2,
+      "price": 421.15,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 49228.64,
+      "marketCapCrore": 49106.21,
       "peRatio": 40.0,
       "profitLast12mCrore": 1227.17,
       "priceToSales": 3.9,
-      "priceToBook": 7.0,
+      "priceToBook": 6.9,
       "leaseShareOfDebt": 0.78,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.09,
@@ -12650,6 +13324,19 @@
         "2024": 11198.92,
         "2023": 10567.84
       },
+      "operatingCashCrore": {
+        "2026": 1540.04,
+        "2025": 1269.05,
+        "2024": 1591.05,
+        "2023": 975.57
+      },
+      "dividendLast12m": 4.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-04",
+        "estimate": true
+      },
+      "website": "https://www.bergerpaints.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -12861,19 +13548,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 422.2
+          "close": 421.15
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "KANSAINER": {
       "ticker": "KANSAINER",
       "name": "KANSAI NEROLAC PAINTS LTD",
-      "price": 175.85,
+      "price": 175.81,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 14224.11,
+      "marketCapCrore": 14220.88,
       "peRatio": 23.3,
       "profitLast12mCrore": 611.57,
       "priceToSales": 1.6,
@@ -12896,6 +13583,19 @@
         "2024": 7801.44,
         "2023": 7542.73
       },
+      "operatingCashCrore": {
+        "2026": 894.37,
+        "2025": 672.36,
+        "2024": 903.01,
+        "2023": 408.25
+      },
+      "dividendLast12m": 2.5,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-03",
+        "estimate": true
+      },
+      "website": "https://www.nerolac.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -13107,19 +13807,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 175.85
+          "close": 175.81
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "RBA": {
       "ticker": "RBA",
       "name": "RESTAURANT BRAND ASIA LTD",
-      "price": 87.97,
+      "price": 88.21,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 6265.47,
+      "marketCapCrore": 6282.56,
       "peRatio": null,
       "profitLast12mCrore": -134.47,
       "priceToSales": 2.0,
@@ -13142,6 +13842,16 @@
         "2024": 2437.06,
         "2023": 2054.28
       },
+      "operatingCashCrore": {
+        "2026": 302.66,
+        "2025": 350.44,
+        "2024": 346.12,
+        "2023": 124.3
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://www.burgerking.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -13353,23 +14063,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 87.97
+          "close": 88.21
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "WESTLIFE": {
       "ticker": "WESTLIFE",
       "name": "WESTLIFE FOODWORLD LTD",
-      "price": 578.8,
+      "price": 582.45,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 8983.89,
-      "peRatio": 4452.3,
+      "marketCapCrore": 9040.54,
+      "peRatio": 4480.4,
       "profitLast12mCrore": 1.94,
-      "priceToSales": 3.2,
-      "priceToBook": 14.9,
+      "priceToSales": 3.3,
+      "priceToBook": 15.0,
       "leaseShareOfDebt": 0.83,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 2.92,
@@ -13388,6 +14098,16 @@
         "2024": 2391.81,
         "2023": 2278.18
       },
+      "operatingCashCrore": {
+        "2026": 351.99,
+        "2025": 344.9,
+        "2024": 339.55,
+        "2023": 348.52
+      },
+      "dividendLast12m": 0.4,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://www.westlife.co.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -13599,20 +14319,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 578.8
+          "close": 582.45
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "RELIANCE": {
       "ticker": "RELIANCE",
       "name": "RELIANCE INDUSTRIES LTD",
-      "price": 1216.3,
+      "price": 1218.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1645962.75,
-      "peRatio": 20.0,
+      "marketCapCrore": 1648939.87,
+      "peRatio": 20.1,
       "profitLast12mCrore": 82110.0,
       "priceToSales": 1.4,
       "priceToBook": 1.7,
@@ -13634,6 +14354,22 @@
         "2024": 914472.0,
         "2023": 891311.0
       },
+      "operatingCashCrore": {
+        "2026": 192113.0,
+        "2025": 178703.0,
+        "2024": 158788.0,
+        "2023": 115032.0
+      },
+      "dividendLast12m": 6.0,
+      "lastSplit": {
+        "date": "2024-10-28",
+        "ratio": 2.0
+      },
+      "nextResults": {
+        "date": "2027-01-15",
+        "estimate": true
+      },
+      "website": "https://www.ril.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -13845,19 +14581,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1216.3
+          "close": 1218.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "ABFRL": {
       "ticker": "ABFRL",
       "name": "ADITYA BIRLA FASHION & RT",
-      "price": 33.13,
+      "price": 33.21,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 4031.27,
+      "marketCapCrore": 4041.0,
       "peRatio": null,
       "profitLast12mCrore": -858.66,
       "priceToSales": 0.5,
@@ -13880,6 +14616,19 @@
         "2024": 6441.49,
         "2023": 12417.9
       },
+      "operatingCashCrore": {
+        "2026": 160.75,
+        "2025": 1681.33,
+        "2024": 1341.4,
+        "2023": 636.2
+      },
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-04",
+        "estimate": true
+      },
+      "website": "https://www.abfrl.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -14091,20 +14840,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 33.13
+          "close": 33.21
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "KALYANKJIL": {
       "ticker": "KALYANKJIL",
       "name": "KALYAN JEWELLERS IND LTD",
-      "price": 725.95,
+      "price": 725.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 74976.23,
-      "peRatio": 46.9,
+      "marketCapCrore": 74888.44,
+      "peRatio": 46.8,
       "profitLast12mCrore": 1601.56,
       "priceToSales": 1.8,
       "priceToBook": 11.3,
@@ -14126,6 +14875,16 @@
         "2024": 18515.55,
         "2023": 14071.45
       },
+      "operatingCashCrore": {
+        "2026": 1317.52,
+        "2025": 1209.4,
+        "2024": 1321.8,
+        "2023": 1013.37
+      },
+      "dividendLast12m": 2.5,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://www.kalyanjewellers.net",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -14337,20 +15096,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 725.95
+          "close": 725.1
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "LUXIND": {
       "ticker": "LUXIND",
       "name": "LUX INDUSTRIES LIMITED",
-      "price": 1105.4,
+      "price": 1154.2,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 3324.12,
-      "peRatio": 32.3,
+      "marketCapCrore": 3470.87,
+      "peRatio": 33.8,
       "profitLast12mCrore": 102.8,
       "priceToSales": 1.2,
       "priceToBook": 1.8,
@@ -14372,6 +15131,16 @@
         "2024": 2345.29,
         "2023": 2381.8
       },
+      "operatingCashCrore": {
+        "2026": -148.51,
+        "2025": -80.52,
+        "2024": 239.6,
+        "2023": 180.82
+      },
+      "dividendLast12m": 2.0,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://www.luxinnerwear.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -14583,20 +15352,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1105.4
+          "close": 1154.2
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "RUPA": {
       "ticker": "RUPA",
       "name": "RUPA & COMPANY LTD",
-      "price": 107.26,
+      "price": 107.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 853.19,
-      "peRatio": 10.9,
+      "marketCapCrore": 855.1,
+      "peRatio": 11.0,
       "profitLast12mCrore": 77.83,
       "priceToSales": 0.7,
       "priceToBook": 0.8,
@@ -14618,6 +15387,16 @@
         "2024": 1216.51,
         "2023": 1143.08
       },
+      "operatingCashCrore": {
+        "2026": 45.27,
+        "2025": 58.62,
+        "2024": 155.66,
+        "2023": 184.85
+      },
+      "dividendLast12m": 3.0,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://rupa.co.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -14829,19 +15608,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 107.26
+          "close": 107.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "AXISBANK": {
       "ticker": "AXISBANK",
       "name": "AXIS BANK LIMITED",
-      "price": 1395.3,
+      "price": 1395.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 434801.48,
+      "marketCapCrore": 434957.27,
       "peRatio": 14.6,
       "profitLast12mCrore": 29950.26,
       "priceToSales": 5.4,
@@ -14864,6 +15643,19 @@
         "2024": 76603.04,
         "2023": 62415.84
       },
+      "operatingCashCrore": {
+        "2026": -8636.71,
+        "2025": 44383.68,
+        "2024": -5554.67,
+        "2023": 22074.78
+      },
+      "dividendLast12m": 1.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-25",
+        "estimate": true
+      },
+      "website": "https://www.axis.bank.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -15075,22 +15867,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1395.3
+          "close": 1395.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "BANKBARODA": {
       "ticker": "BANKBARODA",
       "name": "BANK OF BARODA",
-      "price": 289.6,
+      "price": 289.15,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 149762.66,
+      "marketCapCrore": 149529.94,
       "peRatio": 7.6,
       "profitLast12mCrore": 19764.27,
-      "priceToSales": 2.2,
+      "priceToSales": 2.1,
       "priceToBook": 0.9,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
@@ -15110,6 +15902,19 @@
         "2024": 67901.27,
         "2023": 55791.06
       },
+      "operatingCashCrore": {
+        "2026": 33426.12,
+        "2025": 34891.58,
+        "2024": -6273.96,
+        "2023": -21353.65
+      },
+      "dividendLast12m": 8.5,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-29",
+        "estimate": true
+      },
+      "website": "https://bankofbaroda.bank.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -15321,20 +16126,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 289.6
+          "close": 289.15
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "INDUSINDBK": {
       "ticker": "INDUSINDBK",
       "name": "INDUSIND BANK LIMITED",
-      "price": 994.3,
+      "price": 993.95,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 77470.35,
-      "peRatio": 25.9,
+      "marketCapCrore": 77443.09,
+      "peRatio": 25.1,
       "profitLast12mCrore": 3000.98,
       "priceToSales": 4.0,
       "priceToBook": 1.1,
@@ -15356,6 +16161,19 @@
         "2024": 29465.38,
         "2023": 25467.68
       },
+      "operatingCashCrore": {
+        "2026": 992.89,
+        "2025": 18277.79,
+        "2024": -16924.73,
+        "2023": -12442.27
+      },
+      "dividendLast12m": 1.5,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-21",
+        "estimate": true
+      },
+      "website": "https://www.indusind.bank.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -15567,19 +16385,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 994.3
+          "close": 993.95
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "SBILIFE": {
       "ticker": "SBILIFE",
       "name": "SBI LIFE INSURANCE CO LTD",
-      "price": 1722.4,
+      "price": 1718.3,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 172835.8,
+      "marketCapCrore": 172434.42,
       "peRatio": 64.9,
       "profitLast12mCrore": 2655.51,
       "priceToSales": 1.4,
@@ -15602,6 +16420,14 @@
         "2024": 130925.56,
         "2023": 80639.04
       },
+      "operatingCashCrore": {},
+      "dividendLast12m": 2.7,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://www.sbilife.co.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -15813,23 +16639,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1722.4
+          "close": 1718.4
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "ICICILIFE": {
       "ticker": "ICICILIFE",
       "name": "ICICI LIFE INSURANCE LTD",
-      "price": 446.85,
+      "price": 444.6,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 64848.25,
-      "peRatio": 37.1,
+      "marketCapCrore": 64521.72,
+      "peRatio": 37.0,
       "profitLast12mCrore": 1607.89,
       "priceToSales": 1.0,
-      "priceToBook": 4.8,
+      "priceToBook": 4.7,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.19,
@@ -15848,6 +16674,14 @@
         "2024": 89136.38,
         "2023": 48683.54
       },
+      "operatingCashCrore": {},
+      "dividendLast12m": 1.65,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-12",
+        "estimate": true
+      },
+      "website": "https://www.icicilife.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -16059,20 +16893,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 446.85
+          "close": 444.6
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "NIVABUPA": {
       "ticker": "NIVABUPA",
       "name": "NIVA BUPA HEALTH INS CO L",
-      "price": 76.39,
+      "price": 76.74,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 14136.99,
-      "peRatio": 26.6,
+      "marketCapCrore": 14201.77,
+      "peRatio": 26.7,
       "profitLast12mCrore": 507.62,
       "priceToSales": 1.5,
       "priceToBook": 3.7,
@@ -16094,6 +16928,11 @@
         "2024": 4427.24,
         "2023": 2798.52
       },
+      "operatingCashCrore": {},
+      "dividendLast12m": 0,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://www.nivabupa.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -16305,19 +17144,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 76.39
+          "close": 76.74
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "ICICIGI": {
       "ticker": "ICICIGI",
       "name": "ICICI LOMBARD GIC LIMITED",
-      "price": 1682.8,
+      "price": 1683.3,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 84086.12,
+      "marketCapCrore": 84111.1,
       "peRatio": 33.1,
       "profitLast12mCrore": 2554.89,
       "priceToSales": 2.9,
@@ -16340,6 +17179,14 @@
         "2024": 21768.14,
         "2023": 18570.45
       },
+      "operatingCashCrore": {},
+      "dividendLast12m": 14.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-13",
+        "estimate": false
+      },
+      "website": "https://www.icicilombard.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -16551,20 +17398,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1682.8
+          "close": 1683.3
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "BAJAJFINSV": {
       "ticker": "BAJAJFINSV",
       "name": "BAJAJ FINSERV LTD.",
-      "price": 1823.5,
+      "price": 1821.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 291804.62,
-      "peRatio": 27.6,
+      "marketCapCrore": 291548.59,
+      "peRatio": 27.5,
       "profitLast12mCrore": 10657.83,
       "priceToSales": 1.8,
       "priceToBook": 3.5,
@@ -16586,6 +17433,19 @@
         "2024": 110381.91,
         "2023": 82071.24
       },
+      "operatingCashCrore": {
+        "2026": -55301.41,
+        "2025": -61750.42,
+        "2024": -65502.04,
+        "2023": -39479.54
+      },
+      "dividendLast12m": 1.5,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-04",
+        "estimate": true
+      },
+      "website": "https://www.bajajfinserv.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -16797,19 +17657,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1823.5
+          "close": 1821.7
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "SHRIRAMFIN": {
       "ticker": "SHRIRAMFIN",
       "name": "SHRIRAM FINANCE LIMITED",
-      "price": 851.85,
+      "price": 850.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 200454.4,
+      "marketCapCrore": 200019.07,
       "peRatio": 14.2,
       "profitLast12mCrore": 12687.62,
       "priceToSales": 8.2,
@@ -16831,6 +17691,22 @@
         "2025": 41834.42,
         "2024": 34964.41
       },
+      "operatingCashCrore": {
+        "2026": -13281.43,
+        "2025": -43651.9,
+        "2024": -31118.27,
+        "2023": -17625.25
+      },
+      "dividendLast12m": 12.5,
+      "lastSplit": {
+        "date": "2025-01-10",
+        "ratio": 5.0
+      },
+      "nextResults": {
+        "date": "2027-01-22",
+        "estimate": true
+      },
+      "website": "https://shriramfinance.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -17042,20 +17918,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 851.85
+          "close": 850.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "DRREDDY": {
       "ticker": "DRREDDY",
       "name": "DR. REDDY S LABORATORIES",
-      "price": 1352.3,
+      "price": 1350.2,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 112740.22,
-      "peRatio": 40.3,
+      "marketCapCrore": 112565.13,
+      "peRatio": 40.2,
       "profitLast12mCrore": 2798.6,
       "priceToSales": 3.4,
       "priceToBook": 2.9,
@@ -17077,6 +17953,22 @@
         "2024": 27916.4,
         "2023": 24587.9
       },
+      "operatingCashCrore": {
+        "2026": 5675.5,
+        "2025": 4642.8,
+        "2024": 4543.3,
+        "2023": 5887.5
+      },
+      "dividendLast12m": 8.0,
+      "lastSplit": {
+        "date": "2024-10-28",
+        "ratio": 5.0
+      },
+      "nextResults": {
+        "date": "2027-01-21",
+        "estimate": true
+      },
+      "website": "https://www.drreddys.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -17288,20 +18180,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1352.3
+          "close": 1350.8
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "CIPLA": {
       "ticker": "CIPLA",
       "name": "CIPLA LTD",
-      "price": 1519.5,
+      "price": 1515.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 122759.19,
-      "peRatio": 42.5,
+      "marketCapCrore": 122452.18,
+      "peRatio": 42.3,
       "profitLast12mCrore": 2897.03,
       "priceToSales": 4.4,
       "priceToBook": 3.5,
@@ -17323,6 +18215,19 @@
         "2024": 25774.09,
         "2023": 22753.12
       },
+      "operatingCashCrore": {
+        "2026": 3940.02,
+        "2025": 5004.98,
+        "2024": 4133.91,
+        "2023": 3237.65
+      },
+      "dividendLast12m": 13.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-21",
+        "estimate": true
+      },
+      "website": "https://www.cipla.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -17534,20 +18439,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1519.5
+          "close": 1515.7
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "MAXHEALTH": {
       "ticker": "MAXHEALTH",
       "name": "MAX HEALTHCARE INS LTD",
-      "price": 1104.2,
+      "price": 1105.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 107517.47,
-      "peRatio": 78.1,
+      "marketCapCrore": 107644.06,
+      "peRatio": 78.2,
       "profitLast12mCrore": 1380.57,
       "priceToSales": 11.8,
       "priceToBook": 9.5,
@@ -17569,6 +18474,19 @@
         "2024": 5406.02,
         "2023": 4562.6
       },
+      "operatingCashCrore": {
+        "2026": 1633.32,
+        "2025": 1437.96,
+        "2024": 1121.67,
+        "2023": 1284.13
+      },
+      "dividendLast12m": 2.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://www.maxhealthcare.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -17780,20 +18698,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1104.2
+          "close": 1105.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "FORTIS": {
       "ticker": "FORTIS",
       "name": "FORTIS HEALTHCARE LTD",
-      "price": 919.85,
+      "price": 920.2,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 69444.82,
-      "peRatio": 66.8,
+      "marketCapCrore": 69471.25,
+      "peRatio": 66.9,
       "profitLast12mCrore": 1038.34,
       "priceToSales": 7.0,
       "priceToBook": 6.6,
@@ -17815,6 +18733,19 @@
         "2024": 6892.92,
         "2023": 6297.63
       },
+      "operatingCashCrore": {
+        "2026": 1601.45,
+        "2025": 1423.93,
+        "2024": 1100.1,
+        "2023": 822.25
+      },
+      "dividendLast12m": 1.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-12",
+        "estimate": true
+      },
+      "website": "https://www.fortishealthcare.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -18026,23 +18957,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 919.85
+          "close": 920.2
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "TIPSMUSIC": {
       "ticker": "TIPSMUSIC",
       "name": "TIPS MUSIC LIMITED",
-      "price": 757.15,
+      "price": 759.2,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 9627.89,
-      "peRatio": 42.6,
+      "marketCapCrore": 9653.96,
+      "peRatio": 42.7,
       "profitLast12mCrore": 227.15,
       "priceToSales": 22.7,
-      "priceToBook": 29.8,
+      "priceToBook": 29.9,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.02,
@@ -18061,6 +18992,16 @@
         "2024": 241.58,
         "2023": 186.78
       },
+      "operatingCashCrore": {
+        "2026": 196.99,
+        "2025": 120.23,
+        "2024": 232.95,
+        "2023": 81.08
+      },
+      "dividendLast12m": 11.5,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://tips.in",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -18272,19 +19213,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 757.15
+          "close": 759.2
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "TMPV": {
       "ticker": "TMPV",
       "name": "TATA MOTORS PASS VEH LTD",
-      "price": 245.9,
+      "price": 245.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 90566.07,
+      "marketCapCrore": 90492.41,
       "peRatio": null,
       "profitLast12mCrore": -2460.0,
       "priceToSales": 0.2,
@@ -18307,6 +19248,19 @@
         "2024": 434016.0,
         "2023": 345966.97
       },
+      "operatingCashCrore": {
+        "2026": 13041.0,
+        "2025": 63102.0,
+        "2024": 67915.0,
+        "2023": 35388.01
+      },
+      "dividendLast12m": 3.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-02-04",
+        "estimate": true
+      },
+      "website": "https://www.tatamotors.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -18518,23 +19472,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 245.9
+          "close": 245.65
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "BAJAJ-AUTO": {
       "ticker": "BAJAJ-AUTO",
       "name": "BAJAJ AUTO LIMITED",
-      "price": 10432.0,
+      "price": 10399.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 286439.48,
+      "marketCapCrore": 285533.38,
       "peRatio": 22.2,
       "profitLast12mCrore": 13073.47,
       "priceToSales": 3.5,
-      "priceToBook": 7.9,
+      "priceToBook": 7.8,
       "leaseShareOfDebt": 0.03,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.58,
@@ -18553,6 +19507,19 @@
         "2024": 44870.43,
         "2023": 36455.38
       },
+      "operatingCashCrore": {
+        "2026": 2596.6,
+        "2025": -1405.57,
+        "2024": 6551.53,
+        "2023": 5277.42
+      },
+      "dividendLast12m": 150.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://www.bajajauto.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -18764,23 +19731,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 10432.0
+          "close": 10399.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "TVSMOTOR": {
       "ticker": "TVSMOTOR",
       "name": "TVS MOTOR COMPANY  LTD",
-      "price": 4288.3,
+      "price": 4283.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 203791.26,
-      "peRatio": 53.4,
+      "marketCapCrore": 203582.17,
+      "peRatio": 53.2,
       "profitLast12mCrore": 3826.75,
       "priceToSales": 3.1,
-      "priceToBook": 18.0,
+      "priceToBook": 17.9,
       "leaseShareOfDebt": 0.04,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 3.43,
@@ -18799,6 +19766,19 @@
         "2024": 38778.82,
         "2023": 31973.99
       },
+      "operatingCashCrore": {
+        "2026": 1866.59,
+        "2025": 3502.92,
+        "2024": -1252.67,
+        "2023": -4404.81
+      },
+      "dividendLast12m": 12.0,
+      "lastSplit": null,
+      "nextResults": {
+        "date": "2027-01-28",
+        "estimate": true
+      },
+      "website": "https://www.tvsmotor.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -19010,20 +19990,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 4288.3
+          "close": 4283.9
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "HINDPETRO": {
       "ticker": "HINDPETRO",
       "name": "HINDUSTAN PETROLEUM CORP",
-      "price": 392.0,
+      "price": 392.4,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 83410.64,
-      "peRatio": 58.2,
+      "marketCapCrore": 83495.75,
+      "peRatio": 58.1,
       "profitLast12mCrore": 1437.21,
       "priceToSales": 0.2,
       "priceToBook": 1.6,
@@ -19045,6 +20025,22 @@
         "2024": 460147.32,
         "2023": 464989.7
       },
+      "operatingCashCrore": {
+        "2026": 36110.68,
+        "2025": 14230.88,
+        "2024": 23851.87,
+        "2023": -3466.31
+      },
+      "dividendLast12m": 19.25,
+      "lastSplit": {
+        "date": "2024-06-21",
+        "ratio": 1.5
+      },
+      "nextResults": {
+        "date": "2027-01-20",
+        "estimate": true
+      },
+      "website": "https://www.hindustanpetroleum.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -19256,20 +20252,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 391.8
+          "close": 392.4
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "EIHOTEL": {
       "ticker": "EIHOTEL",
       "name": "EIH LIMITED",
-      "price": 349.0,
+      "price": 347.4,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 21825.21,
-      "peRatio": 29.8,
+      "marketCapCrore": 21725.15,
+      "peRatio": 29.6,
       "profitLast12mCrore": 734.22,
       "priceToSales": 6.9,
       "priceToBook": 4.0,
@@ -19291,6 +20287,16 @@
         "2024": 2511.27,
         "2023": 2018.81
       },
+      "operatingCashCrore": {
+        "2026": 992.93,
+        "2025": 825.08,
+        "2024": 711.67,
+        "2023": 614.28
+      },
+      "dividendLast12m": 1.5,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://www.eihltd.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -19502,20 +20508,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 349.0
+          "close": 347.4
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     },
     "ITCHOTELS": {
       "ticker": "ITCHOTELS",
       "name": "ITC HOTELS LIMITED",
-      "price": 196.74,
+      "price": 197.35,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 40987.39,
-      "peRatio": 43.9,
+      "marketCapCrore": 41114.47,
+      "peRatio": 43.7,
       "profitLast12mCrore": 932.29,
       "priceToSales": 9.2,
       "priceToBook": 3.5,
@@ -19533,6 +20539,15 @@
         "2026": 4139.4,
         "2025": 3559.81
       },
+      "operatingCashCrore": {
+        "2026": 1109.85,
+        "2025": 801.06,
+        "2024": 672.49
+      },
+      "dividendLast12m": 1.0,
+      "lastSplit": null,
+      "nextResults": null,
+      "website": "https://www.itchotels.com",
       "priceHistory": [
         {
           "date": "2025-12-29",
@@ -19744,11 +20759,11 @@
         },
         {
           "date": "2026-12-28",
-          "close": 196.74
+          "close": 197.35
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T08:00:04+00:00"
+      "asOf": "2026-12-29T09:09:59+00:00"
     }
   }
 }

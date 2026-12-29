@@ -67,6 +67,7 @@ Usefolio/
 │   │   ├── BrandMark.tsx     # logo and wordmark (keep public/favicon.svg the same)
 │   │   ├── CompareSheet.tsx  # up to three companies in one category, never ranked
 │   │   ├── CompanyStory.tsx  # one company: price chart, numbers to decode, expandable competitors, tag
+│   │   ├── BusinessBits.tsx  # company page: how it earns, what is inside, growth and cash, dividends and links
 │   │   ├── CityPicker.tsx    # state and city dropdown
 │   │   ├── Commodities.tsx   # everyday prices: the strip on home and one story each
 │   │   ├── PriceChart.tsx    # 12-month price chart
@@ -75,6 +76,8 @@ Usefolio/
 │   │   ├── cities.ts         # states and cities in the picker, official or estimated
 │   │   ├── commodities.ts    # plain-language notes and linked companies for each everyday price
 │   │   ├── checklist.ts      # what a user can tick as checked; never ticked or scored by the app
+│   │   ├── business.ts       # how each company makes money and what its costs depend on
+│   │   ├── segments.ts       # share of sales and profit by business, from audited results only
 │   │   ├── companyNotes.ts   # what else is inside a share (facts only, no judging words)
 │   │   ├── competitors.ts    # competitor name -> NSE ticker (explicit table)
 │   │   ├── lessons.ts        # the five terms users can decode, two stand-ins (P/B, P/S), and the levels
@@ -83,6 +86,7 @@ Usefolio/
 │   │   └── routines.ts       # routine steps and options, and the typical-day defaults
 │   └── lib/
 │       ├── account.ts        # local accounts, profile, user tags
+│       ├── business.ts       # growth, cash check, bonus and split wording
 │       ├── commodities.ts    # loads commodities.json, picks the price for a city
 │       ├── watchlist.ts      # routine choices -> companies, grouped by ticker
 │       ├── compare.ts        # rows for the comparison table
@@ -114,6 +118,9 @@ Usefolio/
 - **Ratios that mislead get a caution,** not a hidden value (see `cautionsFor`). One exception: debt-to-equity is not shown for banks, insurers and lenders (`debtFor`), who get price-to-book instead.
 - **One-off profits need a source.** `oneOff` in `companyNotes.ts` names the year it explains and links a report. It disappears when a newer year arrives.
 - **Yahoo's P/E and company size are cross-checked** against price, profit and share count (`checked_size`). If nothing agrees, the P/E is "n/a".
+- **Business splits come only from audited results** (`segments.ts`), with a link. Check that the parts add up to the totals in the filing. A test does this for some companies. Update them every May.
+- **Never show Yahoo's "insider" share as promoter holding.** It is a different number.
+- **Adding a company to `brands.ts` needs an entry in `business.ts`.** A test checks this.
 - **P/E uses the last 12 months, the charts use full years.** Label the period of every number.
 - **Adding a product:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 

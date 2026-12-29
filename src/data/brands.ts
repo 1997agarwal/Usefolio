@@ -85,7 +85,7 @@ export const BRANDS: Brand[] = [
   { id: "britannia", brand: "Good Day, Marie Gold", company: "Britannia Industries", ticker: "BRITANNIA", category: "packaged-food", whatYouUse: "Biscuits and bread", competitors: ["Parle (unlisted)", "ITC Sunfeast"] },
   { id: "nestle", brand: "Maggi, KitKat, Nescafé", company: "Nestle India", ticker: "NESTLEIND", category: "packaged-food", whatYouUse: "Noodles, chocolate and coffee", competitors: ["ITC Yippee", "Tata Consumer (Tata Tea)"] },
   { id: "tata-consumer", brand: "Tata Salt, Tata Tea, Tetley", company: "Tata Consumer Products", ticker: "TATACONSUM", category: "packaged-food", whatYouUse: "Salt, tea and packaged water", competitors: ["Aashirvaad Salt (ITC)", "Nirma (unlisted)"] },
-  { id: "itc", brand: "Aashirvaad, Sunfeast, Bingo", company: "ITC", ticker: "ITC", category: "packaged-food", whatYouUse: "Atta, biscuits and snacks (ITC also runs cigarettes, hotels and paper)", competitors: ["Britannia", "Tata Consumer"] },
+  { id: "itc", brand: "Aashirvaad, Sunfeast, Bingo", company: "ITC", ticker: "ITC", category: "packaged-food", whatYouUse: "Atta, biscuits and snacks (ITC also sells cigarettes, farm products and paper)", competitors: ["Britannia", "Tata Consumer"] },
   { id: "varun", brand: "Pepsi, 7UP, Sting", company: "Varun Beverages", ticker: "VBL", category: "packaged-food", whatYouUse: "Cold drinks (PepsiCo bottler in India)", competitors: ["Coca-Cola (unlisted bottler)", "Bisleri (unlisted)"] },
 
   // Food delivery & restaurants

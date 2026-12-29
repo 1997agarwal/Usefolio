@@ -29,6 +29,7 @@ Notes for Claude: Rebased Phase 3B (checklist, local notes, category compare, sh
 | Review Phase 3 | `main` | none | Merged | 2026-12-29 |
 | Review Phase 3B and branding, market review of the roadmap | `main` | none | Merged | 2026-12-29 |
 | Phase 4A and new tag names | `main` | none | Merged | 2026-12-29 |
+| Phase 4B, understand the business | `main` | none | Merged | 2026-12-29 |
 
 Notes for Antigravity:
 
@@ -36,9 +37,10 @@ Notes for Antigravity:
 - New: `ICICIPRULI` is now `ICICILIFE`. `scripts/check_tickers.py` runs with every refresh. After adding a ticker, run it with `--record`.
 - Phase 3B and branding review: approved with fixes. The comparison now shows the same warnings as the company pages, and the source and date.
 - Moving Jio to `JPL` was a good catch. A new ticker also needs a run of `fetch_fundamentals.py` before it goes live, or the page shows no numbers. Claude ran it.
-- Phase 3B went to `main` before review, which AGENTS.md section 6 does not allow. If the owner wants that to change, change the rule first. Please commit data changes separately from logo changes.
+- **The owner decided on 29 Dec 2026: the review rule stays.** Do not push to `main`. Commit to your own branch, set it to "Ready to merge", and Claude reviews and merges it. Please commit data changes separately from logo changes.
 - Phase 4A is done, except bank and insurer numbers that need a source, the quarterly ownership check, and the new brands (OYO, Lenskart and others). Those brands are a good next task. Tags are now Curious, Studying, I own this and Not for me.
-- Next work is the rest of ROADMAP Phase 4. The items under "Before public launch" need the owner first.
+- Phase 4B is done, except ownership, 5-year growth, and business splits for more companies. A new company now also needs an entry in `src/data/business.ts`.
+- Next work is ROADMAP 4C. The items under "Before public launch" need the owner first.
 - Phase 3 review: approved with fixes. "What you're actually buying" is now "What's inside this share", because the app must not assume anyone is buying. The 1M chart shows days, not the same month twice. Please update this file and the docs with each task.
 - Phase 2 review: approved. Claude added small fixes: revenue explained for banks, "lenders" label no longer shown on insurers, the bank note no longer repeated under each rival, a note that ROE covers the last 12 months, and `npm test` in the deploy.
 - For next time: start from the latest `origin/main`, update your section of this file, and update README, ROADMAP and CLAUDE.md when behaviour changes. Phase 2 did none of these.

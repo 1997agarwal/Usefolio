@@ -8,6 +8,11 @@ export interface StockFundamentals {
   fxRateToInr?: number | null;
   marketCapCrore?: number | null;
   peRatio?: number | null;
+  operatingCashCrore?: Record<string, number>; // cash from running the business, by year
+  dividendLast12m?: number | null; // rupees per share
+  lastSplit?: { date: string; ratio: number } | null; // bonus issue or split; the source does not say which
+  nextResults?: { date: string; estimate: boolean } | null;
+  website?: string | null;
   profitLast12mCrore?: number | null; // can differ a lot from the last full year
   priceToSales?: number | null;
   priceToBook?: number | null;

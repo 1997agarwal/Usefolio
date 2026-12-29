@@ -12,6 +12,9 @@ import { competitorsFor } from "../src/lib/peers";
 import { buildWatchlist } from "../src/lib/watchlist";
 import { cautionsFor, CYCLICAL_TICKERS, debtFor, formatCrore, isFinancial, FINANCIAL_TICKERS, yearEndLabel, type StockFundamentals } from "../src/lib/fundamentals";
 import { currentTags } from "../src/lib/account";
+import { BUSINESS } from "../src/data/business";
+import { SEGMENTS, segmentShares } from "../src/data/segments";
+import { cashCheck, growthOf, splitText } from "../src/lib/business";
 import { fmtDay } from "../src/lib/commodities";
 import { COMPANY_NOTES, companyNoteFor, oneOffFor } from "../src/data/companyNotes";
 import { rangePctChange, slicePriceRange } from "../src/lib/priceRange";
@@ -183,6 +186,50 @@ test("cyclical and financial lists hold known tickers and do not overlap", () =>
   for (const t of CYCLICAL_TICKERS) assert.ok(knownTickers.has(t) && !isFinancial(t), t);
   assert.ok(has(cautionsFor(base, "BPCL"), "look at several years"));
   assert.equal(debtFor("HDFCBANK", { ...base, debtToEquity: 1 }), "not used");
+});
+
+test("business: every company has an explanation, with no judging words", () => {
+  assert.deepEqual([...new Set(BRANDS.map((b) => b.ticker))].filter((t) => !BUSINESS[t]), []);
+  for (const [t, b] of Object.entries(BUSINESS)) {
+    assert.ok(knownTickers.has(t), t);
+    assert.doesNotMatch(`${b.earns} ${b.costs}`, /\b(undervalued|overvalued|cheap|expensive|best|leading|strong)\b|%/i, t);
+  }
+});
+
+test("segments: official source, positive sales, and ITC's shares match its filing", () => {
+  for (const [t, s] of Object.entries(SEGMENTS)) {
+    assert.ok(BRANDS.some((b) => b.ticker === t) && s.parts.some((p) => p.yours) && s.parts.every((p) => p.sales > 0), t);
+    assert.match(new URL(s.url).hostname, /(^|\.)(nseindia\.com|titancompany\.in|swiggy\.com)$/);
+  }
+  const total = (t: string) => Math.round(SEGMENTS[t].parts.reduce((x, p) => x + p.sales, 0));
+  // Totals printed in the filings
+  assert.deepEqual([total("ITC"), total("HINDUNILVR"), total("ETERNAL"), total("SWIGGY"), total("NYKAA")], [99515, 64468, 54364, 23053, 10022]);
+  const profit = (t: string) => Math.round(SEGMENTS[t].parts.reduce((x, p) => x + (p.profit ?? 0), 0));
+  assert.deepEqual([profit("ITC"), profit("ETERNAL"), profit("SWIGGY"), profit("NYKAA"), profit("TATACONSUM")], [27066, 2027, -2265, 393, 2532]);
+  const cig = segmentShares(SEGMENTS.ITC)[0];
+  assert.deepEqual([Math.round(cig.salesShare), Math.round(cig.profitShare!)], [41, 82]);
+  assert.ok(segmentShares(SEGMENTS.SWIGGY).every((p) => p.profitShare === null)); // a part makes a loss
+});
+
+test("growthOf: average yearly growth, sign changes, and no growth across a gap", () => {
+  assert.deepEqual(growthOf({ "2023": 100, "2024": 90, "2025": 120, "2026": 133.1 }), { years: 3, text: "grew about 10% a year" });
+  assert.equal(growthOf({ "2023": 100, "2024": 90, "2025": 120, "2026": 900 })?.text, "rose from ₹100 crore to ₹900 crore");
+  assert.equal(growthOf({ "2024": -5, "2025": 1, "2026": 9 })?.text, "went from a loss to a profit");
+  assert.equal(growthOf({ "2021": 50, "2022": 60, "2025": 90, "2026": 99 }), null);
+});
+
+test("cashCheck: compares the same years, and skips companies that hold other people's money", () => {
+  const d = { ...base, netIncomeCrore: { "2024": 100, "2025": 100, "2026": 100 }, operatingCashCrore: { "2025": 50, "2026": 60 } };
+  assert.match(cashCheck("ITC", d)!, /2 years \(2025 to 2026\).*about ₹55 came in/);
+  assert.match(cashCheck("DEVYANI", { ...d, operatingCashCrore: { "2025": 900, "2026": 900 } })!, /made ₹200 crore of profit, and ₹1.8k crore came in/);
+  assert.equal(cashCheck("NESTLEIND", { ...d, netIncomeCrore: { "2022": 9, "2025": 9 }, operatingCashCrore: { "2022": 9, "2025": 9 } }), null); // a gap
+  assert.equal(cashCheck("HDFCBANK", d), null);
+  assert.equal(cashCheck("PAYTM", d), null);
+  assert.match(cashCheck("SWIGGY", { ...d, netIncomeCrore: { "2025": -10, "2026": -20 }, operatingCashCrore: { "2025": -5, "2026": -5 } })!, /lost ₹30 crore.*used up ₹10 crore/);
+});
+
+test("splitText: whole and fractional ratios", () => {
+  assert.deepEqual([2, 1.5, 2.5, 1.2, 1.0371].map(splitText), ["each share became 2", "every 2 shares became 3", "every 2 shares became 5", "every 5 shares became 6", null]);
 });
 
 test("one-off notes show only while their year is the newest", () => {

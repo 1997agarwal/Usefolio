@@ -331,6 +331,25 @@ button.cx-company:hover { border-color: #a5b4fc; }
 
 .inside-note { background: #f8fafc; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
 .inside-note h3 { margin: 0 0 4px; font-size: 0.92rem; font-weight: 800; color: var(--ink); }
+.intro-card { display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--indigo-soft); border-radius: 18px; padding: 14px 16px; margin: 0 0 16px; }
+.intro-card > div { flex: 1 1 260px; }
+.intro-card h2 { margin: 0 0 4px; font-size: 1rem; font-weight: 800; }
+.intro-card p { margin: 0; font-size: 0.9rem; color: #334155; }
+.earns p { margin: 4px 0 0; font-size: 0.92rem; color: #334155; }
+.segs { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 10px; }
+.segs li { display: grid; gap: 3px; font-size: 0.86rem; }
+.seg-name { font-weight: 600; }
+.seg-num { color: #475569; font-variant-numeric: tabular-nums; }
+.seg-track { height: 8px; border-radius: 99px; background: #e2e8f0; overflow: hidden; }
+.seg-track span { display: block; height: 100%; border-radius: 99px; background: #94a3b8; }
+.segs .yours .seg-track span { background: var(--indigo); }
+.inside-note .seg-lead { margin-top: 8px; }
+.inside-note a, .links a { color: var(--accent-ink); font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.88rem; }
+.facts { margin: 8px 0; display: grid; gap: 6px; }
+.facts div { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.facts dt { color: #475569; }
+.facts dd { margin: 0; text-align: right; font-weight: 600; }
 .inside-note p { margin: 0; font-size: 0.9rem; color: #334155; }
 
 .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }

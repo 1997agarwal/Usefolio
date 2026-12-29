@@ -6,6 +6,7 @@ Run from the project root: python -m unittest discover -s scripts
 import json
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest import mock
 
@@ -53,6 +54,33 @@ class CheckedSizeTests(unittest.TestCase):
 
     def test_no_agreement_shows_nothing(self):
         self.assertEqual(ff.checked_size(100.0, 50.0, 1000, 100, 10.0, 30.0), (None, 1000))
+
+
+class PayoutTests(unittest.TestCase):
+    TODAY = date(2026, 12, 29)
+
+    def test_dividends_and_split(self):
+        import pandas as pd
+
+        days = pd.to_datetime(["2022-06-06", "2025-12-01", "2026-02-04", "2026-05-27", "2026-06-04"])
+        actions = pd.DataFrame({"Dividends": [1.0, 9.0, 6.5, 8.0, 0.0], "Stock Splits": [2.0, 0, 0, 0, 1.5]}, index=days)
+        self.assertEqual(ff.payouts(actions, self.TODAY), (14.5, {"date": "2026-06-04", "ratio": 1.5}))
+        self.assertEqual(ff.payouts(actions[["Dividends"]], self.TODAY), (14.5, None))
+        self.assertEqual(ff.payouts(None, self.TODAY), (0, None))
+
+    def test_next_results(self):
+        cal = {"Earnings Date": [date(2026, 10, 1), date(2027, 1, 28)], "Is Earnings Date Estimate": True}
+        self.assertEqual(ff.next_results(cal, self.TODAY), {"date": "2027-01-28", "estimate": True})
+        self.assertIsNone(ff.next_results({"Earnings Date": []}, self.TODAY))
+        self.assertIsNone(ff.next_results(None, self.TODAY))
+
+    def test_an_extra_that_fails_does_not_lose_the_company(self):
+        self.assertEqual(ff.optional(lambda: {}["x"], "none"), "none")
+
+    def test_a_lost_connection_or_rate_limit_is_tried_again(self):
+        for message in ("429", "Failed to perform, curl: (7) Failed to connect"):
+            with self.assertRaises(RuntimeError):
+                ff.optional(mock.Mock(side_effect=RuntimeError(message)))
 
 
 class MergeTests(unittest.TestCase):

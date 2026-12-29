@@ -13,6 +13,9 @@ export interface CompanyNote {
 }
 
 export const COMPANY_NOTES: Record<string, CompanyNote> = {
+  HDFCBANK: {
+    dataNote: "HDFC Bank merged with the home lender HDFC Ltd in July 2023, so part of the growth since then comes from the merger.",
+  },
   HINDUNILVR: {
     oneOff: {
       year: "2026",

@@ -35,6 +35,8 @@ interface Props {
   learned: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
   notes: Record<string, string>; // ticker -> user's short note
   checks: Record<string, string[]>; // ticker -> checklist ids ticked
+  showIntro: boolean;
+  onIntroSeen: () => void;
   onTag: (ticker: string, tag: MyTag | null) => void;
   onLearned: (ticker: string, lesson: LessonId) => void;
   onNote: (ticker: string, text: string) => void;
@@ -62,7 +64,7 @@ function partName(step: RoutineStep): string {
 }
 
 export default function GenZFeed(props: Props) {
-  const { account, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, onTag, onLearned, onNote, onToggleCheck, onEdit, onLogout } = props;
+  const { account, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onLearned, onNote, onToggleCheck, onEdit, onLogout } = props;
   const wide = useIsWide();
   const [part, setPart] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
@@ -232,6 +234,16 @@ export default function GenZFeed(props: Props) {
           <p>{level.note} ({termCount}/{LESSONS.length} terms)</p>
         </div>
       </div>
+
+      {showIntro && (
+        <section className="intro-card" aria-label="Before you start">
+          <div>
+            <h2>A good product is not always a good share</h2>
+            <p>You can love a biscuit and still pay too much for the company that makes it. The product tells you what the company sells. The share price tells you what people already expect from it. Usefolio helps you look at both.</p>
+          </div>
+          <button type="button" className="gz-link" onClick={onIntroSeen}>Makes sense</button>
+        </section>
+      )}
 
       {commodities && (
         <CommodityStrip file={commodities} city={city} active={commodityId} onOpen={(id) => { setPreviewBrand(null); setCommodityId(id); }} onCity={onCity} />

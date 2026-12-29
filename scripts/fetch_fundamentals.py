@@ -25,7 +25,7 @@ import json
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -134,6 +134,40 @@ def checked_size(price, yahoo_pe, yahoo_cap, profit_12m, shares_now, shares_file
     return None, cap  # nothing agrees: show "n/a", never a guess
 
 
+def payouts(actions, today: date) -> tuple[float, dict | None]:
+    """(dividends per share over the last 12 months, newest bonus issue or split in the last 3 years).
+
+    Yahoo leaves a column out when a company never paid a dividend or never split its shares."""
+    def past(name: str, days: int) -> list[tuple[date, float]]:
+        if actions is None or len(actions) == 0 or name not in actions:
+            return []
+        rows = [(when.date(), float(v)) for when, v in actions[name].items() if v and v == v]
+        return [(d, v) for d, v in rows if today - timedelta(days=days) < d <= today]
+
+    splits = past("Stock Splits", 3 * 365)
+    last = {"date": splits[-1][0].isoformat(), "ratio": round(splits[-1][1], 4)} if splits else None
+    return round(sum(v for _, v in past("Dividends", 365)), 2), last
+
+
+def next_results(calendar, today: date) -> dict | None:
+    """The next results date, and whether Yahoo is only estimating it."""
+    dates = sorted(d for d in (calendar or {}).get("Earnings Date") or [] if d >= today)
+    # Anything other than a clear "not an estimate" is treated as an estimate.
+    return {"date": dates[0].isoformat(), "estimate": calendar.get("Is Earnings Date Estimate") is not False} if dates else None
+
+
+def optional(read, fallback=None):
+    """An extra Yahoo does not have must not cost us a company's main numbers.
+
+    A lost connection or a rate limit is different: raise it, so the company is tried again instead of saved half empty."""
+    try:
+        return read()
+    except Exception as exc:  # noqa: BLE001
+        if any(sign in str(exc) for sign in ("429", "Too Many Requests", "curl:", "Connection", "timed out")):
+            raise
+        return fallback
+
+
 def price_history(t) -> list[dict]:
     """Weekly closing prices for the last 12 months, in rupees: [{'date': '2026-01-05', 'close': 1234.5}, ...].
 
@@ -198,6 +232,10 @@ def fetch_one(symbol: str) -> dict:
             leases = latest(bs, ["Capital Lease Obligations"])
             book = info.get("priceToBook")
 
+            today = datetime.now(timezone(timedelta(hours=5, minutes=30))).date()  # India
+            cash = optional(lambda: yearly_series(first_row(t.cashflow, ["Operating Cash Flow"]), fx), {})
+            dividend, split = optional(lambda: payouts(t.actions, today), (None, None))
+
             return {
                 "ticker": symbol,
                 "name": info.get("shortName") or info.get("longName"),
@@ -217,6 +255,11 @@ def fetch_one(symbol: str) -> dict:
                 "profitMargin": round(info["profitMargins"], 3) if info.get("profitMargins") is not None else None,
                 "netIncomeCrore": net_income,
                 "revenueCrore": revenue,
+                "operatingCashCrore": cash,
+                "dividendLast12m": dividend,
+                "lastSplit": split,
+                "nextResults": optional(lambda: next_results(t.calendar, today)),
+                "website": info.get("website"),
                 "priceHistory": price_history(t),
                 "error": None,
             }

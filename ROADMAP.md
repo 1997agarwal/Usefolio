@@ -92,14 +92,16 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 - [x] Fill in company size where Yahoo has none, and cross-check Yahoo's P/E and size (it had Varun Beverages' P/E at 144 instead of about 40, and LIC at half its size)
 
 ### 4B. Understand the business
-- [ ] **"How much of this company is the thing you use?"** You buy Sunfeast biscuits, but an ITC share is also cigarettes, paper and farming. Show each segment's share of sales from the annual report, with a link. This is the most useful idea for this app.
-- [ ] **A good product is not always a good share.** One short lesson at the start: you can love the product and still overpay for the company.
-- [ ] How the company makes money, in two lines, and what its costs depend on (palm oil, crude, fuel, wages)
-- [ ] Cash check: does profit turn into cash? Compare operating cash flow with profit over the years.
-- [ ] Growth over 3 and 5 years for sales and profit, not only the latest change
-- [ ] Who owns it: promoter, foreign, Indian fund and public holdings, and how much of the promoter's holding is pledged
-- [ ] Dividends, bonus issues and splits, and why the price drops on those days
-- [ ] Links to the company's results, annual report and NSE announcements, with the next results date
+- [x] **"How much of this company is the thing you use?"** Share of sales and profit for each part of nine companies, from their audited results, with links: ITC, Hindustan Unilever, Titan, Eternal, Swiggy, Tata Consumer, Apollo Hospitals, Nykaa and Airtel. For ITC, cigarettes are 41% of sales but 82% of profit.
+- [ ] The same split for more companies (Reliance, Godrej Consumer, Varun Beverages, Jubilant FoodWorks), and an update every May when yearly results come out
+- [x] **A good product is not always a good share.** A short card on home, shown until the user closes it.
+- [x] How each of the 50 companies makes money, and what its costs depend on
+- [x] Cash check: how much of each ₹100 of profit came in as cash. Left out for banks, insurers, lenders and Paytm, because customers' money moves the figure.
+- [x] Average yearly growth in sales and profit, over the 2 to 4 years we have
+- [ ] Growth over 5 years or more. Yahoo only has about four years.
+- [ ] Who owns it: promoter, foreign, Indian fund and public holdings, and pledged shares. Yahoo's figure is not promoter holding (it says 27% for ITC, which has no promoter), so we link to NSE instead. Needs a source we may use.
+- [x] Dividends, bonus issues and splits, and why the price drops on those days
+- [x] Links to the NSE page (filings, announcements, owners) and the company website, with the next results date. Dates are marked as estimates when they are.
 
 ### 4C. Understand price and risk
 - [ ] **Biggest fall in the last 12 months,** beside the 12-month change. 58 of our 79 companies fell 20% or more from a high in that time.

@@ -7,6 +7,7 @@ import { competitorsFor, type ListedCompetitor } from "../lib/peers";
 import type { WatchItem } from "../lib/watchlist";
 import type { LessonId } from "../data/lessons";
 import { brandShort, fmtPct, fmtPrice, headline, hueFor, pctChange, Spark, toneOf } from "./StockBits";
+import { GrowthAndCash, HowItEarns, InsideShare, PayoutsAndDates } from "./BusinessBits";
 import PriceChart from "./PriceChart";
 
 // Everything about one company: price, numbers to decode, and its competitors.
@@ -105,12 +106,8 @@ export default function CompanyStory({
         </section>
       )}
 
-      {companyNote?.whatElse && (
-        <section className="inside-note" aria-label="What's inside this share">
-          <h3>What's inside this share</h3>
-          <p>{companyNote.whatElse}</p>
-        </section>
-      )}
+      <HowItEarns ticker={item.ticker} />
+      <InsideShare ticker={item.ticker} brand={brandShort(brand)} note={companyNote} data={data} />
 
       <section>
         <h3>Decode the numbers</h3>
@@ -125,6 +122,8 @@ export default function CompanyStory({
           ))}
         </div>
       </section>
+
+      <GrowthAndCash ticker={item.ticker} data={data} hasOneOff={oneOff.length > 0} />
 
       <Competition item={item} stocks={stocks} onCompare={() => onCompare(brand.category, item.ticker)} />
 
@@ -145,6 +144,8 @@ export default function CompanyStory({
           </p>
         </details>
       )}
+
+      <PayoutsAndDates ticker={item.ticker} data={data} />
 
       <details className="fold">
         <summary>

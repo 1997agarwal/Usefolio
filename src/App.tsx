@@ -158,6 +158,8 @@ export default function App() {
       learned={profile?.learned ?? {}}
       notes={profile?.notes ?? {}}
       checks={profile?.checks ?? {}}
+      showIntro={!profile?.introSeen}
+      onIntroSeen={() => updateProfile(() => ({ introSeen: true }))}
       onTag={setTag}
       onLearned={markLearned}
       onNote={setNote}

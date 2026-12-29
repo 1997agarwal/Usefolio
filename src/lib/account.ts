@@ -37,6 +37,7 @@ export interface Profile {
   completedAt: string | null;
   persona?: Persona; // who the user said they are; only used to pre-fill products
   city?: City; // only used to pick petrol and diesel prices
+  introSeen?: boolean; // closed the "good product, good share" card on home
   tags?: Record<string, MyTag>; // ticker -> the user's own label
   learned?: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
   notes?: Record<string, string>; // ticker -> the user's own short note, kept only in this browser

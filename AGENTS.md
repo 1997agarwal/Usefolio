@@ -33,7 +33,7 @@ This file governs any AI agent (coding assistant, bot or script) that changes th
 
 - Agents may edit source files, the data script, and docs in this repository.
 - Agents must not create GitHub repositories or publish a page without an explicit instruction from the repository owner.
-- Only Claude pushes to `main`, under the owner's standing instruction and the rules in section 6. Every push to `main` updates the public site.
+- Only Claude pushes to `main` (the owner confirmed this on 29 Dec 2026), under the owner's standing instruction and the rules in section 6. Every push to `main` updates the public site.
 - Agents must not delete or overwrite files outside this repository.
 - The `node_modules` folder may contain links to packages from other projects in the sandbox. Do not delete those links unless asked. Run a clean `npm install` once the registry is reachable.
 

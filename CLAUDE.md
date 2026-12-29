@@ -64,6 +64,8 @@ Usefolio/
 │   │   ├── Onboarding.tsx    # persona, starter pack, five routine steps and review
 │   │   ├── GenZFeed.tsx      # home: list + story side by side when wide, card feed on phones
 │   │   ├── CatalogSheet.tsx  # Browse: search every brand, in the routine or not
+│   │   ├── BrandMark.tsx     # logo and wordmark (keep public/favicon.svg the same)
+│   │   ├── CompareSheet.tsx  # up to three companies in one category, never ranked
 │   │   ├── CompanyStory.tsx  # one company: price chart, numbers to decode, expandable competitors, tag
 │   │   ├── CityPicker.tsx    # state and city dropdown
 │   │   ├── Commodities.tsx   # everyday prices: the strip on home and one story each
@@ -72,6 +74,7 @@ Usefolio/
 │   ├── data/
 │   │   ├── cities.ts         # states and cities in the picker, official or estimated
 │   │   ├── commodities.ts    # plain-language notes and linked companies for each everyday price
+│   │   ├── checklist.ts      # what a user can tick as checked; never ticked or scored by the app
 │   │   ├── companyNotes.ts   # what else is inside a share (facts only, no judging words)
 │   │   ├── competitors.ts    # competitor name -> NSE ticker (explicit table)
 │   │   ├── lessons.ts        # the five terms users can decode, and the levels
@@ -82,6 +85,7 @@ Usefolio/
 │       ├── account.ts        # local accounts, profile, user tags
 │       ├── commodities.ts    # loads commodities.json, picks the price for a city
 │       ├── watchlist.ts      # routine choices -> companies, grouped by ticker
+│       ├── compare.ts        # rows for the comparison table
 │       ├── priceRange.ts     # cuts the price history to 1, 6 or 12 months
 │       ├── peers.ts          # competitor names -> listed companies, using competitors.ts
 │       └── fundamentals.ts   # loads the JSON, formats numbers, plain-language cautions

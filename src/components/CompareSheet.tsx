@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { CATEGORIES, type Brand, type CategoryId } from "../data/brands";
 import { brandsInCategory, buildCompareRows } from "../lib/compare";
-import { isFinancial, type FundamentalsFile } from "../lib/fundamentals";
+import { cautionsFor, isFinancial, type FundamentalsFile } from "../lib/fundamentals";
 import { brandShort } from "./StockBits";
 
 interface Props {
@@ -50,6 +50,10 @@ export default function CompareSheet({ initialCategory, initialTicker, fundament
       ),
     [activeBrands, fundamentals],
   );
+  // The same warnings as on each company's page. The lender note is already in the table.
+  const cautions = activeBrands
+    .map((b) => ({ brand: b, notes: cautionsFor(fundamentals?.stocks[b.ticker]) }))
+    .filter((c) => c.notes.length > 0);
   const hasFinancial = activeBrands.some((b) => isFinancial(b.ticker));
 
   function switchCategory(next: CategoryId) {
@@ -136,7 +140,7 @@ export default function CompareSheet({ initialCategory, initialTicker, fundament
                       {r.label}
                       {r.label === "Profit margin" && <small className="row-hint">Profit per ₹100 of sales</small>}
                       {r.label === "Debt-to-equity" && hasFinancial && (
-                        <small className="row-hint">Works differently for lenders</small>
+                        <small className="row-hint">Works differently for banks, insurers and lenders</small>
                       )}
                     </th>
                     {r.values.map((v, i) => {
@@ -153,9 +157,13 @@ export default function CompareSheet({ initialCategory, initialTicker, fundament
               </tbody>
             </table>
           )}
+          {activeBrands.length >= 2 && cautions.map((c) => (
+            <p key={c.brand.ticker} className="gz-caution"><strong>{c.brand.company}:</strong> {c.notes.join(" ")}</p>
+          ))}
         </div>
 
         <p className="fine-print catalog-foot">
+          {fundamentals ? `Numbers from ${new Date(fundamentals.generatedAt).toLocaleDateString("en-IN")}, ${fundamentals.source}. ` : ""}
           Numbers cover each listed company as a whole, not just one product. A lower share price does not mean a cheaper company. Not investment advice.
         </p>
       </div>

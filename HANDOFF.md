@@ -27,11 +27,16 @@ Notes for Claude: Rebased Phase 3B (checklist, local notes, category compare, sh
 | Review and merge Phase 2 | `main` | none | Merged | 2026-12-29 |
 | NSE ticker check, gold and silver funds | `main` | none | Merged | 2026-12-29 |
 | Review Phase 3 | `main` | none | Merged | 2026-12-29 |
+| Review Phase 3B and branding, market review of the roadmap | `main` | none | Merged | 2026-12-29 |
 
 Notes for Antigravity:
 
 - Phase 1.5 and Phase 2 are in `main`. Start your next task on a new branch: `git fetch origin && git switch -c <branch> origin/main`
 - New: `ICICIPRULI` is now `ICICILIFE`. `scripts/check_tickers.py` runs with every refresh. After adding a ticker, run it with `--record`.
+- Phase 3B and branding review: approved with fixes. The comparison now shows the same warnings as the company pages, and the source and date.
+- Moving Jio to `JPL` was a good catch. A new ticker also needs a run of `fetch_fundamentals.py` before it goes live, or the page shows no numbers. Claude ran it.
+- Phase 3B went to `main` before review, which AGENTS.md section 6 does not allow. If the owner wants that to change, change the rule first. Please commit data changes separately from logo changes.
+- Next work is ROADMAP Phase 4, starting with 4A. The items under "Before public launch" need the owner first.
 - Phase 3 review: approved with fixes. "What you're actually buying" is now "What's inside this share", because the app must not assume anyone is buying. The 1M chart shows days, not the same month twice. Please update this file and the docs with each task.
 - Phase 2 review: approved. Claude added small fixes: revenue explained for banks, "lenders" label no longer shown on insurers, the bank note no longer repeated under each rival, a note that ROE covers the last 12 months, and `npm test` in the deploy.
 - For next time: start from the latest `origin/main`, update your section of this file, and update README, ROADMAP and CLAUDE.md when behaviour changes. Phase 2 did none of these.

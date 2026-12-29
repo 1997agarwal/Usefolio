@@ -66,8 +66,8 @@ export default function CompanyStory({ item, fundamentals, inRoutine = true, lea
       ))}
 
       {note?.whatElse && (
-        <section className="buying-note" aria-label="What you're actually buying">
-          <h3>What you're actually buying</h3>
+        <section className="inside-note" aria-label="What's inside this share">
+          <h3>What's inside this share</h3>
           <p>{note.whatElse}</p>
         </section>
       )}

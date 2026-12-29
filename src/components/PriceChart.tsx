@@ -5,6 +5,8 @@ import { fmtPct, toneOf, type PricePoint } from "./StockBits";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const monthLabel = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${date.slice(2, 4)}`;
 
+const dayLabel = (date: string) => `${Number(date.slice(8, 10))} ${MONTHS[Number(date.slice(5, 7)) - 1]}`;
+
 // Weekly prices with a 1M / 6M / 12M toggle. `neutral` drops the up/down colours.
 export default function PriceChart({ points, title, neutral }: { points?: PricePoint[]; title: string; neutral?: boolean }) {
   const [range, setRange] = useState<PriceRange>("12m");
@@ -29,13 +31,14 @@ export default function PriceChart({ points, title, neutral }: { points?: PriceP
   const line = shown.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.close).toFixed(1)}`).join(" ");
   const ticks = last >= 2 ? [0, Math.floor(last / 2), last] : last === 1 ? [0, 1] : [0];
   const label = (v: number) => `₹${v.toLocaleString("en-IN", { maximumFractionDigits: v < 100 ? 1 : 0 })}`;
+  const when = range === "1m" ? dayLabel : monthLabel; // months alone would repeat on a one-month axis
   const chartTone = neutral ? "neutral" : closes[last] >= closes[0] ? "up" : "down";
 
   return (
     <figure className={`chart ${chartTone}`}>
       <div className="chart-head">
         <figcaption>
-          {title}, {monthLabel(shown[0].date)} to {monthLabel(shown[last].date)}
+          {title}, {when(shown[0].date)} to {when(shown[last].date)}
           {pct != null && (
             <span className={`chart-pct ${neutral ? "" : toneOf(pct)}`}> · {fmtPct(pct)}</span>
           )}
@@ -71,7 +74,7 @@ export default function PriceChart({ points, title, neutral }: { points?: PriceP
           <path d={line} className="line" />
           <circle cx={x(last)} cy={y(closes[last])} r="4.5" className="dot" />
           {ticks.map((i, k) => (
-            <text key={i} x={x(i)} y={H - 6} textAnchor={k === 0 ? "start" : k === ticks.length - 1 ? "end" : "middle"} className="axis">{monthLabel(shown[i].date)}</text>
+            <text key={i} x={x(i)} y={H - 6} textAnchor={k === 0 ? "start" : k === ticks.length - 1 ? "end" : "middle"} className="axis">{when(shown[i].date)}</text>
           ))}
         </svg>
       ) : (

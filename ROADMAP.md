@@ -71,7 +71,9 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [ ] A short checklist before any decision: profit trend, debt, valuation, what could go wrong
 - [ ] Company page: what it sells, its main competitors and who its customers are
 - [ ] Compare two or more companies in the same category on one screen
-- [ ] Price chart with a choice of 1 month, 6 months and 12 months
+- [x] Price chart with a choice of 1 month, 6 months and 12 months
+- [x] "What's inside this share": the other businesses behind 13 companies
+- [x] Browse and search all 50 brands, including ones outside your routine
 
 ## Phase 4: Accounts and publishing
 

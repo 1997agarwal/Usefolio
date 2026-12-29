@@ -171,7 +171,7 @@ test("slicePriceRange: a full year of weekly prices", () => {
 });
 
 test("slicePriceRange: a short history is partial on 12M, and its change is not shown", () => {
-  const short = weekly(24); // about 161 days, like ICICIPRULI
+  const short = weekly(24); // about 161 days
   const m12 = slicePriceRange(short, "12m");
   assert.equal(m12.partial, true);
   assert.equal(m12.points.length, 24);

@@ -31,7 +31,7 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
 
 ### 1. Start as a Guest
 - **No sign-up.** Picks, tags and notes are saved in your browser (`localStorage`).
-- **Optional email account** (one-time code, no password, 18+) to see your picks on any device. Only the email, first name, picks and one email choice leave the device. It is built but switched off until the site owner connects a Supabase project: see [docs/ACCOUNTS.md](./docs/ACCOUNTS.md).
+- **Optional email account** (one-time code, no password, 18+) to see your picks on any device. Only the email, first name, picks and one email choice leave the device. It is on at harshit.buzz/Usefolio. In your own copy it stays off until you connect a Supabase project: see [docs/ACCOUNTS.md](./docs/ACCOUNTS.md).
 - **Website** with a how-to guide, data sources and a privacy page, in front of the app.
 - **Who are you?** Student, corporate employee, or business owner, plus optional marriage and kids questions to pre-fill an editable starter pack of everyday products—never used to recommend shares.
 - **City picker (optional):** Used only to show petrol and diesel prices near you.

@@ -131,7 +131,7 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 - [x] Website: home, how to use it, the numbers, about, privacy
 - [x] New logo (a label being turned over) and tagline
 - [x] Email accounts built: one-time code, no password, 18+, delete my account
-- [ ] **Switch on email accounts.** The owner creates the Supabase project and email sender: [docs/ACCOUNTS.md](docs/ACCOUNTS.md)
+- [x] Switch on email accounts, with Supabase in Mumbai and Resend for the codes: [docs/ACCOUNTS.md](docs/ACCOUNTS.md)
 - [ ] Try it with a small group first
 - [x] Deploy to GitHub Pages and put the live link in the README
 - [x] Screenshots on the website
@@ -140,7 +140,8 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 ## Before public launch
 
 - [ ] Decide whether to keep Cloudflare's visit counter. It is switched on in the Cloudflare account for harshit.buzz, not in this code. If it goes, update `privacy.html`.
-- [ ] Privacy page: add a private contact address, and get it reviewed under the DPDP law before email accounts open
+- [x] Privacy page: private contact address
+- [ ] Get the privacy page reviewed under the DPDP law
 - [ ] **Decide on 30-day-old prices (owner's decision, left for later on 29 Dec 2026).** From 1 July 2026, a [SEBI circular](https://www.livelawbiz.com/pdf_upload/2026/05/08/sebi-norms-for-sharing-and-usage-of-price-data-for-educational-purposes-672734.pdf) (HO/47/17/12(11)2025-MRD-POD3/I/11107/2026) says a person engaged solely in education should not use the last 30 days of price data to display a security in a way that indicates its future price, or gives advice or a recommendation. It is addressed to exchanges and registered intermediaries, so whether it covers a free site like this one is unclear. Usefolio shows current prices. (Its Buy and Sell tags were renamed on 29 Dec 2026.) Ask an adviser. The cautious choice is to show prices 30 days late.
 - [x] Rename the Buy and Sell tags to something that is not a trading call: "Curious", "Studying", "I own this" and "Not for me"
 - [ ] Legal review of the wording with a SEBI-registered adviser. The tags, the starter packs, the "typical day" wording and the competitor comparison must all be reviewed.

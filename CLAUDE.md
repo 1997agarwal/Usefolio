@@ -154,7 +154,7 @@ Usefolio/
 
 ## Known limits
 
-- Email accounts are off until the owner sets them up ([docs/ACCOUNTS.md](docs/ACCOUNTS.md)). They were tested against a stand-in server, not yet a real Supabase project.
+- Email accounts are on for the live site, through the GitHub variables `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` ([docs/ACCOUNTS.md](docs/ACCOUNTS.md)). A build without them has no login, so check both.
 - The screenshots in `public/site/` are taken by hand. Retake them when the app changes a lot.
 - Yahoo Finance data is unofficial, can be late, and is not licensed for redistribution.
 - Official petrol and diesel prices cover Delhi, Mumbai, Chennai and Kolkata only. Other places are estimates from state tax, usually up to ₹3 low because freight is not included. Ladakh, Lakshadweep, Puducherry, and Dadra and Nagar Haveli and Daman and Diu are left out. There are no MCX prices and no city prices for gold or silver.

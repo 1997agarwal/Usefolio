@@ -36,7 +36,7 @@ Notes for Claude: Rebuilt the "You" sheet (`AccountSheet.tsx`) so clicking the a
 | Phase 4A and new tag names | `main` | none | Merged | 2026-12-29 |
 | Phase 4B, understand the business | `main` | none | Merged | 2026-12-29 |
 | Roadmap leftovers from 4A and 4B | `main` | none | Merged | 2026-12-29 |
-| Guest mode, website, new logo, email accounts (off for now) | `main` | none | Merged | 2026-12-29 |
+| Guest mode, website, new logo, email accounts | `main` | none | Merged | 2026-12-29 |
 | Review docs sync, navbar and Phase 4C | `main` | none | Merged | 2026-12-29 |
 | Review the "You" sheet | `main` | none | Merged | 2026-12-29 |
 

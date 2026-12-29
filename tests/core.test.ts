@@ -9,7 +9,7 @@ import { COMPETITOR_LISTINGS } from "../src/data/competitors";
 import { ROUTINE_STEPS } from "../src/data/routines";
 import { LESSONS, LEVELS, STAND_IN_LESSONS } from "../src/data/lessons";
 import { competitorsFor } from "../src/lib/peers";
-import { buildWatchlist } from "../src/lib/watchlist";
+import { addedPick, buildWatchlist, toggleAdded } from "../src/lib/watchlist";
 import { cautionsFor, CYCLICAL_TICKERS, debtFor, formatCrore, isFinancial, FINANCIAL_TICKERS, yearEndLabel, type StockFundamentals } from "../src/lib/fundamentals";
 import { clearDevice, currentTags, joinPicks, loadName, loadProfile, moveOldAccount, saveProfile } from "../src/lib/account";
 import { accountsOpen } from "../src/lib/cloud";
@@ -503,4 +503,20 @@ test("search: names that start with the text come before names that only contain
   assert.ok(found.findIndex((b) => b.ticker === "TITAN") < firstOther);
   assert.equal(searchBrands("").length, BRANDS.length);
   assert.equal(searchBrands("zzzz").length, 0);
+});
+
+test("added companies: join the list, come out again, and survive signing in", () => {
+  const titan = BRANDS.find((b) => b.ticker === "TITAN" && b.id === "titan") ?? BRANDS.find((b) => b.ticker === "TITAN")!;
+  const picks = toggleAdded(["m-toothpaste"], titan);
+  const item = buildWatchlist(picks).find((w) => w.ticker === "TITAN");
+  assert.deepEqual(item?.reasons, []); // never claims the person uses it
+  assert.deepEqual(toggleAdded(picks, titan), ["m-toothpaste"]);
+  // A company already in the routine keeps its reason and is not listed twice.
+  const colgate = BRANDS.find((b) => b.ticker === "COLPAL")!;
+  const both = buildWatchlist(["m-toothpaste", addedPick(colgate)]).filter((w) => w.ticker === "COLPAL");
+  assert.equal(both.length, 1);
+  assert.deepEqual(both[0].reasons, ["Toothpaste"]);
+  // Added on a typical day here, then signing in to an account with its own picks.
+  const joined = joinPicks({ selections: ["x", addedPick(titan)], assumedDefaults: true }, { selections: ["m-toothpaste"], assumedDefaults: false });
+  assert.deepEqual(joined, { selections: ["m-toothpaste", addedPick(titan)], assumedDefaults: false });
 });

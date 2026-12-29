@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import type { Brand } from "../data/brands";
 import { searchBrands } from "../lib/catalog";
+import BrandRow, { type MyCompanies } from "./BrandRow";
 import { BrowseIcon, SearchIcon } from "./Icons";
 import { LockIcon } from "./SignUp";
-import { Avatar, brandShort } from "./StockBits";
 
 const PROMPT = "Search a brand, company or product";
 
 // The search bar on the home page. Matches drop down as you type, and "Browse" opens the full list by category.
-export default function SearchBar({ onPick, onBrowse, onLocked }: {
+export default function SearchBar({ mine, onPick, onBrowse, onLocked }: {
+  mine: MyCompanies;
   onPick: (brand: Brand) => void;
   onBrowse: (query: string) => void;
   onLocked?: () => void; // a guest: the bar asks them to sign up
@@ -75,13 +76,7 @@ export default function SearchBar({ onPick, onBrowse, onLocked }: {
       {open && typed && (
         <div className="gz-results">
           {matches.length === 0 && <p className="muted small" role="status">Nothing matches "{typed}".</p>}
-          {matches.map((b) => (
-            <button key={b.id} type="button" className="catalog-row" onClick={() => pick(b)}>
-              <Avatar ticker={b.ticker} label={brandShort(b)} />
-              <span className="catalog-main"><strong>{b.brand}</strong><small>{b.company} · NSE: {b.ticker}</small></span>
-              <span className="catalog-arrow" aria-hidden="true">→</span>
-            </button>
-          ))}
+          {matches.map((b) => <BrandRow key={b.id} brand={b} mine={mine} onOpen={() => pick(b)} />)}
         </div>
       )}
     </div>

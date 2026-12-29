@@ -13,6 +13,9 @@ export const SearchIcon = () => <Icon size={20}><circle cx="11" cy="11" r="7" />
 
 export const CloseIcon = () => <Icon size={20}><path d="M6 6l12 12M18 6 6 18" /></Icon>;
 
+export const AddIcon = () => <Icon><path d="M12 5v14M5 12h14" /></Icon>;
+export const AddedIcon = () => <Icon><path d="m5 12.5 4.5 4.5L19 7.5" /></Icon>;
+
 export const BrowseIcon = () => (
   <Icon size={16}><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></Icon>
 );

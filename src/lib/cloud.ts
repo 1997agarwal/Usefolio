@@ -4,7 +4,9 @@
 // Only these leave the device: email, first name, picks, and whether the person wants product emails.
 // Tags ("I own this"), notes, checks, city and the "about you" answers stay in the browser.
 
+import { BRANDS } from "../data/brands";
 import { ROUTINE_STEPS } from "../data/routines";
+import { addedPick } from "./watchlist";
 import { NAME_MAX, readJson, removeKey, writeJson, type Picks } from "./account";
 
 const BASE = (import.meta.env.VITE_SUPABASE_URL ?? "").replace(/\/$/, "");
@@ -108,7 +110,7 @@ export async function sendCode(email: string): Promise<void> {
   await call("/auth/v1/otp", { email: cleanEmail(email), create_user: true });
 }
 
-const KNOWN_PICKS = new Set(ROUTINE_STEPS.flatMap((s) => s.options.map((o) => o.id)));
+const KNOWN_PICKS = new Set([...ROUTINE_STEPS.flatMap((s) => s.options.map((o) => o.id)), ...BRANDS.map(addedPick)]);
 
 async function readSaved(s: Session): Promise<SavedAccount | null> {
   const rows = (await call(`/rest/v1/saved_picks?select=name,selections,assumed_defaults,product_emails&user_id=eq.${s.userId}`, undefined, {

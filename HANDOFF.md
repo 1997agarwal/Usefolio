@@ -41,10 +41,12 @@ Notes for Claude: Rebuilt the "You" sheet (`AccountSheet.tsx`) so clicking the a
 | Review the "You" sheet | `main` | none | Merged | 2026-12-29 |
 | Sign up first, guests see a locked glimpse | `main` | none | Merged | 2026-12-29 |
 | Dark theme, search bar and home row | `main` | none | Merged | 2026-12-29 |
+| Add companies from search | `main` | none | Merged | 2026-12-29 |
 
 Notes for Antigravity:
 
 - **There is a dark theme now.** Use the colour variables at the top of `src/styles.css`, never a fixed colour, and check both themes. The top bar is part of the page now, not a separate bar. Browse is a button inside the search box, and every pop-up closes with `CloseIcon`.
+- **Companies can be added from search.** They are stored as `add:<brand id>` in `selections`, so code that reads picks must expect ids that are not routine options. Use the helpers in `src/lib/watchlist.ts`.
 - **Email login is live, and people now sign up before the onboarding.** Guests see a typical day with the main features locked. A new main feature on the company page goes inside `<Locked>` (`src/components/SignUp.tsx`), but never lock a warning, disclaimer or source. The sign-up form moved from `AccountSheet.tsx` to `SignUp.tsx`.
 - **"You" sheet: approved with fixes, and live.** The app kept the last company opened from the sheet, so it opened again after "Edit routine". A one-time request must be cleared once it is done (`onCompanyOpened`). Saved tags now show the company, not one brand: "I own this" is about ITC, not Aashirvaad. People who chose "My state isn't here" were told they had picked nothing.
 - **Docs sync, navbar and Phase 4C: approved with fixes, and live.** Good tests and neutral wording. What Claude changed in 4C:

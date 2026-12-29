@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ROUTINE_STEPS } from "../data/routines";
 import { POPULAR_CITIES, type City } from "../data/cities";
 import { packFor, packName, WORK_OPTIONS, type Persona } from "../data/personas";
-import { buildWatchlist } from "../lib/watchlist";
+import { addedBrands, addedPick, buildWatchlist, isAdded } from "../lib/watchlist";
 import CityPicker from "./CityPicker";
 import { Avatar, brandShort } from "./StockBits";
 import BrandMark from "./BrandMark";
@@ -69,7 +69,7 @@ export default function Onboarding({ initialName, signedIn, initialSelections, i
 
   function openPack() {
     if (!fullPersona) return;
-    setSelected(new Set(packFor(fullPersona)));
+    setSelected(new Set([...packFor(fullPersona), ...[...selected].filter(isAdded)])); // companies they added stay
     setStage("pack");
   }
 
@@ -81,6 +81,8 @@ export default function Onboarding({ initialName, signedIn, initialSelections, i
   }
 
   const packCompanies = useMemo(() => buildWatchlist([...selected]), [selected]);
+
+  const addedOnes = addedBrands(initialSelections); // from search, not one of the routine questions
 
   // Used by the review screen to show what each step contributed.
   const reviewGroups = useMemo(
@@ -216,7 +218,7 @@ export default function Onboarding({ initialName, signedIn, initialSelections, i
               ))}
             </ul>
           </div>
-          {isEditing && <p className="muted small">Using this pack replaces your current picks. Your tags and progress stay.</p>}
+          {isEditing && <p className="muted small">Using this pack replaces your current picks. Companies you added, your tags and your progress stay.</p>}
           <div className="actions">
             <button type="button" className="ghost" onClick={() => setStage("persona")}>Back</button>
             <div className="actions-right">
@@ -296,6 +298,14 @@ export default function Onboarding({ initialName, signedIn, initialSelections, i
                   </button>
                 </div>
               ))}
+            </div>
+          )}
+          {addedOnes.length > 0 && (
+            <div className="pack-part">
+              <h2>Added by you</h2>
+              <div className="options">
+                {addedOnes.map((b) => <OptionButton key={b.id} label={brandShort(b)} on={selected.has(addedPick(b))} onToggle={() => toggle(addedPick(b))} />)}
+              </div>
             </div>
           )}
 

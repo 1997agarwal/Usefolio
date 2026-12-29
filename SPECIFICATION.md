@@ -102,6 +102,7 @@ Tracks `checkedOn`, `source`, and `{ name, isin }` for all **89** tickers. `chec
 - `usefolio.name`: first name, optional
 - `usefolio.signin`, `usefolio.unsent`: email sign-in, and whether picks still have to be sent
 - `usefolio.profile`: `selections[]`, `assumedDefaults`, `completedAt`, `persona?`, `city?`, `tags?`, `learned?`, `notes?` (≤500 chars, deleted when cleared), `checks?` (validated via `knownChecks`), `introSeen?`.
+  - A pick is a routine option id, or `add:<brand id>` for a company added from search (`addedPick` in `watchlist.ts`). Added companies are saved to the account like other picks, and changing the starter pack or routine keeps them.
 
 ---
 

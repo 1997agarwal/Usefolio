@@ -11,6 +11,7 @@ import { brandShort, fmtPct, fmtPrice, headline, hueFor, pctChange, Spark, toneO
 import { GrowthAndCash, HowItEarns, InsideShare, LendingOrClaims, PayoutsAndDates, WhoOwnsIt } from "./BusinessBits";
 import { PriceAndRisk } from "./RiskBits";
 import PriceChart from "./PriceChart";
+import { AddIcon, CloseIcon } from "./Icons";
 import { Locked } from "./SignUp";
 
 // Everything about one company: price, numbers to decode, and its competitors.
@@ -20,6 +21,8 @@ interface Props {
   item: WatchItem;
   fundamentals: FundamentalsFile | null;
   inRoutine?: boolean;
+  added?: boolean; // added from search, so it can be taken out here
+  onToggleCompany?: () => void;
   learnedHere: string[];
   tag?: MyTag;
   note?: string;
@@ -38,6 +41,8 @@ export default function CompanyStory({
   item,
   fundamentals,
   inRoutine = true,
+  added = false,
+  onToggleCompany,
   learnedHere,
   tag,
   note = "",
@@ -81,13 +86,18 @@ export default function CompanyStory({
     <article className="story" aria-label={item.company}>
       <header className="story-hero" style={{ "--hue": hue } as CSSProperties}>
         <span className="gz-chip on-hero">
-          {onSignUp ? item.reasons.join(" + ") || "In a typical day" : inRoutine ? `You use ${item.reasons.join(" + ").toLowerCase()}` : "Not in your routine"}
+          {onSignUp ? item.reasons.join(" + ") || "In a typical day" : inRoutine && item.reasons.length === 0 ? "Added by you" : inRoutine ? `You use ${item.reasons.join(" + ").toLowerCase()}` : "Not in your routine"}
         </span>
         <h2>{headline(brand)}</h2>
         <p className="story-sub">NSE: {item.ticker} · {brand.whatYouUse}</p>
         <div className="story-price">
           <strong>{fmtPrice(data?.price)}</strong>
           <span className={`gz-change ${toneOf(pct)}`}>{fmtPct(pct)} in 12 months</span>
+          {onToggleCompany && (added || !inRoutine) && (
+            <button type="button" className={`add-pill ${added ? "on" : ""}`} onClick={onToggleCompany}>
+              {added ? <CloseIcon /> : <AddIcon />}{added ? "Remove from my routine" : "Add to my routine"}
+            </button>
+          )}
         </div>
       </header>
 

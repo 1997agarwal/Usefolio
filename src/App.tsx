@@ -15,6 +15,8 @@ import {
 import { accountsOpen, savePicks, signedInEmail, syncPicks, type SavedAccount } from "./lib/cloud";
 import { loadFundamentals, type FundamentalsFile } from "./lib/fundamentals";
 import { loadCommodities, type CommoditiesFile } from "./lib/commodities";
+import { toggleAdded } from "./lib/watchlist";
+import type { Brand } from "./data/brands";
 import { DEFAULT_SELECTIONS } from "./data/routines";
 import type { City } from "./data/cities";
 import type { Persona } from "./data/personas";
@@ -136,6 +138,13 @@ export default function App() {
     keep({ ...profile, ...change(profile) });
   }
 
+  function toggleCompany(brand: Brand) {
+    if (!profile) return;
+    const next = { ...profile, selections: toggleAdded(profile.selections, brand) };
+    keep(next);
+    savePicks(next, loadName()).catch(() => setEmail(signedInEmail()));
+  }
+
   function setTag(ticker: string, tag: MyTag | null) {
     updateProfile((p) => {
       const tags = { ...p.tags };
@@ -239,6 +248,7 @@ export default function App() {
       showIntro={!shown?.introSeen}
       onIntroSeen={() => updateProfile(() => ({ introSeen: true }))}
       onTag={setTag}
+      onToggleCompany={toggleCompany}
       onLearned={markLearned}
       onNote={setNote}
       onToggleCheck={toggleCheck}

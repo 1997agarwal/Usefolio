@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { BRANDS, CATEGORIES, type Brand, type CategoryId } from "../data/brands";
 import { searchBrands } from "../lib/catalog";
-import { Avatar, brandShort } from "./StockBits";
+import BrandRow, { type MyCompanies } from "./BrandRow";
 import { CloseIcon } from "./Icons";
 
 interface Props {
   initialQuery: string;
-  routineTickers: ReadonlySet<string>;
+  mine: MyCompanies;
   onPick: (brand: Brand) => void;
   onClose: () => void;
 }
@@ -14,7 +14,7 @@ interface Props {
 const SUGGEST_URL =
   "https://github.com/1997agarwal/Usefolio/issues/new?title=Add+brand:+&body=Brand+name:%0AListed+company+(if+known):%0ANSE+ticker+(checked+on+nseindia.com):";
 
-export default function CatalogSheet({ initialQuery, routineTickers, onPick, onClose }: Props) {
+export default function CatalogSheet({ initialQuery, mine, onPick, onClose }: Props) {
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<"all" | CategoryId>("all");
 
@@ -32,7 +32,7 @@ export default function CatalogSheet({ initialQuery, routineTickers, onPick, onC
         <div className="catalog-head">
           <div>
             <h3>Browse all {BRANDS.length} brands</h3>
-            <p className="muted small">Tap any brand to read the company behind it.</p>
+            <p className="muted small">Tap a brand to read about its company, or + to add it to your routine.</p>
           </div>
           <button type="button" className="close-btn" aria-label="Close" onClick={onClose}><CloseIcon /></button>
         </div>
@@ -73,22 +73,7 @@ export default function CatalogSheet({ initialQuery, routineTickers, onPick, onC
           {results.length === 0 ? (
             <p className="muted small">No brands match "{query}".</p>
           ) : (
-            results.map((b) => {
-              const inDay = routineTickers.has(b.ticker);
-              return (
-                <button key={b.id} type="button" className="catalog-row" onClick={() => onPick(b)}>
-                  <Avatar ticker={b.ticker} label={brandShort(b)} />
-                  <span className="catalog-main">
-                    <strong>
-                      {b.brand}
-                      {inDay && <span className="in-day">In your day</span>}
-                    </strong>
-                    <small>{b.company} · NSE: {b.ticker}</small>
-                  </span>
-                  <span className="catalog-arrow" aria-hidden="true">→</span>
-                </button>
-              );
-            })
+            results.map((b) => <BrandRow key={b.id} brand={b} mine={mine} onOpen={() => onPick(b)} />)
           )}
         </div>
 

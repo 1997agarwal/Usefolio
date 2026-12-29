@@ -3,6 +3,7 @@
 
 import type { City } from "../data/cities";
 import type { Persona } from "../data/personas";
+import { isAdded } from "./watchlist";
 
 // A label the user sets for themselves. Usefolio never sets these and never recommends one.
 // None of them is a trading call: "Buy" and "Sell" next to a price can read like advice.
@@ -22,7 +23,7 @@ export function currentTags(saved: Record<string, string> | undefined): Record<s
 }
 
 export interface Profile {
-  selections: string[]; // routine option ids
+  selections: string[]; // routine option ids, and companies added from search (see watchlist.ts)
   assumedDefaults: boolean; // true when the user skipped everything
   completedAt: string | null;
   persona?: Persona; // who the user said they are; only used to pre-fill products
@@ -133,7 +134,14 @@ export interface Picks {
 }
 
 // Signing in must never lose picks: join the two lists, unless one is only the assumed typical day.
+// Companies someone added themselves are always kept, even next to a typical day.
 export function joinPicks(here: Picks | null, saved: Picks | null): Picks | null {
+  const joined = joinRoutines(here, saved);
+  const added = [here, saved].flatMap((p) => p?.selections ?? []).filter(isAdded);
+  return joined && { ...joined, selections: [...new Set([...joined.selections, ...added])] };
+}
+
+function joinRoutines(here: Picks | null, saved: Picks | null): Picks | null {
   const own = (p: Picks | null) => p != null && p.selections.length > 0 && !p.assumedDefaults;
   if (own(here) && own(saved)) {
     return { selections: [...new Set([...saved!.selections, ...here!.selections])], assumedDefaults: false };

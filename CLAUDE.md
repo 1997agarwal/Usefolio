@@ -70,6 +70,7 @@ Usefolio/
 │   │   ├── Onboarding.tsx    # persona, starter pack, five routine steps and review
 │   │   ├── GenZFeed.tsx      # home: list + story side by side when wide, card feed on phones
 │   │   ├── SearchBar.tsx     # search on the home page; opens the full list too
+│   │   ├── BrandRow.tsx      # one search result, with the + that adds it to the routine
 │   │   ├── Icons.tsx         # search, compare, routine and theme icons
 │   │   ├── CatalogSheet.tsx  # the full list of brands, by category
 │   │   ├── BrandMark.tsx     # logo (public/logo.svg) and wordmark
@@ -131,6 +132,7 @@ Usefolio/
 - **Demergers break a price chart.** The refresh prints "Big weekly fall" when one may have happened. Check the news, then add the week to `DEMERGED_WEEK` in `fetch_fundamentals.py`.
 - **Update AMFI's cut-offs in `risk.ts`** every January and July.
 - **Starter packs are lists of products, not stock picks.** Never use a persona to say which shares suit someone.
+- **Added companies are picks too:** `add:<brand id>` in `selections` (`watchlist.ts`). They are the user's own choice, so a starter pack or a sync never removes them, and the app never suggests one.
 - **Gold, silver and crude are estimates:** world price x exchange rate x import duty. Gold and silver also show one NSE-traded fund (`FUNDS`) as a real rupee price to compare with. The duty rates are in `IMPORT_DUTY` in `fetch_commodities.py` and mentioned in `src/data/commodities.ts`. Update both when the government changes them.
 - **State fuel tax lives in `scripts/fuel_tax.py`,** next to the exact PPAC wording. If the refresh run fails with "the tax wording changed", update that state's wording and numbers together.
 - **Competitors are linked by an explicit table** (`src/data/competitors.ts`), never by fuzzy matching. A name that is not in the table is shown as having no NSE share.

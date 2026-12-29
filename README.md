@@ -47,6 +47,7 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
 - **Two-pane desktop / card feed mobile** grouped by part of the day, with part filters and a short dismissal card: *a good product is not always a good share*.
 - **Light and dark theme:** follows your device until you switch it.
 - **Search all 56 brands** from the home page by brand, company, ticker, or product across 8 categories—even outside your routine—with a GitHub link to suggest missing brands.
+- **Add any company to your routine** with the + in search or Browse, or from its page. It shows first on the home page under "Added by you".
 - **Compare side by side:** Pick up to **3 unique companies** in any category with neutral layout (no winner highlights, no ranking) and the same cautions shown on each company's page.
 
 ### 4. Company Story & Decoding

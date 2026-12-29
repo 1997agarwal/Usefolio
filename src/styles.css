@@ -616,13 +616,18 @@ summary.rival-row::after, .fold summary::after { content: "+"; color: var(--mute
 .catalog-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; background: var(--surface); }
 .catalog-cats { padding-bottom: 2px; }
 .catalog-list { overflow-y: auto; display: grid; align-content: start; gap: 4px; }
-.catalog-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) 16px; gap: 10px; align-items: center; width: 100%; text-align: left; color: var(--ink); background: none; border: none; border-radius: 14px; padding: 9px 6px; }
+.catalog-row { display: flex; align-items: center; gap: 6px; border-radius: 14px; padding-right: 6px; }
 .catalog-row:hover { background: var(--surface-2); }
+.catalog-open { flex: 1; min-width: 0; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; color: var(--ink); background: none; border: none; border-radius: 14px; padding: 9px 6px; }
+.add-btn { flex: 0 0 auto; width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--accent-ink); }
+.add-btn:hover { border-color: var(--accent); }
+.add-btn.on { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
+.add-pill { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; align-self: center; border: none; border-radius: 999px; padding: 9px 16px 9px 12px; font-weight: 700; font-size: 0.88rem; background: var(--ink); color: var(--on-ink); }
+.add-pill.on { background: color-mix(in srgb, var(--surface) 75%, transparent); color: var(--ink); }
 .catalog-main { display: grid; line-height: 1.3; min-width: 0; }
 .catalog-main strong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.94rem; }
 .catalog-main small { color: var(--muted); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .in-day { background: var(--accent-soft); color: var(--accent-ink); font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
-.catalog-arrow { color: var(--muted); font-weight: 700; }
 .catalog-foot { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; }
 .catalog-foot a { color: var(--accent-ink); font-weight: 600; }
 

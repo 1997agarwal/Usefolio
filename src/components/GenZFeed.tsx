@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { MyTag } from "../lib/account";
-import { buildWatchlist, type WatchItem } from "../lib/watchlist";
+import { addedBrands, buildWatchlist, isAdded, type WatchItem } from "../lib/watchlist";
 import { cautionsFor, formatCrore, formatPercent, isFinancial, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
 import { ROUTINE_STEPS, type RoutineStep } from "../data/routines";
 import { LESSONS, LEVELS, lessonFor, type Lesson, type LessonId } from "../data/lessons";
@@ -41,6 +41,7 @@ interface Props {
   showIntro: boolean;
   onIntroSeen: () => void;
   onTag: (ticker: string, tag: MyTag | null) => void;
+  onToggleCompany: (brand: Brand) => void; // add a company from search, or take it out again
   onLearned: (ticker: string, lesson: LessonId) => void;
   onNote: (ticker: string, text: string) => void;
   onToggleCheck: (ticker: string, id: ChecklistId) => void;
@@ -70,7 +71,7 @@ function partName(step: RoutineStep): string {
 }
 
 export default function GenZFeed(props: Props) {
-  const { name, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onLearned, onNote, onToggleCheck, onSignUp, onEdit, onAccount, companyToOpen, onCompanyOpened } = props;
+  const { name, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onToggleCompany, onLearned, onNote, onToggleCheck, onSignUp, onEdit, onAccount, companyToOpen, onCompanyOpened } = props;
   const wide = useIsWide();
   const locked = onSignUp != null;
   const edit = onSignUp ? () => onSignUp("Pick the products you really use, and see the companies behind your own day.") : onEdit;
@@ -88,16 +89,21 @@ export default function GenZFeed(props: Props) {
 
   const watchlist = useMemo(() => buildWatchlist(selections), [selections]);
   const routineTickers = useMemo(() => new Set(watchlist.map((w) => w.ticker)), [watchlist]);
-  // One section per part of the day that has picks. Each company shows the choice made in that part.
+  const added = useMemo(() => new Set(addedBrands(selections).map((b) => b.ticker)), [selections]);
+  // Companies added from search, then one section per part of the day that has picks.
+  // Each company shows the choice made in that part.
   const sections = useMemo(
     () =>
-      ROUTINE_STEPS.map((step) => ({
-        step,
-        items: buildWatchlist(selections.filter((id) => step.options.some((o) => o.id === id))),
-      })).filter((s) => s.items.length > 0),
+      [
+        { id: "added", name: "Added by you", picks: selections.filter(isAdded) },
+        ...ROUTINE_STEPS.map((step) => ({ id: step.id as string, name: partName(step), picks: selections.filter((id) => step.options.some((o) => o.id === id)) })),
+      ]
+        .map((s) => ({ ...s, items: buildWatchlist(s.picks) }))
+        .filter((s) => s.items.length > 0),
     [selections],
   );
-  const visible = part === "all" ? sections : sections.filter((s) => s.step.id === part);
+  const shownPart = sections.some((s) => s.id === part) ? part : "all"; // the last company in a part can be taken out
+  const visible = shownPart === "all" ? sections : sections.filter((s) => s.id === shownPart);
 
   // Wide screens always show a story, so fall back to the first company in view.
   const inPart = (ticker: string | null) => visible.some((s) => s.items.some((i) => i.ticker === ticker));
@@ -107,7 +113,7 @@ export default function GenZFeed(props: Props) {
   const previewItem: WatchItem | null = previewBrand
     ? { ticker: previewBrand.ticker, company: previewBrand.company, brands: [previewBrand], reasons: [], stepIds: [] }
     : null;
-  const story = commodity ? null : previewItem ?? watchlist.find((w) => w.ticker === storyTicker) ?? null;
+  const story = commodity ? null : watchlist.find((w) => w.ticker === (previewBrand?.ticker ?? storyTicker)) ?? previewItem;
   const storyInRoutine = story != null && routineTickers.has(story.ticker);
   const lessonItem = lesson && (watchlist.find((w) => w.ticker === lesson.ticker) ?? (previewItem?.ticker === lesson.ticker ? previewItem : null));
   const fullScreen = !wide && (story != null || commodity != null);
@@ -149,6 +155,18 @@ export default function GenZFeed(props: Props) {
     setSelectedPart(null);
     setPreviewBrand(brand);
   }
+  // Add or remove from the company's own page, and keep that page open.
+  function toggleFromStory(brand: Brand) {
+    onToggleCompany(brand);
+    if (added.has(brand.ticker)) {
+      setSelected(null);
+      setPreviewBrand(brand);
+    } else {
+      openCompany(brand.ticker, "added");
+    }
+  }
+  const mine = { inDay: routineTickers, added, onToggle: onToggleCompany };
+
   function closeStory() {
     setCommodityId(null);
     setPreviewBrand(null);
@@ -204,6 +222,8 @@ export default function GenZFeed(props: Props) {
       item={story}
       fundamentals={fundamentals}
       inRoutine={storyInRoutine}
+      added={added.has(story.ticker)}
+      onToggleCompany={locked ? undefined : () => toggleFromStory(story.brands[0])}
       learnedHere={learned[story.ticker] ?? []}
       tag={tags[story.ticker]}
       note={notes[story.ticker]}
@@ -217,9 +237,9 @@ export default function GenZFeed(props: Props) {
   );
 
   // Keep only one row highlighted when the same company appears in multiple parts of the day.
-  const activePart = selectedPart && visible.some((s) => s.step.id === selectedPart && s.items.some((i) => i.ticker === storyTicker))
+  const activePart = selectedPart && visible.some((s) => s.id === selectedPart && s.items.some((i) => i.ticker === storyTicker))
     ? selectedPart
-    : visible.find((s) => s.items.some((i) => i.ticker === storyTicker))?.step.id ?? null;
+    : visible.find((s) => s.items.some((i) => i.ticker === storyTicker))?.id ?? null;
 
   const initial = name.trim().charAt(0).toUpperCase();
 
@@ -296,6 +316,7 @@ export default function GenZFeed(props: Props) {
 
       <div className="gz-tools">
         <SearchBar
+          mine={mine}
           onPick={openFromCatalog}
           onBrowse={openCatalog}
           onLocked={onSignUp ? () => onSignUp("Search every company in Usefolio, not only the ones in this typical day.") : undefined}
@@ -323,12 +344,12 @@ export default function GenZFeed(props: Props) {
       )}
 
       {sections.length === 0 ? (
-        <p className="gz-notice">Nothing picked yet. Tap Edit routine to add your routine.</p>
+        <p className="gz-notice">Nothing picked yet. Search for a company to add, or tap Edit routine.</p>
       ) : (
         <>
           <div className="gz-filters" role="group" aria-label="Parts of your day">
-            {[{ id: "all", name: "All", count: watchlist.length }, ...sections.map((s) => ({ id: s.step.id as string, name: partName(s.step), count: s.items.length }))].map((f) => (
-              <button key={f.id} type="button" aria-pressed={part === f.id} className={`gz-filter ${part === f.id ? "on" : ""}`} onClick={() => { setPart(f.id); setCommodityId(null); setPreviewBrand(null); }}>
+            {[{ id: "all", name: "All", count: watchlist.length }, ...sections.map((s) => ({ id: s.id, name: s.name, count: s.items.length }))].map((f) => (
+              <button key={f.id} type="button" aria-pressed={shownPart === f.id} className={`gz-filter ${shownPart === f.id ? "on" : ""}`} onClick={() => { setPart(f.id); setCommodityId(null); setPreviewBrand(null); }}>
                 {f.name} <span>{f.count}</span>
               </button>
             ))}
@@ -337,8 +358,8 @@ export default function GenZFeed(props: Props) {
           <div className="gz-split">
             <div className="gz-list">
               {visible.map((s) => (
-                <section key={s.step.id} aria-label={s.step.title}>
-                  <h2 className="gz-part">{partName(s.step)}</h2>
+                <section key={s.id} aria-label={s.name}>
+                  <h2 className="gz-part">{s.name}</h2>
                   {s.items.map((item) => {
                     const Item = wide ? ListRow : FeedCard;
                     return (
@@ -348,15 +369,15 @@ export default function GenZFeed(props: Props) {
                         item={item}
                         data={fundamentals?.stocks[item.ticker]}
                         tag={tags[item.ticker]}
-                        active={wide && !commodity && !previewBrand && item.ticker === storyTicker && s.step.id === activePart}
-                        onOpen={() => openCompany(item.ticker, s.step.id)}
+                        active={wide && !commodity && !previewBrand && item.ticker === storyTicker && s.id === activePart}
+                        onOpen={() => openCompany(item.ticker, s.id)}
                       />
                     );
                   })}
                 </section>
               ))}
             </div>
-            {wide && <div className="gz-pane" key={commodity?.id ?? previewBrand?.id ?? storyTicker}>{storyView}</div>}
+            {wide && <div className="gz-pane" key={commodity?.id ?? story?.ticker}>{storyView}</div>}
           </div>
         </>
       )}
@@ -367,7 +388,7 @@ export default function GenZFeed(props: Props) {
       </p>
 
       {fullScreen && (
-        <div className="gz-full" key={commodity?.id ?? previewBrand?.id ?? storyTicker} role="dialog" aria-modal="true" aria-label={commodity?.name ?? story?.company}>
+        <div className="gz-full" key={commodity?.id ?? story?.ticker} role="dialog" aria-modal="true" aria-label={commodity?.name ?? story?.company}>
           <button type="button" className="gz-back" onClick={closeStory} autoFocus>← Back</button>
           {storyView}
         </div>
@@ -376,7 +397,7 @@ export default function GenZFeed(props: Props) {
       {catalogQuery != null && (
         <CatalogSheet
           initialQuery={catalogQuery}
-          routineTickers={routineTickers}
+          mine={mine}
           onPick={openFromCatalog}
           onClose={closeCatalog}
         />
@@ -443,7 +464,7 @@ function FeedCard({ item, data, tag, guest, onOpen }: ItemProps) {
   return (
     <button type="button" className="gz-card" onClick={onOpen}>
       <span className="gz-card-top">
-        <span className="gz-chip">{guest ? item.reasons[0] : `You use ${item.reasons[0].toLowerCase()}`}</span>
+        <span className="gz-chip">{item.reasons.length === 0 ? "Added by you" : guest ? item.reasons[0] : `You use ${item.reasons[0].toLowerCase()}`}</span>
         {tag && <span className="my-tag">{tag}</span>}
         <Avatar ticker={item.ticker} label={brandShort(brand)} />
       </span>

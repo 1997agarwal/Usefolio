@@ -130,6 +130,7 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 - [x] Sign up first, then onboarding. Guests see a glimpse (owner's decision, 29 Dec 2026). Old saved picks carry over
 - [x] Website: home, how to use it, the numbers, about, privacy
 - [x] Light and dark theme, and a search bar, Compare and Edit routine on the home page
+- [x] Add any company to your routine from search, Browse or its page, and remove it the same way
 - [x] New icon: a shopping basket with chart bars, for everyday products and stocks
 - [x] New tagline
 - [x] Email accounts built: one-time code, no password, 18+, delete my account

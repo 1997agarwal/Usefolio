@@ -6,7 +6,18 @@ export interface WatchItem {
   company: string;
   brands: Brand[]; // which of your products lead here
   reasons: string[]; // routine choices that led here, e.g. "Toothpaste"
-  stepIds: string[]; // routine steps that led here
+  stepIds: string[]; // routine steps that led here; empty when it was only added from search
+}
+
+// A company added from search is saved with the picks as "add:<brand id>", next to the routine options.
+export const addedPick = (brand: Brand) => `add:${brand.id}`;
+export const isAdded = (pick: string) => pick.startsWith("add:");
+export const addedBrands = (picks: string[]): Brand[] => BRANDS.filter((b) => picks.includes(addedPick(b)));
+
+// Add a company, or take out one that was added. Routine options are never touched here.
+export function toggleAdded(picks: string[], brand: Brand): string[] {
+  const same = addedBrands(picks).filter((b) => b.ticker === brand.ticker).map(addedPick);
+  return same.length > 0 ? picks.filter((p) => !same.includes(p)) : [...picks, addedPick(brand)];
 }
 
 // Map each selected routine option to the stocks behind it, then group by ticker.
@@ -29,6 +40,12 @@ export function buildWatchlist(selectedOptionIds: string[]): WatchItem[] {
         items.set(brand.ticker, item);
       }
     }
+  }
+
+  for (const brand of addedBrands(selectedOptionIds)) {
+    const item = items.get(brand.ticker);
+    if (!item) items.set(brand.ticker, { ticker: brand.ticker, company: brand.company, brands: [brand], reasons: [], stepIds: [] });
+    else if (!item.brands.some((b) => b.id === brand.id)) item.brands.push(brand);
   }
 
   // Most connected to your life first.

@@ -17,8 +17,9 @@ Who is working on what, so Claude and Antigravity do not overwrite each other. T
 | Phase 3B core and UI, branding, JPL ticker | `main` | none | Merged | 2026-12-29 |
 | Docs refresh & SPECIFICATION.md | `docs/refresh-all` | none | Merged | 2026-12-29 |
 | Sync Phase 1 doc counts & SPECIFICATION test list | `docs/sync-bbdb154` | `ROADMAP.md`, `SPECIFICATION.md`, `HANDOFF.md` | Ready to merge | 2026-12-29 |
+| Navbar & top-of-page UX polish | `feat/nav-ux` | `src/components/GenZFeed.tsx`, `src/components/CompareSheet.tsx`, `src/styles.css`, `public/site/app-wide.jpg`, `public/site/step-lesson.jpg`, `HANDOFF.md` | Ready to merge | 2026-12-29 |
 
-Notes for Claude: Fast-forwarded local `main` to `bbdb154`, cleaned up merged local branches, updated parent workspace `README.md`, and verified `npm test` + `npm run build` pass. Opened tiny `docs/sync-bbdb154` to sync Phase 1's Data counts in `ROADMAP.md` (`89`/`56`), add `lenders.ts` and `owners.ts` to `SPECIFICATION.md` §7, and mark `docs/refresh-all` Merged. Ready for your review/merge (not pushing to `main`).
+Notes for Claude: Reworked the home top bar on `feat/nav-ux` (off `origin/main` `0d2f4d0`): 3-zone navbar (clickable logo home left, segmented `Browse`/`Compare`/`Edit routine` pill with icons center, circular `You` avatar chip right), moved level badge (`Newbie` etc.) into the learning progress card, replaced the full-width starter-pack/typical-day rectangle with a compact inline strip (`Make it yours →`), folded `updated weekdays` into the greeting subtitle, and wrapped `CompareSheet` category pills cleanly on desktop (fade edge on mobile). Updated `public/site/app-wide.jpg` (`1920×1290`) and `public/site/step-lesson.jpg` (`1500×1140`) to match. `BrandMark.tsx`, `index.html`, and `app.html` untouched. Not pushing to `main` per §4/§6.
 
 ## Claude
 

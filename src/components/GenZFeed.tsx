@@ -205,33 +205,91 @@ export default function GenZFeed(props: Props) {
     ? selectedPart
     : visible.find((s) => s.items.some((i) => i.ticker === storyTicker))?.step.id ?? null;
 
+  const initial = name.trim().charAt(0).toUpperCase();
+
   return (
     <div className="gz">
       <header className="gz-top-bar">
-        <BrandMark size="sm" />
-        <span className="gz-level">{level.name}</span>
+        <button
+          type="button"
+          className="gz-home-btn"
+          aria-label="Usefolio home"
+          onClick={() => { setPart("all"); setCommodityId(null); setPreviewBrand(null); setSelected(null); setSelectedPart(null); }}
+        >
+          <BrandMark size="sm" />
+        </button>
+
         <nav className="gz-nav" aria-label="Primary">
-          <button ref={browseBtnRef} type="button" className="gz-link" onClick={openCatalog}>Browse</button>
-          <button ref={compareBtnRef} type="button" className="gz-link" onClick={() => openCompare({})}>Compare</button>
-          <button type="button" className="gz-link" onClick={onEdit}>Edit</button>
-          <button type="button" className="gz-link" onClick={onAccount}>You</button>
+          <button ref={browseBtnRef} type="button" className="gz-nav-btn" onClick={openCatalog}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span>Browse</span>
+          </button>
+          <button ref={compareBtnRef} type="button" className="gz-nav-btn" onClick={() => openCompare({})}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="4" y="10" width="4" height="10" rx="1" />
+              <rect x="10" y="4" width="4" height="16" rx="1" />
+              <rect x="16" y="13" width="4" height="7" rx="1" />
+            </svg>
+            <span>Compare</span>
+          </button>
+          <button type="button" className="gz-nav-btn" onClick={onEdit}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+              <circle cx="9" cy="6" r="2" fill="#fff" />
+              <circle cx="15" cy="12" r="2" fill="#fff" />
+              <circle cx="8" cy="18" r="2" fill="#fff" />
+            </svg>
+            <span>Edit<span className="gz-nav-extra"> routine</span></span>
+          </button>
         </nav>
+
+        <button type="button" className="gz-you-btn" aria-label="You and settings" onClick={onAccount}>
+          <span className="gz-you-avatar" aria-hidden="true">
+            {initial || (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" />
+              </svg>
+            )}
+          </span>
+          <span className="gz-you-label">You</span>
+        </button>
       </header>
 
-      {assumedDefaults && <p className="gz-notice">Typical day, not yours. Tap Edit to make it yours.</p>}
-      {onUntouchedPack && <p className="gz-notice">This is the <strong>{packName(persona)}</strong> starter pack. Tap Edit to make it yours.</p>}
       {fundamentalsStatus === "loading" && <p className="gz-notice">Loading company numbers…</p>}
       {fundamentalsStatus === "error" && <p className="gz-notice">Company numbers could not be loaded.</p>}
 
       <div className="gz-hello">
-        <div>
-          <span className="gz-eyebrow">everyday brands · updated weekdays</span>
+        <div className="gz-hello-main">
           <h1>hey {name.split(" ")[0].toLowerCase() || "there"} 👋</h1>
-          <p>You already use these. Here's who's behind them.</p>
+          <p className="gz-hello-sub">
+            You already use these. Here's who's behind them.
+            <span className="gz-meta-dot" aria-hidden="true"> · </span>
+            <span className="gz-meta">updated weekdays</span>
+          </p>
+          {(assumedDefaults || (onUntouchedPack && persona)) && (
+            <div className="gz-context-strip">
+              <span>
+                {assumedDefaults || !persona
+                  ? "Showing a typical day."
+                  : <>Using the <strong>{packName(persona)}</strong> starter pack.</>}
+              </span>
+              <button type="button" className="gz-context-btn" onClick={onEdit}>Make it yours →</button>
+            </div>
+          )}
         </div>
         <div className="gz-learned">
+          <div className="gz-learned-head">
+            <span className="gz-level-pill">{level.name}</span>
+            <span className="gz-term-count">{termCount}/{LESSONS.length} terms</span>
+          </div>
           <div className="gz-progress"><div className="gz-progress-bar" style={{ width: `${(termCount / LESSONS.length) * 100}%` }} /></div>
-          <p>{level.note} ({termCount}/{LESSONS.length} terms)</p>
+          <p>{level.note}</p>
         </div>
       </div>
 

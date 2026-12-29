@@ -12,6 +12,8 @@ import { competitorsFor } from "../src/lib/peers";
 import { buildWatchlist } from "../src/lib/watchlist";
 import { cautionsFor, formatCrore, isFinancial, FINANCIAL_TICKERS, type StockFundamentals } from "../src/lib/fundamentals";
 import { fmtDay } from "../src/lib/commodities";
+import { COMPANY_NOTES, companyNoteFor } from "../src/data/companyNotes";
+import { rangePctChange, slicePriceRange } from "../src/lib/priceRange";
 
 const allCompetitorNames = new Set(BRANDS.flatMap((b) => b.competitors));
 const knownTickers = new Set([...BRANDS.map((b) => b.ticker), ...Object.values(COMPETITOR_LISTINGS).map((l) => l.ticker)]);
@@ -131,4 +133,61 @@ test("fmtDay: a date-only string keeps its day west of UTC", () => {
     if (before === undefined) delete process.env.TZ;
     else process.env.TZ = before;
   }
+});
+
+test("company notes: keyed by known tickers, each with some text, and no judging words", () => {
+  for (const [ticker, note] of Object.entries(COMPANY_NOTES)) {
+    assert.ok(knownTickers.has(ticker), `${ticker} is not in brands.ts or competitors.ts`);
+    const text = `${note.whatElse ?? ""} ${note.dataNote ?? ""}`;
+    assert.ok(text.trim(), `${ticker} has no note`);
+    assert.doesNotMatch(text, /\b(buy|sell|undervalued|overvalued|cheap|expensive)\b|%/i, `${ticker} note judges or quotes a share`);
+  }
+  assert.equal(companyNoteFor("ETERNAL"), COMPANY_NOTES.ETERNAL);
+  assert.equal(companyNoteFor("NOPE"), undefined);
+});
+
+// Weekly points, oldest first, ending on 29 Dec 2026.
+function weekly(weeks: number) {
+  const end = Date.UTC(2026, 11, 29);
+  return Array.from({ length: weeks }, (_, i) => ({
+    date: new Date(end - (weeks - 1 - i) * 7 * 86400000).toISOString().slice(0, 10),
+    close: 100 + i,
+  }));
+}
+
+test("slicePriceRange: a full year of weekly prices", () => {
+  const year = weekly(53);
+  const m1 = slicePriceRange(year, "1m");
+  assert.ok(m1.points.length >= 5 && m1.points.length <= 6, `1M had ${m1.points.length}`);
+  assert.equal(m1.partial, false);
+  const m6 = slicePriceRange(year, "6m");
+  assert.ok(m6.points.length >= 26 && m6.points.length <= 28, `6M had ${m6.points.length}`);
+  assert.equal(m6.partial, false);
+  const m12 = slicePriceRange(year, "12m");
+  assert.equal(m12.points.length, 53);
+  assert.equal(m12.partial, false);
+  assert.equal(m12.points[m12.points.length - 1].date, "2026-12-29");
+  assert.ok(Math.abs((rangePctChange(m12) ?? 0) - 52) < 1e-9);
+});
+
+test("slicePriceRange: a short history is partial on 12M, and its change is not shown", () => {
+  const short = weekly(24); // about 161 days, like ICICIPRULI
+  const m12 = slicePriceRange(short, "12m");
+  assert.equal(m12.partial, true);
+  assert.equal(m12.points.length, 24);
+  assert.equal(rangePctChange(m12), null);
+  const m6 = slicePriceRange(short, "6m");
+  assert.equal(m6.partial, false); // 161 days is within 35 days of 185
+  assert.notEqual(rangePctChange(m6), null);
+  assert.equal(slicePriceRange(weekly(18), "6m").partial, true); // about 119 days
+});
+
+test("slicePriceRange: empty and single-point input never crash", () => {
+  assert.deepEqual(slicePriceRange([], "6m"), { points: [], partial: true });
+  assert.deepEqual(slicePriceRange(undefined, "1m"), { points: [], partial: false });
+  const one = slicePriceRange(weekly(1), "12m");
+  assert.equal(one.points.length, 1);
+  assert.equal(one.partial, true);
+  assert.equal(rangePctChange(one), null);
+  assert.equal(rangePctChange({ points: [{ close: 0 }, { close: 5 }], partial: false }), null);
 });

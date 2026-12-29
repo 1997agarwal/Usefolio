@@ -19,7 +19,7 @@ Beginner investors in India face three recurring friction points:
 - **Product ≠ entire company:** Buying a share behind a familiar brand (e.g., Sunfeast or Tanishq) often buys unrelated businesses inside the same listed parent.
 
 ### 1.2 The Solution
-**Usefolio** is a static, client-side educational web app that maps **50 everyday brands across 8 categories** (and **81 NSE-verified listed companies** including rivals) directly from a user's daily routine to plain-English business stories, audited segment splits, period-labelled fundamentals, everyday commodity/fuel prices, side-by-side comparisons, and local-only learning notes.
+**Usefolio** is a static, client-side educational web app that maps **56 everyday brands across 8 categories** (and **89 NSE-verified listed companies** including rivals) directly from a user's daily routine to plain-English business stories, audited segment splits, period-labelled fundamentals, everyday commodity/fuel prices, side-by-side comparisons, and local-only learning notes.
 
 ### 1.3 Non-Goals (By Design)
 - Buy, sell, or hold recommendations, scores, ratings, or app-generated rankings.
@@ -36,7 +36,7 @@ Beginner investors in India face three recurring friction points:
                │                                │                            │
                ▼                                ▼                            ▼
    scripts/fetch_fundamentals.py    scripts/fetch_commodities.py   scripts/check_tickers.py
-   • 81 NSE tickers                 • Official 4-metro fuel        • Verifies SYMBOL + ISIN
+   • 89 NSE tickers                 • Official 4-metro fuel        • Verifies SYMBOL + ISIN
    • INR conversion (fxRateToInr)   • 32 states/UTs via fuel_tax   • Records nse_checked.json
    • P/E & market-cap cross-check   • Gold/silver/crude estimates  • Flags renames/mismatches
    • Cash flow, dividends, splits   • 2 NSE metal reference funds
@@ -68,8 +68,8 @@ Beginner investors in India face three recurring friction points:
 | **Onboarding** | `src/components/Onboarding.tsx`, `src/data/personas.ts`, `src/data/routines.ts`, `src/data/cities.ts` | Welcome → persona & optional city → editable starter pack → 5 optional routine steps → review. Preserves unsaved edits when previewing a pack (`picksBeforePack`). Empty selections fall back to labelled typical day. |
 | **Home feed** | `src/components/GenZFeed.tsx`, `src/components/BrandMark.tsx`, `src/components/StockBits.tsx` | Sticky frosted header, greeting, term-decode progress bar, dismissible *"good product ≠ good share"* card, part-of-day filters, two-pane desktop / card feed mobile layout, `LessonSheet` modal. |
 | **Prices around you** | `src/components/Commodities.tsx`, `src/components/CityPicker.tsx`, `src/lib/commodities.ts`, `src/data/commodities.ts` | Horizontal strip + story view for petrol, diesel (official 4 metros + 32 state-tax estimates), gold, silver, and crude (estimated rupee prices, *not MCX*), plus NSE-traded gold/silver reference funds. |
-| **Company story** | `src/components/CompanyStory.tsx`, `src/components/BusinessBits.tsx`, `src/components/PriceChart.tsx` | Hero, `1M/6M/12M` weekly chart (day labels on `1M`, partial-history protection), cautions box, 5 Decode tiles (P/B stand-in for financials, P/S for loss-makers), business model, audited segment splits, growth & cash check, dividends/splits/links, checklist & note, self-set tag, expandable rivals. |
-| **Discovery & compare** | `src/components/CatalogSheet.tsx`, `src/components/CompareSheet.tsx`, `src/lib/compare.ts`, `src/lib/peers.ts` | Searchable full catalog of all 50 brands with GitHub issue link; neutral side-by-side comparison of up to 3 unique tickers per category with sticky first column, shared warnings, and source/date footer. |
+| **Company story** | `src/components/CompanyStory.tsx`, `src/components/BusinessBits.tsx`, `src/components/PriceChart.tsx` | Hero, `1M/6M/12M` weekly chart (day labels on `1M`, partial-history protection), cautions box, 5 Decode tiles (P/B stand-in for financials, P/S for loss-makers), business model, audited segment splits, lender and insurer checks, growth & cash check, ownership, dividends/splits/links, checklist & note, self-set tag, expandable rivals. |
+| **Discovery & compare** | `src/components/CatalogSheet.tsx`, `src/components/CompareSheet.tsx`, `src/lib/compare.ts`, `src/lib/peers.ts` | Searchable full catalog of all 56 brands with GitHub issue link; neutral side-by-side comparison of up to 3 unique tickers per category with sticky first column, shared warnings, and source/date footer. |
 
 ---
 
@@ -79,7 +79,8 @@ Beginner investors in India face three recurring friction points:
 Generated strictly by `scripts/fetch_fundamentals.py` (never hand-edited):
 - Top-level: `generatedAt`, `currency: "INR"`, `unitNote`, `source`, `stocks: Record<string, StockFundamentals>`.
 - Per stock: `ticker`, `name`, `price`, `reportedCurrency`, `fxRateToInr`, `marketCapCrore`, `peRatio` (cross-checked against price/profit/share count), `priceToBook`, `priceToSales`, `debtToEquity` (+ `debtToEquitySource`, `leaseShareOfDebt`), `returnOnEquity`, `profitMargin`, `profitLast12mCrore`, `fiscalYearEnd`, `netIncomeCrore`, `revenueCrore`, `operatingCashCrore`, `priceHistory[]` (`{ date, close }`), `dividendLast12m`, `lastSplit`, `nextResults`, `website`, `asOf`, `error`.
-- Safety rule: incomplete or failed tickers retain previous complete data and original `asOf`. If fewer than **90%** refresh, nothing is written and the script exits non-zero.
+- Safety rule: incomplete or failed tickers retain previous complete data and original `asOf`. If fewer than **90%** refresh, nothing is written and the script exits non-zero. A new listing without yearly profit is accepted until Yahoo has it.
+- History: years that Yahoo drops are kept from the last file, up to six year-ends (`keep_older_years`).
 
 ### 4.2 `public/data/commodities.json`
 Generated strictly by `scripts/fetch_commodities.py`:
@@ -88,9 +89,12 @@ Generated strictly by `scripts/fetch_commodities.py`:
 - Gold/silver/crude apply daily `INR=X` conversion and dated `IMPORT_DUTY` schedule (`duty_on`). Partial failures preserve prior items while exiting non-zero.
 
 ### 4.3 `scripts/nse_checked.json`
-Tracks `checkedOn`, `source`, and `{ name, isin }` for all **81** tickers. `check_tickers.py` compares NSE's `EQUITY_L.csv` and `symbolchange.csv` on every weekday refresh using the first 7 ISIN characters to catch silent renames or symbol reuse.
+Tracks `checkedOn`, `source`, and `{ name, isin }` for all **89** tickers. `check_tickers.py` compares NSE's `EQUITY_L.csv` and `symbolchange.csv` on every weekday refresh using the first 7 ISIN characters to catch silent renames or symbol reuse. `--new` lists shares from the last 100 days for the quarterly ownership check.
 
-### 4.4 Browser `localStorage` Schema (`src/lib/account.ts`)
+### 4.4 Hand-read tables
+`src/data/lenders.ts` (bad loans, margin, solvency, retention) and `src/data/owners.ts` (ownership) are typed by a person from the company's own website, each with a date and a link. Tests allow only company domains. Update them every quarter.
+
+### 4.5 Browser `localStorage` Schema (`src/lib/account.ts`)
 - `usefolio.accounts`: `Record<email, Account>`
 - `usefolio.session`: active email string
 - `usefolio.profile.<email>`: `selections[]`, `assumedDefaults`, `completedAt`, `persona?`, `city?`, `tags?`, `learned?`, `notes?` (≤500 chars, deleted when cleared), `checks?` (validated via `knownChecks`), `introSeen?`.

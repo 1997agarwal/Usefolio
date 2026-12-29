@@ -1,13 +1,13 @@
 import { MY_TAGS, type MyTag } from "../lib/account";
 import { CHECKLIST_QUESTIONS, knownChecks, type ChecklistId } from "../data/checklist";
-import { companyNoteFor, oneOffFor } from "../data/companyNotes";
+import { companyNoteFor, newListingNote, oneOffFor } from "../data/companyNotes";
 import type { CategoryId } from "../data/brands";
 import { cautionsFor, debtFor, debtShort, formatCrore, formatPercent, isFinancial, madeLoss, yearEndLabel, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
 import { competitorsFor, type ListedCompetitor } from "../lib/peers";
 import type { WatchItem } from "../lib/watchlist";
 import type { LessonId } from "../data/lessons";
 import { brandShort, fmtPct, fmtPrice, headline, hueFor, pctChange, Spark, toneOf } from "./StockBits";
-import { GrowthAndCash, HowItEarns, InsideShare, PayoutsAndDates } from "./BusinessBits";
+import { GrowthAndCash, HowItEarns, InsideShare, LendingOrClaims, PayoutsAndDates, WhoOwnsIt } from "./BusinessBits";
 import PriceChart from "./PriceChart";
 
 // Everything about one company: price, numbers to decode, and its competitors.
@@ -58,7 +58,7 @@ export default function CompanyStory({
   const financial = isFinancial(item.ticker);
   const yearEnd = yearEndLabel(data);
   const oneOff = oneOffFor(item.ticker, data);
-  const cautions = [...oneOff, ...cautionsFor(data, item.ticker)];
+  const cautions = [...newListingNote(item.ticker), ...oneOff, ...cautionsFor(data, item.ticker)];
 
   const tiles: { id: LessonId; label: string; value: string; note?: string }[] = [
     madeLoss(data)
@@ -123,6 +123,8 @@ export default function CompanyStory({
         </div>
       </section>
 
+      <LendingOrClaims ticker={item.ticker} />
+
       <GrowthAndCash ticker={item.ticker} data={data} hasOneOff={oneOff.length > 0} />
 
       <Competition item={item} stocks={stocks} onCompare={() => onCompare(brand.category, item.ticker)} />
@@ -144,6 +146,8 @@ export default function CompanyStory({
           </p>
         </details>
       )}
+
+      <WhoOwnsIt ticker={item.ticker} />
 
       <PayoutsAndDates ticker={item.ticker} data={data} />
 
@@ -334,7 +338,7 @@ function Rival({ rival, ownName, ownTicker, own, data, scale }: {
           </tbody>
         </table>
         {/* Skip any note that already shows above for this company, such as the one for banks. */}
-        {[...oneOffFor(rival.ticker, data), ...cautionsFor(data, rival.ticker)].filter((c) => !cautionsFor(own, ownTicker).includes(c)).map((c) => (
+        {[...newListingNote(rival.ticker), ...oneOffFor(rival.ticker, data), ...cautionsFor(data, rival.ticker)].filter((c) => !cautionsFor(own, ownTicker).includes(c)).map((c) => (
           <p key={c} className="gz-caution care">
             {c}
             {rivalNote && c === rivalNote.text && <> <a href={rivalNote.url} target="_blank" rel="noreferrer">Source: {rivalNote.source}</a></>}

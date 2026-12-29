@@ -42,7 +42,7 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
 
 ### 3. Your Day, Browse & Compare
 - **Two-pane desktop / card feed mobile** grouped by part of the day, with part filters and a short dismissal card: *a good product is not always a good share*.
-- **Browse all 50 brands:** Search by brand, company, ticker, or product across 8 categories—even outside your routine—with a GitHub link to suggest missing brands.
+- **Browse all 56 brands:** Search by brand, company, ticker, or product across 8 categories—even outside your routine—with a GitHub link to suggest missing brands.
 - **Compare side by side:** Pick up to **3 unique companies** in any category with neutral layout (no winner highlights, no ranking) and the same cautions shown on each company's page.
 
 ### 4. Company Story & Decoding
@@ -52,9 +52,11 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
 - **Separate Revenue & Profit charts** with independent scales and a signed zero baseline for losses.
 
 ### 5. Understand the Business *(Phase 4B)*
-- **How it makes money** and what its costs depend on for all **50 everyday brands**.
-- **What's inside this share:** Business-mix notes for multi-business companies and **audited segment splits** (share of sales and profit, with filing links) for **9 companies** (`ITC`, `HINDUNILVR`, `TITAN`, `ETERNAL`, `SWIGGY`, `TATACONSUM`, `APOLLOHOSP`, `NYKAA`, `BHARTIARTL`).
-- **Growth & cash check:** 2–4 year average sales/profit growth and operating cash vs. profit (excluded where customer money distorts it: banks, insurers, lenders, `PAYTM`).
+- **How it makes money** and what its costs depend on for all **56 everyday brands**.
+- **What's inside this share:** Business-mix notes for multi-business companies and **audited segment splits** (share of sales and profit, with filing links) for **11 companies** (`ITC`, `HINDUNILVR`, `TITAN`, `ETERNAL`, `SWIGGY`, `TATACONSUM`, `APOLLOHOSP`, `NYKAA`, `BHARTIARTL`, `GODREJCP`, `VBL`).
+- **Who owns it:** promoters, Indian funds, foreign funds and everyone else for **13 companies**, and whether promoter shares are pledged. Others link to NSE.
+- **Bank and insurer checks:** bad loans and lending margin for 6 banks and lenders, and solvency and customer retention for 2 insurers. Both this and ownership are read by hand from each company's own published results, with the date and a link.
+- **Growth & cash check:** 2–5 year average sales/profit growth and operating cash vs. profit (excluded where customer money distorts it: banks, insurers, lenders, `PAYTM`).
 - **Dividends, bonus/splits, next results date** (estimates marked), and direct links to the **NSE quote page** (shareholding pattern & filings) and company website.
 
 ### 6. Personal Learning Tools *(all local, never scored)*
@@ -70,7 +72,7 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
                │                                │                            │
                ▼                                ▼                            ▼
    scripts/fetch_fundamentals.py    scripts/fetch_commodities.py   scripts/check_tickers.py
-        (81 companies, FX,               (+ scripts/fuel_tax.py)   (name & ISIN guard,
+        (89 companies, FX,               (+ scripts/fuel_tax.py)   (name & ISIN guard,
       size/P/E cross-check)                                          nse_checked.json)
                │                                │
                ▼                                ▼
@@ -115,7 +117,7 @@ python -m unittest discover -s scripts    # offline Python tests (no network)
 
 ## Data, Coverage & Guardrails
 
-- **50 brands** across **8 categories** and **81 NSE-verified companies** (`brands.ts` + explicit `competitors.ts` table, checked against NSE's official `EQUITY_L.csv` and recorded in `scripts/nse_checked.json`). Includes recent corporate changes such as **Eternal** (formerly Zomato), **ICICI Life** (`ICICILIFE`, formerly `ICICIPRULI`), **Jio Platforms** (`JPL`), and **Patanjali Foods** (`PATANJALI`).
+- **56 brands** across **8 categories** and **89 NSE-verified companies** (`brands.ts` + explicit `competitors.ts` table, checked against NSE's official `EQUITY_L.csv` and recorded in `scripts/nse_checked.json`). Includes recent corporate changes such as **Eternal** (formerly Zomato), **ICICI Life** (`ICICILIFE`, formerly `ICICIPRULI`), **Jio Platforms** (`JPL`), and **Patanjali Foods** (`PATANJALI`), and new listings such as **OYO** (`PRISMOYO`), **Lenskart**, **Meesho** and **Ather**, which carry a "little history" warning for two years.
 - **Missing is never zero:** Unavailable values display `"n/a"` or `"not available"`. If a ticker fails during refresh, its previous numbers stay with their original `asOf` date; if fewer than 90% refresh, nothing is overwritten.
 - **Unlisted competitors** (e.g., Parle, Amul, PhonePe) are named and marked `(unlisted)` so users know they cannot buy the share. BSE-only competitors (e.g., SpiceJet) are labelled accordingly.
 - **Automated weekday refresh:** `.github/workflows/refresh-data.yml` runs weekdays at 17:07 IST after NSE closes, checks tickers, updates JSON files, commits to `main`, and triggers `.github/workflows/deploy.yml`.

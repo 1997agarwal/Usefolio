@@ -51,7 +51,7 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 
 ## Phase 2: Data you can trust
 
-- [x] Check every NSE ticker against NSE. All 81 checked on 29 Dec 2026 (`scripts/nse_checked.json`). ICICI Prudential Life became ICICI Life (`ICICILIFE`) on 23 Oct 2026, Jio now points to Jio Platforms (`JPL`, listed 28 Oct 2026), and Patanjali links to Patanjali Foods (`PATANJALI`).
+- [x] Check every NSE ticker against NSE. All 89 checked on 29 Dec 2026 (`scripts/nse_checked.json`). ICICI Prudential Life became ICICI Life (`ICICILIFE`) on 23 Oct 2026, Jio now points to Jio Platforms (`JPL`, listed 28 Oct 2026), and Patanjali links to Patanjali Foods (`PATANJALI`).
 - [x] Repeat that check with every weekday refresh, so a renamed share turns the run red
 - [x] A real rupee price beside the gold and silver estimates: one NSE-traded fund for each
 - [ ] Commit `package-lock.json` once `npm install` runs with normal network access
@@ -72,8 +72,8 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [ ] Company page: what it sells, its main competitors and who its customers are
 - [x] Compare up to three companies in the same category, with the same warnings as their own pages and no ranking
 - [x] Price chart with a choice of 1 month, 6 months and 12 months
-- [x] "What's inside this share": the other businesses behind 13 companies
-- [x] Browse and search all 50 brands, including ones outside your routine
+- [x] "What's inside this share": the other businesses behind 16 companies
+- [x] Browse and search all 56 brands, including ones outside your routine
 
 ## Phase 4: Think like an investor
 
@@ -83,23 +83,26 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 - [x] **Say which period each number covers.** Every tile names its period. When the last 12 months and the last full year give very different P/Es (Hindustan Petroleum: 58 and about 5), the page quotes both.
 - [x] **Warn about cycles.** Oil refiners, vehicle makers, airlines and hotels carry a note, from an explicit list. Paint makers were left out: their costs move with crude, but their sales are steadier.
 - [x] **Give banks, lenders and insurers price-to-book** instead of debt-to-equity, which leaves out customer deposits.
-- [ ] Bad loans and interest margin for banks, claims and solvency for insurers. Needs a source we may use.
+- [x] **Bad loans and lending margin for banks and lenders, solvency and customer retention for insurers.** Read by hand from each company's own results, with the date and a link (`src/data/lenders.ts`): HDFC Bank, ICICI Bank, SBI, Kotak, Bajaj Finance, SBI Card, LIC and HDFC Life. Update every quarter.
+- [ ] The same for Star Health, plus claims figures for insurers (its website did not answer on 29 Dec 2026), and lending margin for Bajaj Finance and SBI Card
 - [x] **Separate rent from borrowing.** Where at least half of a large debt figure is leases, the page says so and gives debt-to-equity without them (IndiGo: 11.15, about 0.2 without).
 - [x] **Flag one-off profits.** Sourced notes for Vi, Tata Motors Passenger Vehicles and Hindustan Unilever. Each disappears when a newer year arrives.
 - [x] **Explain companies with no P/E.** Loss-making companies show price-to-sales and sales growth, and say why.
-- [ ] **Check who owns each product, not only the ticker.** `check_tickers.py` confirms a symbol is real, but could not tell us Jio had moved out of Reliance. Look through new NSE listings and demergers every quarter. Done so far: Patanjali now links to Patanjali Foods.
-- [ ] Add well-known brands now on NSE: OYO (`PRISMOYO`), Lenskart, Meesho, Ather, Ola Electric and Atomberg. New listings need a note that they have little history.
+- [x] **Check who owns each product, not only the ticker.** `check_tickers.py` confirms a symbol is real, but could not tell us Jio had moved out of Reliance. `python scripts/check_tickers.py --new` now lists the newest shares and any that look like a rival we call unlisted. First check done on 29 Dec 2026: none of those rivals has listed. **Next check: end of March 2027.**
+- [x] Add well-known brands now on NSE: OYO (`PRISMOYO`), Lenskart, Meesho, Ather, Ola Electric and Atomberg. Shares listed in the last two years warn that they have little history.
+- [ ] More everyday names that have listed: Urban Company, Groww, Milky Mist, Rentomojo and Snapdeal (AceVector)
 - [x] Fill in company size where Yahoo has none, and cross-check Yahoo's P/E and size (it had Varun Beverages' P/E at 144 instead of about 40, and LIC at half its size)
 
 ### 4B. Understand the business
-- [x] **"How much of this company is the thing you use?"** Share of sales and profit for each part of nine companies, from their audited results, with links: ITC, Hindustan Unilever, Titan, Eternal, Swiggy, Tata Consumer, Apollo Hospitals, Nykaa and Airtel. For ITC, cigarettes are 41% of sales but 82% of profit.
-- [ ] The same split for more companies (Reliance, Godrej Consumer, Varun Beverages, Jubilant FoodWorks), and an update every May when yearly results come out
+- [x] **"How much of this company is the thing you use?"** Share of sales and profit for each part of 11 companies, from their audited results, with links: ITC, Hindustan Unilever, Titan, Eternal, Swiggy, Tata Consumer, Apollo Hospitals, Nykaa, Airtel, Godrej Consumer and Varun Beverages (sales only). For ITC, cigarettes are 41% of sales but 82% of profit.
+- [ ] The same split for Jubilant FoodWorks (its results for the year to March 2026 were not found on its website), and an update of all splits every May. Reliance is only shown as a rival, so it has no company page to put a split on.
 - [x] **A good product is not always a good share.** A short card on home, shown until the user closes it.
-- [x] How each of the 50 companies makes money, and what its costs depend on
+- [x] How each of the 56 companies makes money, and what its costs depend on
 - [x] Cash check: how much of each ₹100 of profit came in as cash. Left out for banks, insurers, lenders and Paytm, because customers' money moves the figure.
 - [x] Average yearly growth in sales and profit, over the 2 to 4 years we have
-- [ ] Growth over 5 years or more. Yahoo only has about four years.
-- [ ] Who owns it: promoter, foreign, Indian fund and public holdings, and pledged shares. Yahoo's figure is not promoter holding (it says 27% for ITC, which has no promoter), so we link to NSE instead. Needs a source we may use.
+- [ ] Growth over 5 years. Yahoo only has about four years, so the refresh now keeps older years when Yahoo drops them. Most companies reach 5 years of growth in May 2028, without more work.
+- [x] **Who owns it:** promoters, Indian funds, foreign funds and everyone else, and whether promoter shares are pledged, for 13 companies. Read by hand from each company's own website, with the date and a link (`src/data/owners.ts`). Yahoo's figure is not promoter holding, and NSE's terms do not allow copying it.
+- [ ] Ownership for the other 43 companies, and an update every quarter. The rest link to NSE.
 - [x] Dividends, bonus issues and splits, and why the price drops on those days
 - [x] Links to the NSE page (filings, announcements, owners) and the company website, with the next results date. Dates are marked as estimates when they are.
 
@@ -134,6 +137,7 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 - [x] Rename the Buy and Sell tags to something that is not a trading call: "Curious", "Studying", "I own this" and "Not for me"
 - [ ] Legal review of the wording with a SEBI-registered adviser. The tags, the starter packs, the "typical day" wording and the competitor comparison must all be reviewed.
 - [ ] Decide whether the user-set tags stay in the product at all, after that review
+- [ ] **Ask NSE for written permission.** Its [terms of use](https://www.nseindia.com/nse-terms-of-use) forbid automated collection, copying and even linking without permission. Usefolio downloads its public list of shares every weekday to check tickers, links to its share pages, and links to some filings it hosts. Ask, or replace these with company pages.
 - [ ] Review the Yahoo Finance data terms. The data is unofficial and not licensed for redistribution. Decide whether to keep it, switch sources, or keep it for personal use only.
 
 ---

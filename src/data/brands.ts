@@ -103,6 +103,10 @@ export const BRANDS: Brand[] = [
   { id: "jockey", brand: "Jockey", company: "Page Industries", ticker: "PAGEIND", category: "shopping", whatYouUse: "Innerwear and loungewear", competitors: ["Lux Cozi (Lux Industries)", "Rupa & Co"] },
   { id: "asian-paints", brand: "Asian Paints, Royale", company: "Asian Paints", ticker: "ASIANPAINT", category: "shopping", whatYouUse: "Paint for your home", competitors: ["Berger Paints", "Kansai Nerolac"] },
 
+  { id: "lenskart", brand: "Lenskart, Vincent Chase, John Jacobs", company: "Lenskart Solutions", ticker: "LENSKART", category: "shopping", whatYouUse: "Glasses, sunglasses and contact lenses", competitors: ["Titan Eye+ (Titan)", "Specsmakers (unlisted)"] },
+  { id: "meesho", brand: "Meesho", company: "Meesho", ticker: "MEESHO", category: "shopping", whatYouUse: "Low-priced online shopping", competitors: ["Flipkart (unlisted)", "Amazon (listed in the US)"] },
+  { id: "atomberg", brand: "Atomberg", company: "Atomberg Technologies", ticker: "ATOMBERG", category: "shopping", whatYouUse: "Fans and kitchen appliances", competitors: ["Crompton", "Havells"] },
+
   // Banking & payments
   { id: "hdfc-bank", brand: "HDFC Bank", company: "HDFC Bank", ticker: "HDFCBANK", category: "banking", whatYouUse: "Savings account, cards and loans", competitors: ["ICICI Bank", "Axis Bank"] },
   { id: "icici-bank", brand: "ICICI Bank", company: "ICICI Bank", ticker: "ICICIBANK", category: "banking", whatYouUse: "Savings account, cards and loans", competitors: ["HDFC Bank", "Axis Bank"] },
@@ -134,9 +138,12 @@ export const BRANDS: Brand[] = [
   { id: "maruti", brand: "Maruti Suzuki", company: "Maruti Suzuki India", ticker: "MARUTI", category: "travel-mobility", whatYouUse: "Cars", competitors: ["Hyundai Motor India", "Tata Motors"] },
   { id: "hyundai", brand: "Hyundai Creta, Venue", company: "Hyundai Motor India", ticker: "HYUNDAI", category: "travel-mobility", whatYouUse: "Cars and SUVs", competitors: ["Maruti Suzuki", "Tata Motors"] },
   { id: "hero", brand: "Hero Splendor", company: "Hero MotoCorp", ticker: "HEROMOTOCO", category: "travel-mobility", whatYouUse: "Motorcycles and scooters", competitors: ["Bajaj Auto", "TVS Motor"] },
+  { id: "ather", brand: "Ather", company: "Ather Energy", ticker: "ATHERENERG", category: "travel-mobility", whatYouUse: "Electric scooters", competitors: ["Ola Electric", "TVS Motor", "Bajaj Auto"] },
+  { id: "ola-electric", brand: "Ola Electric", company: "Ola Electric Mobility", ticker: "OLAELEC", category: "travel-mobility", whatYouUse: "Electric scooters", competitors: ["Ather", "TVS Motor", "Bajaj Auto"] },
   { id: "ioc", brand: "Indian Oil", company: "Indian Oil Corporation", ticker: "IOC", category: "travel-mobility", whatYouUse: "Petrol and diesel at pumps", competitors: ["Bharat Petroleum", "Hindustan Petroleum"] },
   { id: "bpcl", brand: "Bharat Petroleum", company: "Bharat Petroleum Corporation", ticker: "BPCL", category: "travel-mobility", whatYouUse: "Petrol and diesel at pumps", competitors: ["Indian Oil", "Hindustan Petroleum"] },
   { id: "irctc", brand: "IRCTC", company: "Indian Railway Catering and Tourism Corporation", ticker: "IRCTC", category: "travel-mobility", whatYouUse: "Train tickets and railway catering", competitors: ["MakeMyTrip (listed in the US)", "Paytm Travel"] },
   { id: "indigo", brand: "IndiGo", company: "InterGlobe Aviation", ticker: "INDIGO", category: "travel-mobility", whatYouUse: "Domestic and international flights", competitors: ["Air India (unlisted)", "SpiceJet (listed on BSE, not NSE)"] },
   { id: "indian-hotels", brand: "Taj, Vivanta, Ginger", company: "Indian Hotels Company", ticker: "INDHOTEL", category: "travel-mobility", whatYouUse: "Hotel stays", competitors: ["Oberoi Hotels", "ITC Hotels (ITC)"] },
+  { id: "oyo", brand: "OYO", company: "Oravel Stays (PRISM)", ticker: "PRISMOYO", category: "travel-mobility", whatYouUse: "Budget hotel stays", competitors: ["Ginger (Indian Hotels)", "MakeMyTrip (listed in the US)"] },
 ];

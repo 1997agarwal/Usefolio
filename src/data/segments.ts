@@ -43,6 +43,24 @@ export const SEGMENTS: Record<string, SegmentSplit> = {
     ],
     note: "The ice cream business, which was split off, is left out.",
   },
+  GODREJCP: {
+    ...base, source: "Godrej Consumer's audited results", url: "https://www.godrejcp.com/uploads/GCPL_Result_Mar_26_Signed_Result_Copy_1_compressed_406c8a2b2f.pdf",
+    parts: [
+      { name: "India", sales: 9474.11, profit: 2226.53, yours: true },
+      { name: "Africa and the US", sales: 3154.46, profit: 376.74 },
+      { name: "Indonesia", sales: 1822.59, profit: 480.61 },
+      { name: "Everywhere else", sales: 976.68, profit: 115.41 },
+    ],
+    note: "The company splits its results by place, not by product.",
+  },
+  VBL: {
+    year: "2025", yearEnd: "Dec 2025", source: "Varun Beverages' annual report", url: "https://www.varunbeverages.com/Annual-Report-FY-2025.pdf",
+    parts: [
+      { name: "India", sales: 14449.25, yours: true },
+      { name: "Other countries", sales: 7776.34 },
+    ],
+    note: "The company splits its sales by place, not by drink, and does not give the profit of each.",
+  },
   TITAN: {
     ...base, source: "Titan's audited results", url: "https://www.titancompany.in/sites/default/files/2026-05/Q4FY26%20-%20Financial%20results%20Uploaded.pdf",
     parts: [

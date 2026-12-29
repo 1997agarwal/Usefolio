@@ -42,6 +42,9 @@ export const COMPETITOR_LISTINGS: Record<string, CompetitorListing> = {
   "Pantaloons (Aditya Birla Fashion)": { ticker: "ABFRL", company: "Aditya Birla Fashion and Retail" },
   "Kalyan Jewellers": { ticker: "KALYANKJIL", company: "Kalyan Jewellers India" },
   "Lux Cozi (Lux Industries)": { ticker: "LUXIND", company: "Lux Industries" },
+  "Titan Eye+ (Titan)": { ticker: "TITAN", company: "Titan Company" },
+  "Crompton": { ticker: "CROMPTON", company: "Crompton Greaves Consumer Electricals" },
+  "Havells": { ticker: "HAVELLS", company: "Havells India" },
   "Rupa & Co": { ticker: "RUPA", company: "Rupa & Company" },
 
   // Banking, insurance and lending
@@ -84,10 +87,13 @@ export const COMPETITOR_LISTINGS: Record<string, CompetitorListing> = {
   "Tata Motors": { ticker: "TMPV", company: "Tata Motors Passenger Vehicles" },
   "Bajaj Auto": { ticker: "BAJAJ-AUTO", company: "Bajaj Auto" },
   "TVS Motor": { ticker: "TVSMOTOR", company: "TVS Motor Company" },
+  "Ather": { ticker: "ATHERENERG", company: "Ather Energy" },
+  "Ola Electric": { ticker: "OLAELEC", company: "Ola Electric Mobility" },
   "Indian Oil": { ticker: "IOC", company: "Indian Oil Corporation" },
   "Bharat Petroleum": { ticker: "BPCL", company: "Bharat Petroleum Corporation" },
   "Hindustan Petroleum": { ticker: "HINDPETRO", company: "Hindustan Petroleum Corporation" },
   "Paytm Travel": { ticker: "PAYTM", company: "One97 Communications (Paytm)" },
+  "Ginger (Indian Hotels)": { ticker: "INDHOTEL", company: "Indian Hotels Company" },
   "Oberoi Hotels": { ticker: "EIHOTEL", company: "EIH (Oberoi Hotels)" },
   "ITC Hotels (ITC)": { ticker: "ITCHOTELS", company: "ITC Hotels" },
 };

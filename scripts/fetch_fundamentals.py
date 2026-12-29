@@ -36,7 +36,9 @@ PAUSE_SECONDS = 1.5  # be gentle with the free endpoint
 RETRIES = 3
 MIN_FRESH_SHARE = 0.9  # below this, the run fails and the old file stays
 GIVE_UP_AFTER = 5  # failures in a row from the start: Yahoo is blocking us, stop early
-REQUIRED = ["price", "netIncomeCrore", "revenueCrore", "priceHistory"]
+REQUIRED = ["price", "revenueCrore", "priceHistory"]
+YEARLY = ["revenueCrore", "netIncomeCrore", "operatingCashCrore"]
+KEEP_YEARS = 6  # six year-ends make five years of growth. Yahoo only gives about four, so older ones are kept from our last file
 
 
 def read_tickers() -> list[str]:
@@ -272,9 +274,31 @@ def fetch_one(symbol: str) -> dict:
     return {"ticker": symbol, "error": last_error}
 
 
-def is_complete(record: dict) -> bool:
-    """False if the fetch failed or Yahoo silently left out a field every company should have."""
-    return not record.get("error") and all(record.get(field) for field in REQUIRED)
+def is_complete(record: dict, old: dict | None = None) -> bool:
+    """False if the fetch failed or Yahoo silently left out a field every company should have.
+
+    Yahoo has no yearly profit for some newly listed companies (OYO, Atomberg). That is only a failure if we had it before."""
+    if record.get("error") or not all(record.get(field) for field in REQUIRED):
+        return False
+    return bool(record.get("netIncomeCrore")) or not (old or {}).get("netIncomeCrore")
+
+
+def keep_older_years(record: dict, old: dict | None) -> dict:
+    """Add the years Yahoo has dropped, from our last file, so the growth figures can cover more years over time.
+
+    Years Yahoo still gives always win. Rupee amounts of companies that report in dollars are moved to today's rate."""
+    if not old or old.get("reportedCurrency") != record.get("reportedCurrency"):
+        return record
+    rate = (record.get("fxRateToInr") or 1) / (old.get("fxRateToInr") or 1)
+    out = dict(record)
+    for field in YEARLY:
+        new = record.get(field) or {}
+        if not new:
+            continue
+        oldest, newest = min(map(int, new)), max(map(int, new))
+        kept = {y: round(v * rate, 2) for y, v in (old.get(field) or {}).items() if newest - KEEP_YEARS < int(y) < oldest}
+        out[field] = {**new, **dict(sorted(kept.items(), reverse=True))}
+    return out
 
 
 def merge(fetched: dict[str, dict], previous: dict, now: str) -> tuple[dict[str, dict], list[str]]:
@@ -284,8 +308,8 @@ def merge(fetched: dict[str, dict], previous: dict, now: str) -> tuple[dict[str,
     not_fresh: list[str] = []
     for symbol, record in fetched.items():
         old = old_stocks.get(symbol)
-        if is_complete(record):
-            stocks[symbol] = {**record, "asOf": now}
+        if is_complete(record, old):
+            stocks[symbol] = {**keep_older_years(record, old), "asOf": now}
             continue
         not_fresh.append(symbol)
         if old and is_complete(old):

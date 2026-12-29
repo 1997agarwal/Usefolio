@@ -14,9 +14,11 @@ import { cautionsFor, CYCLICAL_TICKERS, debtFor, formatCrore, isFinancial, FINAN
 import { currentTags } from "../src/lib/account";
 import { BUSINESS } from "../src/data/business";
 import { SEGMENTS, segmentShares } from "../src/data/segments";
+import { HEALTH } from "../src/data/lenders";
+import { everyoneElse, OWNERS } from "../src/data/owners";
 import { cashCheck, growthOf, splitText } from "../src/lib/business";
 import { fmtDay } from "../src/lib/commodities";
-import { COMPANY_NOTES, companyNoteFor, oneOffFor } from "../src/data/companyNotes";
+import { COMPANY_NOTES, companyNoteFor, newListingNote, oneOffFor } from "../src/data/companyNotes";
 import { rangePctChange, slicePriceRange } from "../src/lib/priceRange";
 import { CHECKLIST_QUESTIONS, knownChecks } from "../src/data/checklist";
 import { brandsInCategory, buildCompareRows } from "../src/lib/compare";
@@ -148,7 +150,7 @@ test("company notes: keyed by known tickers, each with some text, and no judging
   for (const [ticker, note] of Object.entries(COMPANY_NOTES)) {
     assert.ok(knownTickers.has(ticker), `${ticker} is not in brands.ts or competitors.ts`);
     const text = `${note.whatElse ?? ""} ${note.dataNote ?? ""} ${note.oneOff?.text ?? ""}`;
-    assert.ok(text.trim(), `${ticker} has no note`);
+    assert.ok(text.trim() || note.listedOn, `${ticker} has no note`);
     assert.doesNotMatch(text, /\b(buy|sell|undervalued|overvalued|cheap|expensive)\b|%/i, `${ticker} note judges or quotes a share`);
   }
   assert.equal(companyNoteFor("ETERNAL"), COMPANY_NOTES.ETERNAL);
@@ -199,16 +201,45 @@ test("business: every company has an explanation, with no judging words", () => 
 test("segments: official source, positive sales, and ITC's shares match its filing", () => {
   for (const [t, s] of Object.entries(SEGMENTS)) {
     assert.ok(BRANDS.some((b) => b.ticker === t) && s.parts.some((p) => p.yours) && s.parts.every((p) => p.sales > 0), t);
-    assert.match(new URL(s.url).hostname, /(^|\.)(nseindia\.com|titancompany\.in|swiggy\.com)$/);
+    assert.match(new URL(s.url).hostname, /(^|\.)(nseindia\.com|titancompany\.in|swiggy\.com|godrejcp\.com|varunbeverages\.com)$/);
   }
   const total = (t: string) => Math.round(SEGMENTS[t].parts.reduce((x, p) => x + p.sales, 0));
   // Totals printed in the filings
-  assert.deepEqual([total("ITC"), total("HINDUNILVR"), total("ETERNAL"), total("SWIGGY"), total("NYKAA")], [99515, 64468, 54364, 23053, 10022]);
+  assert.deepEqual([total("ITC"), total("HINDUNILVR"), total("ETERNAL"), total("SWIGGY"), total("NYKAA"), total("VBL")], [99515, 64468, 54364, 23053, 10022, 22226]);
+  assert.equal(total("GODREJCP") - 250, 15178); // less sales between its own parts
   const profit = (t: string) => Math.round(SEGMENTS[t].parts.reduce((x, p) => x + (p.profit ?? 0), 0));
   assert.deepEqual([profit("ITC"), profit("ETERNAL"), profit("SWIGGY"), profit("NYKAA"), profit("TATACONSUM")], [27066, 2027, -2265, 393, 2532]);
   const cig = segmentShares(SEGMENTS.ITC)[0];
   assert.deepEqual([Math.round(cig.salesShare), Math.round(cig.profitShare!)], [41, 82]);
   assert.ok(segmentShares(SEGMENTS.SWIGGY).every((p) => p.profitShare === null)); // a part makes a loss
+});
+
+const OWN_SITES = /(^|\.)(itcportal\.com|(hdfc|icici|sbi|kotak)\.bank\.in|bajajfinserv\.in|sbicard\.com|licindia\.in|hdfclife\.com|paytm\.com|sunpharma\.com|tataconsumer\.com|varunbeverages\.com|dil-rjcorp\.com|wipro\.com|suntv\.in|hyundai\.com|bharatpetroleum\.in|olaelectric\.com)$/;
+
+test("lenders and insurers: from the company's own site, dated, and possible values", () => {
+  for (const [t, h] of Object.entries(HEALTH)) {
+    assert.ok(isFinancial(t) && BRANDS.some((b) => b.ticker === t), t);
+    assert.match(new URL(h.url).hostname, OWN_SITES, t);
+    assert.match(h.period, /^\d{1,2} \w{3} 20\d\d$/, t);
+    if (h.kind === "lender") assert.ok(h.badLoansNet > 0 && h.badLoansNet < h.badLoans && h.badLoans < 15 && (h.margin == null || h.marginPeriod), t);
+    else assert.ok(h.solvency >= 1 && h.solvency < 5 && h.kept61 < h.kept13 && h.kept13 <= 100, t);
+  }
+});
+
+test("owners: from the company's own site, and the groups never pass 100%", () => {
+  for (const [t, o] of Object.entries(OWNERS)) {
+    assert.ok(BRANDS.some((b) => b.ticker === t), t);
+    assert.match(new URL(o.url).hostname, OWN_SITES, t);
+    assert.ok(o.promoters + o.indian + o.foreign <= 100 && everyoneElse(o) > 0 && o.promoters <= 100, t);
+    assert.ok(o.promoters > 0 || !o.pledge, `${t}: no promoter, so nothing to pledge`);
+  }
+  assert.equal(everyoneElse(OWNERS.ITC).toFixed(1), "17.0");
+});
+
+test("new listings: warned about for two years, then not", () => {
+  assert.match(newListingNote("PRISMOYO", new Date("2026-12-29"))[0], /18 Dec 2026/);
+  assert.deepEqual(newListingNote("PRISMOYO", new Date("2028-12-19")), []);
+  assert.deepEqual(newListingNote("ITC"), []);
 });
 
 test("growthOf: average yearly growth, sign changes, and no growth across a gap", () => {

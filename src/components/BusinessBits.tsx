@@ -1,5 +1,7 @@
 import { BUSINESS } from "../data/business";
 import type { CompanyNote } from "../data/companyNotes";
+import { HEALTH } from "../data/lenders";
+import { everyoneElse, OWNERS } from "../data/owners";
 import { SEGMENTS, segmentShares } from "../data/segments";
 import { cashCheck, growthOf, nseLink, splitText } from "../lib/business";
 import type { StockFundamentals } from "../lib/fundamentals";
@@ -54,13 +56,101 @@ export function InsideShare({ ticker, brand, note, data }: { ticker: string; bra
             ))}
           </ul>
           <p className="fine-print">
-            Year to {split.yearEnd}. {split.note ? `${split.note} ` : ""}Profit is before interest, tax and head-office costs. Shares are worked out before removing sales between the company's own parts.{" "}
+            Year to {split.yearEnd}. {split.note ? `${split.note} ` : ""}{split.parts.some((p) => p.profit != null) && "Profit is before interest, tax and head-office costs. "}Shares are worked out before removing sales between the company's own parts.{" "}
             {newest && newest > split.year && "Newer yearly results are out, so this split may have changed. "}
             <a href={split.url} target="_blank" rel="noreferrer">Source: {split.source}</a>
           </p>
         </>
       )}
     </section>
+  );
+}
+
+const two = (v: number) => v.toFixed(2);
+
+// For banks, lenders and insurers, whose usual ratios say little. Facts with an explanation, never a verdict.
+export function LendingOrClaims({ ticker }: { ticker: string }) {
+  const h = HEALTH[ticker];
+  if (!h) return null;
+  return (
+    <section className="health">
+      <h3>{h.kind === "lender" ? "Are its loans being paid back?" : "Can it pay claims, and do customers stay?"}</h3>
+      {h.kind === "lender" ? (
+        <>
+          <dl className="facts">
+            <div><dt>Bad loans</dt><dd>{two(h.badLoans)}%{h.badLoansBefore && <small> ({two(h.badLoansBefore.value)}% {h.badLoansBefore.when})</small>}</dd></div>
+            <div><dt>Bad loans not yet covered</dt><dd>{two(h.badLoansNet)}%</dd></div>
+            <div><dt>Lending margin{h.marginPeriod && `, ${h.marginPeriod}`}</dt><dd>{h.margin != null ? `${two(h.margin)}% a year` : "n/a"}</dd></div>
+          </dl>
+          <p className="small">
+            Of every ₹100 lent, about ₹{two(h.badLoans)} is a bad loan, usually one not paid for 90 days or more. The company has already set money aside for part of that, which leaves ₹{two(h.badLoansNet)}.
+            {h.margin != null && ` The margin (called NIM) is what it earns on lending after paying for the money it lends.`} Card and personal loans usually have more bad loans than home loans, so compare similar lenders.
+          </p>
+        </>
+      ) : (
+        <>
+          <dl className="facts">
+            <div><dt>Solvency ratio</dt><dd>{two(h.solvency)} <small>(the law asks for 1.50)</small></dd></div>
+            <div><dt>Still paying after 13 months</dt><dd>{h.kept13.toFixed(0)}%</dd></div>
+            <div><dt>Still paying after 61 months</dt><dd>{h.kept61.toFixed(0)}%</dd></div>
+          </dl>
+          <p className="small">
+            Solvency compares the money an insurer has with the money the rules say it must keep for claims. "Still paying" (called persistency) is the share of premium that customers keep paying. When people stop early, both they and the insurer usually lose out.
+          </p>
+        </>
+      )}
+      <p className="fine-print">
+        At {h.period}. We copy these by hand from the company's own results, so newer ones may be out. Companies can work them out in slightly different ways.{" "}
+        <a href={h.url} target="_blank" rel="noreferrer">Source: {h.source}</a>
+      </p>
+    </section>
+  );
+}
+
+const PLEDGE = {
+  none: "None of the promoters' shares are pledged.",
+  tiny: "Promoters have pledged a very small number of shares, under 1% of the company.",
+  some: "Some of the promoters' shares are pledged. The company's table has the details.",
+};
+
+export function WhoOwnsIt({ ticker }: { ticker: string }) {
+  const o = OWNERS[ticker];
+  return (
+    <details className="fold">
+      <summary>Who owns this company</summary>
+      {o ? (
+        <>
+          <ul className="segs owners">
+            {([
+              ["Promoters (the founders or parent company)", o.promoters],
+              ["Indian funds, banks and insurers", o.indian],
+              ["Foreign funds and companies", o.foreign],
+              ["Everyone else, including small investors", everyoneElse(o)],
+            ] as [string, number][]).map(([name, v]) => (
+              <li key={name}>
+                <span className="seg-name">{name}</span>
+                <span className="seg-track" aria-hidden="true"><span style={{ width: `${v}%` }} /></span>
+                <span className="seg-num">{v === 0 ? "None" : `${v.toFixed(1)}%`}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="small">
+            {o.promoters === 0 ? "The company names no promoter, meaning no founder or parent in control." : o.promoter ? `The promoter is ${o.promoter}.` : ""}
+            {o.pledge && ` ${PLEDGE[o.pledge]}`}{o.pledge && o.pledge !== "none" && " Pledged shares are promised to a lender, who can sell them if a loan is not repaid."}
+            {o.note && ` ${o.note}`}
+          </p>
+          <p className="fine-print">
+            At {o.asOf}. We copy this by hand from the company's own website, so a newer table may be out.{" "}
+            <a href={o.url} target="_blank" rel="noreferrer">Source: the company's shareholding table</a>
+          </p>
+        </>
+      ) : (
+        <p className="small">
+          We have not added this one yet. The company publishes it every three months as its "shareholding pattern". It shows how much belongs to promoters (the founders or parent company), funds and small investors, and how many promoter shares are pledged for loans.{" "}
+          <a href={nseLink(ticker)} target="_blank" rel="noreferrer">See it on NSE</a>
+        </p>
+      )}
+    </details>
   );
 }
 
@@ -118,7 +208,6 @@ export function PayoutsAndDates({ ticker, data }: { ticker: string; data?: Stock
         <a href={nseLink(ticker)} target="_blank" rel="noreferrer">NSE page: owners, filings and announcements</a>
         {site && <a href={site} target="_blank" rel="noreferrer">Company website</a>}
       </p>
-      <p className="fine-print">We do not show who owns the company, because our data source gets it wrong. NSE lists it under "Shareholding pattern", including how many of the founders' shares are pledged for loans.</p>
     </details>
   );
 }

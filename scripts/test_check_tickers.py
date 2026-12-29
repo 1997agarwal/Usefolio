@@ -2,6 +2,7 @@
 
 import json
 import unittest
+from datetime import date
 from unittest import mock
 
 import check_tickers as ct
@@ -38,6 +39,13 @@ class TickerCheckTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ct.parse_listed(head + "ITC,ITC Limited,EQ,01-JAN-2020,1,1,INE154A01025,1\n")
         self.assertEqual(ct.parse_renames("NAME,OLD,NEW,DATE\nX, ICICIPRULI,ICICILIFE,23-OCT-2026\n")["ICICIPRULI"], RENAMES["ICICIPRULI"])
+
+    def test_new_listings_and_unlisted_rivals(self):
+        text = "SYMBOL,NAME OF COMPANY, SERIES, DATE OF LISTING, ISIN NUMBER\nOLD,Old Ltd,EQ,01-JAN-2020,X\nJPL,Jio Platforms Limited,EQ,28-OCT-2026,Y\n"
+        self.assertEqual(ct.new_listings(text, date(2026, 10, 1)), [(date(2026, 10, 28), "JPL", "Jio Platforms Limited")])
+        names = ct.unlisted_names('competitors: ["Zepto (unlisted)", "BigBasket (Tata, unlisted)", "Swiggy", "Jio (unlisted)"]')
+        self.assertEqual(names, ["BigBasket", "Jio", "Zepto"])
+        self.assertEqual(ct.look_alikes(names, {"JPL": {"name": "Jio Platforms Limited"}, "X": {"name": "Jiolike Ltd"}}), ["Jio: is it Jio Platforms Limited (JPL)?"])
 
     def test_nse_being_down_is_a_warning_not_a_wrong_ticker(self):
         with mock.patch.object(ct, "download", side_effect=OSError("403")), mock.patch("builtins.print") as out:

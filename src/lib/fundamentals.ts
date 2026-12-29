@@ -100,7 +100,7 @@ const CYCLES: { tickers: string[]; why: string }[] = [
   { tickers: ["IOC", "BPCL", "HINDPETRO"], why: "Oil refining profit rises and falls with crude and fuel prices" },
   { tickers: ["MARUTI", "HYUNDAI", "TMPV", "HEROMOTOCO", "BAJAJ-AUTO", "TVSMOTOR"], why: "Vehicle sales come in good and bad spells" },
   { tickers: ["INDIGO"], why: "Airline profit swings with fuel prices, the rupee and travel demand" },
-  { tickers: ["INDHOTEL", "EIHOTEL", "ITCHOTELS"], why: "Hotel profit swings with travel demand and room prices" },
+  { tickers: ["INDHOTEL", "PRISMOYO", "EIHOTEL", "ITCHOTELS"], why: "Hotel profit swings with travel demand and room prices" },
 ];
 export const CYCLICAL_TICKERS = CYCLES.flatMap((c) => c.tickers);
 

@@ -38,6 +38,7 @@ Before you open a pull request:
 3. **Do not list an unlisted parent.** Brands whose parent is not listed on NSE or BSE are left out on purpose. Mention them in `competitors` as "(unlisted)" instead.
 4. **Competitors** are free text. Write the name as customers would recognise it, with the parent in brackets if it helps, e.g. `"Pepsodent (HUL)"`. If the parent is listed on NSE, also add the exact same text to [`src/data/competitors.ts`](src/data/competitors.ts) with its ticker.
 5. **Say how the company makes money** in [`src/data/business.ts`](src/data/business.ts): one line on what it earns from, one on what its costs depend on. No judging words and no numbers. `npm test` fails without it.
+6. **If the share listed less than two years ago,** add `listedOn` in [`src/data/companyNotes.ts`](src/data/companyNotes.ts), so the page warns that it has little history.
 
 ---
 

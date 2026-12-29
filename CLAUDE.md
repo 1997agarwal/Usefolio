@@ -36,6 +36,7 @@ python scripts/fetch_fundamentals.py
 python scripts/fetch_commodities.py
 
 # Compares every ticker with NSE's list of shares. After adding one, read its NSE name and run with --record
+# Every quarter, run with --new and read the newest listings: has a product moved to a different company?
 python scripts/check_tickers.py
 ```
 
@@ -78,6 +79,8 @@ Usefolio/
 │   │   ├── checklist.ts      # what a user can tick as checked; never ticked or scored by the app
 │   │   ├── business.ts       # how each company makes money and what its costs depend on
 │   │   ├── segments.ts       # share of sales and profit by business, from audited results only
+│   │   ├── lenders.ts        # bad loans, margin, solvency: read by hand from company results
+│   │   ├── owners.ts         # who owns each company: read by hand from company websites
 │   │   ├── companyNotes.ts   # what else is inside a share (facts only, no judging words)
 │   │   ├── competitors.ts    # competitor name -> NSE ticker (explicit table)
 │   │   ├── lessons.ts        # the five terms users can decode, two stand-ins (P/B, P/S), and the levels
@@ -119,6 +122,9 @@ Usefolio/
 - **One-off profits need a source.** `oneOff` in `companyNotes.ts` names the year it explains and links a report. It disappears when a newer year arrives.
 - **Yahoo's P/E and company size are cross-checked** against price, profit and share count (`checked_size`). If nothing agrees, the P/E is "n/a".
 - **Business splits come only from audited results** (`segments.ts`), with a link. Check that the parts add up to the totals in the filing. A test does this for some companies. Update them every May.
+- **`lenders.ts` and `owners.ts` are read by hand** from the company's own website, never from NSE (its terms forbid it), news or a script. Change the number, date and link together, every quarter.
+- **`listedOn` in `companyNotes.ts`** shows a "little history" warning for two years after a listing.
+- **Older years are kept** when Yahoo drops them (`keep_older_years`), so growth can reach 5 years.
 - **Never show Yahoo's "insider" share as promoter holding.** It is a different number.
 - **Adding a company to `brands.ts` needs an entry in `business.ts`.** A test checks this.
 - **P/E uses the last 12 months, the charts use full years.** Label the period of every number.

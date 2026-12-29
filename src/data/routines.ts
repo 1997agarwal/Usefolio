@@ -28,6 +28,7 @@ export const ROUTINE_STEPS: RoutineStep[] = [
       { id: "m-toothpaste", label: "Toothpaste", brandIds: ["colgate"] },
       { id: "m-soap-shampoo", label: "Soap, shampoo or detergent", brandIds: ["lux-dove", "godrej-no1"] },
       { id: "m-hair-oil", label: "Coconut or hair oil", brandIds: ["parachute"] },
+      { id: "m-glasses", label: "Glasses or contact lenses", brandIds: ["lenskart", "titan"] },
       { id: "m-honey", label: "Honey, chyawanprash or Ayurvedic products", brandIds: ["dabur"] },
       { id: "m-tea", label: "Tea, salt or packaged water", brandIds: ["tata-consumer"] },
       { id: "m-coffee", label: "Coffee or instant noodles", brandIds: ["nestle"] },
@@ -58,13 +59,16 @@ export const ROUTINE_STEPS: RoutineStep[] = [
     mandatory: false,
     options: [
       { id: "e-bike", label: "Two-wheeler and petrol", brandIds: ["hero", "ioc", "bpcl"] },
+      { id: "e-ev", label: "Electric scooter", brandIds: ["ather", "ola-electric"] },
       { id: "e-car", label: "Car and petrol", brandIds: ["maruti", "hyundai", "ioc"] },
       { id: "e-mobile", label: "Mobile and broadband", brandIds: ["airtel", "jio", "vi"] },
       { id: "e-groceries", label: "Supermarket for groceries", brandIds: ["dmart"] },
       { id: "e-fashion", label: "Clothes and fashion stores", brandIds: ["westside", "jockey"] },
+      { id: "e-online", label: "Low-priced online shopping", brandIds: ["meesho"] },
       { id: "e-beauty", label: "Beauty and cosmetics", brandIds: ["nykaa"] },
       { id: "e-watch-jewel", label: "Watches or jewellery", brandIds: ["titan"] },
       { id: "e-paint", label: "Paint for your home", brandIds: ["asian-paints"] },
+      { id: "e-appliances", label: "Fans and kitchen appliances", brandIds: ["atomberg"] },
     ],
   },
   {
@@ -93,7 +97,7 @@ export const ROUTINE_STEPS: RoutineStep[] = [
     options: [
       { id: "x-flights", label: "Flights", brandIds: ["indigo"] },
       { id: "x-trains", label: "Train travel", brandIds: ["irctc"] },
-      { id: "x-hotels", label: "Hotel stays", brandIds: ["indian-hotels"] },
+      { id: "x-hotels", label: "Hotel stays", brandIds: ["indian-hotels", "oyo"] },
       { id: "x-medicines", label: "Medicines from the chemist", brandIds: ["sun-pharma", "apollo"] },
       { id: "x-hospital", label: "Hospital or clinic visits", brandIds: ["apollo"] },
     ],

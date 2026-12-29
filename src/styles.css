@@ -528,3 +528,7 @@ summary.rival-row::after, .fold summary::after { content: "+"; color: var(--mute
   .bars { gap: 8px; }
   .bar-col { font-size: 0.7rem; }
 }
+
+.health small, .facts small { font-weight: 500; color: #475569; }
+.fold .segs { margin-top: 12px; }
+.fold a, .health a { color: var(--accent-ink); font-weight: 700; }

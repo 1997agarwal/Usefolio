@@ -102,6 +102,19 @@ class MergeTests(unittest.TestCase):
         stocks, bad = ff.merge({"A": partial}, {"generatedAt": OLD_TIME, "stocks": {"A": good("A")}}, NOW)
         self.assertEqual((stocks["A"]["price"], bad), (100.0, ["A"]))
 
+    def test_new_company_without_yearly_profit_is_accepted(self):  # OYO
+        stocks, bad = ff.merge({"A": {**good("A"), "netIncomeCrore": {}}}, {}, NOW)
+        self.assertEqual((stocks["A"]["price"], bad), (100.0, []))
+
+    def test_years_yahoo_drops_are_kept_up_to_six(self):
+        old = {**good("A"), "revenueCrore": {"2025": 9.0, "2023": 3.0, "2022": 2.0, "2020": 1.0}}
+        new = {**good("A"), "revenueCrore": {"2026": 6.0, "2025": 5.0, "2024": 4.0}}
+        self.assertEqual(ff.keep_older_years(new, old)["revenueCrore"], {"2026": 6.0, "2025": 5.0, "2024": 4.0, "2023": 3.0, "2022": 2.0})
+        dollars = {"reportedCurrency": "USD", "fxRateToInr": 80.0}
+        moved = ff.keep_older_years({**new, **dollars, "fxRateToInr": 88.0}, {**old, **dollars})
+        self.assertEqual(moved["revenueCrore"]["2023"], 3.3)
+        self.assertEqual(ff.keep_older_years(new, {**old, **dollars}), new)  # the reporting currency changed
+
     def test_failure_without_old_data_stays_an_error(self):
         stocks, bad = ff.merge({"A": failed("A")}, {}, NOW)
         self.assertEqual((stocks["A"]["error"], bad), ("blocked", ["A"]))

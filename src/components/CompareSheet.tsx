@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { CATEGORIES, type Brand, type CategoryId } from "../data/brands";
 import { brandsInCategory, buildCompareRows } from "../lib/compare";
 import { cautionsFor, isFinancial, type FundamentalsFile } from "../lib/fundamentals";
-import { oneOffFor } from "../data/companyNotes";
+import { newListingNote, oneOffFor } from "../data/companyNotes";
 import { brandShort } from "./StockBits";
 
 interface Props {
@@ -53,7 +53,7 @@ export default function CompareSheet({ initialCategory, initialTicker, fundament
   );
   // The same warnings as on each company's page.
   const cautions = activeBrands
-    .map((b) => ({ brand: b, notes: [...cautionsFor(fundamentals?.stocks[b.ticker], b.ticker), ...oneOffFor(b.ticker, fundamentals?.stocks[b.ticker])] }))
+    .map((b) => ({ brand: b, notes: [...newListingNote(b.ticker), ...cautionsFor(fundamentals?.stocks[b.ticker], b.ticker), ...oneOffFor(b.ticker, fundamentals?.stocks[b.ticker])] }))
     .filter((c) => c.notes.length > 0);
   const hasFinancial = activeBrands.some((b) => isFinancial(b.ticker));
 

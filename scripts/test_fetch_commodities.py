@@ -39,6 +39,13 @@ class FuelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fc.parse_fuel(table(days=20))
 
+    def test_one_stale_city_is_caught_even_if_delhi_is_fresh(self):
+        by_city = fc.parse_fuel(table())["petrol"]
+        self.assertEqual(fc.check_fuel_fresh(by_city, date(2026, 12, 30)), date(2026, 12, 29))
+        by_city["chennai"] = by_city["chennai"][:-20]  # Chennai stops 20 days early
+        with self.assertRaises(ValueError):
+            fc.check_fuel_fresh(by_city, date(2026, 12, 30))
+
 
 class EstimateTests(unittest.TestCase):
     def test_duty_depends_on_the_day(self):

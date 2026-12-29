@@ -259,11 +259,13 @@ button.cx-company:hover { border-color: #a5b4fc; }
 .chart .area { fill: var(--tone); opacity: 0.09; }
 .chart .dot { fill: var(--tone); stroke: #fff; stroke-width: 2; }
 
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.tile { display: grid; gap: 2px; align-content: start; text-align: left; color: var(--ink); background: #eef2ff; border: 1px solid transparent; border-radius: 16px; padding: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.tile { grid-column: span 2; display: grid; gap: 2px; align-content: start; text-align: left; color: var(--ink); background: #eef2ff; border: 1px solid transparent; border-radius: 16px; padding: 12px; }
+.tile:nth-child(n+4) { grid-column: span 3; }
 .tile:hover { border-color: #a5b4fc; }
 .tile-label { font-size: 0.8rem; color: #475569; }
-.tile strong { font-size: 1.15rem; line-height: 1.25; }
+.tile strong { font-size: 1.08rem; line-height: 1.25; }
+.tile-note { font-size: 0.72rem; color: var(--muted); }
 .tile-cta { font-size: 0.8rem; font-weight: 700; color: #4338ca; }
 .tile.done { background: var(--accent-soft); }
 .tile.done .tile-cta { color: #115e59; }
@@ -292,7 +294,9 @@ summary.rival-row::after, .fold summary::after { content: "+"; color: var(--mute
 
 .fold { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
 .fold summary { display: flex; justify-content: space-between; font-weight: 700; }
-.bars { display: flex; align-items: stretch; gap: 12px; padding-top: 14px; }
+.mini-charts { display: grid; gap: 16px; padding-top: 12px; }
+.mini-chart h4 { margin: 0 0 6px; font-size: 0.86rem; font-weight: 700; color: #475569; }
+.bars { display: flex; align-items: stretch; gap: 12px; }
 .bar-col { flex: 1; min-width: 0; display: grid; grid-template-rows: 2.6em 1fr auto; gap: 6px; justify-items: center; font-size: 0.76rem; text-align: center; color: var(--muted); }
 .bar-plot { width: 100%; display: grid; align-content: end; }
 .bars.signed .bar-plot { align-content: start; }
@@ -301,6 +305,7 @@ summary.rival-row::after, .fold summary::after { content: "+"; color: var(--mute
 .bar-half.neg { align-items: flex-start; }
 .bars.signed .bar-half.pos, .bars.signed .bar-half.neg { height: 64px; }
 .bar { width: 100%; max-width: 52px; background: #6366f1; border-radius: 8px 8px 0 0; }
+.bar.rev { background: #94a3b8; }
 .bar.neg { background: var(--neg); border-radius: 0 0 8px 8px; }
 .bar-value { color: #334155; font-variant-numeric: tabular-nums; line-height: 1.2; align-self: end; }
 

@@ -78,7 +78,7 @@ Beginner investors in India face three recurring friction points:
 ### 4.1 `public/data/fundamentals.json`
 Generated strictly by `scripts/fetch_fundamentals.py` (never hand-edited):
 - Top-level: `generatedAt`, `currency: "INR"`, `unitNote`, `source`, `stocks: Record<string, StockFundamentals>`.
-- Per stock: `ticker`, `name`, `price`, `reportedCurrency`, `fxRateToInr`, `marketCapCrore`, `peRatio` (cross-checked against price/profit/share count), `priceToBook`, `priceToSales`, `debtToEquity` (+ `debtToEquitySource`, lease breakdown where applicable), `returnOnEquity`, `profitMargin`, `netIncomeCrore`, `revenueCrore`, `operatingCashCrore`, `priceHistory[]` (`{ date, close }`), `dividendLast12m`, `lastSplit`, `nextResults`, `website`, `asOf`, `error`.
+- Per stock: `ticker`, `name`, `price`, `reportedCurrency`, `fxRateToInr`, `marketCapCrore`, `peRatio` (cross-checked against price/profit/share count), `priceToBook`, `priceToSales`, `debtToEquity` (+ `debtToEquitySource`, `leaseShareOfDebt`), `returnOnEquity`, `profitMargin`, `profitLast12mCrore`, `fiscalYearEnd`, `netIncomeCrore`, `revenueCrore`, `operatingCashCrore`, `priceHistory[]` (`{ date, close }`), `dividendLast12m`, `lastSplit`, `nextResults`, `website`, `asOf`, `error`.
 - Safety rule: incomplete or failed tickers retain previous complete data and original `asOf`. If fewer than **90%** refresh, nothing is written and the script exits non-zero.
 
 ### 4.2 `public/data/commodities.json`
@@ -93,7 +93,7 @@ Tracks `checkedOn`, `source`, and `{ name, isin }` for all **81** tickers. `chec
 ### 4.4 Browser `localStorage` Schema (`src/lib/account.ts`)
 - `usefolio.accounts`: `Record<email, Account>`
 - `usefolio.session`: active email string
-- `usefolio.profile.<email>`: `selections[]`, `assumedDefaults`, `completedAt`, `persona?`, `city?`, `tags?`, `learned?`, `notes?` (≤500 chars, deleted when cleared), `checks?` (validated via `knownChecks`).
+- `usefolio.profile.<email>`: `selections[]`, `assumedDefaults`, `completedAt`, `persona?`, `city?`, `tags?`, `learned?`, `notes?` (≤500 chars, deleted when cleared), `checks?` (validated via `knownChecks`), `introSeen?`.
 
 ---
 
@@ -120,7 +120,7 @@ Tracks `checkedOn`, `source`, and `{ name, isin }` for all **81** tickers. `chec
 ## 7. Testing & Quality Gates
 
 - **Typecheck & build:** `npm run build` (`tsc --noEmit && vite build`).
-- **Frontend/data unit tests:** `npm test` — bundles `tests/core.test.ts` with Vite SSR and runs **33** assertions via Node's built-in test runner covering `brands.ts`, `competitors.ts`, `peers.ts`, `watchlist.ts`, `formatCrore`, `cautionsFor`, `isFinancial`, `lessons.ts`, `fmtDay`, `companyNotes.ts`, `priceRange.ts`, `checklist.ts`, `compare.ts`, `business.ts`, and `segments.ts`.
+- **Frontend/data unit tests:** `npm test` — bundles `tests/core.test.ts` with Vite SSR and runs the tests via Node's built-in test runner covering `brands.ts`, `competitors.ts`, `peers.ts`, `watchlist.ts`, `formatCrore`, `cautionsFor`, `isFinancial`, `lessons.ts`, `fmtDay`, `companyNotes.ts`, `priceRange.ts`, `checklist.ts`, `compare.ts`, `business.ts`, and `segments.ts`.
 - **Python script tests:** `python -m unittest discover -s scripts` — offline tests for refresh merge/failure thresholds, PPAC fuel parsing, city staleness, tax estimates, payout/split extraction, and ticker verification.
 - **CI enforcement:** `deploy.yml` runs `npm test` before `npm run build`. `refresh-data.yml` runs `check_tickers.py`, `fetch_fundamentals.py`, and `fetch_commodities.py` weekdays at 17:07 IST.
 

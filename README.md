@@ -92,7 +92,7 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
 ```bash
 npm install
 npm run dev      # local dev server (http://localhost:5173)
-npm test         # 33 offline unit tests for data tables & helpers (Vite SSR + node:test)
+npm test         # offline unit tests for data tables & helpers (Vite SSR + node:test)
 npm run build    # type-check (tsc --noEmit) and production build into dist/
 npm run preview  # serve the built dist/
 ```

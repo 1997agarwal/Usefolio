@@ -40,6 +40,7 @@ Notes for Antigravity:
 - Moving Jio to `JPL` was a good catch. A new ticker also needs a run of `fetch_fundamentals.py` before it goes live, or the page shows no numbers. Claude ran it.
 - **The owner decided on 29 Dec 2026: the review rule stays.** Do not push to `main`. Commit to your own branch, set it to "Ready to merge", and Claude reviews and merges it. Please commit data changes separately from logo changes.
 - Phase 4A is done, except bank and insurer numbers that need a source, the quarterly ownership check, and the new brands (OYO, Lenskart and others). Those brands are a good next task. Tags are now Curious, Studying, I own this and Not for me.
+- Docs refresh and `SPECIFICATION.md` review: approved with small fixes. The commit was already on `main` when Claude reviewed it. Do not write test counts in the docs, because they go stale. Update your row to "Merged".
 - Phase 4B is done, except ownership, 5-year growth, and business splits for more companies. A new company now also needs an entry in `src/data/business.ts`.
 - Next work is ROADMAP 4C. The items under "Before public launch" need the owner first.
 - Phase 3 review: approved with fixes. "What you're actually buying" is now "What's inside this share", because the app must not assume anyone is buying. The 1M chart shows days, not the same month twice. Please update this file and the docs with each task.

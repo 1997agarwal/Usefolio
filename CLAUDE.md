@@ -30,7 +30,14 @@ pip install -r scripts/requirements.txt
 python scripts/fetch_fundamentals.py
 ```
 
-The script calls Yahoo Finance once or more per ticker and pauses 1.5 seconds between tickers. It retries on HTTP 429. A full run takes a few minutes. Missing tickers are recorded with an `error` field, not dropped.
+The script calls Yahoo Finance once or more per ticker and pauses 1.5 seconds between tickers. It retries on HTTP 429. A full run takes a few minutes. A ticker that fails keeps its previous numbers and `asOf` date. If fewer than 90% refresh, nothing is written and the script exits with an error.
+
+`.github/workflows/refresh-data.yml` runs it on weekdays at 17:07 IST, commits the JSON to `main` and starts the deploy. **Run `git pull --rebase` before pushing**, because that bot commits to `main`.
+
+```bash
+# Tests for the keep-old-numbers and failure rules (no network)
+python -m unittest discover -s scripts
+```
 
 ---
 
@@ -62,6 +69,7 @@ Usefolio/
 │       └── fundamentals.ts   # loads the JSON, formats numbers, plain-language cautions
 ├── scripts/
 │   ├── fetch_fundamentals.py # Yahoo Finance -> public/data/fundamentals.json
+│   ├── test_fetch_fundamentals.py
 │   └── requirements.txt
 └── public/data/fundamentals.json   # generated, do not hand-edit
 ```

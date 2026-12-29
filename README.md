@@ -26,7 +26,6 @@ Numbers come from `scripts/fetch_fundamentals.py` (Yahoo Finance via `yfinance`)
 ## Not yet
 
 - Real accounts with a server (the current login lives only in this browser).
-- Automatic daily data refresh (a GitHub Action is planned).
 - Buy or sell recommendations, by design.
 
 ## Run locally
@@ -48,7 +47,8 @@ Every push to `main` builds the app and publishes it to GitHub Pages
 - The brand-to-company map lives in `src/data/brands.ts`, and competitor tickers in `src/data/competitors.ts`. Both are hand-curated.
 - Starter packs live in `src/data/personas.ts`. They are hand-made guesses about products, not stock picks.
 - Routine options and the default "typical day" live in `src/data/routines.ts`.
-- Refresh the numbers with `python scripts/fetch_fundamentals.py` (needs `pip install -r scripts/requirements.txt`).
+- Numbers refresh automatically on weekday evenings (India time), after NSE closes (`.github/workflows/refresh-data.yml`). If Yahoo fails for a company, its last good numbers stay, with their own date.
+- Refresh by hand with `python scripts/fetch_fundamentals.py` (needs `pip install -r scripts/requirements.txt`).
 - **Every NSE ticker must be verified before publishing.** Companies rename and
   demerge (for example, Zomato is now Eternal), so check each symbol on NSE.
 - Brands whose parent company is not listed on NSE or BSE (such as Parle, Amul,

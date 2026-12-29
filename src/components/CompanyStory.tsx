@@ -98,7 +98,7 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
       </section>
 
       <p className="fine-print">
-        {fundamentals ? `Numbers from ${new Date(fundamentals.generatedAt).toLocaleDateString("en-IN")}, ${fundamentals.source}. ` : ""}
+        {fundamentals ? `Numbers from ${new Date(data?.asOf ?? fundamentals.generatedAt).toLocaleDateString("en-IN")}, ${fundamentals.source}. ` : ""}
         {data?.fxRateToInr && data.reportedCurrency !== "INR"
           ? `Profit is reported in ${data.reportedCurrency} and converted at ₹${data.fxRateToInr.toFixed(2)}, so older years are approximate. `
           : ""}

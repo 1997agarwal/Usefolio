@@ -15,6 +15,7 @@ export interface StockFundamentals {
   netIncomeCrore?: Record<string, number>;
   revenueCrore?: Record<string, number>;
   priceHistory?: { date: string; close: number }[]; // weekly closes, last 12 months, in rupees
+  asOf?: string | null; // when this company was last fetched; older than generatedAt if a refresh failed for it
   error?: string | null;
 }
 

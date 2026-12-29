@@ -12,6 +12,10 @@ licensed for redistribution and it can break or rate-limit. Every value is
 stored with its source and fetch time, and missing data is recorded as
 missing rather than guessed.
 
+If a ticker fails or comes back incomplete, its previous numbers are kept with
+their original `asOf` date. If too many fail, nothing is written and the script
+exits with an error, so a bad run never replaces good data.
+
 Units: money is written in crore (1 crore = 10,000,000 rupees).
 """
 
@@ -32,6 +36,9 @@ OUT_FILE = ROOT / "public" / "data" / "fundamentals.json"
 CRORE = 1e7
 PAUSE_SECONDS = 1.5  # be gentle with the free endpoint
 RETRIES = 3
+MIN_FRESH_SHARE = 0.9  # below this, the run fails and the old file stays
+GIVE_UP_AFTER = 5  # failures in a row from the start: Yahoo is blocking us, stop early
+REQUIRED = ["price", "netIncomeCrore", "revenueCrore", "priceHistory"]
 
 
 def read_tickers() -> list[str]:
@@ -161,8 +168,35 @@ def fetch_one(symbol: str) -> dict:
             if "429" in last_error or "Too Many Requests" in last_error:
                 time.sleep(20 * (attempt + 1))
             else:
-                break
+                time.sleep(3)
     return {"ticker": symbol, "error": last_error}
+
+
+def is_complete(record: dict) -> bool:
+    """False if the fetch failed or Yahoo silently left out a field every company should have."""
+    return not record.get("error") and all(record.get(field) for field in REQUIRED)
+
+
+def merge(fetched: dict[str, dict], previous: dict, now: str) -> tuple[dict[str, dict], list[str]]:
+    """Combine a new run with the last file. Returns (stocks, tickers that are not fresh)."""
+    old_stocks = previous.get("stocks", {})
+    stocks: dict[str, dict] = {}
+    not_fresh: list[str] = []
+    for symbol, record in fetched.items():
+        old = old_stocks.get(symbol)
+        if is_complete(record):
+            stocks[symbol] = {**record, "asOf": now}
+            continue
+        not_fresh.append(symbol)
+        if old and is_complete(old):
+            stocks[symbol] = {**old, "asOf": old.get("asOf") or previous.get("generatedAt")}
+        else:
+            stocks[symbol] = {**record, "asOf": now}
+    return stocks, not_fresh
+
+
+def enough_fresh(total: int, not_fresh: int) -> bool:
+    return total > 0 and (total - not_fresh) / total >= MIN_FRESH_SHARE
 
 
 def main() -> int:
@@ -174,21 +208,31 @@ def main() -> int:
         results[symbol] = data
         status = "ok" if not data.get("error") else f"FAILED: {data['error']}"
         print(f"  {symbol:<12} {status}")
+        if len(results) == GIVE_UP_AFTER and all(r.get("error") for r in results.values()):
+            print(f"\nThe first {GIVE_UP_AFTER} tickers all failed, so Yahoo is probably blocking requests. Nothing written.")
+            return 1
         time.sleep(PAUSE_SECONDS)
 
-    ok = sum(1 for v in results.values() if not v.get("error"))
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    previous = json.loads(OUT_FILE.read_text(encoding="utf-8")) if OUT_FILE.exists() else {}
+    stocks, not_fresh = merge(results, previous, now)
+    if not_fresh:
+        print(f"\nNot refreshed ({len(not_fresh)}): {', '.join(not_fresh)}. Older numbers are kept where we have them.")
+        print("If the same ticker fails every day, it is probably renamed or wrong. Check it on NSE.")
+    if not enough_fresh(len(tickers), len(not_fresh)):
+        print(f"Fewer than {MIN_FRESH_SHARE:.0%} of tickers refreshed. Nothing written.")
+        return 1
+
     payload = {
-        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generatedAt": now,
         "currency": "INR",
         "unitNote": "Money is in crore (1 crore = 10 million rupees). Ratios are plain numbers.",
         "source": "Yahoo Finance via yfinance (unofficial, not for redistribution)",
-        "stocks": results,
+        "stocks": stocks,
     }
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\nWrote {OUT_FILE.relative_to(ROOT)}: {ok}/{len(tickers)} tickers have data.")
-    if ok < len(tickers):
-        print("Tickers with errors are likely renamed or wrong. Check them on NSE.")
+    print(f"\nWrote {OUT_FILE.relative_to(ROOT)}: {len(tickers) - len(not_fresh)}/{len(tickers)} tickers refreshed.")
     return 0
 
 

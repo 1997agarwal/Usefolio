@@ -48,8 +48,8 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [ ] Check every NSE ticker against NSE. Eternal, Tata Consumer and others are not yet verified. Record the date of each check.
 - [ ] Commit `package-lock.json` once `npm install` runs with normal network access
 - [x] Link competitors to listed companies with an explicit table instead of name matching
-- [ ] Daily data refresh with a scheduled GitHub Action that commits the updated JSON. Show the date of the last refresh on the page.
-- [ ] Automatic check that fails the refresh when too many tickers return no data
+- [x] Weekday data refresh with a scheduled GitHub Action that commits the updated JSON. Each company shows the date of its numbers.
+- [x] Automatic check that fails the refresh when too many tickers return no data
 - [ ] Add a unit test for the competitor links in `src/data/competitors.ts` and the warnings in `src/lib/fundamentals.ts`
 
 ## Phase 3: Learning support

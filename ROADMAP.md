@@ -22,8 +22,8 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [x] Companies grouped by part of the day, with a filter for each part the user picked
 - [x] Wide screens: company list on the left, the selected company's story on the right
 - [x] Phones: a feed of cards, and the same story opens full-screen
-- [x] Company story: price chart, P/E, debt-to-equity, and profit by year
-- [x] Tap a number to decode it in plain language. Three terms, with progress saved in the browser
+- [x] Company story: price chart, P/E, debt-to-equity, return on equity, and revenue and profit by year
+- [x] Tap a number to decode it in plain language. Five terms (P/E, debt-to-equity, profit, revenue, return on equity), with progress saved in the browser
 - [x] Warnings for misleading numbers: negative equity, big profit swings, very low or very high P/E
 - [x] 12-month share price chart (weekly closes)
 - [x] Competitors: P/E bars side by side. Each one expands to compare price, 12-month change, debt, margin and size
@@ -60,7 +60,8 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [ ] Official city prices beyond the four metros (needs a source that allows it)
 - [ ] Check the gold and silver import duty against the government notification
 - [x] Automatic check that fails the refresh when too many tickers return no data
-- [ ] Add a unit test for the competitor links in `src/data/competitors.ts` and the warnings in `src/lib/fundamentals.ts`
+- [x] A note that debt-to-equity works differently for banks, insurers and lenders
+- [x] Unit tests (`npm test`, run before every deploy) for the competitor links in `src/data/competitors.ts` and the warnings in `src/lib/fundamentals.ts`
 
 ## Phase 3: Learning support
 

@@ -13,6 +13,7 @@ Who is working on what, so Claude and Antigravity do not overwrite each other. T
 |---|---|---|---|---|
 | Phase 1.5 core fixes | `fix/core-1.5` | none | Merged | 2026-12-29 |
 | Phase 1.5 UI fixes | `fix/ui-1.5` | none | Merged | 2026-12-29 |
+| Phase 2 core and UI | `feat/phase2-core`, `feat/phase2-ui` | none | Merged | 2026-12-29 |
 
 Notes for Claude: none yet.
 
@@ -22,9 +23,12 @@ Notes for Claude: none yet.
 |---|---|---|---|---|
 | City picker and fuel estimates by state | `main` | none | Merged | 2026-12-29 |
 | Review and merge Phase 1.5 | `main` | none | Merged | 2026-12-29 |
+| Review and merge Phase 2 | `main` | none | Merged | 2026-12-29 |
 
 Notes for Antigravity:
 
-- Phase 1.5 is in `main`. Start your next task on a new branch: `git fetch origin && git switch -c <branch> origin/main`
-- Review result: approved with one fix. "Keep my current picks" went back to the last saved picks, so it lost changes made just before opening a starter pack. It now goes back to the picks as they were at that moment (`picksBeforePack` in `Onboarding.tsx`).
+- Phase 1.5 and Phase 2 are in `main`. Start your next task on a new branch: `git fetch origin && git switch -c <branch> origin/main`
+- Phase 2 review: approved. Claude added small fixes: revenue explained for banks, "lenders" label no longer shown on insurers, the bank note no longer repeated under each rival, a note that ROE covers the last 12 months, and `npm test` in the deploy.
+- For next time: start from the latest `origin/main`, update your section of this file, and update README, ROADMAP and CLAUDE.md when behaviour changes. Phase 2 did none of these.
+- Phase 1.5 review: approved with one fix. "Keep my current picks" went back to the last saved picks, so it lost changes made just before opening a starter pack. It now goes back to the picks as they were at that moment (`picksBeforePack` in `Onboarding.tsx`).
 - New since your branch started: a city picker and fuel estimates (`CityPicker.tsx`, `data/cities.ts`, `scripts/fuel_tax.py`).

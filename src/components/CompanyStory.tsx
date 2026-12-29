@@ -34,7 +34,7 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
 
   const tiles: { id: LessonId; label: string; value: string; note?: string }[] = [
     { id: "pe", label: "P/E", value: data?.peRatio != null ? data.peRatio.toFixed(1) : "n/a" },
-    { id: "debt", label: "Debt-to-equity", value: debtShort(data?.debtToEquity), note: financial ? "Works differently for lenders" : undefined },
+    { id: "debt", label: "Debt-to-equity", value: debtShort(data?.debtToEquity), note: financial ? "Works differently here" : undefined },
     { id: "profit", label: latestProfit ? `Profit ${latestProfit[0]}` : "Profit", value: latestProfit ? formatCrore(latestProfit[1]) : "n/a" },
     { id: "revenue", label: latestRevenue ? `Revenue ${latestRevenue[0]}` : "Revenue", value: latestRevenue ? formatCrore(latestRevenue[1]) : "n/a" },
     { id: "roe", label: "ROE", value: data?.returnOnEquity != null ? formatPercent(data.returnOnEquity) : "n/a" },
@@ -231,7 +231,8 @@ function Rival({ rival, ownName, own, data, scale }: {
             ))}
           </tbody>
         </table>
-        {cautionsFor(data, rival.ticker).map((c) => <p key={c} className="gz-caution">{c}</p>)}
+        {/* The bank and lender note already shows above when both are financial. */}
+        {cautionsFor(data, own && isFinancial(own.ticker) ? undefined : rival.ticker).map((c) => <p key={c} className="gz-caution">{c}</p>)}
         <p className="fine-print">
           NSE: {rival.ticker}. {label !== rival.company && `Numbers cover all of ${rival.company}, not just ${label}. `}
           A lower share price does not mean a cheaper company.

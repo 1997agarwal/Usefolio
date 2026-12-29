@@ -16,6 +16,9 @@ npm run dev
 # Typecheck and build the static site into dist/ (base path "./", for GitHub Pages)
 npm run build
 
+# Test the data tables and plain-language helpers (also runs before every deploy)
+npm test
+
 # Serve the production build locally
 npm run preview
 ```
@@ -66,7 +69,7 @@ Usefolio/
 │   │   ├── cities.ts         # states and cities in the picker, official or estimated
 │   │   ├── commodities.ts    # plain-language notes and linked companies for each everyday price
 │   │   ├── competitors.ts    # competitor name -> NSE ticker (explicit table)
-│   │   ├── lessons.ts        # the three terms users can decode, and the levels
+│   │   ├── lessons.ts        # the five terms users can decode, and the levels
 │   │   ├── brands.ts         # products -> listed company, ticker, competitors (the source of truth)
 │   │   ├── personas.ts       # who the user is -> starter pack of routine option ids
 │   │   └── routines.ts       # routine steps and options, and the typical-day defaults
@@ -103,7 +106,7 @@ Usefolio/
 
 ## Verifying a change
 
-1. `npm run build` must pass.
+1. `npm test` and `npm run build` must pass.
 2. Open the app in a browser, sign up, pick a few routine steps, check the part-of-day filters, a company story, its price chart and an expanded competitor. Do this at a wide and a phone width.
 3. Check the persona step: pick a starter pack, drop a product, and edit it later from home.
 4. Check the everyday prices: change the city, open petrol and gold.

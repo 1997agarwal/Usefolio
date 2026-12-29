@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { Account, MyTag } from "../lib/account";
 import { buildWatchlist, type WatchItem } from "../lib/watchlist";
-import { cautionsFor, formatCrore, formatPercent, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
+import { cautionsFor, formatCrore, formatPercent, isFinancial, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
 import { ROUTINE_STEPS, type RoutineStep } from "../data/routines";
 import { LESSONS, LEVELS, type Lesson, type LessonId } from "../data/lessons";
 import { packFor, packName, type Persona } from "../data/personas";
@@ -308,7 +308,8 @@ function exampleFor(id: LessonId, name: string, data?: StockFundamentals): strin
   }
   if (id === "revenue") {
     const years = Object.entries(data?.revenueCrore ?? {}).sort(([a], [b]) => a.localeCompare(b));
-    return years.length ? `${name}: ${years.map(([y, v]) => `${y}: ${formatCrore(v)}`).join(", ")}.` : `We don't have revenue history for ${name}.`;
+    const bankNote = data && isFinancial(data.ticker) ? " For a bank, insurer or lender, revenue is mostly interest, fees or insurance premiums, not product sales." : "";
+    return years.length ? `${name}: ${years.map(([y, v]) => `${y}: ${formatCrore(v)}`).join(", ")}.${bankNote}` : `We don't have revenue history for ${name}.`;
   }
   if (id === "roe") {
     const roe = data?.returnOnEquity;
@@ -316,10 +317,11 @@ function exampleFor(id: LessonId, name: string, data?: StockFundamentals): strin
     if (data?.debtToEquity != null && data.debtToEquity < 0) {
       return `${name} owes more than it owns, so return on equity can be misleading here.`;
     }
+    const period = " This covers the last 12 months, so it may not match the last full year's profit.";
     if (roe < 0) {
-      return `${name}: ${formatPercent(roe)}. That's a loss of about ₹${Math.abs(roe * 100).toFixed(0)} for every ₹100 of owners' money.`;
+      return `${name}: ${formatPercent(roe)}. That's a loss of about ₹${Math.abs(roe * 100).toFixed(0)} for every ₹100 of owners' money.${period}`;
     }
-    return `${name}: ${formatPercent(roe)}. That's about ₹${(roe * 100).toFixed(0)} of yearly profit for every ₹100 of owners' money.`;
+    return `${name}: ${formatPercent(roe)}. That's about ₹${(roe * 100).toFixed(0)} of yearly profit for every ₹100 of owners' money.${period}`;
   }
   const years = Object.entries(data?.netIncomeCrore ?? {}).sort(([a], [b]) => a.localeCompare(b));
   return years.length ? `${name}: ${years.map(([y, v]) => `${y}: ${formatCrore(v)}`).join(", ")}.` : `We don't have profit history for ${name}.`;

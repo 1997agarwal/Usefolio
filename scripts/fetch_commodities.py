@@ -136,7 +136,7 @@ def latest_fuel_date(by_city: dict[str, Series]) -> date:
 def check_fuel_fresh(by_city: dict[str, Series], today: date) -> date:
     latest = latest_fuel_date(by_city)
     if (today - latest).days > FUEL_MAX_AGE_DAYS:
-        raise ValueError(f"the newest PPAC price for every city is only as recent as {latest}")
+        raise ValueError(f"at least one city's newest PPAC price is from {latest}")
     return latest
 
 

@@ -19,7 +19,7 @@ P/E, profit, debt and return on equity mean in plain language.
 3. **Edit the pack,** or skip it and pick products yourself in five steps: morning, noon, evening, daily and miscellaneous. If you skip everything, we assume a typical day that you can edit.
 4. **Prices around you:** petrol and diesel where you live (official prices for Delhi, Mumbai, Chennai and Kolkata, and estimates from state tax for the rest of India's major cities), plus estimated gold, silver and crude prices in rupees, with 12-month charts and what moves each one. The estimates are not MCX prices.
 5. **Your day:** the companies behind your routine, grouped by part of the day. On a wide screen the list sits on the left and the selected company on the right. On a phone it is a feed of cards.
-6. **Each company** shows its share price chart, P/E, debt-to-equity and yearly profit. Tap a number to decode it in plain words. Warnings appear when a number can mislead.
+6. **Each company** shows its share price chart, P/E, debt-to-equity, revenue, profit and return on equity. Tap a number to decode it in plain words. Warnings appear when a number can mislead.
 7. **Competitors** sit below, and each one expands into a side-by-side comparison.
 
 Numbers come from `scripts/fetch_fundamentals.py` (Yahoo Finance via `yfinance`) and are stored in `public/data/fundamentals.json`.
@@ -34,6 +34,7 @@ Numbers come from `scripts/fetch_fundamentals.py` (Yahoo Finance via `yfinance`)
 ```bash
 npm install
 npm run dev      # local dev server
+npm test         # data tables and plain-language helpers
 npm run build    # type-check and production build into dist/
 npm run preview  # serve the built dist/
 ```

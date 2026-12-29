@@ -1,6 +1,6 @@
 # CLAUDE.md — Developer and agent guide for Usefolio
 
-Single reference for commands, layout and conventions. For the rules agents must follow, see [AGENTS.md](AGENTS.md).
+Single reference for commands, layout and conventions. For the rules agents must follow, see [AGENTS.md](AGENTS.md). For who is working on what, see [HANDOFF.md](HANDOFF.md).
 
 ---
 

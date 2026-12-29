@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Where Usefolio's numbers come from</title>
+    <meta name="description" content="Every source, how often it is updated, and what can be wrong with it." />
+    <!-- site:head -->
+  </head>
+  <body class="site">
+    <!-- site:header -->
+    <main id="main" class="read">
+      <h1>Where the numbers come from</h1>
+      <p class="lede">Every number has a source, and every source has limits. Here are both.</p>
+      <p class="notice" id="updated" hidden></p>
+
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">What you see</th><th scope="col">Source</th><th scope="col">Updated</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Share prices, profit, sales, debt</th><td>Yahoo Finance, through a free, unofficial tool</td><td>Weekday evenings</td></tr>
+          <tr><th scope="row">Share names and codes</th><td>Checked against NSE's public list of shares</td><td>Weekday evenings</td></tr>
+          <tr><th scope="row">Petrol and diesel in Delhi, Mumbai, Chennai and Kolkata</th><td>PPAC, Government of India</td><td>Weekday evenings</td></tr>
+          <tr><th scope="row">Petrol and diesel elsewhere</th><td>Our estimate, from PPAC figures and state tax</td><td>Weekday evenings</td></tr>
+          <tr><th scope="row">Gold, silver and crude oil</th><td>Our estimate, from world prices, the rupee rate and import duty. Not MCX or jeweller prices</td><td>Weekday evenings</td></tr>
+          <tr><th scope="row">Bad loans, ownership, sales by business</th><td>Read by hand from each company's published results, with a link</td><td>When we read new results. The date is shown</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>What can go wrong</h2>
+      <ul class="plain dots">
+        <li><strong>Prices are not live.</strong> They can be a day or more old. Never use them to place an order.</li>
+        <li><strong>The free source makes mistakes.</strong> We cross-check P/E and company size, and show "n/a" when they don't agree. Other errors can still get through.</li>
+        <li><strong>If an update fails,</strong> the older number stays, with its older date.</li>
+        <li><strong>Fuel estimates usually run up to ₹3 low,</strong> because the cost of transport is not included.</li>
+        <li><strong>Not every company has every number.</strong> Ownership, for example, is only filled in for some companies so far.</li>
+      </ul>
+
+      <h2>Found a mistake?</h2>
+      <p><a href="https://github.com/1997agarwal/Usefolio/issues/new">Tell us on GitHub</a>, with the company and a link to the right number. Issues are public, so leave out anything personal.</p>
+    </main>
+    <!-- site:footer -->
+  </body>
+</html>

@@ -6,14 +6,18 @@ import { buildWatchlist } from "../lib/watchlist";
 import CityPicker from "./CityPicker";
 import { Avatar, brandShort } from "./StockBits";
 import BrandMark from "./BrandMark";
+import { NAME_MAX } from "../lib/account";
+import { accountsOpen } from "../lib/cloud";
 
 interface Props {
-  firstName: string;
+  initialName: string;
+  signedIn: boolean;
+  onAccount: () => void;
   initialSelections: string[];
   initialPersona?: Persona;
   initialCity?: City;
   isEditing: boolean;
-  onFinish: (selections: string[], persona?: Persona, city?: City) => void;
+  onFinish: (selections: string[], persona?: Persona, city?: City, name?: string) => void;
   onCancel?: () => void;
 }
 
@@ -21,12 +25,13 @@ type Stage = "welcome" | "persona" | "pack" | "steps";
 
 // Welcome -> who are you -> starter pack -> done, or fine-tune in the routine steps.
 // Within "steps", screens 1..N are the routine steps and N+1 is the review.
-export default function Onboarding({ firstName, initialSelections, initialPersona, initialCity, isEditing, onFinish, onCancel }: Props) {
+export default function Onboarding({ initialName, signedIn, onAccount, initialSelections, initialPersona, initialCity, isEditing, onFinish, onCancel }: Props) {
   const steps = ROUTINE_STEPS;
   const reviewIndex = steps.length + 1;
   const [stage, setStage] = useState<Stage>(isEditing ? "steps" : "welcome");
   const [screen, setScreen] = useState(1);
   const [persona, setPersona] = useState<Partial<Persona>>(initialPersona ?? {});
+  const [name, setName] = useState(initialName);
   const [city, setCity] = useState<City | undefined>(initialCity);
   const [selected, setSelected] = useState<Set<string>>(new Set(initialSelections));
   const [picksBeforePack, setPicksBeforePack] = useState(selected); // to go back to after looking at a starter pack
@@ -34,6 +39,11 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [stage, screen]);
+
+  // Signing in part-way can bring a saved name with it.
+  useEffect(() => {
+    if (initialName) setName(initialName);
+  }, [initialName]);
 
   const current = stage === "steps" && screen <= steps.length ? steps[screen - 1] : null;
   // A persona only counts once the user has said what they do.
@@ -54,7 +64,7 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
   }
 
   function finish() {
-    onFinish([...selected], fullPersona, city);
+    onFinish([...selected], fullPersona, city, name);
   }
 
   function openPack() {
@@ -102,7 +112,7 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
 
       {stage === "welcome" && (
         <section className="onboard-card">
-          <p className="eyebrow">Welcome, {firstName}</p>
+          <p className="eyebrow">Know who's behind what you use</p>
           <h1>Let's find the companies you already use.</h1>
           <p className="lede">
             Tell us a bit about your life and we'll fill in a typical day for you. Then see the listed companies
@@ -110,11 +120,11 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
           </p>
           <ul className="bullets">
             <li>Start with a ready-made pack, or pick everything yourself</li>
-            <li>No money or bank details needed</li>
+            <li>No sign-up, money or bank details needed</li>
             <li>You can change your answers any time</li>
           </ul>
           <div className="actions">
-            <span />
+            {accountsOpen && !signedIn ? <button type="button" className="ghost" onClick={onAccount}>I saved my picks before</button> : <span />}
             <button className="primary" type="button" onClick={() => setStage("persona")}>
               Start
             </button>
@@ -126,6 +136,10 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
         <section className="onboard-card">
           <p className="eyebrow">About you</p>
           <h1>So, who are you?</h1>
+          <label className="field name-field">
+            <span>What should we call you? <em className="optional">· optional</em></span>
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Asha" maxLength={NAME_MAX} autoComplete="given-name" />
+          </label>
           <Choice
             label="What do you do?"
             options={WORK_OPTIONS.map((w) => ({ value: w.id, label: `${w.emoji} ${w.label}` }))}
@@ -159,7 +173,7 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
           <p className="persona-note">
             <strong>Why we ask:</strong> to guess the products in your day, so your list starts close to real life.
             Your city is only used to show petrol and diesel prices.
-            It all stays in this browser. We don't use it to judge which shares suit you, and this isn't investment advice.
+            These answers stay in this browser. We don't use them to judge which shares suit you, and this isn't investment advice.
           </p>
           <div className="actions">
             <button type="button" className="ghost" onClick={pickMyself}>

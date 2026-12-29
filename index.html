@@ -3,13 +3,75 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Usefolio: Invest in what you use. Start from the products you already use and learn about the companies behind them." />
-    <meta name="theme-color" content="#0f766e" />
-    <title>Usefolio: Invest in what you use</title>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Usefolio: Know who's behind what you use</title>
+    <meta name="description" content="Start from the products in your day and see the listed Indian companies behind them, explained in plain words. Free, open source and for learning only." />
+    <!-- site:head -->
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="site">
+    <!-- site:header -->
+    <main id="main">
+      <section class="hero">
+        <div>
+          <h1>Know who's behind what you use.</h1>
+          <p class="lede">You already use dozens of companies before dinner. Usefolio starts from your toothpaste, your noodles and your phone plan, and explains the listed Indian companies behind them in plain words.</p>
+          <div class="cta">
+            <a class="site-btn" href="./app.html" data-start>Try it as a guest</a>
+            <a class="site-link" href="./how-to-use.html">See how it works</a>
+          </div>
+          <p class="fine-print">Free and open source. No sign-up, no bank details.</p>
+        </div>
+        <div class="flip" id="flip">
+          <p class="flip-ask" id="flip-ask">Pick something you use</p>
+          <div class="flip-picks" role="group" aria-labelledby="flip-ask" id="flip-picks"></div>
+          <div class="label" id="label" aria-live="polite">
+            <div class="label-front"><small>You know it as</small><strong>Maggi</strong></div>
+            <div class="label-back"><small>The company behind it</small><strong>Nestle India</strong><p>Listed on NSE as NESTLEIND.</p></div>
+          </div>
+          <p class="fine-print" id="flip-source">For learning only, not advice.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Three steps, about two minutes</h2>
+        <ol class="steps">
+          <li><strong>Say what you use</strong><p>Pick a ready-made day, such as a student's or an office-goer's, or tick things yourself.</p></li>
+          <li><strong>See who is behind it</strong><p>Each product leads to its listed company, with rivals next to it. If a rival is not listed, we say so.</p></li>
+          <li><strong>Read the numbers in plain words</strong><p>Tap a number such as P/E to learn what it means, using that company as the example.</p></li>
+        </ol>
+      </section>
+
+      <section class="shots">
+        <figure class="shot-wide"><img src="./site/app-wide.jpg" width="1280" height="860" alt="Usefolio on a computer: products from the day on the left, one company's story on the right" loading="lazy" /></figure>
+        <figure class="shot-phone"><img src="./site/app-phone.jpg" width="390" height="844" alt="Usefolio on a phone: a company story with its price chart" loading="lazy" /></figure>
+      </section>
+
+      <section class="pair">
+        <div>
+          <h2>What it does</h2>
+          <ul class="plain">
+            <li>Shows how each company earns, and what its costs depend on</li>
+            <li>Warns you when a number can mislead, such as a one-time profit</li>
+            <li>Compares up to three companies without picking a winner</li>
+            <li>Shows petrol, diesel, gold and silver prices, and who they affect</li>
+          </ul>
+        </div>
+        <div>
+          <h2>What it never does</h2>
+          <ul class="plain no">
+            <li>Tell you to buy, sell or hold anything</li>
+            <li>Rate, score or rank a company</li>
+            <li>Ask for money, a PAN or your demat account</li>
+            <li>Fill a gap with a guess. Missing numbers say "n/a"</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="note-card">
+        <h2>A good product is not always a good share</h2>
+        <p>You can love a biscuit and still pay too much for the company that makes it. The product tells you what the company sells. The share price tells you what people already expect from it. Usefolio helps you look at both.</p>
+        <a class="site-btn" href="./app.html" data-start>Try it as a guest</a>
+      </section>
+    </main>
+    <!-- site:footer -->
   </body>
 </html>

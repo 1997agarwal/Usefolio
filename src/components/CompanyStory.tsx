@@ -67,8 +67,8 @@ export default function CompanyStory({
     financial
       ? { id: "pb", label: "Price-to-book", value: data?.priceToBook?.toFixed(1) ?? "n/a", note: "Latest results" }
       : { id: "debt", label: "Debt-to-equity", value: debtShort(data?.debtToEquity), note: yearEnd ? `At ${yearEnd}` : undefined },
-    { id: "profit", label: latestProfit ? `Profit ${latestProfit[0]}` : "Profit", value: latestProfit ? formatCrore(latestProfit[1]) : "n/a", note: yearEnd ? `Full year to ${yearEnd}` : undefined },
-    { id: "revenue", label: latestRevenue ? `Revenue ${latestRevenue[0]}` : "Revenue", value: latestRevenue ? formatCrore(latestRevenue[1]) : "n/a", note: yearEnd ? `Full year to ${yearEnd}` : undefined },
+    { id: "profit", label: latestProfit ? `Profit ${latestProfit[0]}` : "Profit", value: latestProfit ? formatCrore(latestProfit[1]) : "n/a", note: yearEnd && latestProfit ? `Full year to ${yearEndLabel(data, latestProfit[0])}` : undefined },
+    { id: "revenue", label: latestRevenue ? `Revenue ${latestRevenue[0]}` : "Revenue", value: latestRevenue ? formatCrore(latestRevenue[1]) : "n/a", note: yearEnd && latestRevenue ? `Full year to ${yearEndLabel(data, latestRevenue[0])}` : undefined },
     { id: "roe", label: "ROE", value: data?.returnOnEquity != null ? formatPercent(data.returnOnEquity) : "n/a", note: "Last 12 months" },
   ];
 

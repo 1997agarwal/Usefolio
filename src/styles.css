@@ -42,7 +42,7 @@ p { margin: 6px 0; }
 code { background: #f1f5f9; padding: 1px 5px; border-radius: 6px; font-size: 0.9em; }
 
 .uf-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; flex: 0 0 auto; }
-.uf-brand svg { display: block; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22); border-radius: 28%; }
+.uf-brand img { display: block; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22); border-radius: 28%; }
 .uf-wordmark { font-weight: 850; letter-spacing: -0.045em; color: var(--ink); line-height: 1; }
 .uf-brand-sm .uf-wordmark { font-size: 1.05rem; }
 .uf-brand-md .uf-wordmark { font-size: 1.2rem; }
@@ -105,24 +105,7 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 .notice.warn { background: var(--warn-soft); color: var(--warn-ink); }
 
-/* ---------- Auth ---------- */
-.auth-shell { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-.auth-card {
-  width: 100%;
-  max-width: 430px;
-  background: var(--card);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 26px;
-  padding: 34px 30px;
-  box-shadow: var(--shadow-md);
-}
-.auth-brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
-.auth-pill { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.01em; background: var(--indigo-soft); color: var(--indigo); padding: 4px 10px; border-radius: 999px; }
-.segmented { display: grid; grid-template-columns: 1fr 1fr; background: #f1f5f9; border-radius: 10px; padding: 4px; margin: 20px 0 14px; }
-.segmented button { border: none; background: transparent; padding: 9px; border-radius: 8px; color: var(--muted); font-weight: 600; }
-.segmented button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08); }
+/* ---------- Forms and "Your data" ---------- */
 .form { display: grid; gap: 14px; }
 .field { display: grid; gap: 6px; }
 .field span { font-size: 0.88rem; font-weight: 600; color: #334155; }
@@ -135,7 +118,18 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 .field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
 .error { color: var(--neg); margin: 0; font-size: 0.9rem; }
-.auth-card .primary { width: 100%; margin-top: 4px; }
+.account-sheet { max-height: 100dvh; overflow-y: auto; }
+.account-sheet .form { gap: 12px; }
+.account-head, .account-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.account-sheet a { color: var(--accent-ink); font-weight: 600; }
+.account-clear { justify-self: start; }
+.account-confirm { background: #fff1f2; border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; }
+.tick-row { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; font-size: 0.9rem; color: #334155; }
+.tick-row input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent-ink); }
+.danger { background: #be123c; color: #fff; border: none; border-radius: 12px; padding: 10px 16px; font-weight: 700; }
+.gz-link.danger-link { color: #be123c; }
+.name-field { max-width: 340px; margin: 14px 0 6px; }
+em.optional { font-style: normal; }
 
 /* ---------- Onboarding ---------- */
 .onboard-shell { max-width: 720px; margin: 0 auto; padding: 24px 20px 48px; min-height: 100vh; display: flex; flex-direction: column; }
@@ -480,7 +474,7 @@ summary.rival-row::after, .fold summary::after { content: "+"; color: var(--mute
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .story, .catalog-sheet, .gz-sheet, .auth-card, .onboard-card {
+  .story, .catalog-sheet, .gz-sheet, .onboard-card {
     animation: riseIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
@@ -517,7 +511,7 @@ summary.rival-row::after, .fold summary::after { content: "+"; color: var(--mute
 }
 
 @media (max-width: 560px) {
-  .auth-card, .onboard-card { padding: 22px 18px; }
+  .onboard-card { padding: 22px 18px; }
   h1 { font-size: 1.5rem; }
   .gz-top-bar { top: 6px; padding: 9px 12px; border-radius: 16px; }
   .gz-nav { width: 100%; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 2px; }

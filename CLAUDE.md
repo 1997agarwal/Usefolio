@@ -55,17 +55,21 @@ python -m unittest discover -s scripts
 
 ```
 Usefolio/
-├── index.html
+├── index.html, how-to-use.html, numbers.html, about.html, privacy.html   # the website
+├── app.html                  # the app
+├── vite.config.ts            # shared header and footer for the website pages
+├── supabase/                # table and access rules for email accounts, and their test (runs on GitHub)
 ├── src/
 │   ├── main.tsx              # entry point
-│   ├── App.tsx               # screen flow: auth -> onboard -> home; saves tags and learning progress
+│   ├── site/                 # styles and small script for the website pages
+│   ├── App.tsx               # screen flow: onboard -> home; saves tags and learning progress
 │   ├── styles.css            # all styles (one file, plain CSS)
 │   ├── components/
-│   │   ├── AuthScreen.tsx    # sign up / log in
+│   │   ├── AccountSheet.tsx  # "You": what is saved, email account, delete
 │   │   ├── Onboarding.tsx    # persona, starter pack, five routine steps and review
 │   │   ├── GenZFeed.tsx      # home: list + story side by side when wide, card feed on phones
 │   │   ├── CatalogSheet.tsx  # Browse: search every brand, in the routine or not
-│   │   ├── BrandMark.tsx     # logo and wordmark (keep public/favicon.svg the same)
+│   │   ├── BrandMark.tsx     # logo (public/favicon.svg) and wordmark
 │   │   ├── CompareSheet.tsx  # up to three companies in one category, never ranked
 │   │   ├── CompanyStory.tsx  # one company: price chart, numbers to decode, expandable competitors, tag
 │   │   ├── BusinessBits.tsx  # company page: how it earns, what is inside, growth and cash, dividends and links
@@ -88,7 +92,8 @@ Usefolio/
 │   │   ├── personas.ts       # who the user is -> starter pack of routine option ids
 │   │   └── routines.ts       # routine steps and options, and the typical-day defaults
 │   └── lib/
-│       ├── account.ts        # local accounts, profile, user tags
+│       ├── account.ts        # what is saved on the device: name, profile, user tags
+│       ├── cloud.ts          # optional email account (Supabase); off without its two settings
 │       ├── business.ts       # growth, cash check, bonus and split wording
 │       ├── commodities.ts    # loads commodities.json, picks the price for a city
 │       ├── watchlist.ts      # routine choices -> companies, grouped by ticker
@@ -114,6 +119,8 @@ Usefolio/
 - **Copy is plain English for a beginner.** Explain a term the first time it appears, and say what a number means, not just its value.
 - **Money in the data is in crore.** Non-INR reporting companies are converted to rupees with the rate stored in `fxRateToInr`.
 - **Tags are user data.** `currentTags` converts the old Track/Hold/Buy/Sell labels. They live in the profile (`tags`) and are saved only in the browser.
+- **Only email, first name, picks and the product-email choice may go to the server.** Everything else stays in the browser. If that changes, change `privacy.html` first.
+- **Label each year's number with its own year** (`yearEndLabel(data, year)`): Yahoo can have newer sales than profit.
 - **Starter packs are lists of products, not stock picks.** Never use a persona to say which shares suit someone.
 - **Gold, silver and crude are estimates:** world price x exchange rate x import duty. Gold and silver also show one NSE-traded fund (`FUNDS`) as a real rupee price to compare with. The duty rates are in `IMPORT_DUTY` in `fetch_commodities.py` and mentioned in `src/data/commodities.ts`. Update both when the government changes them.
 - **State fuel tax lives in `scripts/fuel_tax.py`,** next to the exact PPAC wording. If the refresh run fails with "the tax wording changed", update that state's wording and numbers together.
@@ -135,14 +142,15 @@ Usefolio/
 ## Verifying a change
 
 1. `npm test` and `npm run build` must pass.
-2. Open the app in a browser, sign up, pick a few routine steps, check the part-of-day filters, a company story, its price chart and an expanded competitor. Do this at a wide and a phone width.
+2. Open the app in a browser, start as a guest, pick a few routine steps, check the part-of-day filters, a company story, its price chart and an expanded competitor. Do this at a wide and a phone width.
 3. Check the persona step: pick a starter pack, drop a product, and edit it later from home.
 4. Check the everyday prices: change the city, open petrol and gold.
 5. Check a user with no routine picks (the typical-day path).
 
 ## Known limits
 
-- Accounts exist only in the browser. There is no server.
+- Email accounts are off until the owner sets them up ([docs/ACCOUNTS.md](docs/ACCOUNTS.md)). They were tested against a stand-in server, not yet a real Supabase project.
+- The screenshots in `public/site/` are taken by hand. Retake them when the app changes a lot.
 - Yahoo Finance data is unofficial, can be late, and is not licensed for redistribution.
 - Official petrol and diesel prices cover Delhi, Mumbai, Chennai and Kolkata only. Other places are estimates from state tax, usually up to ₹3 low because freight is not included. Ladakh, Lakshadweep, Puducherry, and Dadra and Nagar Haveli and Daman and Diu are left out. There are no MCX prices and no city prices for gold or silver.
 - The import duty rates come from news and tax-firm reports, not yet checked against the government notification.

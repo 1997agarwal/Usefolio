@@ -105,9 +105,11 @@ const CYCLES: { tickers: string[]; why: string }[] = [
 export const CYCLICAL_TICKERS = CYCLES.flatMap((c) => c.tickers);
 
 // "Mar 2026" for the newest full year. Falls back to the plain year when the month is unknown.
-export function yearEndLabel(data?: StockFundamentals): string | null {
-  const end = data?.fiscalYearEnd;
-  if (!end) return null;
+// Pass a year for a number that may be older than the newest year: Yahoo sometimes has sales but not profit yet.
+export function yearEndLabel(data?: StockFundamentals, year?: string): string | null {
+  const newestEnd = data?.fiscalYearEnd;
+  if (!newestEnd) return null;
+  const end = year ? newestEnd.replace(/^\d{4}/, year) : newestEnd;
   return new Date(`${end}T00:00:00`).toLocaleDateString("en-IN", { month: "short", year: "numeric" });
 }
 
@@ -128,7 +130,7 @@ const PE_GAP = 1.4; // the two P/E figures must differ by this much before we po
 function periodNote(data: StockFundamentals): string | null {
   const [year, profit] = newest(data.netIncomeCrore).pop() ?? [];
   if (!year || profit == null || data.profitLast12mCrore == null) return null;
-  const end = yearEndLabel(data) ?? year;
+  const end = yearEndLabel(data, year) ?? year;
   const last12 = formatCrore(data.profitLast12mCrore);
   if (data.profitLast12mCrore < 0) {
     return profit > 0 ? `The company lost ${last12.replace("−", "")} in the last 12 months, but made ${formatCrore(profit)} in the full year to ${end}. The yearly chart does not show the recent loss yet.` : null;

@@ -32,9 +32,11 @@ Notes for Claude: Refreshed all project docs to match `aac1179` (Phases 1–4B, 
 | Phase 4A and new tag names | `main` | none | Merged | 2026-12-29 |
 | Phase 4B, understand the business | `main` | none | Merged | 2026-12-29 |
 | Roadmap leftovers from 4A and 4B | `main` | none | Merged | 2026-12-29 |
+| Guest mode, website, new logo, email accounts (off for now) | `main` | none | Merged | 2026-12-29 |
 
 Notes for Antigravity:
 
+- **The app moved from `index.html` to `app.html`,** and `index.html` is now the website. `AuthScreen.tsx` is gone: everyone starts as a guest. Read AGENTS.md section 3 again before you touch anything about user data. The name stays Usefolio, and the tagline is now "Know who's behind what you use."
 - Phase 1.5 and Phase 2 are in `main`. Start your next task on a new branch: `git fetch origin && git switch -c <branch> origin/main`
 - New: `ICICIPRULI` is now `ICICILIFE`. `scripts/check_tickers.py` runs with every refresh. After adding a ticker, run it with `--record`.
 - Phase 3B and branding review: approved with fixes. The comparison now shows the same warnings as the company pages, and the source and date.

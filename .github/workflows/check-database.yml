@@ -1,0 +1,25 @@
+name: Check database rules
+
+on:
+  push:
+    paths: [ "supabase/**", ".github/workflows/check-database.yml" ]
+  pull_request:
+    paths: [ "supabase/**" ]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: [ "5432:5432" ]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run schema.sql and check who can do what
+        run: psql -h localhost -U postgres -f supabase/schema_test.sql

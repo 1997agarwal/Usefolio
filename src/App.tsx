@@ -1,34 +1,36 @@
-import { useEffect, useState } from "react";
-import AuthScreen from "./components/AuthScreen";
+import { useCallback, useEffect, useRef, useState } from "react";
+import AccountSheet from "./components/AccountSheet";
 import Onboarding from "./components/Onboarding";
 import GenZFeed from "./components/GenZFeed";
 import {
-  currentAccount,
+  loadName,
   loadProfile,
-  logOut,
+  moveOldAccount,
+  saveName,
   saveProfile,
-  type Account,
   type MyTag,
   type Profile,
 } from "./lib/account";
+import { savePicks, signedInEmail, syncPicks, type SavedAccount } from "./lib/cloud";
 import { loadFundamentals, type FundamentalsFile } from "./lib/fundamentals";
 import { loadCommodities, type CommoditiesFile } from "./lib/commodities";
 import { DEFAULT_SELECTIONS } from "./data/routines";
 import type { City } from "./data/cities";
 import type { Persona } from "./data/personas";
 
-type Screen = "auth" | "onboard" | "edit" | "dashboard";
+type Screen = "onboard" | "edit" | "dashboard";
+
+moveOldAccount();
 
 export default function App() {
-  const [account, setAccount] = useState<Account | null>(() => currentAccount());
-  const [profile, setProfile] = useState<Profile | null>(() =>
-    account ? loadProfile(account.email) : null,
-  );
-  const [screen, setScreen] = useState<Screen>(() => {
-    if (!account) return "auth";
-    const p = loadProfile(account.email);
-    return p?.completedAt ? "dashboard" : "onboard";
-  });
+  const [name, setName] = useState(loadName);
+  const [profile, setProfile] = useState<Profile | null>(loadProfile);
+  const [screen, setScreen] = useState<Screen>(() => (profile?.completedAt ? "dashboard" : "onboard"));
+  const [email, setEmail] = useState(signedInEmail); // null for a guest
+  const [productEmails, setProductEmails] = useState<boolean | null>(null);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const closeAccount = useCallback(() => setAccountOpen(false), []);
+  const latest = useRef(profile); // so a slow answer from the account never replaces newer picks
   const [fundamentals, setFundamentals] = useState<FundamentalsFile | null>(null);
   const [fundamentalsStatus, setFundamentalsStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -47,15 +49,51 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [screen]);
 
-  function handleAuth(acc: Account, isNew: boolean) {
-    setAccount(acc);
-    const existing = loadProfile(acc.email);
-    setProfile(existing);
-    setScreen(!isNew && existing?.completedAt ? "dashboard" : "onboard");
+  // Signed in: pick up what was changed on another device.
+  useEffect(() => {
+    if (!email) return;
+    const before = latest.current;
+    syncPicks(before, name)
+      .then((saved) => {
+        if (!saved) return;
+        setProductEmails(saved.productEmails);
+        if (latest.current === before) takePicks(saved);
+      })
+      .catch(() => setEmail(signedInEmail())); // offline, or no longer signed in
+    // Once per visit. Signing in reads the account by itself.
+  }, []);
+
+  function keep(next: Profile) {
+    saveProfile(next);
+    latest.current = next;
+    setProfile(next);
   }
 
-  function finishOnboarding(selections: string[], persona?: Persona, city?: City) {
-    if (!account) return;
+  function keepName(next: string) {
+    saveName(next);
+    setName(loadName());
+  }
+
+  function takePicks(saved: SavedAccount) {
+    if (saved.name) keepName(saved.name);
+    if (saved.selections.length === 0) return;
+    const current = latest.current;
+    keep({
+      ...current,
+      selections: saved.selections,
+      assumedDefaults: saved.assumedDefaults,
+      completedAt: current?.completedAt ?? new Date().toISOString(),
+    });
+    setScreen((s) => (s === "onboard" ? "dashboard" : s));
+  }
+
+  function handleSignedIn(saved: SavedAccount) {
+    setEmail(signedInEmail());
+    setProductEmails(saved.productEmails);
+    takePicks(saved);
+  }
+
+  function finishOnboarding(selections: string[], persona?: Persona, city?: City, typedName = "") {
     const skippedAll = selections.length === 0;
     const next: Profile = {
       ...profile, // keep tags and learning progress when the routine is edited
@@ -65,17 +103,16 @@ export default function App() {
       city,
       completedAt: new Date().toISOString(),
     };
-    saveProfile(account.email, next);
-    setProfile(next);
+    keep(next);
+    keepName(typedName);
     setScreen("dashboard");
+    savePicks(next, loadName()).catch(() => setEmail(signedInEmail()));
   }
 
   // Save a change that builds on the latest profile.
   function updateProfile(change: (current: Profile) => Partial<Profile>) {
-    if (!account || !profile) return;
-    const next = { ...profile, ...change(profile) };
-    saveProfile(account.email, next);
-    setProfile(next);
+    if (!profile) return;
+    keep({ ...profile, ...change(profile) });
   }
 
   function setTag(ticker: string, tag: MyTag | null) {
@@ -115,24 +152,29 @@ export default function App() {
     });
   }
 
-  function handleLogout() {
-    logOut();
-    setAccount(null);
-    setProfile(null);
-    setScreen("auth");
-  }
-
-  if (screen === "auth" || !account) {
-    return <AuthScreen onAuthenticated={handleAuth} />;
-  }
+  const accountSheet = accountOpen && (
+    <AccountSheet
+      name={name}
+      picks={profile}
+      email={email}
+      productEmails={productEmails}
+      onSignedIn={handleSignedIn}
+      onSignedOut={() => setEmail(null)}
+      onProductEmails={setProductEmails}
+      onClose={closeAccount}
+    />
+  );
 
   if (screen === "onboard" || screen === "edit") {
     const isEditing = screen === "edit";
     const initial = profile?.selections ?? [];
     return (
+      <>
       <Onboarding
         key={isEditing ? "edit" : "new"}
-        firstName={account.name.split(" ")[0]}
+        initialName={name}
+        signedIn={email != null}
+        onAccount={() => setAccountOpen(true)}
         initialSelections={isEditing ? initial : []}
         initialPersona={isEditing ? profile?.persona : undefined}
         initialCity={isEditing ? profile?.city : undefined}
@@ -140,12 +182,15 @@ export default function App() {
         onFinish={finishOnboarding}
         onCancel={isEditing ? () => setScreen("dashboard") : undefined}
       />
+      {accountSheet}
+      </>
     );
   }
 
   return (
+    <>
     <GenZFeed
-      account={account}
+      name={name}
       selections={profile?.selections ?? []}
       assumedDefaults={profile?.assumedDefaults ?? false}
       fundamentals={fundamentals}
@@ -165,7 +210,9 @@ export default function App() {
       onNote={setNote}
       onToggleCheck={toggleCheck}
       onEdit={() => setScreen("edit")}
-      onLogout={handleLogout}
+      onAccount={() => setAccountOpen(true)}
     />
+    {accountSheet}
+    </>
   );
 }

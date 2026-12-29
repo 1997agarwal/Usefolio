@@ -1,6 +1,6 @@
 # Usefolio Roadmap
 
-Usefolio is "Invest in what you use." It starts from the products a beginner uses every day and shows the listed companies behind them. It explains the numbers in plain language. It never tells anyone what to buy or sell.
+Usefolio is "Know who's behind what you use." It starts from the products a beginner uses every day and shows the listed companies behind them. It explains the numbers in plain language. It never tells anyone what to buy or sell.
 
 Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 
@@ -9,7 +9,7 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 ## Phase 1: Onboarding and your day (built)
 
 ### Account and onboarding
-- [x] Sign up and log in (browser-only demo, passwords hashed with SHA-256; not secure storage)
+- [x] Start as a guest, with no sign-up (replaced the browser-only email and password on 29 Dec 2026)
 - [x] "Who are you?" step (work, plus optional marriage and kids) with a note on why it is asked
 - [x] Editable starter pack of products for each of the nine personas
 - [x] Welcome screen, then five routine steps: morning, noon, evening, daily, miscellaneous
@@ -127,12 +127,19 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 
 ## Phase 5: Accounts and publishing
 
-- [ ] Server-side accounts with proper password storage (needs a backend, so this is a decision to make first)
+- [x] Guest first: no sign-up wall, and old saved picks carry over
+- [x] Website: home, how to use it, the numbers, about, privacy
+- [x] New logo (a label being turned over) and tagline
+- [x] Email accounts built: one-time code, no password, 18+, delete my account
+- [ ] **Switch on email accounts.** The owner creates the Supabase project and email sender: [docs/ACCOUNTS.md](docs/ACCOUNTS.md)
+- [ ] Try it with a small group first
 - [x] Deploy to GitHub Pages and put the live link in the README
-- [ ] Screenshots and a short demo video for the portfolio
+- [x] Screenshots on the website
+- [ ] A short demo video
 
 ## Before public launch
 
+- [ ] Privacy page: add a private contact address, and get it reviewed under the DPDP law before email accounts open
 - [ ] **Decide on 30-day-old prices (owner's decision, left for later on 29 Dec 2026).** From 1 July 2026, a [SEBI circular](https://www.livelawbiz.com/pdf_upload/2026/05/08/sebi-norms-for-sharing-and-usage-of-price-data-for-educational-purposes-672734.pdf) (HO/47/17/12(11)2025-MRD-POD3/I/11107/2026) says a person engaged solely in education should not use the last 30 days of price data to display a security in a way that indicates its future price, or gives advice or a recommendation. It is addressed to exchanges and registered intermediaries, so whether it covers a free site like this one is unclear. Usefolio shows current prices. (Its Buy and Sell tags were renamed on 29 Dec 2026.) Ask an adviser. The cautious choice is to show prices 30 days late.
 - [x] Rename the Buy and Sell tags to something that is not a trading call: "Curious", "Studying", "I own this" and "Not for me"
 - [ ] Legal review of the wording with a SEBI-registered adviser. The tags, the starter packs, the "typical day" wording and the competitor comparison must all be reviewed.

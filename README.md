@@ -5,7 +5,7 @@
 <h1 align="center">Usefolio</h1>
 
 <p align="center">
-  <strong>Invest in what you use.</strong><br />
+  <strong>Know who's behind what you use.</strong><br />
   Start from everyday brands you already use in India and learn about the listed companies behind them—in plain English.
 </p>
 
@@ -29,8 +29,10 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
 
 ## What It Does
 
-### 1. Routine-based Onboarding *(browser-only)*
-- **Local demo account** stored only in your browser's `localStorage` (not secure server auth).
+### 1. Start as a Guest
+- **No sign-up.** Picks, tags and notes are saved in your browser (`localStorage`).
+- **Optional email account** (one-time code, no password, 18+) to see your picks on any device. Only the email, first name, picks and one email choice leave the device. It is built but switched off until the site owner connects a Supabase project: see [docs/ACCOUNTS.md](./docs/ACCOUNTS.md).
+- **Website** with a how-to guide, data sources and a privacy page, in front of the app.
 - **Who are you?** Student, corporate employee, or business owner, plus optional marriage and kids questions to pre-fill an editable starter pack of everyday products—never used to recommend shares.
 - **City picker (optional):** Used only to show petrol and diesel prices near you.
 - **Five optional routine steps** (morning, noon, evening, daily, miscellaneous) with a review screen and a labelled *typical day* fallback if you skip everything.
@@ -83,8 +85,9 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
      refresh-data.yml (weekdays 17:07 IST) ──► deploy.yml (npm test + build -> Pages)
                                │
                                ▼
-        Static React 18 + TypeScript + Vite SPA (zero runtime 3P API calls)
-   Auth/Profile/Tags/Notes/Checks ◄──► Browser localStorage (nothing sent to a server)
+        Static React 18 + TypeScript + Vite SPA (no 3P calls for guests)
+   Picks/Tags/Notes/Checks ◄──► Browser localStorage
+   Email/Name/Picks (optional) ◄──► Supabase, only after someone signs up
 ```
 
 ---
@@ -132,6 +135,7 @@ python -m unittest discover -s scripts    # offline Python tests (no network)
 | [SPECIFICATION.md](./SPECIFICATION.md) | Master PRD, architecture, data contracts, safety invariants, and UI spec |
 | [ROADMAP.md](./ROADMAP.md) | Shipped milestones (Phases 1–4B), upcoming work (4C–4D), and launch checklist |
 | [AGENTS.md](./AGENTS.md) | Non-negotiable product, data, privacy, and multi-agent review rules |
+| [docs/ACCOUNTS.md](./docs/ACCOUNTS.md) | How to turn on email accounts |
 | [CLAUDE.md](./CLAUDE.md) | Developer commands, repo layout, conventions, and known limits |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | How to add brands/companies, verify NSE tickers, and submit PRs |
 | [HANDOFF.md](./HANDOFF.md) | Active branch coordination log between agents |
@@ -140,7 +144,7 @@ python -m unittest discover -s scripts    # offline Python tests (no network)
 
 ## Known Limits & Not Yet
 
-- **Browser-only accounts:** No server backend; clearing site data removes your account, tags, notes, and learning progress.
+- **Guest data lives in one browser:** clearing site data removes picks, tags, notes and learning progress. Tags and notes stay on one device even with an email account.
 - **Unlicensed stock data source:** Yahoo Finance terms must be reviewed before any commercial/public launch.
 - **SEBI 30-day price-data review:** See [ROADMAP.md](./ROADMAP.md#before-public-launch) for open pre-launch legal and data-delay decisions.
 - **No buy/sell recommendations**, trading, or portfolio syncing—by design.

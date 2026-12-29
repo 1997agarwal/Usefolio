@@ -1,7 +1,7 @@
 # Master Product Requirements Document (PRD) & Technical Specification
 
-## **Usefolio: Invest in What You Use**
-> **Tagline:** *"Invest in what you use."*  
+## **Usefolio: Know Who's Behind What You Use**
+> **Tagline:** *"Know who's behind what you use."*  
 > **Repository:** [`1997agarwal/Usefolio`](https://github.com/1997agarwal/Usefolio)  
 > **Live App:** [harshit.buzz/Usefolio](https://harshit.buzz/Usefolio/)  
 > **Author:** Harshit Agarwal ([@1997agarwal](https://github.com/1997agarwal))  
@@ -63,8 +63,9 @@ Beginner investors in India face three recurring friction points:
 
 | Layer | Files | Responsibility |
 |---|---|---|
-| **Entry & state** | `src/main.tsx`, `src/App.tsx` | Screen routing (`auth` → `onboard` / `edit` → `dashboard`), loading JSON snapshots, persisting `Profile` changes (`tags`, `learned`, `notes`, `checks`, `city`, `selections`). |
-| **Auth (demo)** | `src/components/AuthScreen.tsx`, `src/lib/account.ts` | Browser-only accounts (`localStorage`, SHA-256 hashed passwords—explicitly non-secure demo). Migrates legacy `Track/Hold/Buy/Sell` tags to `Curious/Studying/I own this/Not for me`. |
+| **Website** | `index.html`, `how-to-use.html`, `numbers.html`, `about.html`, `privacy.html`, `src/site/` | Plain HTML pages. `vite.config.ts` adds the shared head, header and footer, and keeps only the text that is true with or without accounts. |
+| **Entry & state** | `app.html`, `src/main.tsx`, `src/App.tsx` | Screen routing (`onboard` / `edit` → `dashboard`), loading JSON snapshots, persisting `Profile` changes (`tags`, `learned`, `notes`, `checks`, `city`, `selections`). |
+| **Guest and account** | `src/lib/account.ts`, `src/lib/cloud.ts`, `src/components/AccountSheet.tsx`, `supabase/schema.sql` | Everyone starts as a guest. "You" shows what is saved, clears the device, and (when switched on) saves email, first name and picks with a one-time code, 18+. Signing in joins the two lists of picks. `moveOldAccount` carries over the old email-and-password profiles and deletes the password hashes. |
 | **Onboarding** | `src/components/Onboarding.tsx`, `src/data/personas.ts`, `src/data/routines.ts`, `src/data/cities.ts` | Welcome → persona & optional city → editable starter pack → 5 optional routine steps → review. Preserves unsaved edits when previewing a pack (`picksBeforePack`). Empty selections fall back to labelled typical day. |
 | **Home feed** | `src/components/GenZFeed.tsx`, `src/components/BrandMark.tsx`, `src/components/StockBits.tsx` | Sticky frosted header, greeting, term-decode progress bar, dismissible *"good product ≠ good share"* card, part-of-day filters, two-pane desktop / card feed mobile layout, `LessonSheet` modal. |
 | **Prices around you** | `src/components/Commodities.tsx`, `src/components/CityPicker.tsx`, `src/lib/commodities.ts`, `src/data/commodities.ts` | Horizontal strip + story view for petrol, diesel (official 4 metros + 32 state-tax estimates), gold, silver, and crude (estimated rupee prices, *not MCX*), plus NSE-traded gold/silver reference funds. |
@@ -95,9 +96,9 @@ Tracks `checkedOn`, `source`, and `{ name, isin }` for all **89** tickers. `chec
 `src/data/lenders.ts` (bad loans, margin, solvency, retention) and `src/data/owners.ts` (ownership) are typed by a person from the company's own website, each with a date and a link. Tests allow only company domains. Update them every quarter.
 
 ### 4.5 Browser `localStorage` Schema (`src/lib/account.ts`)
-- `usefolio.accounts`: `Record<email, Account>`
-- `usefolio.session`: active email string
-- `usefolio.profile.<email>`: `selections[]`, `assumedDefaults`, `completedAt`, `persona?`, `city?`, `tags?`, `learned?`, `notes?` (≤500 chars, deleted when cleared), `checks?` (validated via `knownChecks`), `introSeen?`.
+- `usefolio.name`: first name, optional
+- `usefolio.signin`, `usefolio.unsent`: email sign-in, and whether picks still have to be sent
+- `usefolio.profile`: `selections[]`, `assumedDefaults`, `completedAt`, `persona?`, `city?`, `tags?`, `learned?`, `notes?` (≤500 chars, deleted when cleared), `checks?` (validated via `knownChecks`), `introSeen?`.
 
 ---
 
@@ -136,4 +137,4 @@ Tracks `checkedOn`, `source`, and `{ name, isin }` for all **89** tickers. `chec
 2. **Yahoo Finance redistribution terms:** Unofficial source; review required before public/commercial launch.
 3. **SEBI wording review:** Review user tags, starter packs, typical-day framing, and comparisons before public promotion.
 4. **Reproducible builds:** Commit `package-lock.json` and switch `deploy.yml` to `npm ci` once network install generates it cleanly.
-5. **Real accounts:** Server-side auth deferred until demand, data source, and legal decisions justify backend maintenance.
+5. **Switching on email accounts:** built, waiting for the owner's Supabase project and email sender (`docs/ACCOUNTS.md`).

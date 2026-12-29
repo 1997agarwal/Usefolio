@@ -2,7 +2,7 @@
   "name": "usefolio",
   "private": true,
   "version": "0.1.0",
-  "description": "Invest in what you use. Turn the products you already use into a starting point for learning about the stock market.",
+  "description": "Know who's behind what you use. Turn the products you already use into a starting point for learning about the stock market.",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import type { Account, MyTag } from "../lib/account";
+import type { MyTag } from "../lib/account";
 import { buildWatchlist, type WatchItem } from "../lib/watchlist";
 import { cautionsFor, formatCrore, formatPercent, isFinancial, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
 import { ROUTINE_STEPS, type RoutineStep } from "../data/routines";
@@ -22,7 +22,7 @@ import { Avatar, brandShort, fmtPct, fmtPrice, headline, pctChange, Spark, toneO
 // It teaches what the numbers mean. It never says buy, sell or hold.
 
 interface Props {
-  account: Account;
+  name: string; // may be empty: a guest does not have to give one
   selections: string[];
   assumedDefaults: boolean;
   fundamentals: FundamentalsFile | null;
@@ -42,7 +42,7 @@ interface Props {
   onNote: (ticker: string, text: string) => void;
   onToggleCheck: (ticker: string, id: ChecklistId) => void;
   onEdit: () => void;
-  onLogout: () => void;
+  onAccount: () => void;
 }
 
 const WIDE = "(min-width: 900px)";
@@ -64,7 +64,7 @@ function partName(step: RoutineStep): string {
 }
 
 export default function GenZFeed(props: Props) {
-  const { account, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onLearned, onNote, onToggleCheck, onEdit, onLogout } = props;
+  const { name, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onLearned, onNote, onToggleCheck, onEdit, onAccount } = props;
   const wide = useIsWide();
   const [part, setPart] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
@@ -214,7 +214,7 @@ export default function GenZFeed(props: Props) {
           <button ref={browseBtnRef} type="button" className="gz-link" onClick={openCatalog}>Browse</button>
           <button ref={compareBtnRef} type="button" className="gz-link" onClick={() => openCompare({})}>Compare</button>
           <button type="button" className="gz-link" onClick={onEdit}>Edit</button>
-          <button type="button" className="gz-link" onClick={onLogout}>Log out</button>
+          <button type="button" className="gz-link" onClick={onAccount}>You</button>
         </nav>
       </header>
 
@@ -226,7 +226,7 @@ export default function GenZFeed(props: Props) {
       <div className="gz-hello">
         <div>
           <span className="gz-eyebrow">everyday brands · updated weekdays</span>
-          <h1>hey {account.name.split(" ")[0].toLowerCase()} 👋</h1>
+          <h1>hey {name.split(" ")[0].toLowerCase() || "there"} 👋</h1>
           <p>You already use these. Here's who's behind them.</p>
         </div>
         <div className="gz-learned">

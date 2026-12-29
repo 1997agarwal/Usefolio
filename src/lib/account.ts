@@ -1,15 +1,5 @@
-// Local accounts for the prototype.
-//
-// IMPORTANT: this is a browser-only demo. Accounts and routines are stored in this
-// browser's localStorage. Nothing is sent to a server, and clearing site data deletes
-// the account. A real sign-in needs a backend, which is a later phase.
-
-export interface Account {
-  name: string;
-  email: string;
-  passwordHash: string;
-  createdAt: string;
-}
+// What Usefolio keeps on this device: a first name, picks, tags, notes and learning progress.
+// Nothing here is sent anywhere. The optional email account (cloud.ts) copies only the name and picks.
 
 import type { City } from "../data/cities";
 import type { Persona } from "../data/personas";
@@ -40,15 +30,20 @@ export interface Profile {
   introSeen?: boolean; // closed the "good product, good share" card on home
   tags?: Record<string, MyTag>; // ticker -> the user's own label
   learned?: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
-  notes?: Record<string, string>; // ticker -> the user's own short note, kept only in this browser
+  notes?: Record<string, string>; // ticker -> the user's own short note, never leaves this browser
   checks?: Record<string, string[]>; // ticker -> checklist ids the user ticked themselves (see data/checklist.ts)
 }
 
-const ACCOUNTS_KEY = "usefolio.accounts";
-const SESSION_KEY = "usefolio.session";
-const profileKey = (email: string) => `usefolio.profile.${email}`;
+const NAME_KEY = "usefolio.name";
+const PROFILE_KEY = "usefolio.profile";
+// Used before 29 Dec 2026, when the app asked for an email and password that never left the browser.
+const OLD_ACCOUNTS_KEY = "usefolio.accounts";
+const OLD_SESSION_KEY = "usefolio.session";
+const oldProfileKey = (email: string) => `usefolio.profile.${email}`;
 
-function readJson<T>(key: string, fallback: T): T {
+export const NAME_MAX = 40;
+
+export function readJson<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
     return raw ? (JSON.parse(raw) as T) : fallback;
@@ -57,70 +52,93 @@ function readJson<T>(key: string, fallback: T): T {
   }
 }
 
-function writeJson(key: string, value: unknown) {
-  localStorage.setItem(key, JSON.stringify(value));
-}
-
-async function hashPassword(password: string): Promise<string> {
-  const bytes = new TextEncoder().encode(password);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-function normaliseEmail(email: string) {
-  return email.trim().toLowerCase();
-}
-
-export async function signUp(name: string, email: string, password: string): Promise<Account> {
-  const cleanEmail = normaliseEmail(email);
-  if (!name.trim()) throw new Error("Please tell us your name.");
-  if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) throw new Error("Please enter a valid email address.");
-  if (password.length < 6) throw new Error("Use at least 6 characters for your password.");
-
-  const accounts = readJson<Record<string, Account>>(ACCOUNTS_KEY, {});
-  if (accounts[cleanEmail]) throw new Error("An account with this email already exists. Try logging in.");
-
-  const account: Account = {
-    name: name.trim(),
-    email: cleanEmail,
-    passwordHash: await hashPassword(password),
-    createdAt: new Date().toISOString(),
-  };
-  accounts[cleanEmail] = account;
-  writeJson(ACCOUNTS_KEY, accounts);
-  localStorage.setItem(SESSION_KEY, cleanEmail);
-  return account;
-}
-
-export async function logIn(email: string, password: string): Promise<Account> {
-  const cleanEmail = normaliseEmail(email);
-  const accounts = readJson<Record<string, Account>>(ACCOUNTS_KEY, {});
-  const account = accounts[cleanEmail];
-  if (!account || account.passwordHash !== (await hashPassword(password))) {
-    throw new Error("That email and password do not match. Check them and try again.");
+export function writeJson(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage is blocked or full. The app still works until the tab is closed.
   }
-  localStorage.setItem(SESSION_KEY, cleanEmail);
-  return account;
 }
 
-export function logOut() {
-  localStorage.removeItem(SESSION_KEY);
+export function removeKey(key: string) {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Storage is blocked, so there is nothing to remove.
+  }
 }
 
-export function currentAccount(): Account | null {
-  const email = localStorage.getItem(SESSION_KEY);
-  if (!email) return null;
-  const accounts = readJson<Record<string, Account>>(ACCOUNTS_KEY, {});
-  return accounts[email] ?? null;
+export function loadName(): string {
+  return readJson<string>(NAME_KEY, "");
 }
 
-export function loadProfile(email: string): Profile | null {
-  const profile = readJson<Profile | null>(profileKey(email), null);
+export function saveName(name: string) {
+  const clean = name.trim().slice(0, NAME_MAX);
+  if (clean) writeJson(NAME_KEY, clean);
+  else removeKey(NAME_KEY);
+}
+
+export function loadProfile(): Profile | null {
+  const profile = readJson<Profile | null>(PROFILE_KEY, null);
   return profile && { ...profile, tags: currentTags(profile.tags) };
 }
 
-export function saveProfile(email: string, profile: Profile) {
-  writeJson(profileKey(email), profile);
+export function saveProfile(profile: Profile) {
+  writeJson(PROFILE_KEY, profile);
+}
+
+// Carry over what people saved under the old email and password screen, and delete the stored passwords.
+// If several people used this browser, the one who was logged in (or the latest one) is carried over.
+// The others' saved picks are left where they are, not deleted.
+export function moveOldAccount() {
+  const accounts = readJson<Record<string, { name?: string }> | null>(OLD_ACCOUNTS_KEY, null);
+  if (!accounts) return;
+  const session = (() => {
+    try {
+      return localStorage.getItem(OLD_SESSION_KEY);
+    } catch {
+      return null;
+    }
+  })();
+  const saved = (email: string) => readJson<Profile | null>(oldProfileKey(email), null);
+  const newest = Object.keys(accounts)
+    .filter(saved)
+    .sort((a, b) => (saved(b)?.completedAt ?? "").localeCompare(saved(a)?.completedAt ?? ""))[0];
+  const email = session && accounts[session] ? session : newest;
+  if (email && !loadProfile()) {
+    const profile = saved(email);
+    if (profile) {
+      saveProfile(profile);
+      if (!loadProfile()) return; // it could not be written, so keep the old copy
+      removeKey(oldProfileKey(email));
+    }
+    saveName(accounts[email].name ?? "");
+  }
+  removeKey(OLD_ACCOUNTS_KEY);
+  removeKey(OLD_SESSION_KEY);
+}
+
+// Everything Usefolio has saved in this browser, including the email sign-in.
+export function clearDevice() {
+  try {
+    for (const key of Object.keys(localStorage)) if (key.startsWith("usefolio.")) localStorage.removeItem(key);
+  } catch {
+    // Storage is blocked, so nothing was saved.
+  }
+}
+
+export interface Picks {
+  selections: string[];
+  assumedDefaults: boolean;
+}
+
+// Signing in must never lose picks: join the two lists, unless one is only the assumed typical day.
+export function joinPicks(here: Picks | null, saved: Picks | null): Picks | null {
+  const own = (p: Picks | null) => p != null && p.selections.length > 0 && !p.assumedDefaults;
+  if (own(here) && own(saved)) {
+    return { selections: [...new Set([...saved!.selections, ...here!.selections])], assumedDefaults: false };
+  }
+  if (own(saved)) return saved;
+  if (own(here)) return here;
+  return [here, saved].find((p) => p != null && p.selections.length > 0) ?? null;
 }

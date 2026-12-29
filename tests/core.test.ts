@@ -11,7 +11,8 @@ import { LESSONS, LEVELS, STAND_IN_LESSONS } from "../src/data/lessons";
 import { competitorsFor } from "../src/lib/peers";
 import { buildWatchlist } from "../src/lib/watchlist";
 import { cautionsFor, CYCLICAL_TICKERS, debtFor, formatCrore, isFinancial, FINANCIAL_TICKERS, yearEndLabel, type StockFundamentals } from "../src/lib/fundamentals";
-import { currentTags } from "../src/lib/account";
+import { clearDevice, currentTags, joinPicks, loadName, loadProfile, moveOldAccount, saveProfile } from "../src/lib/account";
+import { accountsOpen } from "../src/lib/cloud";
 import { BUSINESS } from "../src/data/business";
 import { SEGMENTS, segmentShares } from "../src/data/segments";
 import { HEALTH } from "../src/data/lenders";
@@ -170,6 +171,8 @@ test("cautionsFor: P/E on the full year is quoted only when it differs a lot", (
   assert.ok(has(far, "Mar 2026") && has(far, "about 4.8"));
   assert.ok(!has(cautionsFor({ ...d, netIncomeCrore: { "2026": 1100 } }), "last 12 months"));
   assert.equal(yearEndLabel({ ...d, fiscalYearEnd: "2025-12-31" }), "Dec 2025");
+  // Nestle India: sales for 2026, but profit only up to 2025. The older number must not get the newer date.
+  assert.equal(yearEndLabel(d, "2025"), "Mar 2025");
 });
 
 test("cautionsFor: long-term rent is separated from borrowing", () => {
@@ -365,4 +368,70 @@ test("buildCompareRows: fixed rows, missing stays missing, losses keep their sig
   // No data at all: every cell says so, none is a zero.
   for (const r of rows) assert.match(r.values[2], /^(n\/a|not available)$/, `${r.label} for C`);
   assert.ok(rows.every((r) => r.values.every((v) => !/^₹?0(\.0+)?%?$/.test(v))));
+});
+
+// A small stand-in for the browser's storage.
+function fakeStorage(start: Record<string, unknown>) {
+  const map = new Map(Object.entries(start).map(([k, v]) => [k, typeof v === "string" ? v : JSON.stringify(v)]));
+  const store = {
+    getItem: (k: string) => map.get(k) ?? null,
+    setItem: (k: string, v: string) => void map.set(k, v),
+    removeItem: (k: string) => void map.delete(k),
+  };
+  // Object.keys(localStorage) lists the saved keys in a browser, so do the same here.
+  (globalThis as Record<string, unknown>).localStorage = new Proxy(store, {
+    ownKeys: () => [...map.keys()],
+    getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }),
+  });
+  return map;
+}
+
+test("old accounts: picks, tags and notes carry over, and the stored passwords go", () => {
+  const profile = { selections: ["m-toothpaste"], assumedDefaults: false, completedAt: "2026-12-01", tags: { TCS: "Hold" }, notes: { TCS: "mine" } };
+  const map = fakeStorage({
+    "usefolio.accounts": { "a@x.in": { name: "Asha", passwordHash: "abc" }, "b@x.in": { name: "Bala", passwordHash: "def" } },
+    "usefolio.session": "a@x.in",
+    "usefolio.profile.a@x.in": profile,
+    "usefolio.profile.b@x.in": { ...profile, completedAt: "2026-12-20" },
+  });
+  moveOldAccount();
+  assert.equal(loadName(), "Asha");
+  assert.deepEqual(loadProfile(), { ...profile, tags: { TCS: "I own this" } });
+  assert.ok(![...map.values()].some((v) => v.includes("passwordHash")));
+  assert.ok(map.has("usefolio.profile.b@x.in"), "someone else's picks must not be deleted");
+  moveOldAccount(); // doing it again changes nothing
+  assert.equal(loadName(), "Asha");
+  clearDevice();
+  assert.equal(map.size, 0);
+});
+
+test("old accounts: logged out means the latest list, and a newer list is never replaced", () => {
+  const profile = { selections: ["old"], assumedDefaults: false, completedAt: "2026-12-01" };
+  const old = {
+    "usefolio.accounts": { "a@x.in": { name: "Asha" }, "b@x.in": { name: "Bala" } },
+    "usefolio.profile.a@x.in": profile,
+    "usefolio.profile.b@x.in": { ...profile, completedAt: "2026-12-20" },
+  };
+  fakeStorage(old);
+  moveOldAccount();
+  assert.equal(loadName(), "Bala");
+  fakeStorage(old);
+  saveProfile({ ...profile, selections: ["new"] });
+  moveOldAccount();
+  assert.deepEqual(loadProfile()?.selections, ["new"]);
+});
+
+test("signing in joins picks and never swaps real ones for the assumed day", () => {
+  const own = (...selections: string[]) => ({ selections, assumedDefaults: false });
+  const assumed = { selections: ["x"], assumedDefaults: true };
+  assert.deepEqual(joinPicks(own("a", "b"), own("b", "c")), own("b", "c", "a"));
+  assert.deepEqual(joinPicks(assumed, own("a")), own("a"));
+  assert.deepEqual(joinPicks(own("a"), assumed), own("a"));
+  assert.deepEqual(joinPicks(assumed, null), assumed);
+  assert.deepEqual(joinPicks(own("a"), own()), own("a"));
+  assert.equal(joinPicks(null, null), null);
+});
+
+test("email accounts stay off when no server is set up", () => {
+  assert.equal(accountsOpen, false);
 });

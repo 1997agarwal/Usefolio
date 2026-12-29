@@ -1,6 +1,6 @@
 # AGENTS.md — Rules for AI agents working on Usefolio
 
-> *"Invest in what you use."* Usefolio is a learning tool for beginners. It shows the listed companies behind everyday products. It never tells anyone what to buy or sell.
+> *"Know who's behind what you use."* Usefolio is a learning tool for beginners. It shows the listed companies behind everyday products. It never tells anyone what to buy or sell.
 
 This file governs any AI agent (coding assistant, bot or script) that changes this repository.
 
@@ -16,7 +16,7 @@ This file governs any AI agent (coding assistant, bot or script) that changes th
 
 ## 2. Data and sources
 
-1. Company data is fetched only by `scripts/fetch_fundamentals.py`, from Yahoo Finance via `yfinance`. Everyday prices are fetched only by `scripts/fetch_commodities.py`: petrol and diesel from PPAC (Government of India), and gold, silver, crude and the two NSE-traded metal funds from Yahoo Finance. `scripts/check_tickers.py` reads NSE's public list of shares, only to check tickers. Bank, insurer and ownership figures (`src/data/lenders.ts`, `src/data/owners.ts`) and business splits (`src/data/segments.ts`) are read by a person from the company's own published documents, with a date and a link. NSE's terms forbid automated collection, so never add a script that reads its filings or share pages. MCX and IBJA prices may be linked to but not copied: their terms do not allow it. Do not add another data source, a paid API, or a runtime call to a third-party service from the browser.
+1. Company data is fetched only by `scripts/fetch_fundamentals.py`, from Yahoo Finance via `yfinance`. Everyday prices are fetched only by `scripts/fetch_commodities.py`: petrol and diesel from PPAC (Government of India), and gold, silver, crude and the two NSE-traded metal funds from Yahoo Finance. `scripts/check_tickers.py` reads NSE's public list of shares, only to check tickers. Bank, insurer and ownership figures (`src/data/lenders.ts`, `src/data/owners.ts`) and business splits (`src/data/segments.ts`) are read by a person from the company's own published documents, with a date and a link. NSE's terms forbid automated collection, so never add a script that reads its filings or share pages. MCX and IBJA prices may be linked to but not copied: their terms do not allow it. Do not add another data source, a paid API, or a runtime call to a third-party service from the browser. The one exception the owner approved on 29 Dec 2026 is the optional email account (`src/lib/cloud.ts`).
 2. Do not commit a changed file in `public/data/` that was produced by hand. Regenerate it with its script, so the `generatedAt` and `source` fields stay honest.
 3. Do not invent tickers. A ticker must be on NSE's list before it is added to `brands.ts` or `competitors.ts`. Read the name NSE gives, then save it with `python scripts/check_tickers.py --record`.
 4. Gold, silver and crude prices are estimates converted from international prices. Always label them as estimates and "not MCX". Never present them as MCX, city or jeweller prices. The gold and silver funds are a reference for the estimate: never present them as something to buy.
@@ -25,9 +25,11 @@ This file governs any AI agent (coding assistant, bot or script) that changes th
 
 ## 3. Security and privacy
 
-1. Accounts are a browser-only demo. Passwords are hashed with SHA-256 in `src/lib/account.ts`, but this is not secure storage. Do not describe it as secure, and do not add a backend without an explicit request.
+1. Guest data is in `localStorage`, which is not secure storage. Email accounts use Supabase, with one-time codes and no passwords. Each person can reach only their own row (`supabase/schema.sql`). Never use or commit a secret key.
 2. Never commit secrets, tokens, `.env` files or personal data. The repository contains a public demo only.
-3. Do not send a user's email, city or personal details to any external service.
+3. Do not send a user's details to any external service, except the email, first name, picks and product-email choice of someone who signed up. **Tags, notes, checks, city and "about you" answers never leave the device.** To save anything more, get the owner's yes and change `privacy.html` first.
+4. Guests must always be able to use the whole app. Nobody under 18 may be asked for an email.
+5. `privacy.html` must stay true for both builds, with and without accounts. No analytics or tracking.
 
 ## 4. Tool boundaries
 

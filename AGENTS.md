@@ -20,7 +20,7 @@ This file governs any AI agent (coding assistant, bot or script) that changes th
 2. Do not commit a changed file in `public/data/` that was produced by hand. Regenerate it with its script, so the `generatedAt` and `source` fields stay honest.
 3. Do not invent tickers. A ticker must be checked on NSE before it is added to `src/data/brands.ts`.
 4. Gold, silver and crude prices are estimates converted from international prices. Always label them as estimates and "not MCX". Never present them as MCX, city or jeweller prices.
-5. Keep the PPAC credit wherever petrol and diesel prices are explained. Its terms require it. For a city PPAC does not cover, say so; do not guess a price.
+5. Keep the PPAC credit wherever petrol and diesel prices are explained. Its terms require it. Other cities show an estimate built only from PPAC figures (`scripts/fuel_tax.py`). Always label it as an estimate, and show nothing if a state's tax wording has changed.
 6. Do not copy another app's branding, logos, or proprietary text or assets.
 
 ## 3. Security and privacy

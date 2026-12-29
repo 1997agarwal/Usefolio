@@ -10,6 +10,8 @@ Sources
 - Petrol and diesel: daily pump prices (Indian Oil) published by the Petroleum
   Planning & Analysis Cell (PPAC), Government of India. Four metros only. Its
   terms allow reproduction if the source is acknowledged.
+- Petrol and diesel elsewhere: ESTIMATES from Delhi's price and each state's tax
+  rate in the PPAC table. See fuel_tax.py.
 - Gold, silver, crude: international futures prices from Yahoo Finance via
   `yfinance`, converted to rupees. These are ESTIMATES. They are not MCX prices
   and not a jeweller's or city price, and the site must say so.
@@ -29,8 +31,11 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
+import xlrd
 import yfinance as yf
 from pypdf import PdfReader
+
+from fuel_tax import STATES, price_before_tax, pump_price
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT / "public" / "data" / "commodities.json"
@@ -39,6 +44,7 @@ PPAC_PAGE = (
     "https://ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/"
     "rsp-of-petrol-and-diesel-in-metro-cities-since-16-6-2017"
 )
+PPAC_TAX_PAGE = "https://ppac.gov.in/prices/vat-sales-tax-gst-rates"
 CITIES = ["delhi", "mumbai", "chennai", "kolkata"]  # column order in the PPAC table
 FUEL_MAX_AGE_DAYS = 10
 
@@ -146,6 +152,50 @@ def fetch_fuel(today: date) -> dict[str, dict]:
     return out
 
 
+def read_tax_table(content: bytes) -> dict[str, tuple[str, str]]:
+    """{state: (petrol wording, diesel wording)} from the PPAC spreadsheet."""
+    sheet = xlrd.open_workbook(file_contents=content).sheet_by_index(0)
+    out: dict[str, tuple[str, str]] = {}
+    last = ""
+    for r in range(sheet.nrows):
+        state, petrol, diesel = (re.sub(r"\s+", " ", str(sheet.cell_value(r, c))).strip() for c in range(3))
+        if state:
+            out[state] = (petrol, diesel)
+            last = state
+        elif last and (petrol or diesel):  # wording that runs on to the next row
+            out[last] = (f"{out[last][0]} {petrol}".strip(), f"{out[last][1]} {diesel}".strip())
+    return out
+
+
+def estimate_by_state(delhi: dict[str, float], table: dict[str, tuple[str, str]]) -> tuple[dict[str, dict], list[str]]:
+    """Returns (estimates, states left out because their tax wording changed)."""
+    _, _, delhi_petrol, _, delhi_diesel = STATES["Delhi"]
+    base = {
+        "petrol": price_before_tax(delhi["petrol"], "petrol", delhi_petrol),
+        "diesel": price_before_tax(delhi["diesel"], "diesel", delhi_diesel),
+    }
+    out, changed = {}, []
+    for state, (name, petrol_text, petrol_tax, diesel_text, diesel_tax) in STATES.items():
+        if table.get(name) != (petrol_text, diesel_text):
+            changed.append(state)
+            continue
+        out[state] = {
+            "petrol": round(pump_price(base["petrol"], "petrol", petrol_tax), 2),
+            "diesel": round(pump_price(base["diesel"], "diesel", diesel_tax), 2),
+        }
+    if "Delhi" in changed:
+        raise ValueError("Delhi's tax changed, so no state can be estimated. Update fuel_tax.py")
+    return out, changed
+
+
+def fetch_tax_table() -> dict[str, tuple[str, str]]:
+    page = download(PPAC_TAX_PAGE).decode("utf-8", "replace")
+    link = re.search(r"""["'](https://ppac\.gov\.in/uploads/page-images/[^"']*SalesTax[^"']*\.xls)["']""", page)
+    if not link:
+        raise ValueError("no state tax spreadsheet linked from the PPAC page")
+    return read_tax_table(download(link.group(1)))
+
+
 def yahoo_daily(symbol: str) -> Series:
     closes = yf.Ticker(symbol).history(period="1y")["Close"].dropna()
     if len(closes) < 200:
@@ -178,6 +228,14 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001 - one source failing must not lose the others
         failures.append(f"petrol and diesel: {exc}")
     try:
+        delhi = {f: items[f]["byCity"]["delhi"]["price"] for f in ("petrol", "diesel")}
+        states, changed = estimate_by_state(delhi, fetch_tax_table())
+        items["fuelByState"] = {"asOf": items["petrol"]["asOf"], "states": states}
+        if changed:
+            failures.append(f"fuel estimates for {', '.join(changed)}: the tax wording changed, so they are left out. Update fuel_tax.py")
+    except Exception as exc:  # noqa: BLE001
+        failures.append(f"fuel estimates by state: {exc}")
+    try:
         fx = yahoo_daily("INR=X")
     except Exception as exc:  # noqa: BLE001
         failures.append(f"gold, silver and crude (exchange rate): {exc}")
@@ -189,10 +247,15 @@ def main() -> int:
                 failures.append(f"{item}: {exc}")
 
     for name, data in items.items():
-        shown = data.get("price") or {c: v["price"] for c, v in data["byCity"].items()}
-        print(f"  {name:<7} {data['asOf']}  {shown}")
+        if "states" in data:
+            shown = f"estimates for {len(data['states'])} states and territories"
+        else:
+            shown = data.get("price") or {c: v["price"] for c, v in data["byCity"].items()}
+        print(f"  {name:<11} {data['asOf']}  {shown}")
     for failure in failures:
-        print(f"FAILED {failure}. Older numbers are kept where we have them.")
+        print(f"FAILED {failure}")
+    if failures:
+        print("Older numbers are kept for anything that could not be fetched.")
 
     if items != previous.get("items"):
         payload = {

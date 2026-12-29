@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 import fetch_commodities as fc
+import fuel_tax as ft
 
 HEADER = "Table Posted: 29-Dec-26\nDelhi Mumbai Chennai Kolkata Delhi Mumbai Chennai Kolkata\n"
 
@@ -59,6 +60,38 @@ class EstimateTests(unittest.TestCase):
         self.assertEqual((len(points), points[0]["date"], points[-1]["date"]), (53, "2025-12-30", "2026-12-29"))
 
 
+class StateTaxTests(unittest.TestCase):
+    delhi = {"petrol": 102.12, "diesel": 95.20}  # PPAC, 29 Dec 2026
+    table = {name: (petrol, diesel) for name, petrol, _, diesel, _ in ft.STATES.values()}
+
+    def test_estimates_match_the_other_metros(self):
+        # Real PPAC prices for the same day. Kolkata is the weakest, about Rs 2.50 low.
+        out, changed = fc.estimate_by_state(self.delhi, self.table)
+        self.assertEqual(changed, [])
+        for state, petrol, diesel, allowed in (
+            ("Delhi", 102.12, 95.20, 0.01),
+            ("Maharashtra", 111.21, 97.83, 0.2),
+            ("Tamil Nadu", 107.77, 99.55, 0.2),
+            ("West Bengal", 113.51, 99.82, 2.6),
+        ):
+            self.assertAlmostEqual(out[state]["petrol"], petrol, delta=allowed)
+            self.assertAlmostEqual(out[state]["diesel"], diesel, delta=allowed)
+
+    def test_minimum_tax_applies(self):
+        self.assertGreater(ft.pump_price(40, "petrol", ft.Tax(10, minimum=20)), 60)
+
+    def test_changed_wording_drops_only_that_state(self):
+        table = {**self.table, "Karnataka": ("35% sales tax", "21.17% sales tax")}
+        out, changed = fc.estimate_by_state(self.delhi, table)
+        self.assertEqual((changed, "Karnataka" in out, "Kerala" in out), (["Karnataka"], False, True))
+
+    def test_every_state_in_the_picker_has_an_estimate(self):
+        picker = (fc.ROOT / "src" / "data" / "cities.ts").read_text(encoding="utf-8")
+        block = picker.split("BY_STATE", 1)[1].split("};", 1)[0]
+        names = {quoted or bare for quoted, bare in fc.re.findall(r'^  (?:"([^"]+)"|(\w+)): \[', block, fc.re.M)}
+        self.assertEqual(names, set(ft.STATES))
+
+
 class RunTests(unittest.TestCase):
     def test_one_failure_keeps_its_old_numbers_and_saves_the_rest(self):
         old_fuel = {"asOf": "2026-01-01", "byCity": {"delhi": {"price": 90.0, "priceHistory": []}}}
@@ -70,6 +103,7 @@ class RunTests(unittest.TestCase):
                 ROOT=Path(tmp),
                 OUT_FILE=out,
                 fetch_fuel=mock.Mock(side_effect=ValueError("site down")),
+                fetch_tax_table=mock.Mock(side_effect=ValueError("site down")),
                 yahoo_daily=lambda s: [(date(2026, 1, 2), 100.0)],
             ), mock.patch("builtins.print"):
                 code = fc.main()

@@ -58,11 +58,12 @@ Usefolio/
 │   │   ├── Onboarding.tsx    # persona, starter pack, five routine steps and review
 │   │   ├── GenZFeed.tsx      # home: list + story side by side when wide, card feed on phones
 │   │   ├── CompanyStory.tsx  # one company: price chart, numbers to decode, expandable competitors, tag
+│   │   ├── CityPicker.tsx    # state and city dropdown
 │   │   ├── Commodities.tsx   # everyday prices: the strip on home and one story each
 │   │   ├── PriceChart.tsx    # 12-month price chart
 │   │   └── StockBits.tsx     # shared sparkline, avatar and formatting helpers
 │   ├── data/
-│   │   ├── cities.ts         # cities with official fuel prices
+│   │   ├── cities.ts         # states and cities in the picker, official or estimated
 │   │   ├── commodities.ts    # plain-language notes and linked companies for each everyday price
 │   │   ├── competitors.ts    # competitor name -> NSE ticker (explicit table)
 │   │   ├── lessons.ts        # the three terms users can decode, and the levels
@@ -78,6 +79,7 @@ Usefolio/
 ├── scripts/
 │   ├── fetch_fundamentals.py # Yahoo Finance -> public/data/fundamentals.json
 │   ├── fetch_commodities.py  # PPAC and Yahoo Finance -> public/data/commodities.json
+│   ├── fuel_tax.py           # state fuel taxes and the pump price estimate
 │   ├── test_*.py             # no network
 │   └── requirements.txt
 └── public/data/*.json        # generated, do not hand-edit
@@ -92,6 +94,7 @@ Usefolio/
 - **Tags are user data.** They live in the profile (`tags`) and are saved only in the browser.
 - **Starter packs are lists of products, not stock picks.** Never use a persona to say which shares suit someone.
 - **Gold, silver and crude are estimates:** world price x exchange rate x import duty. The duty rates are in `IMPORT_DUTY` in `fetch_commodities.py` and mentioned in `src/data/commodities.ts`. Update both when the government changes them.
+- **State fuel tax lives in `scripts/fuel_tax.py`,** next to the exact PPAC wording. If the refresh run fails with "the tax wording changed", update that state's wording and numbers together.
 - **Competitors are linked by an explicit table** (`src/data/competitors.ts`), never by fuzzy matching. A name that is not in the table is shown as having no NSE share.
 - **Ratios that mislead get a caution,** not a hidden value (see `cautionsFor`).
 - **Adding a product:** see [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -110,6 +113,6 @@ Usefolio/
 
 - Accounts exist only in the browser. There is no server.
 - Yahoo Finance data is unofficial, can be late, and is not licensed for redistribution.
-- Petrol and diesel prices cover Delhi, Mumbai, Chennai and Kolkata only. There are no MCX prices and no city prices for gold or silver.
+- Official petrol and diesel prices cover Delhi, Mumbai, Chennai and Kolkata only. Other places are estimates from state tax, usually up to ₹3 low because freight is not included. Ladakh, Lakshadweep, Puducherry, and Dadra and Nagar Haveli and Daman and Diu are left out. There are no MCX prices and no city prices for gold or silver.
 - The import duty rates come from news and tax-firm reports, not yet checked against the government notification.
 - Tickers in `brands.ts` still need checking against NSE.

@@ -1,12 +1,17 @@
 // Reads the file written by scripts/fetch_commodities.py.
-import type { FuelCity } from "../data/cities";
+import { DEFAULT_METRO, type Metro, type Place } from "../data/cities";
 import type { CommodityId } from "../data/commodities";
 
 export interface PricePointData { date: string; close: number }
 
 interface FuelItem {
   asOf: string;
-  byCity: Record<FuelCity, { price: number; priceHistory: PricePointData[] }>;
+  byCity: Record<Metro, { price: number; priceHistory: PricePointData[] }>;
+}
+
+interface FuelByState {
+  asOf: string;
+  states: Record<string, { petrol: number; diesel: number }>;
 }
 
 export interface EstimateItem {
@@ -21,14 +26,15 @@ export interface EstimateItem {
 export interface CommoditiesFile {
   generatedAt: string;
   sources: { fuel: string; estimates: string };
-  items: Partial<Record<"petrol" | "diesel", FuelItem> & Record<"gold" | "silver" | "crude", EstimateItem>>;
+  items: Partial<Record<"petrol" | "diesel", FuelItem> & Record<"gold" | "silver" | "crude", EstimateItem> & { fuelByState: FuelByState }>;
 }
 
 export interface CommodityPrice {
   price: number;
   asOf: string;
-  priceHistory: PricePointData[];
+  priceHistory?: PricePointData[]; // missing for fuel estimates: we only know today's tax rates
   estimate?: EstimateItem; // set when the price is our conversion, not a published Indian price
+  fromTax?: boolean; // a fuel price estimated from Delhi's price and the state's tax
 }
 
 export async function loadCommodities(): Promise<CommoditiesFile | null> {
@@ -41,10 +47,15 @@ export async function loadCommodities(): Promise<CommoditiesFile | null> {
   }
 }
 
-export function priceOf(file: CommoditiesFile | null, id: CommodityId, city: FuelCity): CommodityPrice | null {
+export function priceOf(file: CommoditiesFile | null, id: CommodityId, place: Place): CommodityPrice | null {
   if (id === "petrol" || id === "diesel") {
+    if (place.kind === "state") {
+      const estimates = file?.items.fuelByState;
+      const price = estimates?.states[place.state]?.[id];
+      return estimates && price != null ? { price, asOf: estimates.asOf, fromTax: true } : null;
+    }
     const item = file?.items[id];
-    const here = item?.byCity[city];
+    const here = item?.byCity[place.kind === "metro" ? place.metro : DEFAULT_METRO];
     return item && here ? { ...here, asOf: item.asOf } : null;
   }
   const item = file?.items[id];

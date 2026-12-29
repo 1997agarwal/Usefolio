@@ -1,7 +1,8 @@
-import { cityLabel, CITY_OPTIONS, fuelCityFor, type City } from "../data/cities";
+import { placeFor, type City } from "../data/cities";
 import { COMMODITIES, type Commodity, type CommodityId } from "../data/commodities";
 import { fmtDay, priceOf, type CommoditiesFile, type EstimateItem } from "../lib/commodities";
 import type { FundamentalsFile } from "../lib/fundamentals";
+import CityPicker from "./CityPicker";
 import PriceChart from "./PriceChart";
 import { Avatar, fmtPct, fmtPrice, pctChange, Spark } from "./StockBits";
 
@@ -19,32 +20,29 @@ export function CommodityStrip({ file, city, active, onOpen, onCity }: {
   onOpen: (id: CommodityId) => void;
   onCity: (city: City) => void;
 }) {
-  const fuelCity = fuelCityFor(city);
+  const place = placeFor(city);
   return (
     <section className="cx" aria-label="Everyday prices">
       <div className="cx-head">
         <h2>Prices around you</h2>
         <label>
           Fuel prices for{" "}
-          <select value={city ?? ""} onChange={(e) => onCity(e.target.value as City)}>
-            {!city && <option value="" disabled>Pick your city</option>}
-            {CITY_OPTIONS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
-          </select>
+          <CityPicker value={city} onPick={onCity} label="Your city, for fuel prices" />
         </label>
       </div>
       {city === "other" && (
-        <p className="cx-note">We don't have fuel prices for your city yet, so these are for {cityLabel(fuelCity)}. Yours will differ, because state taxes differ.</p>
+        <p className="cx-note">We don't have fuel prices for your city yet, so these are for Delhi. Yours will differ, because state taxes differ.</p>
       )}
       <div className="cx-strip">
         {COMMODITIES.map((c) => {
-          const data = priceOf(file, c.id, fuelCity);
+          const data = priceOf(file, c.id, place);
           return (
             <button key={c.id} type="button" className={`cx-tile ${active === c.id ? "active" : ""}`} aria-pressed={active === c.id} onClick={() => onOpen(c.id)}>
               <span className="cx-name"><span aria-hidden="true">{c.emoji}</span> {c.name}</span>
-              <strong>{data ? showPrice(data.price, !!data.estimate) : "n/a"}</strong>
+              <strong>{data ? showPrice(data.price, !!(data.estimate || data.fromTax)) : "n/a"}</strong>
               <small>{c.unit}</small>
-              <small>{isFuel(c.id) ? cityLabel(fuelCity) : "Estimate, not MCX"}</small>
-              <Spark points={data?.priceHistory} />
+              <small>{isFuel(c.id) ? `${place.label}${place.kind === "state" ? ", estimate" : ""}` : "Estimate, not MCX"}</small>
+              {data?.priceHistory && <Spark points={data.priceHistory} />}
             </button>
           );
         })}
@@ -61,19 +59,21 @@ export function CommodityStory({ commodity: c, file, city, fundamentals, canOpen
   canOpen: (ticker: string) => boolean; // only companies on the user's own list have a story to open
   onOpenCompany: (ticker: string) => void;
 }) {
-  const fuelCity = fuelCityFor(city);
-  const data = priceOf(file, c.id, fuelCity);
-  const place = isFuel(c.id) ? ` in ${cityLabel(fuelCity)}` : "";
+  const place = placeFor(city);
+  const data = priceOf(file, c.id, place);
+  const where = isFuel(c.id) ? ` in ${place.label}` : "";
+  // No history for an estimated city, so show the official Delhi prices for the trend.
+  const delhi = data?.fromTax ? priceOf(file, c.id, placeFor("delhi")) : null;
 
   return (
     <article className="story cx-story" aria-label={c.name}>
       <header className="story-hero cx-hero">
         <span className="gz-chip on-hero">{c.hook}</span>
-        <h2><span aria-hidden="true">{c.emoji}</span> {c.name}{place}</h2>
+        <h2><span aria-hidden="true">{c.emoji}</span> {c.name}{where}</h2>
         <div className="story-price">
-          <strong>{data ? showPrice(data.price, !!data.estimate) : "n/a"}</strong>
+          <strong>{data ? showPrice(data.price, !!(data.estimate || data.fromTax)) : "n/a"}</strong>
           <span className="story-sub">{c.unit}</span>
-          <span className="gz-change">{fmtPct(pctChange(data ?? undefined))} in 12 months</span>
+          {!data?.fromTax && <span className="gz-change">{fmtPct(pctChange(data ?? undefined))} in 12 months</span>}
         </div>
       </header>
 
@@ -85,7 +85,19 @@ export function CommodityStory({ commodity: c, file, city, fundamentals, canOpen
         </p>
       )}
 
-      <PriceChart points={data?.priceHistory} title={`${c.name}${place}, ₹ ${c.unit}`} neutral />
+      {data?.fromTax && place.kind === "state" && (
+        <p className="gz-caution">
+          <strong>This is our estimate for {place.state}.</strong> The government publishes daily prices for only four metros.
+          We start from Delhi's official price and swap in {place.state}'s fuel tax. Delivery costs aren't included, so your
+          pump is usually up to ₹3 higher.
+        </p>
+      )}
+
+      <PriceChart
+        points={delhi ? delhi.priceHistory : data?.priceHistory}
+        title={delhi ? `The trend in Delhi (official prices), ₹ ${c.unit}` : `${c.name}${where}, ₹ ${c.unit}`}
+        neutral
+      />
 
       <section>
         <h3>What moves it</h3>
@@ -124,7 +136,7 @@ export function CommodityStory({ commodity: c, file, city, fundamentals, canOpen
       <p className="fine-print">
         {data ? `Price from ${fmtDay(data.asOf)}. ` : ""}
         {isFuel(c.id)
-          ? <>Source: <a href="https://ppac.gov.in/" target="_blank" rel="noreferrer">{file.sources.fuel}</a> Other pumps can differ slightly. </>
+          ? <>Source: <a href="https://ppac.gov.in/" target="_blank" rel="noreferrer">{file.sources.fuel}</a> {data?.fromTax ? "The estimate also uses PPAC's table of state taxes. " : "Other pumps can differ slightly. "}</>
           : `Source: ${file.sources.estimates} `}
         Not investment advice.
       </p>

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { ROUTINE_STEPS } from "../data/routines";
-import { CITY_OPTIONS, type City } from "../data/cities";
+import { POPULAR_CITIES, type City } from "../data/cities";
 import { packFor, packName, WORK_OPTIONS, type Persona } from "../data/personas";
 import { buildWatchlist } from "../lib/watchlist";
+import CityPicker from "./CityPicker";
 import { Avatar, brandShort } from "./StockBits";
 
 interface Props {
@@ -146,13 +147,16 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
           <Choice
             label="Where do you live?"
             optional
-            options={CITY_OPTIONS}
+            options={POPULAR_CITIES}
             value={city}
             onPick={(c) => setCity(city === c ? undefined : c)}
           />
+          <label className="city-more">
+            Or find yours: <CityPicker value={city} onPick={setCity} label="All states and cities" />
+          </label>
           <p className="persona-note">
             <strong>Why we ask:</strong> to guess the products in your day, so your list starts close to real life.
-            Your city is only used to show petrol and diesel prices, and we have official prices for these four so far.
+            Your city is only used to show petrol and diesel prices.
             It all stays in this browser. We don't use it to judge which shares suit you, and this isn't investment advice.
           </p>
           <div className="actions">

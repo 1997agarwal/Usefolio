@@ -33,7 +33,7 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 ### Prices around you
 - [x] Petrol and diesel for Delhi, Mumbai, Chennai and Kolkata, from PPAC (Government of India)
 - [x] Gold, silver and crude in rupees, estimated from international prices and labelled "not MCX"
-- [x] City question in onboarding (optional), and a city switcher on the home page
+- [x] City question in onboarding (optional), and a state and city picker on the home page
 - [x] A story for each: 12-month chart, what moves it, how the estimate is worked out, and the listed companies that deal in it
 
 ### Data
@@ -56,7 +56,8 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [x] Link competitors to listed companies with an explicit table instead of name matching
 - [x] Weekday data refresh with a scheduled GitHub Action that commits the updated JSON. Each company shows the date of its numbers.
 - [ ] MCX prices, and gold and silver by city (needs a licensed, probably paid, source)
-- [ ] Petrol and diesel for more cities (PPAC publishes four)
+- [x] Petrol and diesel estimates for 32 states and territories, from official state tax rates
+- [ ] Official city prices beyond the four metros (needs a source that allows it)
 - [ ] Check the gold and silver import duty against the government notification
 - [x] Automatic check that fails the refresh when too many tickers return no data
 - [ ] Add a unit test for the competitor links in `src/data/competitors.ts` and the warnings in `src/lib/fundamentals.ts`

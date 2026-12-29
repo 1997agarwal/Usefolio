@@ -218,7 +218,8 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .cx-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; margin-bottom: 8px; }
 .cx-head h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
 .cx-head label { font-size: 0.85rem; color: #475569; }
-.cx-head select { font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; }
+.city-more { display: block; margin-top: 12px; font-size: 0.9rem; color: #475569; }
+.city-picker { font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; max-width: 220px; }
 .cx-note { font-size: 0.85rem; color: #475569; margin: 0 0 8px; }
 .cx-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(148px, 1fr); gap: 10px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .cx-tile { display: grid; gap: 1px; align-content: start; text-align: left; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; }

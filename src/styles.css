@@ -250,13 +250,25 @@ button.cx-company:hover { border-color: #a5b4fc; }
 
 .chart { --tone: #0d9488; }
 .chart.down { --tone: #f43f5e; }
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; margin-bottom: 4px; }
 .chart figcaption { font-weight: 700; font-size: 0.88rem; color: #475569; }
+.chart-pct { font-variant-numeric: tabular-nums; }
+.chart-pct.up { color: var(--accent-ink); }
+.chart-pct.down { color: var(--neg); }
+.chart-partial { margin: 0 0 4px; font-size: 0.8rem; }
+.range-pills { display: inline-flex; gap: 2px; background: #f1f5f9; border-radius: 999px; padding: 3px; }
+.range-pill { border: none; background: transparent; color: #475569; font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.range-pill.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
 .chart svg { width: 100%; height: auto; display: block; }
 .chart .grid { stroke: var(--line); stroke-dasharray: 3 5; }
 .chart .axis { font-size: 12px; fill: var(--muted); }
 .chart .line { fill: none; stroke: var(--tone); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .chart .area { fill: var(--tone); opacity: 0.09; }
 .chart .dot { fill: var(--tone); stroke: #fff; stroke-width: 2; }
+
+.buying-note { background: #f8fafc; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+.buying-note h3 { margin: 0 0 4px; font-size: 0.92rem; font-weight: 800; color: var(--ink); }
+.buying-note p { margin: 0; font-size: 0.9rem; color: #334155; }
 
 .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .tile { grid-column: span 2; display: grid; gap: 2px; align-content: start; text-align: left; color: var(--ink); background: #eef2ff; border: 1px solid transparent; border-radius: 16px; padding: 12px; }
@@ -325,6 +337,26 @@ summary.rival-row::after, .fold summary::after { content: "+"; color: var(--mute
 .gz-btn { flex: 1; border: none; background: var(--ink); color: #fff; border-radius: 14px; padding: 12px; font-weight: 700; }
 .gz-btn.ghost { background: #f1f5f9; color: #334155; }
 
+/* Browse catalog */
+.catalog-backdrop { align-items: stretch; padding: 0; }
+.catalog-sheet { width: 100%; max-width: 620px; max-height: 100vh; max-height: 100dvh; background: #fff; display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 12px; padding: 18px 16px 20px; }
+.catalog-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.catalog-head h3 { margin: 0; font-size: 1.25rem; }
+.catalog-head p { margin: 2px 0 0; }
+.catalog-search { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: #f8fafc; }
+.catalog-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; background: #fff; }
+.catalog-cats { padding-bottom: 2px; }
+.catalog-list { overflow-y: auto; display: grid; align-content: start; gap: 4px; }
+.catalog-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) 16px; gap: 10px; align-items: center; width: 100%; text-align: left; color: var(--ink); background: none; border: none; border-radius: 14px; padding: 9px 6px; }
+.catalog-row:hover { background: #f8fafc; }
+.catalog-main { display: grid; line-height: 1.3; min-width: 0; }
+.catalog-main strong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.94rem; }
+.catalog-main small { color: var(--muted); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.in-day { background: var(--accent-soft); color: var(--accent-ink); font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; }
+.catalog-arrow { color: var(--muted); font-weight: 700; }
+.catalog-foot { margin: 0; border-top: 1px solid var(--line); padding-top: 10px; }
+.catalog-foot a { color: var(--accent-ink); font-weight: 600; }
+
 /* Wide screens: list on the left, story on the right, each with its own scroll */
 @media (min-width: 900px) {
   .gz { padding: 0 28px 48px; }
@@ -352,6 +384,8 @@ summary.rival-row::after, .fold summary::after { content: "+"; color: var(--mute
   .gz-row .gz-spark-empty { visibility: hidden; }
   .gz-sheet-backdrop { align-items: center; }
   .gz-sheet { border-radius: 24px; padding: 26px; }
+  .catalog-backdrop { align-items: center; padding: 24px; }
+  .catalog-sheet { max-height: min(82vh, 720px); border-radius: 24px; padding: 22px 24px; }
 }
 
 @media (max-width: 560px) {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Account, MyTag } from "../lib/account";
 import { buildWatchlist, type WatchItem } from "../lib/watchlist";
 import { cautionsFor, formatCrore, formatPercent, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
@@ -8,7 +8,9 @@ import { packFor, packName, type Persona } from "../data/personas";
 import { COMMODITIES, type CommodityId } from "../data/commodities";
 import type { City } from "../data/cities";
 import type { CommoditiesFile } from "../lib/commodities";
+import type { Brand } from "../data/brands";
 import { CommodityStory, CommodityStrip } from "./Commodities";
+import CatalogSheet from "./CatalogSheet";
 import CompanyStory from "./CompanyStory";
 import { Avatar, brandShort, fmtPct, fmtPrice, headline, pctChange, Spark, toneOf } from "./StockBits";
 
@@ -59,9 +61,13 @@ export default function GenZFeed(props: Props) {
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedPart, setSelectedPart] = useState<string | null>(null);
   const [commodityId, setCommodityId] = useState<CommodityId | null>(null); // open instead of a company
+  const [catalogOpen, setCatalogOpen] = useState(false);
+  const browseBtnRef = useRef<HTMLButtonElement>(null);
+  const [previewBrand, setPreviewBrand] = useState<Brand | null>(null);
   const [lesson, setLesson] = useState<{ id: LessonId; ticker: string } | null>(null);
 
   const watchlist = useMemo(() => buildWatchlist(selections), [selections]);
+  const routineTickers = useMemo(() => new Set(watchlist.map((w) => w.ticker)), [watchlist]);
   // One section per part of the day that has picks. Each company shows the choice made in that part.
   const sections = useMemo(
     () =>
@@ -78,18 +84,40 @@ export default function GenZFeed(props: Props) {
   const inView = inPart(selected);
   const storyTicker = wide ? (inView ? selected : visible[0]?.items[0].ticker ?? null) : selected;
   const commodity = commodities && COMMODITIES.find((c) => c.id === commodityId) || null;
-  const story = commodity ? null : watchlist.find((w) => w.ticker === storyTicker) ?? null;
-  const lessonItem = lesson && watchlist.find((w) => w.ticker === lesson.ticker);
+  const previewItem: WatchItem | null = previewBrand
+    ? { ticker: previewBrand.ticker, company: previewBrand.company, brands: [previewBrand], reasons: [], stepIds: [] }
+    : null;
+  const story = commodity ? null : previewItem ?? watchlist.find((w) => w.ticker === storyTicker) ?? null;
+  const storyInRoutine = story != null && routineTickers.has(story.ticker);
+  const lessonItem = lesson && (watchlist.find((w) => w.ticker === lesson.ticker) ?? (previewItem?.ticker === lesson.ticker ? previewItem : null));
   const fullScreen = !wide && (story != null || commodity != null);
 
   function openCompany(ticker: string, fromPart?: string) {
     setCommodityId(null);
+    setPreviewBrand(null);
     if (!inPart(ticker)) setPart("all");
     setSelected(ticker);
     setSelectedPart(fromPart ?? null);
   }
+  function closeCatalog() {
+    setCatalogOpen(false);
+    // Return focus to the button that opened Browse so keyboard users keep their place.
+    requestAnimationFrame(() => browseBtnRef.current?.focus());
+  }
+  function openFromCatalog(brand: Brand) {
+    setCatalogOpen(false);
+    if (routineTickers.has(brand.ticker)) {
+      openCompany(brand.ticker);
+      return;
+    }
+    setCommodityId(null);
+    setSelected(null);
+    setSelectedPart(null);
+    setPreviewBrand(brand);
+  }
   function closeStory() {
     setCommodityId(null);
+    setPreviewBrand(null);
     setSelected(null);
     setSelectedPart(null);
   }
@@ -98,19 +126,20 @@ export default function GenZFeed(props: Props) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       if (lesson) setLesson(null);
+      else if (catalogOpen) closeCatalog();
       else if (fullScreen) closeStory();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [lesson, fullScreen]);
+  }, [lesson, catalogOpen, fullScreen]);
 
-  // Stop the feed scrolling behind the full-screen story.
+  // Stop the feed scrolling behind the full-screen story or catalog sheet.
   useEffect(() => {
-    document.body.style.overflow = fullScreen ? "hidden" : "";
+    document.body.style.overflow = fullScreen || catalogOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [fullScreen]);
+  }, [fullScreen, catalogOpen]);
 
   const onUntouchedPack = persona != null && [...packFor(persona)].sort().join() === [...selections].sort().join();
   const termCount = new Set(Object.values(learned).flat()).size;
@@ -131,6 +160,7 @@ export default function GenZFeed(props: Props) {
       key={story.ticker}
       item={story}
       fundamentals={fundamentals}
+      inRoutine={storyInRoutine}
       learnedHere={learned[story.ticker] ?? []}
       tag={tags[story.ticker]}
       onTag={(t) => onTag(story.ticker, t)}
@@ -148,6 +178,7 @@ export default function GenZFeed(props: Props) {
       <header className="gz-top-bar">
         <span className="gz-brand">Usefolio</span>
         <span className="gz-level">{level.name}</span>
+        <button ref={browseBtnRef} type="button" className="gz-link" onClick={() => setCatalogOpen(true)}>Browse</button>
         <button type="button" className="gz-link" onClick={onEdit}>Edit</button>
         <button type="button" className="gz-link" onClick={onLogout}>Log out</button>
       </header>
@@ -169,7 +200,7 @@ export default function GenZFeed(props: Props) {
       </div>
 
       {commodities && (
-        <CommodityStrip file={commodities} city={city} active={commodityId} onOpen={setCommodityId} onCity={onCity} />
+        <CommodityStrip file={commodities} city={city} active={commodityId} onOpen={(id) => { setPreviewBrand(null); setCommodityId(id); }} onCity={onCity} />
       )}
 
       {sections.length === 0 ? (
@@ -178,7 +209,7 @@ export default function GenZFeed(props: Props) {
         <>
           <div className="gz-filters" role="group" aria-label="Parts of your day">
             {[{ id: "all", name: "All", count: watchlist.length }, ...sections.map((s) => ({ id: s.step.id as string, name: partName(s.step), count: s.items.length }))].map((f) => (
-              <button key={f.id} type="button" aria-pressed={part === f.id} className={`gz-filter ${part === f.id ? "on" : ""}`} onClick={() => { setPart(f.id); setCommodityId(null); }}>
+              <button key={f.id} type="button" aria-pressed={part === f.id} className={`gz-filter ${part === f.id ? "on" : ""}`} onClick={() => { setPart(f.id); setCommodityId(null); setPreviewBrand(null); }}>
                 {f.name} <span>{f.count}</span>
               </button>
             ))}
@@ -197,7 +228,7 @@ export default function GenZFeed(props: Props) {
                         item={item}
                         data={fundamentals?.stocks[item.ticker]}
                         tag={tags[item.ticker]}
-                        active={wide && !commodity && item.ticker === storyTicker && s.step.id === activePart}
+                        active={wide && !commodity && !previewBrand && item.ticker === storyTicker && s.step.id === activePart}
                         onOpen={() => openCompany(item.ticker, s.step.id)}
                       />
                     );
@@ -205,7 +236,7 @@ export default function GenZFeed(props: Props) {
                 </section>
               ))}
             </div>
-            {wide && <div className="gz-pane" key={commodity?.id ?? storyTicker}>{storyView}</div>}
+            {wide && <div className="gz-pane" key={commodity?.id ?? previewBrand?.id ?? storyTicker}>{storyView}</div>}
           </div>
         </>
       )}
@@ -216,10 +247,18 @@ export default function GenZFeed(props: Props) {
       </p>
 
       {fullScreen && (
-        <div className="gz-full" key={commodity?.id ?? storyTicker} role="dialog" aria-modal="true" aria-label={commodity?.name ?? story?.company}>
+        <div className="gz-full" key={commodity?.id ?? previewBrand?.id ?? storyTicker} role="dialog" aria-modal="true" aria-label={commodity?.name ?? story?.company}>
           <button type="button" className="gz-back" onClick={closeStory} autoFocus>← Back</button>
           {storyView}
         </div>
+      )}
+
+      {catalogOpen && (
+        <CatalogSheet
+          routineTickers={routineTickers}
+          onPick={openFromCatalog}
+          onClose={closeCatalog}
+        />
       )}
 
       {lesson && lessonItem && (

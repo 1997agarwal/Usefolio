@@ -360,16 +360,6 @@ em.optional { font-style: normal; }
 .gz-hello-sub { margin: 0; color: var(--body); font-size: 0.96rem; }
 .gz-meta { color: var(--muted); font-size: 0.86rem; }
 .gz-meta-dot { color: var(--muted); }
-.gz-context-strip {
-  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; justify-self: start;
-  margin-top: 8px; padding: 6px 10px 6px 12px; font-size: 0.82rem; color: var(--body);
-  background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--line); border-radius: 999px;
-}
-.gz-context-btn {
-  border: none; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; font-size: 0.78rem;
-  padding: 3px 10px; border-radius: 999px;
-}
-.gz-context-btn:hover { background: var(--accent-fill); color: #fff; }
 .gz-learned {
   background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--line); border-radius: 16px; padding: 11px 14px;
   display: grid; gap: 7px;
@@ -384,6 +374,9 @@ em.optional { font-style: normal; }
 .gz-progress { height: 7px; background: color-mix(in srgb, var(--ink) 8%, transparent); border-radius: 999px; overflow: hidden; }
 .gz-progress-bar { height: 100%; background: linear-gradient(90deg, #14b8a6, #6366f1); border-radius: 999px; transition: width 0.35s ease; }
 
+.gz-day-head { margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.gz-day-head h2 { font-size: 1.1rem; margin: 0; }
+.gz-pack-tag { font-size: 0.78rem; font-weight: 600; color: var(--body); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
 .gz-filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
 .gz-filter {
   flex: 0 0 auto; display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); background: var(--surface);

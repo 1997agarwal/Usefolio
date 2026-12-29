@@ -1,15 +1,17 @@
 // Small helpers for the website pages. They work without this script too, apart from the label on the home page.
 import { BRANDS } from "../data/brands";
 import { loadProfile, moveOldAccount } from "../lib/account";
+import { accountsOpen, signedInEmail } from "../lib/cloud";
 import { switchTheme } from "../lib/theme";
 import { formatCrore, loadFundamentals, yearEndLabel, type FundamentalsFile } from "../lib/fundamentals";
 
 moveOldAccount();
 document.querySelector(".theme-btn")?.addEventListener("click", switchTheme);
 
-// Someone who has been here before goes back to their own list.
-if (loadProfile()?.completedAt) {
-  for (const link of document.querySelectorAll<HTMLElement>("[data-start]")) link.textContent = "Open my day";
+// "Sign up free" is wrong for someone who already has an account here, or a saved list when there is no login.
+if (accountsOpen ? signedInEmail() : loadProfile()?.completedAt) {
+  for (const link of document.querySelectorAll<HTMLElement>("[data-start]")) link.textContent = "Open the app";
+  for (const link of document.querySelectorAll<HTMLElement>("[data-new]")) link.hidden = true;
 }
 for (const el of document.querySelectorAll("[data-brands]")) el.textContent = String(BRANDS.length);
 

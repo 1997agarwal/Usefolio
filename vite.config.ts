@@ -4,8 +4,8 @@ import react from "@vitejs/plugin-react";
 const SITE = "https://harshit.buzz/Usefolio/"; // only used in link previews, which need a full address
 const PAGES = [
   { file: "index.html", name: "Home" },
-  { file: "how-to-use.html", name: "How to use it" },
-  { file: "numbers.html", name: "The numbers" },
+  { file: "how-to-use.html", name: "How it works" },
+  { file: "numbers.html", name: "Data sources" },
   { file: "about.html", name: "About" },
   { file: "privacy.html", name: "Privacy" },
 ];
@@ -46,7 +46,7 @@ function sitePages(accounts: boolean): Plugin {
         <span class="uf-wordmark">usefolio<span class="uf-dot">.</span></span>
       </a>
       <nav aria-label="Pages">${links(PAGES.slice(1, 4))}</nav>
-      <a class="site-btn small" href="./app.html" data-start>Open the app</a>
+      <a class="site-btn small" href="./app.html" data-start>${accounts ? "Sign up free" : "Try it now"}</a>
       <button type="button" class="theme-btn" aria-label="Switch between light and dark">
         <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></svg>
         <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>

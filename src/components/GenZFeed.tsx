@@ -201,7 +201,7 @@ export default function GenZFeed(props: Props) {
     };
   }, [fullScreen, catalogOpen, compareState]);
 
-  const onUntouchedPack = persona != null && [...packFor(persona)].sort().join() === [...selections].sort().join();
+  const onUntouchedPack = persona != null && [...packFor(persona)].sort().join() === selections.filter((id) => !isAdded(id)).sort().join();
   const termCount = new Set(Object.values(learned).flat().filter((id) => LESSONS.some((l) => l.id === id))).size;
   const level = [...LEVELS].reverse().find((l) => termCount >= l.at) ?? LEVELS[0];
 
@@ -286,16 +286,6 @@ export default function GenZFeed(props: Props) {
             <span className="gz-meta-dot" aria-hidden="true"> · </span>
             <span className="gz-meta">updated weekdays</span>
           </p>
-          {(assumedDefaults || (onUntouchedPack && persona)) && (
-            <div className="gz-context-strip">
-              <span>
-                {assumedDefaults || !persona
-                  ? "Showing a typical day, not yours."
-                  : <>Using the <strong>{packName(persona)}</strong> starter pack.</>}
-              </span>
-              <button type="button" className="gz-context-btn" onClick={edit}>Make it yours →</button>
-            </div>
-          )}
         </div>
         {onSignUp ? (
           <div className="gz-learned">
@@ -347,6 +337,12 @@ export default function GenZFeed(props: Props) {
         <p className="gz-notice">Nothing picked yet. Search for a company to add, or tap Edit routine.</p>
       ) : (
         <>
+          <div className="gz-day-head">
+            <h2>{assumedDefaults ? "A typical day" : "Your routine"}</h2>
+            {assumedDefaults
+              ? <span className="gz-pack-tag">An example, not your picks</span>
+              : onUntouchedPack && persona && <span className="gz-pack-tag">{packName(persona)} pack</span>}
+          </div>
           <div className="gz-filters" role="group" aria-label="Parts of your day">
             {[{ id: "all", name: "All", count: watchlist.length }, ...sections.map((s) => ({ id: s.id, name: s.name, count: s.items.length }))].map((f) => (
               <button key={f.id} type="button" aria-pressed={shownPart === f.id} className={`gz-filter ${shownPart === f.id ? "on" : ""}`} onClick={() => { setPart(f.id); setCommodityId(null); setPreviewBrand(null); }}>

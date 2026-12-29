@@ -96,8 +96,8 @@ export default function AccountSheet(props: Props) {
           <div className="profile-identity">
             <span className="profile-avatar" aria-hidden="true">{initial || <PersonIcon />}</span>
             <div className="profile-identity-text">
-              <h3>{name.trim() || "Guest"}</h3>
-              <p className="muted small">{email ? `Signed in as ${email}` : "Saved only in this browser"}</p>
+              <h3>{name.trim() || "You"}</h3>
+              <p className="muted small">{email ? `Signed in as ${email}` : accountsOpen ? "Not signed in" : "Saved only in this browser"}</p>
             </div>
           </div>
           <button ref={closeRef} type="button" className="gz-link" onClick={onClose}>Close</button>
@@ -432,7 +432,7 @@ function Guest({ name, picks, onSignedIn }: Props) {
   if (!accountsOpen) {
     return (
       <p className="small">
-        You are using Usefolio as a guest. Your picks, tags and notes are saved only in this browser. Clearing your browser
+        Usefolio has no login yet. Your name, picks, tags and notes are saved only in this browser. Clearing your browser
         data removes them, and they do not show up on your other devices.
       </p>
     );
@@ -458,7 +458,7 @@ function Guest({ name, picks, onSignedIn }: Props) {
 
   return (
     <form className="form" onSubmit={submitEmail}>
-      <p>You are a guest, and that is fine. To see your picks on any device, save them with your email. Been here before? Use the same email.</p>
+      <p>You are not signed in, and you don't have to be. To see your picks on any device, save them with your email. Been here before? Use the same email.</p>
       <label className="field">
         <span>Email</span>
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" required />
@@ -477,7 +477,7 @@ function Guest({ name, picks, onSignedIn }: Props) {
       </label>
       {error && <p className="error" role="alert">{error}</p>}
       <button className="primary" type="submit" disabled={busy || !adult}>{busy ? "Sending…" : "Email me a code"}</button>
-      <p className="fine-print">No password. Your tags, notes and city stay on this device. Under 18? Keep going as a guest.</p>
+      <p className="fine-print">No password. Your tags, notes and city stay on this device. Under 18? Keep using Usefolio without signing in.</p>
     </form>
   );
 }

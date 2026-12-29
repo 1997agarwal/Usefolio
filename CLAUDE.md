@@ -72,7 +72,7 @@ Usefolio/
 │   │   ├── SearchBar.tsx     # search on the home page; opens the full list too
 │   │   ├── Icons.tsx         # search, compare, routine and theme icons
 │   │   ├── CatalogSheet.tsx  # the full list of brands, by category
-│   │   ├── BrandMark.tsx     # logo (public/favicon.svg) and wordmark
+│   │   ├── BrandMark.tsx     # logo (public/logo.svg) and wordmark
 │   │   ├── CompareSheet.tsx  # up to three companies in one category, never ranked
 │   │   ├── CompanyStory.tsx  # one company: price chart, numbers to decode, expandable competitors, tag
 │   │   ├── BusinessBits.tsx  # company page: how it earns, what is inside, growth and cash, dividends and links

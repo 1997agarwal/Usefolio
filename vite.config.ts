@@ -28,8 +28,8 @@ function sitePages(accounts: boolean): Plugin {
           .replace("<!-- site:head -->", `
     <meta name="theme-color" content="#0f766e" />
     <script vite-ignore src="./theme.js"></script>
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="apple-touch-icon" href="./site/icon-180.png" />
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+    <link rel="apple-touch-icon" href="./site/logo-180.png" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${about}" />
@@ -42,7 +42,7 @@ function sitePages(accounts: boolean): Plugin {
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-top">
       <a class="uf-brand uf-brand-md" href="./index.html" aria-label="Usefolio home">
-        <img src="./favicon.svg" width="30" height="30" alt="" />
+        <img src="./logo.svg" width="30" height="30" alt="" />
         <span class="uf-wordmark">usefolio<span class="uf-dot">.</span></span>
       </a>
       <nav aria-label="Pages">${links(PAGES.slice(1, 4))}</nav>

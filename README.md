@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/favicon.svg" alt="Usefolio logo" width="72" height="72" />
+  <img src="./public/logo.svg" alt="Usefolio logo" width="72" height="72" />
 </p>
 
 <h1 align="center">Usefolio</h1>

@@ -118,7 +118,7 @@ Tracks `checkedOn`, `source`, and `{ name, isin }` for all **89** tickers. `chec
 
 ## 6. Design System & Accessibility
 
-- **Brand identity:** a shopping basket with chart bars rising out of it (`public/favicon.svg`, shown by `BrandMark.tsx`): teal (`#0d9488` to `#0b5e58`), white and amber (`#fbbf24`). `public/site/icon-180.png` and `preview.png` are made from it.
+- **Brand identity:** a shopping basket with chart bars rising out of it (`public/logo.svg`, shown by `BrandMark.tsx`): teal (`#0d9488` to `#0b5e58`), white and amber (`#fbbf24`). `public/site/logo-180.png` and `preview.png` are made from it.
 - **Themes:** Light and dark. `public/theme.js` sets `data-theme` before the page is drawn: the device's setting, or the choice saved in `usefolio.theme`. Every colour is a variable at the top of `src/styles.css`.
 - **Background:** faint chart paper that fades out down the page.
 - **Home row:** search bar, Compare, then Edit routine, each with its own icon (`SearchBar.tsx`, `Icons.tsx`).

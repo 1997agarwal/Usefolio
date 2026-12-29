@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T06:29:46+00:00",
+  "generatedAt": "2026-12-29T06:35:58+00:00",
   "sources": {
     "fuel": "Petroleum Planning & Analysis Cell (PPAC), Government of India. Indian Oil pump prices.",
     "estimates": "International futures prices from Yahoo Finance (unofficial), converted to rupees. Not MCX prices."
@@ -1753,9 +1753,9 @@
     },
     "gold": {
       "asOf": "2026-12-29",
-      "price": 125718.33,
-      "usdPrice": 3630.7,
-      "usdInr": 93.65,
+      "price": 125567.95,
+      "usdPrice": 3628.1,
+      "usdInr": 93.61,
       "dutyPercent": 15.0,
       "priceHistory": [
         {
@@ -1968,15 +1968,15 @@
         },
         {
           "date": "2026-12-29",
-          "close": 125718.33
+          "close": 125567.95
         }
       ]
     },
     "silver": {
       "asOf": "2026-12-29",
-      "price": 147976.24,
-      "usdPrice": 42.74,
-      "usdInr": 93.65,
+      "price": 147645.56,
+      "usdPrice": 42.66,
+      "usdInr": 93.61,
       "dutyPercent": 15.0,
       "priceHistory": [
         {
@@ -2189,15 +2189,15 @@
         },
         {
           "date": "2026-12-29",
-          "close": 147976.24
+          "close": 147645.56
         }
       ]
     },
     "crude": {
       "asOf": "2026-12-29",
-      "price": 8320.09,
-      "usdPrice": 88.84,
-      "usdInr": 93.65,
+      "price": 8292.69,
+      "usdPrice": 88.59,
+      "usdInr": 93.61,
       "dutyPercent": 0.0,
       "priceHistory": [
         {
@@ -2410,7 +2410,7 @@
         },
         {
           "date": "2026-12-29",
-          "close": 8320.09
+          "close": 8292.69
         }
       ]
     }

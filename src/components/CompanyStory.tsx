@@ -1,4 +1,5 @@
 import { MY_TAGS, type MyTag } from "../lib/account";
+import { companyNoteFor } from "../data/companyNotes";
 import { cautionsFor, debtShort, formatCrore, formatPercent, isFinancial, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
 import { competitorsFor, type ListedCompetitor } from "../lib/peers";
 import type { WatchItem } from "../lib/watchlist";
@@ -12,6 +13,7 @@ import PriceChart from "./PriceChart";
 interface Props {
   item: WatchItem;
   fundamentals: FundamentalsFile | null;
+  inRoutine?: boolean;
   learnedHere: string[];
   tag?: MyTag;
   onTag: (tag: MyTag | null) => void;
@@ -20,10 +22,11 @@ interface Props {
 
 const PE_SCALE_CAP = 100; // one extreme P/E should not flatten every other bar
 
-export default function CompanyStory({ item, fundamentals, learnedHere, tag, onTag, onDecode }: Props) {
+export default function CompanyStory({ item, fundamentals, inRoutine = true, learnedHere, tag, onTag, onDecode }: Props) {
   const stocks = fundamentals?.stocks ?? {};
   const data = stocks[item.ticker];
   const brand = item.brands[0];
+  const note = companyNoteFor(item.ticker);
   const pct = pctChange(data);
   const hue = hueFor(item.ticker);
   const profitEntries = Object.entries(data?.netIncomeCrore ?? {}).sort(([a], [b]) => a.localeCompare(b));
@@ -43,7 +46,9 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
   return (
     <article className="story" aria-label={item.company}>
       <header className="story-hero" style={{ background: `linear-gradient(135deg, hsl(${hue} 80% 93%), hsl(${(hue + 50) % 360} 85% 95%))` }}>
-        <span className="gz-chip on-hero">You use {item.reasons.join(" + ").toLowerCase()}</span>
+        <span className="gz-chip on-hero">
+          {inRoutine ? `You use ${item.reasons.join(" + ").toLowerCase()}` : "Not in your routine"}
+        </span>
         <h2>{headline(brand)}</h2>
         <p className="story-sub">NSE: {item.ticker} · {brand.whatYouUse}</p>
         <div className="story-price">
@@ -59,6 +64,13 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
       {cautionsFor(data, item.ticker).map((c) => (
         <p key={c} className="gz-caution">{c}</p>
       ))}
+
+      {note?.whatElse && (
+        <section className="buying-note" aria-label="What you're actually buying">
+          <h3>What you're actually buying</h3>
+          <p>{note.whatElse}</p>
+        </section>
+      )}
 
       <section>
         <h3>Decode the numbers</h3>
@@ -106,6 +118,7 @@ export default function CompanyStory({ item, fundamentals, learnedHere, tag, onT
       </section>
 
       <p className="fine-print">
+        {note?.dataNote ? `${note.dataNote} ` : ""}
         {fundamentals ? `Numbers from ${new Date(data?.asOf ?? fundamentals.generatedAt).toLocaleDateString("en-IN")}, ${fundamentals.source}. ` : ""}
         {data?.fxRateToInr && data.reportedCurrency !== "INR"
           ? `Profit is reported in ${data.reportedCurrency} and converted at ₹${data.fxRateToInr.toFixed(2)}, so older years are approximate. `

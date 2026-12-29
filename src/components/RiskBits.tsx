@@ -1,5 +1,7 @@
+import { newListingNote, oneOffFor } from "../data/companyNotes";
 import { benchmarkCompare, impliedGrowth, maxDrawdown, sizeBand } from "../lib/risk";
 import { isFinancial, type StockFundamentals } from "../lib/fundamentals";
+import { slicePriceRange } from "../lib/priceRange";
 import { fmtPct, fmtPrice, type PricePoint } from "./StockBits";
 
 const shortDay = (iso: string) =>
@@ -17,11 +19,18 @@ export function PriceAndRisk({
   niftyHistory?: PricePoint[] | null;
 }) {
   if (!data || data.error) return null;
-  const dd = maxDrawdown(data.priceHistory);
+  const slice12m = slicePriceRange(data.priceHistory, "12m");
+  const dd = maxDrawdown(slice12m.points);
   const band = sizeBand(data.marketCapCrore);
-  const implied = impliedGrowth(data.peRatio);
+  // Skip implied-growth math when profit has a sourced one-off or the listing is too new for steady P/E.
+  const distort = oneOffFor(ticker, data).length > 0 || newListingNote(ticker).length > 0;
+  const implied = distort ? null : impliedGrowth(data.peRatio);
   const vsNifty = benchmarkCompare(data.priceHistory, niftyHistory, "12m");
   if (!dd && !band && !implied && !vsNifty) return null;
+
+  const ddLabel = slice12m.partial
+    ? `Biggest fall since listing (${slice12m.points.length} weeks, weekly closes)`
+    : "Biggest fall in the last 12 months (weekly closes)";
 
   return (
     <section className="risk-box" aria-label="Price and risk">
@@ -29,7 +38,7 @@ export function PriceAndRisk({
       <dl className="facts risk-facts">
         {dd && (
           <div>
-            <dt>Biggest fall in the last 12 months</dt>
+            <dt>{ddLabel}</dt>
             <dd>
               {dd.dropPct < -0.5 ? (
                 <>
@@ -50,7 +59,9 @@ export function PriceAndRisk({
             <dd>
               <strong>{fmtPct(vsNifty.stockPct)}</strong> vs. Nifty 50 <strong>{fmtPct(vsNifty.benchmarkPct)}</strong>{" "}
               <span className="risk-detail">
-                ({vsNifty.diffPct >= 0 ? `${vsNifty.diffPct.toFixed(1)} points above` : `${Math.abs(vsNifty.diffPct).toFixed(1)} points below`} the index)
+                ({vsNifty.diffPct >= 0
+                  ? `${vsNifty.diffPct.toFixed(1)} percentage points above`
+                  : `${Math.abs(vsNifty.diffPct).toFixed(1)} percentage points below`} the index)
               </span>
             </dd>
           </div>
@@ -66,15 +77,16 @@ export function PriceAndRisk({
       </dl>
       {implied && (
         <p className="small risk-implied">
-          <strong>What this price is expecting:</strong> At a P/E of {implied.pe.toFixed(1)}, if the P/E settled around{" "}
-          {implied.targetPe} over {implied.years} years, yearly profit would need to grow about{" "}
-          <strong>{implied.annualPct.toFixed(0)}% a year</strong> ({implied.multiple.toFixed(1)}× total) just to keep today's
-          price unchanged — or the share price could fall.
+          <strong>What this price is expecting:</strong> At today's P/E of {implied.pe.toFixed(1)} (last 12 months),
+          profit would need to grow about <strong>{implied.annualPct.toFixed(0)}% a year</strong> for {implied.years} years
+          for the P/E to reach {implied.targetPe} at today's price. {implied.targetPe} is just a reference point, not a fair
+          value. This is arithmetic, not a forecast.
           {isFinancial(ticker) ? " For banks and insurers, P/B is usually watched alongside P/E." : ""}
         </p>
       )}
       <p className="fine-print">
-        The size band uses rough rupee cut-offs, not SEBI's official AMFI list. The P/E calculation is plain arithmetic, not a forecast.
+        The size band uses rough rupee cut-offs, not SEBI's official AMFI list. Weekly closes can miss sharper daily drops.
+        {vsNifty ? " Both 12-month changes are price-only (excluding dividends)." : ""}
       </p>
     </section>
   );

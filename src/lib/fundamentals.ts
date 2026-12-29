@@ -25,7 +25,6 @@ export interface StockFundamentals {
   netIncomeCrore?: Record<string, number>;
   revenueCrore?: Record<string, number>;
   priceHistory?: { date: string; close: number }[]; // weekly closes, last 12 months, in rupees
-  priceHistory5y?: { date: string; close: number }[]; // optional weekly closes, up to 5 years
   asOf?: string | null; // when this company was last fetched; older than generatedAt if a refresh failed for it
   error?: string | null;
 }
@@ -35,8 +34,27 @@ export interface FundamentalsFile {
   currency: string;
   unitNote: string;
   source: string;
+  has5y?: boolean; // true once scripts/fetch_fundamentals.py has written public/data/history5y.json
   niftyHistory?: { date: string; close: number }[]; // optional ^NSEI weekly closes for comparison
   stocks: Record<string, StockFundamentals>;
+}
+
+export interface History5yFile {
+  generatedAt: string;
+  source: string;
+  series: Record<string, { date: string; close: number }[]>;
+}
+
+let history5yCache: Promise<History5yFile | null> | null = null;
+
+// Lazy-loaded only when a user opens the 5Y chart view, so initial page load stays small.
+export function loadHistory5y(): Promise<History5yFile | null> {
+  if (!history5yCache) {
+    history5yCache = fetch(`${import.meta.env.BASE_URL}data/history5y.json`)
+      .then((res) => (res.ok ? (res.json() as Promise<History5yFile>) : null))
+      .catch(() => null);
+  }
+  return history5yCache;
 }
 
 export async function loadFundamentals(): Promise<FundamentalsFile | null> {

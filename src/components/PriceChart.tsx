@@ -1,31 +1,51 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { loadHistory5y } from "../lib/fundamentals";
 import { PRICE_RANGES, rangePctChange, slicePriceRange, type PriceRange } from "../lib/priceRange";
 import { fmtPct, toneOf, type PricePoint } from "./StockBits";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const monthLabel = (date: string) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${date.slice(2, 4)}`;
-
 const dayLabel = (date: string) => `${Number(date.slice(8, 10))} ${MONTHS[Number(date.slice(5, 7)) - 1]}`;
 
-// Weekly prices with 1M / 6M / 12M (and 5Y when available) toggle. `neutral` drops the up/down colours.
+// Weekly prices with 1M / 6M / 12M (and lazy-loaded 5Y when available) toggle. `neutral` drops up/down colours.
 export default function PriceChart({
   points,
-  points5y,
+  ticker,
+  has5y,
   title,
   neutral,
 }: {
   points?: PricePoint[];
-  points5y?: PricePoint[];
+  ticker?: string;
+  has5y?: boolean;
   title: string;
   neutral?: boolean;
 }) {
   const [range, setRange] = useState<PriceRange>("12m");
+  const [points5y, setPoints5y] = useState<PricePoint[] | null>(null);
+  const [loading5y, setLoading5y] = useState(false);
+
+  const canOffer5y = Boolean(ticker && has5y);
+
+  useEffect(() => {
+    if (range !== "5y" || !canOffer5y || !ticker) return;
+    let cancelled = false;
+    setLoading5y(true);
+    loadHistory5y().then((file) => {
+      if (cancelled) return;
+      setPoints5y(file?.series[ticker] ?? []);
+      setLoading5y(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [range, canOffer5y, ticker]);
+
   if (!points || points.length < 2) return <p className="muted small">No price history yet.</p>;
 
-  const has5y = (points5y?.length ?? 0) > 60;
-  const availableRanges = has5y ? PRICE_RANGES : PRICE_RANGES.filter((r) => r.id !== "5y");
-  const activeId: PriceRange = range === "5y" && !has5y ? "12m" : range;
-  const source = activeId === "5y" && has5y ? points5y! : points;
+  const availableRanges = canOffer5y ? PRICE_RANGES : PRICE_RANGES.filter((r) => r.id !== "5y");
+  const activeId: PriceRange = range === "5y" && !canOffer5y ? "12m" : range;
+  const source = activeId === "5y" && points5y && points5y.length > 0 ? points5y : points;
   const slice = slicePriceRange(source, activeId);
   const shown = slice.points;
   const pct = rangePctChange(slice);
@@ -45,7 +65,7 @@ export default function PriceChart({
   const line = shown.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.close).toFixed(1)}`).join(" ");
   const ticks = last >= 2 ? [0, Math.floor(last / 2), last] : last === 1 ? [0, 1] : [0];
   const label = (v: number) => `₹${v.toLocaleString("en-IN", { maximumFractionDigits: v < 100 ? 1 : 0 })}`;
-  const when = range === "1m" ? dayLabel : monthLabel; // months alone would repeat on a one-month axis
+  const when = activeId === "1m" ? dayLabel : monthLabel; // months alone would repeat on a one-month axis
   const chartTone = neutral ? "neutral" : closes[last] >= closes[0] ? "up" : "down";
 
   return (
@@ -71,7 +91,10 @@ export default function PriceChart({
           ))}
         </div>
       </div>
-      {slice.partial && (
+      {loading5y && activeId === "5y" && (
+        <p className="muted small chart-partial">Loading 5-year history…</p>
+      )}
+      {!loading5y && slice.partial && (
         <p className="muted small chart-partial">
           Showing all {shown.length} weeks available (less than {activeRange.label} of history).
         </p>

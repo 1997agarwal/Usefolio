@@ -1,4 +1,4 @@
-// Cuts a weekly price series down to the last 1, 6 or 12 months, and says when the data is too short.
+// Cuts a weekly price series down to the last 1, 6 or 12 months (or 5 years), and says when the data is too short.
 
 export type PriceRange = "1m" | "6m" | "12m" | "5y";
 

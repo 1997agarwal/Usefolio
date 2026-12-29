@@ -89,7 +89,7 @@ export default function CompanyStory({
 
       {(!data || data.error) && <p className="gz-caution">We have no numbers for this company yet.</p>}
 
-      <PriceChart points={data?.priceHistory} points5y={data?.priceHistory5y} title="Share price" />
+      <PriceChart points={data?.priceHistory} ticker={item.ticker} has5y={fundamentals?.has5y} title="Share price" />
 
       <PriceAndRisk ticker={item.ticker} data={data} niftyHistory={fundamentals?.niftyHistory} />
 

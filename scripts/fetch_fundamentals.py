@@ -31,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TICKER_FILES = [ROOT / "src" / "data" / "brands.ts", ROOT / "src" / "data" / "competitors.ts"]
 OUT_FILE = ROOT / "public" / "data" / "fundamentals.json"
+HISTORY_5Y_FILE = ROOT / "public" / "data" / "history5y.json"
 CRORE = 1e7
 PAUSE_SECONDS = 1.5  # be gentle with the free endpoint
 RETRIES = 3
@@ -188,6 +189,15 @@ def price_history(t, period: str = "1y") -> list[dict]:
         return []
 
 
+def last_year(series: list[dict]) -> list[dict]:
+    """Slice a weekly price series down to the last 365 days relative to its newest point."""
+    if not series:
+        return []
+    latest = date.fromisoformat(series[-1]["date"])
+    cutoff = (latest - timedelta(days=365)).isoformat()
+    return [p for p in series if p["date"] >= cutoff]
+
+
 def fetch_nifty_history() -> list[dict]:
     """Weekly Nifty 50 (^NSEI) closes for up to 5 years, used for neutral benchmark context."""
     import yfinance as yf  # imported here so the offline tests run without it
@@ -245,6 +255,7 @@ def fetch_one(symbol: str) -> dict:
             cash = optional(lambda: yearly_series(first_row(t.cashflow, ["Operating Cash Flow"]), fx), {})
             dividend, split = optional(lambda: payouts(t.actions, today), (None, None))
 
+            history_5y = price_history(t, period="5y")
             return {
                 "ticker": symbol,
                 "name": info.get("shortName") or info.get("longName"),
@@ -269,8 +280,8 @@ def fetch_one(symbol: str) -> dict:
                 "lastSplit": split,
                 "nextResults": optional(lambda: next_results(t.calendar, today)),
                 "website": info.get("website"),
-                "priceHistory": price_history(t),
-                "priceHistory5y": optional(lambda: price_history(t, period="5y"), []),
+                "priceHistory": last_year(history_5y),
+                "priceHistory5y": history_5y,
                 "error": None,
             }
         except Exception as exc:  # noqa: BLE001 - we want to keep going on any failure
@@ -331,6 +342,19 @@ def enough_fresh(total: int, not_fresh: int) -> bool:
     return total > 0 and (total - not_fresh) / total >= MIN_FRESH_SHARE
 
 
+def merge_history_5y(fetched: dict[str, dict], previous_5y: dict) -> dict[str, list[dict]]:
+    """Keep each ticker's previous 5Y series if a refresh fails or returns empty."""
+    old_series = previous_5y.get("series", {})
+    out: dict[str, list[dict]] = {}
+    for symbol, record in fetched.items():
+        fresh = record.get("priceHistory5y") if not record.get("error") else None
+        if fresh:
+            out[symbol] = fresh
+        elif old_series.get(symbol):
+            out[symbol] = old_series[symbol]
+    return out
+
+
 def main() -> int:
     tickers = read_tickers()
     print(f"Fetching {len(tickers)} tickers...")
@@ -347,6 +371,7 @@ def main() -> int:
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     previous = json.loads(OUT_FILE.read_text(encoding="utf-8")) if OUT_FILE.exists() else {}
+    previous_5y = json.loads(HISTORY_5Y_FILE.read_text(encoding="utf-8")) if HISTORY_5Y_FILE.exists() else {}
     stocks, not_fresh = merge(results, previous, now)
     if not_fresh:
         print(f"\nNot refreshed ({len(not_fresh)}): {', '.join(not_fresh)}. Older numbers are kept where we have them.")
@@ -355,17 +380,31 @@ def main() -> int:
         print(f"Fewer than {MIN_FRESH_SHARE:.0%} of tickers refreshed. Nothing written.")
         return 1
 
-    nifty_history = optional(fetch_nifty_history, []) or previous.get("niftyHistory") or []
+    # Strip inline priceHistory5y so fundamentals.json stays small; lazy-load history5y.json only on 5Y toggle.
+    series_5y = merge_history_5y(results, previous_5y)
+    clean_stocks = {sym: {k: v for k, v in rec.items() if k != "priceHistory5y"} for sym, rec in stocks.items()}
+    try:
+        nifty_history = fetch_nifty_history() or previous.get("niftyHistory") or []
+    except Exception:  # noqa: BLE001 - benchmark failure must not block company refresh
+        nifty_history = previous.get("niftyHistory") or []
     payload = {
         "generatedAt": now,
         "currency": "INR",
         "unitNote": "Money is in crore (1 crore = 10 million rupees). Ratios are plain numbers.",
         "source": "Yahoo Finance via yfinance (unofficial, not for redistribution)",
+        "has5y": bool(series_5y),
         "niftyHistory": nifty_history,
-        "stocks": stocks,
+        "stocks": clean_stocks,
     }
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    if series_5y:
+        history_payload = {
+            "generatedAt": now,
+            "source": "Yahoo Finance via yfinance (unofficial, not for redistribution)",
+            "series": series_5y,
+        }
+        HISTORY_5Y_FILE.write_text(json.dumps(history_payload, ensure_ascii=False), encoding="utf-8")
     print(f"\nWrote {OUT_FILE.relative_to(ROOT)}: {len(tickers) - len(not_fresh)}/{len(tickers)} tickers refreshed.")
     return 0
 

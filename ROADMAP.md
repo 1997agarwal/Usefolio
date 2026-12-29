@@ -107,12 +107,12 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 - [x] Links to the NSE page (filings, announcements, owners) and the company website, with the next results date. Dates are marked as estimates when they are.
 
 ### 4C. Understand price and risk
-- [x] **Biggest fall in the last 12 months,** beside the 12-month change.
-- [x] Compare each share with the Nifty 50 over the same months, so a rise or fall has context (populates on next `fetch_fundamentals.py` run via `^NSEI`)
+- [x] **Biggest fall in the last 12 months,** beside the 12-month change (weekly closes; new listings show since listing).
+- [ ] Compare each share with the Nifty 50 over the same months, so a rise or fall has context (built; waiting for the first data refresh)
 - [ ] P/E next to the company's own 5-year range, not only its rivals
-- [x] "What is this price expecting?" Plain words for how much profit would need to grow for the P/E to look ordinary
+- [x] "What is this price expecting?" Plain words for how much profit would need to grow for the P/E to reach 20 at today's price
 - [x] Large, mid or small company, and what that means for price swings and ease of selling (rough rupee bands, labelled not AMFI)
-- [x] 5-year price history that includes at least one bad market (`5Y` toggle shows once `fetch_fundamentals.py` fills `priceHistory5y`)
+- [ ] 5-year price history that includes at least one bad market (built with lazy-loaded `history5y.json`; waiting for the first data refresh)
 
 ### 4D. The whole picture, not one share
 - [ ] **"Your day by industry."** Show how much of the user's list sits in one industry. A routine leans heavily towards household brands and banks, and leaves out most of the market. Explain why spreading out matters.

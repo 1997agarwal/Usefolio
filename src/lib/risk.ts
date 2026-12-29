@@ -66,7 +66,7 @@ export function sizeBand(marketCapCrore: number | null | undefined): SizeBand | 
   if (marketCapCrore >= 20000) {
     return {
       label: "Mid-sized company",
-      note: "Mid-sized companies can grow faster than giants, but their share prices also tend to swing further up and down.",
+      note: "Share prices of mid-sized companies tend to swing further than those of the largest ones, and fewer people follow them closely.",
     };
   }
   return {

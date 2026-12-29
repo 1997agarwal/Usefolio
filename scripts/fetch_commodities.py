@@ -123,6 +123,18 @@ def download(url: str) -> bytes:
         return response.read()
 
 
+def latest_fuel_date(by_city: dict[str, Series]) -> date:
+    """The oldest of the cities' newest prices, so one stale city is not hidden by the others."""
+    return min(by_city[c][-1][0] for c in CITIES)
+
+
+def check_fuel_fresh(by_city: dict[str, Series], today: date) -> date:
+    latest = latest_fuel_date(by_city)
+    if (today - latest).days > FUEL_MAX_AGE_DAYS:
+        raise ValueError(f"the newest PPAC price for every city is only as recent as {latest}")
+    return latest
+
+
 def fetch_fuel(today: date) -> dict[str, dict]:
     from pypdf import PdfReader  # imported here so the offline tests run without it
 
@@ -135,9 +147,7 @@ def fetch_fuel(today: date) -> dict[str, dict]:
     table = parse_fuel("\n".join(p.extract_text() for p in reader.pages[:6]))
     out = {}
     for fuel, by_city in table.items():
-        latest = by_city[CITIES[0]][-1][0]
-        if (today - latest).days > FUEL_MAX_AGE_DAYS:
-            raise ValueError(f"the newest PPAC price is from {latest}")
+        latest = check_fuel_fresh(by_city, today)
         out[fuel] = {
             "asOf": latest.isoformat(),
             "byCity": {c: {"price": s[-1][1], "priceHistory": weekly(s)} for c, s in by_city.items()},

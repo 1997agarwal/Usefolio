@@ -52,5 +52,7 @@ export function priceOf(file: CommoditiesFile | null, id: CommodityId, city: Fue
 }
 
 export function fmtDay(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  // A bare "YYYY-MM-DD" is read as UTC midnight, which shows the day before west of UTC. Read it as local midnight.
+  const local = /^\d{4}-\d{2}-\d{2}$/.test(iso) ? `${iso}T00:00:00` : iso;
+  return new Date(local).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }

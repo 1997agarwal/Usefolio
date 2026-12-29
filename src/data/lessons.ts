@@ -1,5 +1,5 @@
-// The three terms a beginner can "decode" on any company.
-export type LessonId = "pe" | "debt" | "profit";
+// The five terms a beginner can "decode" on any company.
+export type LessonId = "pe" | "debt" | "profit" | "revenue" | "roe";
 
 export interface Lesson {
   id: LessonId;
@@ -30,6 +30,20 @@ export const LESSONS: Lesson[] = [
     body:
       "A single year of profit can be a one-off. Look at 3 to 5 years. Steady growth tells a stronger story than one big spike, and a fall needs a reason.",
   },
+  {
+    id: "revenue",
+    title: "Revenue",
+    hook: "Everything customers paid, before costs",
+    body:
+      "Revenue is the money a company takes in from selling its products in a year, before it pays for staff, materials, rent or tax. Profit is what is left after those costs. Read the two side by side: if revenue grows but profit jumps or falls sharply, a one-off item may be behind it. If revenue grows while profit stays flat, costs are eating more of each sale.",
+  },
+  {
+    id: "roe",
+    title: "Return on equity (ROE)",
+    hook: "Profit made on the owners' money",
+    body:
+      "Return on equity shows how much yearly profit a company makes for every ₹100 its owners have in the business. An ROE of 15% means about ₹15 of profit for every ₹100. Be careful: a company that borrows heavily, or whose owners' equity is tiny or negative, can show an ROE that looks very high or makes no sense. Read it next to debt-to-equity.",
+  },
 ];
 
 export const LEVELS = [
@@ -37,4 +51,6 @@ export const LEVELS = [
   { at: 1, name: "Curious", note: "One down. Keep going." },
   { at: 2, name: "Learner", note: "Two terms in. Nice." },
   { at: 3, name: "Money Basics unlocked", note: "You've covered the core three." },
+  { at: 4, name: "Digging deeper", note: "Four terms in. One to go." },
+  { at: 5, name: "Number Reader", note: "You've decoded all five terms." },
 ];

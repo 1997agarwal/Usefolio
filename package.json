@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vite build --ssr tests/core.test.ts --outDir node_modules/.cache/usefolio-tests --emptyOutDir --logLevel error && node node_modules/.cache/usefolio-tests/core.test.js"
   },
   "dependencies": {
     "react": "^18.3.1",

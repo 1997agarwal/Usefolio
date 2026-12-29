@@ -70,13 +70,35 @@ export function debtShort(value: number | null | undefined): string {
   return value.toFixed(2);
 }
 
+// Banks, insurers and lenders in brands.ts or competitors.ts. An explicit list, never a guess from the name.
+export const FINANCIAL_TICKERS: ReadonlySet<string> = new Set([
+  // Banks
+  "AXISBANK", "BANKBARODA", "HDFCBANK", "ICICIBANK", "INDUSINDBK", "KOTAKBANK", "SBIN",
+  // Insurers
+  "HDFCLIFE", "ICICIGI", "ICICIPRULI", "LICI", "NIVABUPA", "SBILIFE", "STARHEALTH",
+  // Lenders and cards
+  "BAJAJFINSV", "BAJFINANCE", "SBICARD", "SHRIRAMFIN",
+]);
+
+export function isFinancial(ticker: string): boolean {
+  return FINANCIAL_TICKERS.has(ticker);
+}
+
 // Plain-language warnings that stop a beginner trusting a misleading number.
-export function cautionsFor(data?: StockFundamentals): string[] {
+export function cautionsFor(data?: StockFundamentals, ticker?: string): string[] {
   if (!data) return [];
   const out: string[] = [];
   if (data.debtToEquity != null && data.debtToEquity < 0) {
     out.push(
       "The company's owners' equity is negative (its debts are larger than what it owns), so the debt-to-equity ratio is not meaningful here.",
+    );
+    if (data.returnOnEquity != null) {
+      out.push("Because the owners' equity is negative, return on equity can be misleading here.");
+    }
+  }
+  if (ticker && isFinancial(ticker)) {
+    out.push(
+      "Banks, insurers and lenders borrow money as part of their business, so debt-to-equity works differently here than for other companies.",
     );
   }
   const years = data.netIncomeCrore ? Object.keys(data.netIncomeCrore).sort() : [];

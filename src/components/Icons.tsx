@@ -11,6 +11,12 @@ function Icon({ size = 18, className, children }: { size?: number; className?: s
 
 export const SearchIcon = () => <Icon size={20}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></Icon>;
 
+export const CloseIcon = () => <Icon size={20}><path d="M6 6l12 12M18 6 6 18" /></Icon>;
+
+export const BrowseIcon = () => (
+  <Icon size={16}><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" /></Icon>
+);
+
 // Two companies on a balance.
 export const CompareIcon = () => (
   <Icon size={20}><path d="M12 4v16M8 20h8M5 7h14" /><path d="M5 7 2.5 13.5a2.6 2.6 0 0 0 5 0L5 7ZM19 7l-2.5 6.5a2.6 2.6 0 0 0 5 0L19 7Z" /></Icon>

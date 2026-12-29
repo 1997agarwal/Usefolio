@@ -13,6 +13,7 @@ import { buildWatchlist } from "../src/lib/watchlist";
 import { cautionsFor, CYCLICAL_TICKERS, debtFor, formatCrore, isFinancial, FINANCIAL_TICKERS, yearEndLabel, type StockFundamentals } from "../src/lib/fundamentals";
 import { clearDevice, currentTags, joinPicks, loadName, loadProfile, moveOldAccount, saveProfile } from "../src/lib/account";
 import { accountsOpen } from "../src/lib/cloud";
+import { searchBrands } from "../src/lib/catalog";
 import { BUSINESS } from "../src/data/business";
 import { SEGMENTS, segmentShares } from "../src/data/segments";
 import { HEALTH } from "../src/data/lenders";
@@ -494,4 +495,12 @@ test("slicePriceRange: supports 5y toggle when history is available", () => {
   assert.equal(s.partial, false);
   assert.ok(s.points.length >= 260);
   assert.equal(slicePriceRange(weekly(53), "5y").partial, true);
+});
+
+test("search: names that start with the text come before names that only contain it", () => {
+  const found = searchBrands("ti");
+  const firstOther = found.findIndex((b) => !/(^|\s)ti/i.test(`${b.brand} ${b.company} ${b.ticker}`));
+  assert.ok(found.findIndex((b) => b.ticker === "TITAN") < firstOther);
+  assert.equal(searchBrands("").length, BRANDS.length);
+  assert.equal(searchBrands("zzzz").length, 0);
 });

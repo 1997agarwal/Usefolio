@@ -9,6 +9,7 @@ import { MY_TAGS, NAME_MAX, type MyTag, type Profile } from "../lib/account";
 import { deleteAccount, setProductEmails, signOut } from "../lib/cloud";
 import { buildWatchlist } from "../lib/watchlist";
 import CityPicker from "./CityPicker";
+import { CloseIcon } from "./Icons";
 import { ClearDevice, messageOf } from "./SignUp";
 
 interface Props {
@@ -97,7 +98,7 @@ export default function AccountSheet(props: Props) {
               <p className="muted small">{email ? `Signed in as ${email}` : "Saved only in this browser"}</p>
             </div>
           </div>
-          <button ref={closeRef} type="button" className="gz-link" onClick={onClose}>Close</button>
+          <button ref={closeRef} type="button" className="close-btn" aria-label="Close" onClick={onClose}><CloseIcon /></button>
         </div>
 
         <section className="profile-section" aria-label="Your name">

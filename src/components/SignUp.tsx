@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { clearDevice, joinPicks, type Picks } from "../lib/account";
 import { cleanEmail, sendCode, signIn, type SavedAccount } from "../lib/cloud";
 import BrandMark from "./BrandMark";
-import { ThemeButton } from "./Icons";
+import { CloseIcon, ThemeButton } from "./Icons";
 
 // Signing up or in with an emailed code. Only shown when this build has email accounts.
 
@@ -145,7 +145,7 @@ export function SignUpSheet({ feature, onClose, ...form }: FormProps & { feature
       <div className="gz-sheet signup-sheet" role="dialog" aria-modal="true" aria-label="Sign up" onClick={(e) => e.stopPropagation()}>
         <div className="section-head">
           <h3>Sign up free</h3>
-          <button ref={closeRef} type="button" className="gz-link" onClick={onClose}>Close</button>
+          <button ref={closeRef} type="button" className="close-btn" aria-label="Close" onClick={onClose}><CloseIcon /></button>
         </div>
         <p>{feature}</p>
         <SignUpForm {...form} />

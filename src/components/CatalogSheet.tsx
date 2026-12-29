@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { BRANDS, CATEGORIES, type Brand, type CategoryId } from "../data/brands";
 import { searchBrands } from "../lib/catalog";
 import { Avatar, brandShort } from "./StockBits";
+import { CloseIcon } from "./Icons";
 
 interface Props {
   initialQuery: string;
@@ -33,7 +34,7 @@ export default function CatalogSheet({ initialQuery, routineTickers, onPick, onC
             <h3>Browse all {BRANDS.length} brands</h3>
             <p className="muted small">Tap any brand to read the company behind it.</p>
           </div>
-          <button type="button" className="gz-link" onClick={onClose}>Close</button>
+          <button type="button" className="close-btn" aria-label="Close" onClick={onClose}><CloseIcon /></button>
         </div>
 
         <input

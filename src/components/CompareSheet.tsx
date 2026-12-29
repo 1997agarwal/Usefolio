@@ -4,6 +4,7 @@ import { brandsInCategory, buildCompareRows } from "../lib/compare";
 import { cautionsFor, isFinancial, type FundamentalsFile } from "../lib/fundamentals";
 import { newListingNote, oneOffFor } from "../data/companyNotes";
 import { brandShort } from "./StockBits";
+import { CloseIcon } from "./Icons";
 
 interface Props {
   initialCategory?: CategoryId;
@@ -84,7 +85,7 @@ export default function CompareSheet({ initialCategory, initialTicker, fundament
             <h3>Compare side by side</h3>
             <p className="muted small">Pick up to {MAX_COMPARE} companies in the same space. No ranking, just the numbers.</p>
           </div>
-          <button type="button" className="gz-link" onClick={onClose} autoFocus>Close</button>
+          <button type="button" className="close-btn" aria-label="Close" onClick={onClose} autoFocus><CloseIcon /></button>
         </div>
 
         <div className="gz-filters catalog-cats compare-cats" role="group" aria-label="Categories">

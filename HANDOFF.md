@@ -44,7 +44,7 @@ Notes for Claude: Rebuilt the "You" sheet (`AccountSheet.tsx`) so clicking the a
 
 Notes for Antigravity:
 
-- **There is a dark theme now.** Use the colour variables at the top of `src/styles.css`, never a fixed colour, and check both themes. The Browse tab became the search bar on the home page.
+- **There is a dark theme now.** Use the colour variables at the top of `src/styles.css`, never a fixed colour, and check both themes. The top bar is part of the page now, not a separate bar. Browse is a button inside the search box, and every pop-up closes with `CloseIcon`.
 - **Email login is live, and people now sign up before the onboarding.** Guests see a typical day with the main features locked. A new main feature on the company page goes inside `<Locked>` (`src/components/SignUp.tsx`), but never lock a warning, disclaimer or source. The sign-up form moved from `AccountSheet.tsx` to `SignUp.tsx`.
 - **"You" sheet: approved with fixes, and live.** The app kept the last company opened from the sheet, so it opened again after "Edit routine". A one-time request must be cleared once it is done (`onCompanyOpened`). Saved tags now show the company, not one brand: "I own this" is about ITC, not Aashirvaad. People who chose "My state isn't here" were told they had picked nothing.
 - **Docs sync, navbar and Phase 4C: approved with fixes, and live.** Good tests and neutral wording. What Claude changed in 4C:

@@ -8,7 +8,7 @@ import { packFor, packName, type Persona } from "../data/personas";
 import { COMMODITIES, type CommodityId } from "../data/commodities";
 import type { City } from "../data/cities";
 import type { CommoditiesFile } from "../lib/commodities";
-import type { Brand, CategoryId } from "../data/brands";
+import { BRANDS, type Brand, type CategoryId } from "../data/brands";
 import type { ChecklistId } from "../data/checklist";
 import { CommodityStory, CommodityStrip } from "./Commodities";
 import BrandMark from "./BrandMark";
@@ -43,6 +43,7 @@ interface Props {
   onToggleCheck: (ticker: string, id: ChecklistId) => void;
   onEdit: () => void;
   onAccount: () => void;
+  openCompanyRequest?: { ticker: string; id: number } | null;
 }
 
 const WIDE = "(min-width: 900px)";
@@ -64,7 +65,7 @@ function partName(step: RoutineStep): string {
 }
 
 export default function GenZFeed(props: Props) {
-  const { name, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onLearned, onNote, onToggleCheck, onEdit, onAccount } = props;
+  const { name, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onLearned, onNote, onToggleCheck, onEdit, onAccount, openCompanyRequest } = props;
   const wide = useIsWide();
   const [part, setPart] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
@@ -147,6 +148,21 @@ export default function GenZFeed(props: Props) {
     setSelected(null);
     setSelectedPart(null);
   }
+
+  useEffect(() => {
+    if (!openCompanyRequest) return;
+    const { ticker } = openCompanyRequest;
+    if (routineTickers.has(ticker)) {
+      openCompany(ticker);
+      return;
+    }
+    const brand = BRANDS.find((b) => b.ticker === ticker);
+    if (!brand) return;
+    setCommodityId(null);
+    setSelected(null);
+    setSelectedPart(null);
+    setPreviewBrand(brand);
+  }, [openCompanyRequest]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

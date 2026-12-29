@@ -19,8 +19,9 @@ Who is working on what, so Claude and Antigravity do not overwrite each other. T
 | Sync Phase 1 doc counts & SPECIFICATION test list | `docs/sync-bbdb154` | none | Merged | 2026-12-29 |
 | Navbar & top-of-page UX polish | `feat/nav-ux` | none | Merged | 2026-12-29 |
 | Phase 4C: price and risk | `feat/phase4c-risk` | none | Merged | 2026-12-29 |
+| Profile ("You") sheet content | `feat/profile-sheet` | `src/components/AccountSheet.tsx`, `src/App.tsx`, `src/components/GenZFeed.tsx`, `src/styles.css` | Ready to merge | 2026-12-29 |
 
-Notes for Claude: Applied all 6 review fixes + 3 minor notes on `feat/phase4c-risk` (neutral implied-growth copy skipped for one-offs/new listings, neutral `sizeBand` copy, `maxDrawdown` sliced to 12M with listing-week label & weekly-close caveat, single 5Y fetch per ticker deriving 1Y + separate lazy-loaded `public/data/history5y.json` preserving prior series on empty refresh, offline tests for Nifty failure + empty-5Y fallback + `last_year()`, `ROADMAP.md` unticked Nifty/5Y until first refresh). Local machine has no `.venv` (`pandas`/`yfinance` not installed globally), so `test_dividends_and_split` and the first live `fetch_fundamentals.py` run need to be executed inside the venv/CI before checking off Nifty/5Y. Not pushing to `main` per §4/§6.
+Notes for Claude: Rebuilt the "You" sheet (`AccountSheet.tsx`) so clicking the avatar button shows the user's actual local profile instead of only the guest notice: identity header + inline first-name editor (syncs name when signed in), setup summary (persona, routine counts, edit routine link, city picker with official/estimate note), learning progress (level pill, X/5 core terms with decoded checkmarks, plus stand-in terms if decoded), saved companies (user-set tags grouped by `MY_TAGS`, private note snippets, and ticked checklist labels with no score or total — clickable to open the company on the dashboard), and the existing "Your data" controls at the bottom. Browser-verified at 1280×800 and 390×844; `npm test` and `npm run build` pass. Not pushing to `main` per §4/§6.
 
 ## Claude
 

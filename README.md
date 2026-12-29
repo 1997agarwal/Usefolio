@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://harshit.buzz/Usefolio/"><img src="https://img.shields.io/badge/Live_App-harshit.buzz%2FUsefolio-0f766e?style=flat-square" alt="Live App" /></a>
+  <a href="https://usefolio.harshit.buzz"><img src="https://img.shields.io/badge/Live_App-usefolio.harshit.buzz-0f766e?style=flat-square" alt="Live App" /></a>
   <img src="https://img.shields.io/badge/React_18-TypeScript-4f46e5?style=flat-square" alt="React 18 + TypeScript" />
   <img src="https://img.shields.io/badge/Vite-6-0d9488?style=flat-square" alt="Vite 6" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-334155?style=flat-square" alt="MIT License" /></a>

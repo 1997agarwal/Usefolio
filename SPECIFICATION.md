@@ -3,7 +3,7 @@
 ## **Usefolio: Know Who's Behind What You Use**
 > **Tagline:** *"Know who's behind what you use."*  
 > **Repository:** [`1997agarwal/Usefolio`](https://github.com/1997agarwal/Usefolio)  
-> **Live App:** [harshit.buzz/Usefolio](https://harshit.buzz/Usefolio/)  
+> **Live App:** [usefolio.harshit.buzz](https://usefolio.harshit.buzz)  
 > **Author:** Harshit Agarwal ([@1997agarwal](https://github.com/1997agarwal))  
 > **Status:** Active — Phases 1 through 4B shipped  
 > **License:** MIT Open Source  

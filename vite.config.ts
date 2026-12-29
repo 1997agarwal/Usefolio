@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 
-const SITE = "https://harshit.buzz/Usefolio/"; // only used in link previews, which need a full address
+const SITE = "https://usefolio.harshit.buzz/"; // only used in link previews, which need a full address
 const PAGES = [
   { file: "index.html", name: "Home" },
   { file: "how-to-use.html", name: "How it works" },

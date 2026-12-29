@@ -9,7 +9,19 @@ You need a [Supabase](https://supabase.com) project (the free plan is enough to 
 1. In Supabase, create a project. Choose **South Asia (Mumbai)** as the region. It cannot be changed later.
 2. Open **SQL Editor**, paste all of [`supabase/schema.sql`](../supabase/schema.sql) and run it once.
 
-## 2. Send a code, not a link
+## 2. Connect an email sender
+
+Do this before step 3: on a new free project, Supabase does not let you change the email text until you have your own sender.
+
+Any service with SMTP details works. With [Resend](https://resend.com/pricing) (free for 100 emails a day, 3,000 a month):
+
+1. Add your domain in Resend, and add the DNS records it shows wherever your domain's DNS is managed. Wait until it says verified.
+2. Create an API key that can only send emails.
+3. In Supabase, open **Authentication → Notifications → Email → SMTP Settings** and enter host `smtp.resend.com`, port `465`, username `resend`, and the API key as the password. Use a sender address on your domain, and the sender name Usefolio.
+
+Type the API key only there, never in this repository. The limit then starts at 30 emails an hour, and you can raise it in **Rate Limits**.
+
+## 3. Send a code, not a link
 
 In **Authentication → Email Templates**, change both **Confirm sign up** (new people get this one) and **Magic link or OTP** (returning people). Remove the link and use:
 
@@ -19,10 +31,6 @@ In **Authentication → Email Templates**, change both **Confirm sign up** (new 
 ```
 
 Then set **Site URL** to the address of the site.
-
-## 3. Connect an email sender
-
-Pick any service that gives you SMTP details, and verify your domain with it so the emails do not land in spam. Enter the details in Supabase, in the SMTP settings under **Authentication**. Type the password only there, never in this repository. The limit then starts at 30 emails an hour, and you can raise it in **Rate Limits**.
 
 ## 4. Tell the site
 

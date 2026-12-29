@@ -87,7 +87,7 @@ export default function CompareSheet({ initialCategory, initialTicker, fundament
           <button type="button" className="gz-link" onClick={onClose} autoFocus>Close</button>
         </div>
 
-        <div className="gz-filters catalog-cats" role="group" aria-label="Categories">
+        <div className="gz-filters catalog-cats compare-cats" role="group" aria-label="Categories">
           {CATEGORIES.map((c) => (
             <button
               key={c.id}

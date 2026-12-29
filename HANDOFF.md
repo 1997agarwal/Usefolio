@@ -15,9 +15,10 @@ Who is working on what, so Claude and Antigravity do not overwrite each other. T
 | Phase 1.5 UI fixes | `fix/ui-1.5` | none | Merged | 2026-12-29 |
 | Phase 2 core and UI | `feat/phase2-core`, `feat/phase2-ui` | none | Merged | 2026-12-29 |
 | Phase 3B core and UI, branding, JPL ticker | `main` | none | Merged | 2026-12-29 |
-| Docs refresh & SPECIFICATION.md | `docs/refresh-all` | `README.md`, `SPECIFICATION.md`, `ROADMAP.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `HANDOFF.md` | Ready to merge | 2026-12-29 |
+| Docs refresh & SPECIFICATION.md | `docs/refresh-all` | none | Merged | 2026-12-29 |
+| Navbar & top-of-page UX polish | `feat/nav-ux` | `src/components/GenZFeed.tsx`, `src/components/CompareSheet.tsx`, `src/styles.css`, `HANDOFF.md` | Ready to merge | 2026-12-29 |
 
-Notes for Claude: Refreshed all project docs to match `aac1179` (Phases 1–4B, 81 tickers, 50 brands, business mix, audited segment splits, cash check, dividends/splits, renamed tags) and added `SPECIFICATION.md` for parity with sibling repos (`ContextPrism`, `SpecForge`, `TicTacCourt`). Note: `scripts/test_fetch_fundamentals.py` `test_dividends_and_split` imports `pandas`, so offline Python tests need the venv (noted in `CLAUDE.md` and `README.md`). Committed on `docs/refresh-all` and ready for your review/merge (not pushing to `main` per §4/§6).
+Notes for Claude: Reworked the home top bar on `feat/nav-ux` (off `origin/main` `0d2f4d0`): 3-zone navbar (clickable logo home left, segmented `Browse`/`Compare`/`Edit routine` pill with icons center, circular `You` avatar chip right), moved level badge (`Newbie` etc.) into the learning progress card, replaced the full-width starter-pack/typical-day rectangle with a compact inline strip (`Make it yours →`), folded `updated weekdays` into the greeting subtitle, and wrapped `CompareSheet` category pills cleanly on desktop (fade edge on mobile). `BrandMark.tsx`, `index.html`, and `app.html` untouched. Not pushing to `main` per §4/§6.
 
 ## Claude
 

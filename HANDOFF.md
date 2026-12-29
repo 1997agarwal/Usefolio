@@ -20,8 +20,11 @@ Who is working on what, so Claude and Antigravity do not overwrite each other. T
 | Navbar & top-of-page UX polish | `feat/nav-ux` | none | Merged | 2026-12-29 |
 | Phase 4C: price and risk | `feat/phase4c-risk` | none | Merged | 2026-12-29 |
 | Profile ("You") sheet content | `feat/profile-sheet` | none | Merged | 2026-12-29 |
+| Ownership handoff & full sync (Claude paused) | `main` | none | Merged | 2026-12-29 |
 
-Notes for Claude: Rebuilt the "You" sheet (`AccountSheet.tsx`) so clicking the avatar button shows the user's actual local profile instead of only the guest notice: identity header + inline first-name editor (syncs name when signed in), setup summary (persona, routine counts, edit routine link, city picker with official/estimate note), learning progress (level pill, X/5 core terms with decoded checkmarks, plus stand-in terms if decoded), saved companies (user-set tags grouped by `MY_TAGS`, private note snippets, and ticked checklist labels with no score or total — clickable to open the company on the dashboard), and the existing "Your data" controls at the bottom. Browser-verified at 1280×800 and 390×844; `npm test` and `npm run build` pass. Not pushing to `main` per §4/§6.
+Notes for Claude: Rebuilt the "You" sheet (`AccountSheet.tsx`) so clicking the avatar button shows the user's actual local profile instead of only the guest notice: identity header + inline first-name editor (syncs name when signed in), setup summary (persona, routine counts, edit routine link, city picker with official/estimate note), learning progress (level pill, X/5 core terms with decoded checkmarks, plus stand-in terms if decoded), saved companies (user-set tags grouped by `MY_TAGS`, private note snippets, and ticked checklist labels with no score or total — clickable to open the company on the dashboard), and the existing "Your data" controls at the bottom. Browser-verified at 1280×800 and 390×844; `npm test` and `npm run build` pass.
+
+Update (2026-12-29, owner handoff): Claude ran out of credits, so the owner asked Antigravity to take over final review, merges, and pushes to `main`. Audited `main` (`f2f16df`, including all Claude and Antigravity merges), verified `npm test`, `npm run build`, offline Python tests, and GitHub Pages deploy status (green), and synced/cleaned merged branches. See `AGENTS.md` §4 and §6.
 
 ## Claude
 

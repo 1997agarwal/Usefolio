@@ -35,7 +35,7 @@ This file governs any AI agent (coding assistant, bot or script) that changes th
 
 - Agents may edit source files, the data script, and docs in this repository.
 - Agents must not create GitHub repositories or publish a page without an explicit instruction from the repository owner.
-- Only Claude pushes to `main` (the owner confirmed this on 29 Dec 2026), under the owner's standing instruction and the rules in section 6. Every push to `main` updates the public site.
+- **Antigravity** owns review and pushes to `main` (the owner transferred final review and merge ownership from Claude on 29 Dec 2026 while Claude is paused/out of credits), under the owner's standing instruction and the rules in section 6. Every push to `main` updates the public site.
 - Agents must not delete or overwrite files outside this repository.
 - The `node_modules` folder may contain links to packages from other projects in the sandbox. Do not delete those links unless asked. Run a clean `npm install` once the registry is reachable.
 
@@ -54,7 +54,7 @@ Two agents build this project: **Claude** (Claude Code) and **Antigravity** (Goo
 2. **Separate branches.** Use one branch per task, started from the latest `origin/main`. Do not commit to the other agent's branch.
 3. **Use [HANDOFF.md](HANDOFF.md).** Read it before you start and update it when you start, pause or finish. Edit only your own section. If a file you need is listed by the other agent, wait or agree on it in the notes first.
 4. **Finished means committed.** Commit all of the work, run the checks in section 5 and set the task to "Ready to merge". Uncommitted work is treated as unfinished.
-5. **Claude reviews and merges.** Claude acts as the senior engineer for Antigravity's work and makes the final commit to `main`. Before merging, Claude:
+5. **Owner-assigned lead reviews and merges.** Antigravity currently acts as the lead reviewer and makes the final commit to `main` (transferred from Claude on 29 Dec 2026 by the owner). Before merging, the lead reviewer:
    - reads the whole change and checks it against the product rules in section 1 and the purpose of the app
    - resolves conflicts so that both sides' work is kept
    - runs the build, the script tests and a browser check on the merged version, including the new behaviour

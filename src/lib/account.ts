@@ -20,6 +20,7 @@ export interface Profile {
   assumedDefaults: boolean; // true when the user skipped everything
   completedAt: string | null;
   tags?: Record<string, MyTag>; // ticker -> the user's own label
+  learned?: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
 }
 
 const ACCOUNTS_KEY = "usefolio.accounts";

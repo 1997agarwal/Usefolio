@@ -13,22 +13,23 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [x] Welcome screen, then five routine steps: morning, noon, evening, daily, miscellaneous
 - [x] Every step is optional, with a "Skip this step" button
 - [x] Review screen with "Change" links back to any step
-- [x] Skip everything: a typical day is assumed and labelled as such on the dashboard
+- [x] Skip everything: a typical day is assumed and labelled as such on the home page
 - [x] Edit the routine at any time
 
 ### Your day (home page)
-- [x] Tabs for each part of the day, showing only the parts the user picked
-- [x] One row per company: share price, P/E, a P/E bar against its category median, and five years of profit
-- [x] Company detail popup: share price and size, P/E, debt-to-equity, return on equity, profit margin, profit by year
-- [x] Plain-language explanation under each number
+- [x] Companies grouped by part of the day, with a filter for each part the user picked
+- [x] Wide screens: company list on the left, the selected company's story on the right
+- [x] Phones: a feed of cards, and the same story opens full-screen
+- [x] Company story: price chart, P/E, debt-to-equity, and profit by year
+- [x] Tap a number to decode it in plain language. Three terms, with progress saved in the browser
 - [x] Warnings for misleading numbers: negative equity, big profit swings, very low or very high P/E
 - [x] 12-month share price chart (weekly closes)
-- [x] Competitors section: P/E of each listed competitor side by side with the company's own
+- [x] Competitors: P/E bars side by side. Each one expands to compare price, 12-month change, debt, margin and size
 - [x] Your own tag (Track, Hold, Buy, Sell), saved in the browser. The app never sets or recommends a tag.
-- [x] Disclaimer on every dashboard screen
+- [x] Disclaimer on every screen with company numbers
 
 ### Data
-- [x] Fundamentals and 12 months of weekly prices for all 50 companies, from `scripts/fetch_fundamentals.py` (yfinance)
+- [x] Fundamentals and 12 months of weekly prices for 79 companies (50 behind the brands, the rest are competitors), from `scripts/fetch_fundamentals.py` (yfinance)
 - [x] Non-INR reporters converted to rupees, with the rate and currency recorded
 - [x] Missing values shown as "n/a", never guessed
 - [x] 50 brands across 8 categories, each mapped to a listed company (with competitors)
@@ -44,10 +45,10 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 
 - [ ] Check every NSE ticker against NSE. Eternal, Tata Consumer and others are not yet verified. Record the date of each check.
 - [ ] Commit `package-lock.json` once `npm install` runs with normal network access
-- [ ] Match competitors by explicit company link instead of name, so every competitor we track is linked (today some, such as Dabur Red and Pepsodent, are listed as not tracked)
+- [x] Link competitors to listed companies with an explicit table instead of name matching
 - [ ] Daily data refresh with a scheduled GitHub Action that commits the updated JSON. Show the date of the last refresh on the page.
 - [ ] Automatic check that fails the refresh when too many tickers return no data
-- [ ] Add a unit test for the matching in `src/lib/peers.ts` and the warnings in `src/lib/fundamentals.ts`
+- [ ] Add a unit test for the competitor links in `src/data/competitors.ts` and the warnings in `src/lib/fundamentals.ts`
 
 ## Phase 3: Learning support
 

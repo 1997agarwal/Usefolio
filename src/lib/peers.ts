@@ -1,40 +1,34 @@
-// Turns the free-text competitor names in brands.ts into listed companies we have numbers for.
-// Matching is by name only, so a competitor we cannot match is shown as "not tracked" rather than guessed.
+// Turns the competitor names in brands.ts into listed companies, using an explicit table.
+// There is no fuzzy matching on purpose: it once compared a telecom company with a credit card company.
 
-import { BRANDS, type Brand } from "../data/brands";
+import type { Brand } from "../data/brands";
+import { COMPETITOR_LISTINGS } from "../data/competitors";
+
+export interface ListedCompetitor {
+  ticker: string;
+  company: string;
+  knownAs: string[]; // the names a customer would recognise, e.g. "Pepsodent"
+}
 
 export interface Competitors {
-  listed: Brand[]; // competitors that are in our brand list (and so have numbers)
-  other: string[]; // competitor names we could not match to a listed company
+  listed: ListedCompetitor[];
+  other: string[]; // no share to look at: unlisted, listed abroad, or not on NSE
 }
 
-// "Pepsodent (HUL)" -> "pepsodent"; "Zomato (Eternal)" -> "zomato"
-function norm(text: string): string {
-  return text.replace(/\(.*?\)/g, "").replace(/\s+/g, " ").trim().toLowerCase();
-}
-
-function aliasesOf(b: Brand): string[] {
-  return [...b.brand.split(",").map(norm), norm(b.company)].filter((a) => a.length > 0);
-}
-
-function matches(competitor: string, b: Brand): boolean {
-  const nc = norm(competitor);
-  if (!nc) return false;
-  return aliasesOf(b).some((a) => {
-    if (a === nc) return true;
-    // Short aliases like "ITC" or "Vi" only match exactly, so they do not hit unrelated names.
-    if (a.length < 3) return false;
-    return nc.includes(a) || a.includes(nc);
-  });
-}
-
-export function competitorsFor(brand: Brand): Competitors {
-  const listed = new Map<string, Brand>();
-  const other: string[] = [];
-  for (const name of brand.competitors) {
-    const hit = BRANDS.find((b) => b.ticker !== brand.ticker && matches(name, b));
-    if (hit) listed.set(hit.ticker, hit);
-    else other.push(name);
+export function competitorsFor(ticker: string, brands: Brand[]): Competitors {
+  const listed = new Map<string, ListedCompetitor>();
+  const other = new Set<string>();
+  for (const name of brands.flatMap((b) => b.competitors)) {
+    const hit = COMPETITOR_LISTINGS[name];
+    if (!hit) {
+      other.add(name);
+      continue;
+    }
+    if (hit.ticker === ticker) continue; // a company is not its own competitor
+    const label = name.replace(/\s*\(.*?\)/g, "");
+    const entry = listed.get(hit.ticker) ?? { ...hit, knownAs: [] };
+    if (!entry.knownAs.includes(label)) entry.knownAs.push(label);
+    listed.set(hit.ticker, entry);
   }
-  return { listed: [...listed.values()], other };
+  return { listed: [...listed.values()], other: [...other] };
 }

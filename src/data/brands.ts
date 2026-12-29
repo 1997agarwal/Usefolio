@@ -80,7 +80,7 @@ export const BRANDS: Brand[] = [
   { id: "dabur", brand: "Dabur Honey, Chyawanprash", company: "Dabur India", ticker: "DABUR", category: "personal-care", whatYouUse: "Honey, juices and Ayurvedic products", competitors: ["Patanjali (unlisted)", "Baidyanath (unlisted)"] },
   { id: "godrej-no1", brand: "Godrej No.1, Cinthol", company: "Godrej Consumer Products", ticker: "GODREJCP", category: "personal-care", whatYouUse: "Soap and household insecticides", competitors: ["Lux (HUL)", "Santoor"] },
   { id: "parachute", brand: "Parachute, Saffola", company: "Marico", ticker: "MARICO", category: "personal-care", whatYouUse: "Coconut oil and cooking oil", competitors: ["Dabur Amla", "Bajaj Almond Drops"] },
-  { id: "asian-paints", brand: "Asian Paints, Berger", company: "Asian Paints", ticker: "ASIANPAINT", category: "shopping", whatYouUse: "Paint for your home", competitors: ["Berger Paints", "Kansai Nerolac"] },
+  { id: "asian-paints", brand: "Asian Paints, Royale", company: "Asian Paints", ticker: "ASIANPAINT", category: "shopping", whatYouUse: "Paint for your home", competitors: ["Berger Paints", "Kansai Nerolac"] },
 
   // Packaged food & drinks
   { id: "britannia", brand: "Good Day, Marie Gold", company: "Britannia Industries", ticker: "BRITANNIA", category: "packaged-food", whatYouUse: "Biscuits and bread", competitors: ["Parle (unlisted)", "ITC Sunfeast"] },

@@ -1,0 +1,288 @@
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import type { Account, MyTag } from "../lib/account";
+import { buildWatchlist, type WatchItem } from "../lib/watchlist";
+import { cautionsFor, formatCrore, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
+import { ROUTINE_STEPS, type RoutineStep } from "../data/routines";
+import { LESSONS, LEVELS, type Lesson, type LessonId } from "../data/lessons";
+import CompanyStory from "./CompanyStory";
+import { Avatar, brandShort, fmtPct, fmtPrice, headline, pctChange, Spark, toneOf } from "./StockBits";
+
+// The home screen. Wide screens: companies on the left, one company's story on the right.
+// Small screens: a feed of cards, and the same story opens full-screen.
+// It teaches what the numbers mean. It never says buy, sell or hold.
+
+interface Props {
+  account: Account;
+  selections: string[];
+  assumedDefaults: boolean;
+  fundamentals: FundamentalsFile | null;
+  tags: Record<string, MyTag>;
+  learned: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
+  onTag: (ticker: string, tag: MyTag | null) => void;
+  onLearned: (ticker: string, lesson: LessonId) => void;
+  onEdit: () => void;
+  onLogout: () => void;
+}
+
+const WIDE = "(min-width: 900px)";
+
+function useIsWide(): boolean {
+  return useSyncExternalStore(
+    (notify) => {
+      const mq = window.matchMedia(WIDE);
+      mq.addEventListener("change", notify);
+      return () => mq.removeEventListener("change", notify);
+    },
+    () => window.matchMedia(WIDE).matches,
+  );
+}
+
+function partName(step: RoutineStep): string {
+  const name = step.title.replace("Your ", "").replace(" routine", "");
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+export default function GenZFeed(props: Props) {
+  const { account, selections, assumedDefaults, fundamentals, tags, learned, onTag, onLearned, onEdit, onLogout } = props;
+  const wide = useIsWide();
+  const [part, setPart] = useState("all");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [lesson, setLesson] = useState<{ id: LessonId; ticker: string } | null>(null);
+
+  const watchlist = useMemo(() => buildWatchlist(selections), [selections]);
+  // One section per part of the day that has picks. Each company shows the choice made in that part.
+  const sections = useMemo(
+    () =>
+      ROUTINE_STEPS.map((step) => ({
+        step,
+        items: buildWatchlist(selections.filter((id) => step.options.some((o) => o.id === id))),
+      })).filter((s) => s.items.length > 0),
+    [selections],
+  );
+  const visible = part === "all" ? sections : sections.filter((s) => s.step.id === part);
+
+  // Wide screens always show a story, so fall back to the first company in view.
+  const inView = visible.some((s) => s.items.some((i) => i.ticker === selected));
+  const storyTicker = wide ? (inView ? selected : visible[0]?.items[0].ticker ?? null) : selected;
+  const story = watchlist.find((w) => w.ticker === storyTicker) ?? null;
+  const lessonItem = lesson && watchlist.find((w) => w.ticker === lesson.ticker);
+  const fullScreen = !wide && story != null;
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (lesson) setLesson(null);
+      else if (fullScreen) setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lesson, fullScreen]);
+
+  // Stop the feed scrolling behind the full-screen story.
+  useEffect(() => {
+    document.body.style.overflow = fullScreen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [fullScreen]);
+
+  const termCount = new Set(Object.values(learned).flat()).size;
+  const level = [...LEVELS].reverse().find((l) => termCount >= l.at) ?? LEVELS[0];
+
+  const storyView = story && (
+    <CompanyStory
+      key={story.ticker}
+      item={story}
+      fundamentals={fundamentals}
+      learnedHere={learned[story.ticker] ?? []}
+      tag={tags[story.ticker]}
+      onTag={(t) => onTag(story.ticker, t)}
+      onDecode={(id) => setLesson({ id, ticker: story.ticker })}
+    />
+  );
+
+  return (
+    <div className="gz">
+      <header className="gz-top-bar">
+        <span className="gz-brand">Usefolio</span>
+        <span className="gz-level">{level.name}</span>
+        <button type="button" className="gz-link" onClick={onEdit}>Edit</button>
+        <button type="button" className="gz-link" onClick={onLogout}>Log out</button>
+      </header>
+
+      {assumedDefaults && <p className="gz-notice">Typical day, not yours. Tap Edit to make it yours.</p>}
+      {!fundamentals && <p className="gz-notice">Company numbers have not loaded.</p>}
+
+      <div className="gz-hello">
+        <div>
+          <h1>hey {account.name.split(" ")[0].toLowerCase()} 👋</h1>
+          <p>You already use these. Here's who's behind them.</p>
+        </div>
+        <div className="gz-learned">
+          <div className="gz-progress"><div className="gz-progress-bar" style={{ width: `${(termCount / LESSONS.length) * 100}%` }} /></div>
+          <p>{level.note} ({termCount}/{LESSONS.length} terms)</p>
+        </div>
+      </div>
+
+      {sections.length === 0 ? (
+        <p className="gz-notice">Nothing picked yet. Tap Edit to add your routine.</p>
+      ) : (
+        <>
+          <div className="gz-filters" role="group" aria-label="Parts of your day">
+            {[{ id: "all", name: "All", count: watchlist.length }, ...sections.map((s) => ({ id: s.step.id as string, name: partName(s.step), count: s.items.length }))].map((f) => (
+              <button key={f.id} type="button" aria-pressed={part === f.id} className={`gz-filter ${part === f.id ? "on" : ""}`} onClick={() => setPart(f.id)}>
+                {f.name} <span>{f.count}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="gz-split">
+            <div className="gz-list">
+              {visible.map((s) => (
+                <section key={s.step.id} aria-label={s.step.title}>
+                  <h2 className="gz-part">{partName(s.step)}</h2>
+                  {s.items.map((item) => {
+                    const Item = wide ? ListRow : FeedCard;
+                    return (
+                      <Item
+                        key={item.ticker}
+                        item={item}
+                        data={fundamentals?.stocks[item.ticker]}
+                        tag={tags[item.ticker]}
+                        active={wide && item.ticker === storyTicker}
+                        onOpen={() => setSelected(item.ticker)}
+                      />
+                    );
+                  })}
+                </section>
+              ))}
+            </div>
+            {wide && <div className="gz-pane" key={storyTicker}>{storyView}</div>}
+          </div>
+        </>
+      )}
+
+      <p className="gz-foot">
+        For learning only. Not advice, and nothing here tells you to buy or sell. Numbers come from a free, unofficial
+        source and can be late or wrong. Check NSE or the company's filings, and talk to a SEBI-registered adviser before you invest.
+      </p>
+
+      {fullScreen && (
+        <div className="gz-full" role="dialog" aria-modal="true" aria-label={story.company}>
+          <button type="button" className="gz-back" onClick={() => setSelected(null)} autoFocus>← Back</button>
+          {storyView}
+        </div>
+      )}
+
+      {lesson && lessonItem && (
+        <LessonSheet
+          lesson={LESSONS.find((l) => l.id === lesson.id)!}
+          item={lessonItem}
+          data={fundamentals?.stocks[lesson.ticker]}
+          onClose={() => setLesson(null)}
+          onGotIt={() => {
+            onLearned(lesson.ticker, lesson.id);
+            setLesson(null);
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+interface ItemProps {
+  item: WatchItem;
+  data?: StockFundamentals;
+  tag?: MyTag;
+  active: boolean;
+  onOpen: () => void;
+}
+
+function ListRow({ item, data, tag, active, onOpen }: ItemProps) {
+  const name = brandShort(item.brands[0]);
+  const pct = pctChange(data);
+  return (
+    <button type="button" className={`gz-row ${active ? "active" : ""}`} aria-pressed={active} onClick={onOpen}>
+      <Avatar ticker={item.ticker} label={name} />
+      <span className="gz-row-main">
+        <strong>{name}{tag && <span className="my-tag">{tag}</span>}</strong>
+        <small>{item.company}</small>
+      </span>
+      <span className="gz-row-spark"><Spark points={data?.priceHistory} /></span>
+      <span className="gz-row-price">
+        <strong>{fmtPrice(data?.price)}</strong>
+        <small className={`gz-change ${toneOf(pct)}`}>{fmtPct(pct)}</small>
+      </span>
+    </button>
+  );
+}
+
+function FeedCard({ item, data, tag, onOpen }: ItemProps) {
+  const brand = item.brands[0];
+  const pct = pctChange(data);
+  const cautions = cautionsFor(data).length;
+  return (
+    <button type="button" className="gz-card" onClick={onOpen}>
+      <span className="gz-card-top">
+        <span className="gz-chip">You use {item.reasons[0].toLowerCase()}</span>
+        {tag && <span className="my-tag">{tag}</span>}
+        <Avatar ticker={item.ticker} label={brandShort(brand)} />
+      </span>
+      <strong className="gz-card-title">{headline(brand)}</strong>
+      <span className="gz-price-row">
+        <strong>{fmtPrice(data?.price)}</strong>
+        <span className={`gz-change ${toneOf(pct)}`}>{fmtPct(pct)} · 12 mo</span>
+      </span>
+      <Spark points={data?.priceHistory} />
+      <span className="gz-stats">
+        <span><b>P/E</b> {data?.peRatio?.toFixed(1) ?? "n/a"}</span>
+        <span><b>Size</b> {formatCrore(data?.marketCapCrore)}</span>
+        {cautions > 0 && <span className="gz-heads-up">Heads-up: read before trusting these</span>}
+      </span>
+      <span className="gz-more">See the story + rivals →</span>
+    </button>
+  );
+}
+
+function exampleFor(id: LessonId, name: string, data?: StockFundamentals): string {
+  if (id === "pe") {
+    return data?.peRatio != null
+      ? `${name}: P/E ${data.peRatio.toFixed(1)}. That's about ₹${data.peRatio.toFixed(0)} paid for every ₹1 of yearly profit.`
+      : `${name} has no P/E right now, usually because it made a loss.`;
+  }
+  if (id === "debt") {
+    const de = data?.debtToEquity;
+    if (de == null) return `We don't have this number for ${name}.`;
+    return de < 0
+      ? `${name} owes more than it owns, so this ratio doesn't tell you much here.`
+      : `${name}: ${de.toFixed(2)}. It owes about ₹${de.toFixed(2)} for every ₹1 its owners put in.`;
+  }
+  const years = Object.entries(data?.netIncomeCrore ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  return years.length ? `${name}: ${years.map(([y, v]) => `${y}: ${formatCrore(v)}`).join(", ")}.` : `We don't have profit history for ${name}.`;
+}
+
+function LessonSheet({ lesson, item, data, onClose, onGotIt }: {
+  lesson: Lesson;
+  item: WatchItem;
+  data?: StockFundamentals;
+  onClose: () => void;
+  onGotIt: () => void;
+}) {
+  return (
+    <div className="gz-sheet-backdrop" onClick={onClose}>
+      <div className="gz-sheet" role="dialog" aria-modal="true" aria-label={lesson.title} onClick={(e) => e.stopPropagation()}>
+        <span className="gz-chip">{lesson.hook}</span>
+        <h3>{lesson.title}</h3>
+        <p>{lesson.body}</p>
+        <div className="gz-example">
+          <strong>In your day</strong>
+          <p>{exampleFor(lesson.id, item.company, data)}</p>
+        </div>
+        <div className="gz-sheet-actions">
+          <button type="button" className="gz-btn ghost" onClick={onClose}>Not now</button>
+          <button type="button" className="gz-btn" onClick={onGotIt} autoFocus>Got it</button>
+        </div>
+      </div>
+    </div>
+  );
+}

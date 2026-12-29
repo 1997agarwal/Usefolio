@@ -41,19 +41,23 @@ Usefolio/
 ├── index.html
 ├── src/
 │   ├── main.tsx              # entry point
-│   ├── App.tsx               # screen flow: auth -> onboard -> dashboard
+│   ├── App.tsx               # screen flow: auth -> onboard -> home; saves tags and learning progress
 │   ├── styles.css            # all styles (one file, plain CSS)
 │   ├── components/
 │   │   ├── AuthScreen.tsx    # sign up / log in
 │   │   ├── Onboarding.tsx    # the five routine steps and review
-│   │   └── Dashboard.tsx     # tabs per part of the day, company rows, detail popup
+│   │   ├── GenZFeed.tsx      # home: list + story side by side when wide, card feed on phones
+│   │   ├── CompanyStory.tsx  # one company: price chart, numbers to decode, expandable competitors, tag
+│   │   └── StockBits.tsx     # shared sparkline, avatar and formatting helpers
 │   ├── data/
+│   │   ├── competitors.ts    # competitor name -> NSE ticker (explicit table)
+│   │   ├── lessons.ts        # the three terms users can decode, and the levels
 │   │   ├── brands.ts         # products -> listed company, ticker, competitors (the source of truth)
 │   │   └── routines.ts       # routine steps and options, and the typical-day defaults
 │   └── lib/
 │       ├── account.ts        # local accounts, profile, user tags
 │       ├── watchlist.ts      # routine choices -> companies, grouped by ticker
-│       ├── peers.ts          # competitor names -> listed companies (matched by name)
+│       ├── peers.ts          # competitor names -> listed companies, using competitors.ts
 │       └── fundamentals.ts   # loads the JSON, formats numbers, plain-language cautions
 ├── scripts/
 │   ├── fetch_fundamentals.py # Yahoo Finance -> public/data/fundamentals.json
@@ -68,7 +72,7 @@ Usefolio/
 - **Copy is plain English for a beginner.** Explain a term the first time it appears, and say what a number means, not just its value.
 - **Money in the data is in crore.** Non-INR reporting companies are converted to rupees with the rate stored in `fxRateToInr`.
 - **Tags are user data.** They live in the profile (`tags`) and are saved only in the browser.
-- **Competitor matching is by name** (`src/lib/peers.ts`). A competitor that cannot be matched is listed as "not tracked", never guessed.
+- **Competitors are linked by an explicit table** (`src/data/competitors.ts`), never by fuzzy matching. A name that is not in the table is shown as having no NSE share.
 - **Ratios that mislead get a caution,** not a hidden value (see `cautionsFor`).
 - **Adding a product:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -77,7 +81,7 @@ Usefolio/
 ## Verifying a change
 
 1. `npm run build` must pass.
-2. Open the app in a browser, sign up, pick a few routine steps, check the tabs, a company row, the detail popup and the price chart.
+2. Open the app in a browser, sign up, pick a few routine steps, check the part-of-day filters, a company story, its price chart and an expanded competitor. Do this at a wide and a phone width.
 3. Check a user with no routine picks (the typical-day path).
 
 ## Known limits

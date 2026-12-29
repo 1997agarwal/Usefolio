@@ -15,8 +15,9 @@ P/E, profit, debt and return on equity mean in plain language.
 1. **Create an account** (saved in your browser for now).
 2. **Five-step routine:** morning, noon, evening, daily, and an optional miscellaneous step. Every step can be skipped.
 3. **Skip everything?** We assume a typical day and show it to you so you can edit it.
-4. **Your watchlist:** the listed companies behind your routine, ranked by how many of your choices lead to each one.
-5. **Each company** shows its share price, P/E, debt-to-equity, return on equity, profit margin and profit over the years, each explained in plain words. Warnings appear when a number can mislead (negative equity, big one-off profit swings, very high or very low P/E).
+4. **Your day:** the companies behind your routine, grouped by part of the day. On a wide screen the list sits on the left and the selected company on the right. On a phone it is a feed of cards.
+5. **Each company** shows its share price chart, P/E, debt-to-equity and yearly profit. Tap a number to decode it in plain words. Warnings appear when a number can mislead.
+6. **Competitors** sit below, and each one expands into a side-by-side comparison.
 
 Numbers come from `scripts/fetch_fundamentals.py` (Yahoo Finance via `yfinance`) and are stored in `public/data/fundamentals.json`.
 
@@ -43,7 +44,7 @@ or a `gh-pages` branch.
 
 ## Data
 
-- The brand-to-company map lives in `src/data/brands.ts`. It is hand-curated.
+- The brand-to-company map lives in `src/data/brands.ts`, and competitor tickers in `src/data/competitors.ts`. Both are hand-curated.
 - Routine options and the default "typical day" live in `src/data/routines.ts`.
 - Refresh the numbers with `python scripts/fetch_fundamentals.py` (needs `pip install -r scripts/requirements.txt`).
 - **Every NSE ticker must be verified before publishing.** Companies rename and
@@ -60,4 +61,4 @@ research or talk to a SEBI-registered investment adviser.
 
 ## License
 
-MIT (to be added before the first public release).
+MIT. See [LICENSE](LICENSE).

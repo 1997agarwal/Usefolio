@@ -1,6 +1,6 @@
 """
 Fetch beginner-friendly fundamentals for every ticker in src/data/brands.ts
-and write them to public/data/fundamentals.json for the static site.
+and src/data/competitors.ts, and write them to public/data/fundamentals.json for the static site.
 
 Usage (from the project root):
     python3 -m venv .venv && . .venv/bin/activate
@@ -27,7 +27,7 @@ from pathlib import Path
 import yfinance as yf
 
 ROOT = Path(__file__).resolve().parent.parent
-BRANDS_FILE = ROOT / "src" / "data" / "brands.ts"
+TICKER_FILES = [ROOT / "src" / "data" / "brands.ts", ROOT / "src" / "data" / "competitors.ts"]
 OUT_FILE = ROOT / "public" / "data" / "fundamentals.json"
 CRORE = 1e7
 PAUSE_SECONDS = 1.5  # be gentle with the free endpoint
@@ -35,7 +35,7 @@ RETRIES = 3
 
 
 def read_tickers() -> list[str]:
-    text = BRANDS_FILE.read_text(encoding="utf-8")
+    text = "\n".join(f.read_text(encoding="utf-8") for f in TICKER_FILES)
     found = re.findall(r'ticker:\s*"([A-Z0-9&\-]+)"', text)
     # Keep order, drop duplicates.
     return list(dict.fromkeys(found))

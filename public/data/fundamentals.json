@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T05:22:24+00:00",
+  "generatedAt": "2026-12-29T05:51:11+00:00",
   "currency": "INR",
   "unitNote": "Money is in crore (1 crore = 10 million rupees). Ratios are plain numbers.",
   "source": "Yahoo Finance via yfinance (unofficial, not for redistribution)",
@@ -7,10 +7,10 @@
     "COLPAL": {
       "ticker": "COLPAL",
       "name": "COLGATE PALMOLIVE LTD.",
-      "price": 1589.3,
+      "price": 1588.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 43221.23,
+      "marketCapCrore": 43215.8,
       "peRatio": 31.8,
       "debtToEquity": 0.03,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -239,7 +239,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1589.3
+          "close": 1588.9
         }
       ],
       "error": null
@@ -247,11 +247,11 @@
     "HINDUNILVR": {
       "ticker": "HINDUNILVR",
       "name": "HINDUSTAN UNILEVER LTD.",
-      "price": 2137.9,
+      "price": 2133.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 502319.07,
-      "peRatio": 47.5,
+      "marketCapCrore": 501379.29,
+      "peRatio": 47.4,
       "debtToEquity": 0.03,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.216,
@@ -479,7 +479,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2137.9
+          "close": 2133.9
         }
       ],
       "error": null
@@ -487,10 +487,10 @@
     "DABUR": {
       "ticker": "DABUR",
       "name": "DABUR INDIA LTD",
-      "price": 381.45,
+      "price": 381.15,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 67667.08,
+      "marketCapCrore": 67631.59,
       "peRatio": 33.5,
       "debtToEquity": 0.11,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -719,7 +719,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 381.35
+          "close": 381.15
         }
       ],
       "error": null
@@ -727,10 +727,10 @@
     "GODREJCP": {
       "ticker": "GODREJCP",
       "name": "GODREJ CONSUMER PRODUCTS",
-      "price": 840.65,
+      "price": 841.6,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 86037.36,
+      "marketCapCrore": 86134.58,
       "peRatio": 43.5,
       "debtToEquity": 0.35,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -959,7 +959,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 840.65
+          "close": 841.6
         }
       ],
       "error": null
@@ -967,10 +967,10 @@
     "MARICO": {
       "ticker": "MARICO",
       "name": "MARICO LIMITED",
-      "price": 945.1,
+      "price": 944.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 122682.26,
+      "marketCapCrore": 122552.45,
       "peRatio": 60.7,
       "debtToEquity": 0.13,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -1199,7 +1199,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 945.65
+          "close": 944.1
         }
       ],
       "error": null
@@ -1207,10 +1207,10 @@
     "ASIANPAINT": {
       "ticker": "ASIANPAINT",
       "name": "ASIAN PAINTS LIMITED",
-      "price": 2461.7,
+      "price": 2458.2,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 235945.22,
+      "marketCapCrore": 235609.76,
       "peRatio": 48.9,
       "debtToEquity": 0.18,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -1263,7 +1263,7 @@
         },
         {
           "date": "2026-02-23",
-          "close": 2350.21
+          "close": 2350.2
         },
         {
           "date": "2026-03-02",
@@ -1439,7 +1439,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2461.7
+          "close": 2458.2
         }
       ],
       "error": null
@@ -1447,11 +1447,11 @@
     "BRITANNIA": {
       "ticker": "BRITANNIA",
       "name": "BRITANNIA INDUSTRIES LTD",
-      "price": 4668.0,
+      "price": 4675.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 112437.32,
-      "peRatio": 41.6,
+      "marketCapCrore": 112608.33,
+      "peRatio": 41.7,
       "debtToEquity": 0.27,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.667,
@@ -1679,7 +1679,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 4668.0
+          "close": 4675.1
         }
       ],
       "error": null
@@ -1687,11 +1687,11 @@
     "NESTLEIND": {
       "ticker": "NESTLEIND",
       "name": "NESTLE INDIA LIMITED",
-      "price": 1287.2,
+      "price": 1280.4,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 248212.62,
-      "peRatio": 61.4,
+      "marketCapCrore": 246901.37,
+      "peRatio": 61.1,
       "debtToEquity": 0.08,
       "debtToEquitySource": "Yahoo summary (percent converted to ratio)",
       "returnOnEquity": 0.799,
@@ -1918,7 +1918,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1287.2
+          "close": 1280.4
         }
       ],
       "error": null
@@ -1926,11 +1926,11 @@
     "TATACONSUM": {
       "ticker": "TATACONSUM",
       "name": "TATA CONSUMER PRODUCT LTD",
-      "price": 1076.9,
+      "price": 1079.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 106582.19,
-      "peRatio": 62.7,
+      "marketCapCrore": 106790.02,
+      "peRatio": 62.8,
       "debtToEquity": 0.13,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.076,
@@ -2158,7 +2158,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1076.9
+          "close": 1079.0
         }
       ],
       "error": null
@@ -2166,11 +2166,11 @@
     "ITC": {
       "ticker": "ITC",
       "name": "ITC LTD",
-      "price": 297.7,
+      "price": 297.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 373106.51,
-      "peRatio": 19.8,
+      "marketCapCrore": 372229.2,
+      "peRatio": 19.7,
       "debtToEquity": 0.03,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.268,
@@ -2398,7 +2398,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 297.7
+          "close": 297.0
         }
       ],
       "error": null
@@ -2406,11 +2406,11 @@
     "VBL": {
       "ticker": "VBL",
       "name": "VARUN BEVERAGES LIMITED",
-      "price": 417.7,
+      "price": 418.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 141289.22,
-      "peRatio": 144.5,
+      "marketCapCrore": 141390.7,
+      "peRatio": 144.6,
       "debtToEquity": 0.13,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": null,
@@ -2638,7 +2638,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 417.7
+          "close": 418.0
         }
       ],
       "error": null
@@ -2646,11 +2646,11 @@
     "ETERNAL": {
       "ticker": "ETERNAL",
       "name": "ETERNAL LIMITED",
-      "price": 409.2,
+      "price": 409.25,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 376986.74,
-      "peRatio": 772.1,
+      "marketCapCrore": 377032.8,
+      "peRatio": 772.2,
       "debtToEquity": 0.15,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.016,
@@ -2878,7 +2878,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 409.5
+          "close": 409.25
         }
       ],
       "error": null
@@ -2886,10 +2886,10 @@
     "SWIGGY": {
       "ticker": "SWIGGY",
       "name": "SWIGGY LIMITED",
-      "price": 209.42,
+      "price": 209.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 54927.75,
+      "marketCapCrore": 55053.65,
       "peRatio": null,
       "debtToEquity": 0.14,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -3118,7 +3118,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 209.4
+          "close": 209.9
         }
       ],
       "error": null
@@ -3126,11 +3126,11 @@
     "JUBLFOOD": {
       "ticker": "JUBLFOOD",
       "name": "JUBILANT FOODWORKS LTD",
-      "price": 408.15,
+      "price": 407.35,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 26842.99,
-      "peRatio": 72.2,
+      "marketCapCrore": 26790.37,
+      "peRatio": 72.1,
       "debtToEquity": 2.14,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.159,
@@ -3358,7 +3358,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 408.15
+          "close": 407.35
         }
       ],
       "error": null
@@ -3366,10 +3366,10 @@
     "DEVYANI": {
       "ticker": "DEVYANI",
       "name": "DEVYANI INTERNATIONAL LTD",
-      "price": 117.7,
+      "price": 117.86,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 14511.7,
+      "marketCapCrore": 14531.43,
       "peRatio": null,
       "debtToEquity": 2.45,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -3598,7 +3598,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 117.7
+          "close": 117.86
         }
       ],
       "error": null
@@ -3606,10 +3606,10 @@
     "SAPPHIRE": {
       "ticker": "SAPPHIRE",
       "name": "SAPPHIRE FOODS INDIA LTD",
-      "price": 190.93,
+      "price": 190.47,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 6143.32,
+      "marketCapCrore": 6128.52,
       "peRatio": null,
       "debtToEquity": 1.02,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -3838,7 +3838,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 190.93
+          "close": 190.47
         }
       ],
       "error": null
@@ -3846,10 +3846,10 @@
     "DMART": {
       "ticker": "DMART",
       "name": "AVENUE SUPERMARTS LIMITED",
-      "price": 3421.0,
+      "price": 3417.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 223163.32,
+      "marketCapCrore": 222948.05,
       "peRatio": 71.5,
       "debtToEquity": 0.1,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -4078,7 +4078,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 3421.0
+          "close": 3417.7
         }
       ],
       "error": null
@@ -4086,11 +4086,11 @@
     "TRENT": {
       "ticker": "TRENT",
       "name": "TRENT LTD",
-      "price": 3255.1,
+      "price": 3244.2,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 173572.45,
-      "peRatio": 91.6,
+      "marketCapCrore": 172996.56,
+      "peRatio": 91.3,
       "debtToEquity": 0.37,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.271,
@@ -4318,7 +4318,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 3255.1
+          "close": 3244.3
         }
       ],
       "error": null
@@ -4326,11 +4326,11 @@
     "NYKAA": {
       "ticker": "NYKAA",
       "name": "FSN E COMMERCE VENTURES",
-      "price": 375.0,
+      "price": 375.6,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 107460.21,
-      "peRatio": 334.8,
+      "marketCapCrore": 107632.15,
+      "peRatio": 335.4,
       "debtToEquity": 0.86,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.208,
@@ -4558,7 +4558,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 374.85
+          "close": 375.6
         }
       ],
       "error": null
@@ -4566,10 +4566,10 @@
     "TITAN": {
       "ticker": "TITAN",
       "name": "TITAN COMPANY LIMITED",
-      "price": 4762.3,
+      "price": 4760.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 422564.72,
+      "marketCapCrore": 422405.03,
       "peRatio": 60.1,
       "debtToEquity": 1.95,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -4798,7 +4798,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 4762.6
+          "close": 4760.4
         }
       ],
       "error": null
@@ -4806,10 +4806,10 @@
     "PAGEIND": {
       "ticker": "PAGEIND",
       "name": "PAGE INDUSTRIES LTD",
-      "price": 29295.0,
+      "price": 29335.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 32675.27,
+      "marketCapCrore": 32719.89,
       "peRatio": 42.8,
       "debtToEquity": 0.18,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -4890,11 +4890,11 @@
         },
         {
           "date": "2026-04-13",
-          "close": 37437.18
+          "close": 37437.19
         },
         {
           "date": "2026-04-20",
-          "close": 37131.58
+          "close": 37131.57
         },
         {
           "date": "2026-04-27",
@@ -4902,7 +4902,7 @@
         },
         {
           "date": "2026-05-04",
-          "close": 36835.82
+          "close": 36835.83
         },
         {
           "date": "2026-05-11",
@@ -5038,7 +5038,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 29295.0
+          "close": 29300.0
         }
       ],
       "error": null
@@ -5046,10 +5046,10 @@
     "HDFCBANK": {
       "ticker": "HDFCBANK",
       "name": "HDFC BANK LTD",
-      "price": 855.7,
+      "price": 853.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1320896.12,
+      "marketCapCrore": 1317963.14,
       "peRatio": 18.7,
       "debtToEquity": 0.81,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -5278,7 +5278,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 855.7
+          "close": 853.65
         }
       ],
       "error": null
@@ -5286,10 +5286,10 @@
     "ICICIBANK": {
       "ticker": "ICICIBANK",
       "name": "ICICI BANK LTD.",
-      "price": 1654.7,
+      "price": 1653.6,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1189304.86,
+      "marketCapCrore": 1188514.23,
       "peRatio": 20.3,
       "debtToEquity": 0.57,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -5518,7 +5518,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1654.7
+          "close": 1653.5
         }
       ],
       "error": null
@@ -5526,10 +5526,10 @@
     "SBIN": {
       "ticker": "SBIN",
       "name": "STATE BANK OF INDIA",
-      "price": 1089.6,
+      "price": 1087.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1005768.09,
+      "marketCapCrore": 1004198.9,
       "peRatio": 11.1,
       "debtToEquity": 1.22,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -5758,7 +5758,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1089.6
+          "close": 1087.5
         }
       ],
       "error": null
@@ -5766,10 +5766,10 @@
     "KOTAKBANK": {
       "ticker": "KOTAKBANK",
       "name": "KOTAK MAHINDRA BANK LTD",
-      "price": 518.5,
+      "price": 518.15,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 515917.38,
+      "marketCapCrore": 515569.14,
       "peRatio": 24.0,
       "debtToEquity": 0.53,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -5998,7 +5998,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 518.45
+          "close": 518.25
         }
       ],
       "error": null
@@ -6006,11 +6006,11 @@
     "PAYTM": {
       "ticker": "PAYTM",
       "name": "ONE 97 COMMUNICATIONS LTD",
-      "price": 1625.3,
+      "price": 1631.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 104436.71,
-      "peRatio": 123.3,
+      "marketCapCrore": 104854.38,
+      "peRatio": 123.8,
       "debtToEquity": 0.01,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.053,
@@ -6238,7 +6238,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1624.9
+          "close": 1631.8
         }
       ],
       "error": null
@@ -6246,11 +6246,11 @@
     "SUNPHARMA": {
       "ticker": "SUNPHARMA",
       "name": "SUN PHARMACEUTICAL IND L",
-      "price": 2161.8,
+      "price": 2174.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 518688.24,
-      "peRatio": 47.7,
+      "marketCapCrore": 521735.4,
+      "peRatio": 48.0,
       "debtToEquity": 0.06,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.131,
@@ -6478,7 +6478,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2161.8
+          "close": 2174.5
         }
       ],
       "error": null
@@ -6486,11 +6486,11 @@
     "APOLLOHOSP": {
       "ticker": "APOLLOHOSP",
       "name": "APOLLO HOSPITALS ENTER. L",
-      "price": 9568.5,
+      "price": 9542.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 137580.35,
-      "peRatio": 61.2,
+      "marketCapCrore": 137206.51,
+      "peRatio": 61.0,
       "debtToEquity": 0.9,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.225,
@@ -6718,7 +6718,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 9568.5
+          "close": 9542.5
         }
       ],
       "error": null
@@ -6726,10 +6726,10 @@
     "LICI": {
       "ticker": "LICI",
       "name": "LIFE INSURA CORP OF INDIA",
-      "price": 401.9,
+      "price": 401.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 254201.64,
+      "marketCapCrore": 253948.64,
       "peRatio": 8.2,
       "debtToEquity": null,
       "debtToEquitySource": null,
@@ -6958,7 +6958,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 402.15
+          "close": 401.5
         }
       ],
       "error": null
@@ -6966,11 +6966,11 @@
     "HDFCLIFE": {
       "ticker": "HDFCLIFE",
       "name": "HDFC LIFE INS CO LTD",
-      "price": 588.2,
+      "price": 586.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 127777.37,
-      "peRatio": 62.1,
+      "marketCapCrore": 127473.23,
+      "peRatio": 62.0,
       "debtToEquity": 0.17,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.113,
@@ -7198,7 +7198,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 588.2
+          "close": 586.8
         }
       ],
       "error": null
@@ -7206,10 +7206,10 @@
     "STARHEALTH": {
       "ticker": "STARHEALTH",
       "name": "STAR HEALTH & AL INS CO L",
-      "price": 648.65,
+      "price": 648.85,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 38166.8,
+      "marketCapCrore": 38178.56,
       "peRatio": 36.3,
       "debtToEquity": 0.06,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -7438,7 +7438,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 648.65
+          "close": 648.85
         }
       ],
       "error": null
@@ -7446,10 +7446,10 @@
     "BAJFINANCE": {
       "ticker": "BAJFINANCE",
       "name": "BAJAJ FINANCE LIMITED",
-      "price": 1087.1,
+      "price": 1088.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 689009.38,
+      "marketCapCrore": 689579.86,
       "peRatio": 31.3,
       "debtToEquity": 3.1,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -7678,7 +7678,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1087.1
+          "close": 1088.0
         }
       ],
       "error": null
@@ -7686,11 +7686,11 @@
     "SBICARD": {
       "ticker": "SBICARD",
       "name": "SBI CARDS & PAY SER LTD",
-      "price": 531.15,
+      "price": 533.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 50551.32,
-      "peRatio": 19.4,
+      "marketCapCrore": 50736.9,
+      "peRatio": 19.5,
       "debtToEquity": 2.81,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.163,
@@ -7918,7 +7918,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 531.15
+          "close": 533.1
         }
       ],
       "error": null
@@ -7926,11 +7926,11 @@
     "BHARTIARTL": {
       "ticker": "BHARTIARTL",
       "name": "BHARTI AIRTEL LIMITED",
-      "price": 1947.9,
+      "price": 1946.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1215382.11,
-      "peRatio": 38.4,
+      "marketCapCrore": 1214820.49,
+      "peRatio": 38.3,
       "debtToEquity": 1.31,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.214,
@@ -8158,7 +8158,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1947.9
+          "close": 1946.7
         }
       ],
       "error": null
@@ -8166,10 +8166,10 @@
     "RELIANCE": {
       "ticker": "RELIANCE",
       "name": "RELIANCE INDUSTRIES LTD",
-      "price": 1221.4,
+      "price": 1217.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1652999.64,
+      "marketCapCrore": 1648127.95,
       "peRatio": 20.1,
       "debtToEquity": 0.44,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -8398,7 +8398,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1221.4
+          "close": 1217.9
         }
       ],
       "error": null
@@ -8406,10 +8406,10 @@
     "IDEA": {
       "ticker": "IDEA",
       "name": "VODAFONE IDEA LIMITED",
-      "price": 10.73,
+      "price": 10.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 116252.07,
+      "marketCapCrore": 115927.05,
       "peRatio": 3.1,
       "debtToEquity": -5.38,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -8638,7 +8638,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 10.73
+          "close": 10.7
         }
       ],
       "error": null
@@ -8646,11 +8646,11 @@
     "SAREGAMA": {
       "ticker": "SAREGAMA",
       "name": "SAREGAMA INDIA LIMITED",
-      "price": 550.2,
+      "price": 550.4,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 10561.61,
-      "peRatio": 43.7,
+      "marketCapCrore": 10565.45,
+      "peRatio": 43.8,
       "debtToEquity": 0.04,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.139,
@@ -8878,7 +8878,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 550.2
+          "close": 550.4
         }
       ],
       "error": null
@@ -8886,11 +8886,11 @@
     "ZEEL": {
       "ticker": "ZEEL",
       "name": "ZEE ENTERTAINMENT ENT LTD",
-      "price": 57.58,
+      "price": 57.94,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 5530.67,
-      "peRatio": 32.3,
+      "marketCapCrore": 5565.25,
+      "peRatio": 32.6,
       "debtToEquity": 0.02,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.014,
@@ -9118,7 +9118,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 57.58
+          "close": 57.95
         }
       ],
       "error": null
@@ -9126,10 +9126,10 @@
     "SUNTV": {
       "ticker": "SUNTV",
       "name": "SUN TV NETWORK LIMITED",
-      "price": 548.3,
+      "price": 545.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 21607.66,
+      "marketCapCrore": 21509.14,
       "peRatio": 14.0,
       "debtToEquity": 0.01,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -9358,7 +9358,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 548.3
+          "close": 545.8
         }
       ],
       "error": null
@@ -9366,26 +9366,26 @@
     "INFY": {
       "ticker": "INFY",
       "name": "INFOSYS LIMITED",
-      "price": 1086.0,
+      "price": 1084.4,
       "reportedCurrency": "USD",
-      "fxRateToInr": 93.755,
-      "marketCapCrore": 439901.7,
-      "peRatio": 14.5,
+      "fxRateToInr": 93.725,
+      "marketCapCrore": 439253.6,
+      "peRatio": 14.4,
       "debtToEquity": 0.1,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.3,
       "profitMargin": 0.162,
       "netIncomeCrore": {
-        "2026": 31061.03,
-        "2025": 29607.83,
-        "2024": 29692.21,
-        "2023": 27948.37
+        "2026": 31051.09,
+        "2025": 29598.35,
+        "2024": 29682.71,
+        "2023": 27939.42
       },
       "revenueCrore": {
-        "2026": 188991.33,
-        "2025": 180731.51,
-        "2024": 174028.03,
-        "2023": 170746.61
+        "2026": 188930.86,
+        "2025": 180673.68,
+        "2024": 173972.35,
+        "2023": 170691.97
       },
       "priceHistory": [
         {
@@ -9598,7 +9598,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1086.0
+          "close": 1084.5
         }
       ],
       "error": null
@@ -9606,10 +9606,10 @@
     "TCS": {
       "ticker": "TCS",
       "name": "TATA CONSULTANCY SERV LT",
-      "price": 2491.8,
+      "price": 2490.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 901555.05,
+      "marketCapCrore": 900903.78,
       "peRatio": 17.5,
       "debtToEquity": 0.11,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -9658,7 +9658,7 @@
         },
         {
           "date": "2026-02-16",
-          "close": 2621.88
+          "close": 2621.87
         },
         {
           "date": "2026-02-23",
@@ -9838,7 +9838,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2491.2
+          "close": 2490.0
         }
       ],
       "error": null
@@ -9846,10 +9846,10 @@
     "WIPRO": {
       "ticker": "WIPRO",
       "name": "WIPRO LTD",
-      "price": 182.14,
+      "price": 182.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 180216.63,
+      "marketCapCrore": 180177.06,
       "peRatio": 14.3,
       "debtToEquity": 0.23,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -10078,7 +10078,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 182.14
+          "close": 182.1
         }
       ],
       "error": null
@@ -10086,10 +10086,10 @@
     "MARUTI": {
       "ticker": "MARUTI",
       "name": "MARUTI SUZUKI INDIA LTD.",
-      "price": 13165.0,
+      "price": 13167.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 413910.96,
+      "marketCapCrore": 413973.85,
       "peRatio": 30.8,
       "debtToEquity": 0.0,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -10318,7 +10318,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 13165.0
+          "close": 13173.0
         }
       ],
       "error": null
@@ -10326,11 +10326,11 @@
     "HYUNDAI": {
       "ticker": "HYUNDAI",
       "name": "HYUNDAI MOTOR INDIA LTD",
-      "price": 1823.2,
+      "price": 1817.3,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 148142.49,
-      "peRatio": 32.4,
+      "marketCapCrore": 147663.11,
+      "peRatio": 32.3,
       "debtToEquity": 0.05,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.241,
@@ -10558,7 +10558,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1823.2
+          "close": 1817.3
         }
       ],
       "error": null
@@ -10566,10 +10566,10 @@
     "HEROMOTOCO": {
       "ticker": "HEROMOTOCO",
       "name": "HERO MOTOCORP LIMITED",
-      "price": 5285.0,
+      "price": 5268.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 105785.52,
+      "marketCapCrore": 105445.25,
       "peRatio": 17.6,
       "debtToEquity": 0.04,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -10798,7 +10798,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 5285.0
+          "close": 5268.0
         }
       ],
       "error": null
@@ -10806,10 +10806,10 @@
     "IOC": {
       "ticker": "IOC",
       "name": "INDIAN OIL CORP LTD",
-      "price": 147.16,
+      "price": 146.87,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 207808.15,
+      "marketCapCrore": 207398.62,
       "peRatio": 4.3,
       "debtToEquity": 0.6,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -11038,7 +11038,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 147.15
+          "close": 146.87
         }
       ],
       "error": null
@@ -11046,10 +11046,10 @@
     "BPCL": {
       "ticker": "BPCL",
       "name": "BHARAT PETROLEUM CORP  LT",
-      "price": 291.35,
+      "price": 289.55,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 126402.36,
+      "marketCapCrore": 125621.42,
       "peRatio": 7.9,
       "debtToEquity": 0.54,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -11278,7 +11278,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 291.35
+          "close": 289.6
         }
       ],
       "error": null
@@ -11286,11 +11286,11 @@
     "IRCTC": {
       "ticker": "IRCTC",
       "name": "INDIAN RAIL TOUR CORP LTD",
-      "price": 429.4,
+      "price": 427.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 34352.0,
-      "peRatio": 26.1,
+      "marketCapCrore": 34232.0,
+      "peRatio": 26.0,
       "debtToEquity": 0.02,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.288,
@@ -11518,7 +11518,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 429.45
+          "close": 427.9
         }
       ],
       "error": null
@@ -11526,10 +11526,10 @@
     "INDIGO": {
       "ticker": "INDIGO",
       "name": "INTERGLOBE AVIATION LTD",
-      "price": 5354.0,
+      "price": 5342.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 206983.16,
+      "marketCapCrore": 206557.82,
       "peRatio": null,
       "debtToEquity": 11.15,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
@@ -11758,7 +11758,7 @@
         },
         {
           "date": "2026-12-28",
-          "close": 5355.0
+          "close": 5342.0
         }
       ],
       "error": null
@@ -11766,11 +11766,11 @@
     "INDHOTEL": {
       "ticker": "INDHOTEL",
       "name": "THE INDIAN HOTELS CO. LTD",
-      "price": 906.4,
+      "price": 904.45,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 129019.9,
-      "peRatio": 59.7,
+      "marketCapCrore": 128742.33,
+      "peRatio": 59.6,
       "debtToEquity": 0.22,
       "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
       "returnOnEquity": 0.165,
@@ -11998,7 +11998,6846 @@
         },
         {
           "date": "2026-12-28",
-          "close": 906.4
+          "close": 904.45
+        }
+      ],
+      "error": null
+    },
+    "BAJAJCON": {
+      "ticker": "BAJAJCON",
+      "name": "BAJAJ CONSUMER CARE LTD",
+      "price": 328.05,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 4284.93,
+      "peRatio": 17.3,
+      "debtToEquity": 0.02,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.325,
+      "profitMargin": 0.193,
+      "netIncomeCrore": {
+        "2026": 190.18,
+        "2025": 125.26,
+        "2024": 155.43,
+        "2023": 139.22
+      },
+      "revenueCrore": {
+        "2026": 1191.84,
+        "2025": 1000.38,
+        "2024": 1028.79,
+        "2023": 997.94
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 267.35
+        },
+        {
+          "date": "2026-01-05",
+          "close": 279.15
+        },
+        {
+          "date": "2026-01-12",
+          "close": 280.7
+        },
+        {
+          "date": "2026-01-19",
+          "close": 305.8
+        },
+        {
+          "date": "2026-01-26",
+          "close": 313.7
+        },
+        {
+          "date": "2026-02-02",
+          "close": 359.7
+        },
+        {
+          "date": "2026-02-09",
+          "close": 380.95
+        },
+        {
+          "date": "2026-02-16",
+          "close": 383.0
+        },
+        {
+          "date": "2026-02-23",
+          "close": 395.1
+        },
+        {
+          "date": "2026-03-02",
+          "close": 371.8
+        },
+        {
+          "date": "2026-03-09",
+          "close": 334.1
+        },
+        {
+          "date": "2026-03-16",
+          "close": 366.3
+        },
+        {
+          "date": "2026-03-23",
+          "close": 350.1
+        },
+        {
+          "date": "2026-03-30",
+          "close": 360.45
+        },
+        {
+          "date": "2026-04-06",
+          "close": 432.25
+        },
+        {
+          "date": "2026-04-13",
+          "close": 469.95
+        },
+        {
+          "date": "2026-04-20",
+          "close": 453.4
+        },
+        {
+          "date": "2026-04-27",
+          "close": 450.45
+        },
+        {
+          "date": "2026-05-04",
+          "close": 546.25
+        },
+        {
+          "date": "2026-05-11",
+          "close": 537.45
+        },
+        {
+          "date": "2026-05-18",
+          "close": 571.75
+        },
+        {
+          "date": "2026-05-25",
+          "close": 552.8
+        },
+        {
+          "date": "2026-06-01",
+          "close": 552.05
+        },
+        {
+          "date": "2026-06-08",
+          "close": 591.65
+        },
+        {
+          "date": "2026-06-15",
+          "close": 625.25
+        },
+        {
+          "date": "2026-06-22",
+          "close": 578.45
+        },
+        {
+          "date": "2026-06-29",
+          "close": 616.2
+        },
+        {
+          "date": "2026-07-06",
+          "close": 670.25
+        },
+        {
+          "date": "2026-07-13",
+          "close": 525.65
+        },
+        {
+          "date": "2026-07-20",
+          "close": 549.8
+        },
+        {
+          "date": "2026-07-27",
+          "close": 524.1
+        },
+        {
+          "date": "2026-08-03",
+          "close": 537.45
+        },
+        {
+          "date": "2026-08-10",
+          "close": 500.6
+        },
+        {
+          "date": "2026-08-17",
+          "close": 478.35
+        },
+        {
+          "date": "2026-08-24",
+          "close": 477.45
+        },
+        {
+          "date": "2026-08-31",
+          "close": 517.55
+        },
+        {
+          "date": "2026-09-07",
+          "close": 520.5
+        },
+        {
+          "date": "2026-09-14",
+          "close": 512.15
+        },
+        {
+          "date": "2026-09-21",
+          "close": 499.5
+        },
+        {
+          "date": "2026-09-28",
+          "close": 497.05
+        },
+        {
+          "date": "2026-10-05",
+          "close": 506.95
+        },
+        {
+          "date": "2026-10-12",
+          "close": 472.0
+        },
+        {
+          "date": "2026-10-19",
+          "close": 396.95
+        },
+        {
+          "date": "2026-10-26",
+          "close": 370.15
+        },
+        {
+          "date": "2026-11-02",
+          "close": 410.9
+        },
+        {
+          "date": "2026-11-09",
+          "close": 431.8
+        },
+        {
+          "date": "2026-11-16",
+          "close": 404.75
+        },
+        {
+          "date": "2026-11-23",
+          "close": 391.75
+        },
+        {
+          "date": "2026-11-30",
+          "close": 374.2
+        },
+        {
+          "date": "2026-12-07",
+          "close": 367.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 355.55
+        },
+        {
+          "date": "2026-12-21",
+          "close": 342.65
+        },
+        {
+          "date": "2026-12-28",
+          "close": 328.05
+        }
+      ],
+      "error": null
+    },
+    "BERGEPAINT": {
+      "ticker": "BERGEPAINT",
+      "name": "BERGER PAINTS (I) LTD",
+      "price": 425.25,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 49584.27,
+      "peRatio": 40.3,
+      "debtToEquity": 0.09,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.184,
+      "profitMargin": 0.097,
+      "netIncomeCrore": {
+        "2026": 1126.87,
+        "2025": 1180.4,
+        "2024": 1167.74,
+        "2023": 859.42
+      },
+      "revenueCrore": {
+        "2026": 11880.25,
+        "2025": 11544.71,
+        "2024": 11198.92,
+        "2023": 10567.84
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 520.17
+        },
+        {
+          "date": "2026-01-05",
+          "close": 510.35
+        },
+        {
+          "date": "2026-01-12",
+          "close": 515.86
+        },
+        {
+          "date": "2026-01-19",
+          "close": 500.72
+        },
+        {
+          "date": "2026-01-26",
+          "close": 459.38
+        },
+        {
+          "date": "2026-02-02",
+          "close": 468.86
+        },
+        {
+          "date": "2026-02-09",
+          "close": 458.54
+        },
+        {
+          "date": "2026-02-16",
+          "close": 452.04
+        },
+        {
+          "date": "2026-02-23",
+          "close": 452.68
+        },
+        {
+          "date": "2026-03-02",
+          "close": 437.0
+        },
+        {
+          "date": "2026-03-09",
+          "close": 404.74
+        },
+        {
+          "date": "2026-03-16",
+          "close": 413.58
+        },
+        {
+          "date": "2026-03-23",
+          "close": 411.54
+        },
+        {
+          "date": "2026-03-30",
+          "close": 419.09
+        },
+        {
+          "date": "2026-04-06",
+          "close": 450.6
+        },
+        {
+          "date": "2026-04-13",
+          "close": 465.09
+        },
+        {
+          "date": "2026-04-20",
+          "close": 456.95
+        },
+        {
+          "date": "2026-04-27",
+          "close": 469.55
+        },
+        {
+          "date": "2026-05-04",
+          "close": 511.89
+        },
+        {
+          "date": "2026-05-11",
+          "close": 529.45
+        },
+        {
+          "date": "2026-05-18",
+          "close": 497.39
+        },
+        {
+          "date": "2026-05-25",
+          "close": 496.85
+        },
+        {
+          "date": "2026-06-01",
+          "close": 486.58
+        },
+        {
+          "date": "2026-06-08",
+          "close": 511.29
+        },
+        {
+          "date": "2026-06-15",
+          "close": 546.57
+        },
+        {
+          "date": "2026-06-22",
+          "close": 534.61
+        },
+        {
+          "date": "2026-06-29",
+          "close": 515.56
+        },
+        {
+          "date": "2026-07-06",
+          "close": 493.52
+        },
+        {
+          "date": "2026-07-13",
+          "close": 490.0
+        },
+        {
+          "date": "2026-07-20",
+          "close": 494.22
+        },
+        {
+          "date": "2026-07-27",
+          "close": 516.55
+        },
+        {
+          "date": "2026-08-03",
+          "close": 530.55
+        },
+        {
+          "date": "2026-08-10",
+          "close": 545.1
+        },
+        {
+          "date": "2026-08-17",
+          "close": 524.4
+        },
+        {
+          "date": "2026-08-24",
+          "close": 494.35
+        },
+        {
+          "date": "2026-08-31",
+          "close": 485.3
+        },
+        {
+          "date": "2026-09-07",
+          "close": 458.05
+        },
+        {
+          "date": "2026-09-14",
+          "close": 458.65
+        },
+        {
+          "date": "2026-09-21",
+          "close": 458.35
+        },
+        {
+          "date": "2026-09-28",
+          "close": 452.4
+        },
+        {
+          "date": "2026-10-05",
+          "close": 471.9
+        },
+        {
+          "date": "2026-10-12",
+          "close": 473.95
+        },
+        {
+          "date": "2026-10-19",
+          "close": 466.35
+        },
+        {
+          "date": "2026-10-26",
+          "close": 465.1
+        },
+        {
+          "date": "2026-11-02",
+          "close": 481.25
+        },
+        {
+          "date": "2026-11-09",
+          "close": 475.5
+        },
+        {
+          "date": "2026-11-16",
+          "close": 464.45
+        },
+        {
+          "date": "2026-11-23",
+          "close": 466.85
+        },
+        {
+          "date": "2026-11-30",
+          "close": 475.5
+        },
+        {
+          "date": "2026-12-07",
+          "close": 439.35
+        },
+        {
+          "date": "2026-12-14",
+          "close": 443.2
+        },
+        {
+          "date": "2026-12-21",
+          "close": 425.2
+        },
+        {
+          "date": "2026-12-28",
+          "close": 425.25
+        }
+      ],
+      "error": null
+    },
+    "KANSAINER": {
+      "ticker": "KANSAINER",
+      "name": "KANSAI NEROLAC PAINTS LTD",
+      "price": 177.2,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 14333.31,
+      "peRatio": 23.4,
+      "debtToEquity": 0.05,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.09,
+      "profitMargin": 0.071,
+      "netIncomeCrore": {
+        "2026": 589.47,
+        "2025": 1142.95,
+        "2024": 1185.44,
+        "2023": 473.58
+      },
+      "revenueCrore": {
+        "2026": 8051.91,
+        "2025": 7822.97,
+        "2024": 7801.44,
+        "2023": 7542.73
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 238.24
+        },
+        {
+          "date": "2026-01-05",
+          "close": 229.72
+        },
+        {
+          "date": "2026-01-12",
+          "close": 228.71
+        },
+        {
+          "date": "2026-01-19",
+          "close": 224.41
+        },
+        {
+          "date": "2026-01-26",
+          "close": 222.73
+        },
+        {
+          "date": "2026-02-02",
+          "close": 211.83
+        },
+        {
+          "date": "2026-02-09",
+          "close": 197.68
+        },
+        {
+          "date": "2026-02-16",
+          "close": 196.35
+        },
+        {
+          "date": "2026-02-23",
+          "close": 201.11
+        },
+        {
+          "date": "2026-03-02",
+          "close": 186.96
+        },
+        {
+          "date": "2026-03-09",
+          "close": 180.0
+        },
+        {
+          "date": "2026-03-16",
+          "close": 164.81
+        },
+        {
+          "date": "2026-03-23",
+          "close": 168.49
+        },
+        {
+          "date": "2026-03-30",
+          "close": 176.5
+        },
+        {
+          "date": "2026-04-06",
+          "close": 189.27
+        },
+        {
+          "date": "2026-04-13",
+          "close": 200.7
+        },
+        {
+          "date": "2026-04-20",
+          "close": 194.83
+        },
+        {
+          "date": "2026-04-27",
+          "close": 194.87
+        },
+        {
+          "date": "2026-05-04",
+          "close": 217.76
+        },
+        {
+          "date": "2026-05-11",
+          "close": 219.46
+        },
+        {
+          "date": "2026-05-18",
+          "close": 215.37
+        },
+        {
+          "date": "2026-05-25",
+          "close": 215.49
+        },
+        {
+          "date": "2026-06-01",
+          "close": 208.41
+        },
+        {
+          "date": "2026-06-08",
+          "close": 213.95
+        },
+        {
+          "date": "2026-06-15",
+          "close": 208.65
+        },
+        {
+          "date": "2026-06-22",
+          "close": 209.91
+        },
+        {
+          "date": "2026-06-29",
+          "close": 211.83
+        },
+        {
+          "date": "2026-07-06",
+          "close": 202.64
+        },
+        {
+          "date": "2026-07-13",
+          "close": 201.28
+        },
+        {
+          "date": "2026-07-20",
+          "close": 193.19
+        },
+        {
+          "date": "2026-07-27",
+          "close": 196.74
+        },
+        {
+          "date": "2026-08-03",
+          "close": 212.35
+        },
+        {
+          "date": "2026-08-10",
+          "close": 204.75
+        },
+        {
+          "date": "2026-08-17",
+          "close": 205.85
+        },
+        {
+          "date": "2026-08-24",
+          "close": 195.77
+        },
+        {
+          "date": "2026-08-31",
+          "close": 194.2
+        },
+        {
+          "date": "2026-09-07",
+          "close": 188.6
+        },
+        {
+          "date": "2026-09-14",
+          "close": 183.96
+        },
+        {
+          "date": "2026-09-21",
+          "close": 180.63
+        },
+        {
+          "date": "2026-09-28",
+          "close": 175.27
+        },
+        {
+          "date": "2026-10-05",
+          "close": 181.29
+        },
+        {
+          "date": "2026-10-12",
+          "close": 185.23
+        },
+        {
+          "date": "2026-10-19",
+          "close": 181.2
+        },
+        {
+          "date": "2026-10-26",
+          "close": 176.28
+        },
+        {
+          "date": "2026-11-02",
+          "close": 197.79
+        },
+        {
+          "date": "2026-11-09",
+          "close": 201.1
+        },
+        {
+          "date": "2026-11-16",
+          "close": 197.94
+        },
+        {
+          "date": "2026-11-23",
+          "close": 196.19
+        },
+        {
+          "date": "2026-11-30",
+          "close": 189.03
+        },
+        {
+          "date": "2026-12-07",
+          "close": 192.15
+        },
+        {
+          "date": "2026-12-14",
+          "close": 187.5
+        },
+        {
+          "date": "2026-12-21",
+          "close": 178.75
+        },
+        {
+          "date": "2026-12-28",
+          "close": 177.29
+        }
+      ],
+      "error": null
+    },
+    "RBA": {
+      "ticker": "RBA",
+      "name": "RESTAURANT BRAND ASIA LTD",
+      "price": 88.14,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 6277.57,
+      "peRatio": null,
+      "debtToEquity": 2.73,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": -0.125,
+      "profitMargin": -0.044,
+      "netIncomeCrore": {
+        "2026": -187.08,
+        "2025": -216.2,
+        "2024": -217.94,
+        "2023": -221.23
+      },
+      "revenueCrore": {
+        "2026": 2822.64,
+        "2025": 2550.72,
+        "2024": 2437.06,
+        "2023": 2054.28
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 65.04
+        },
+        {
+          "date": "2026-01-05",
+          "close": 65.87
+        },
+        {
+          "date": "2026-01-12",
+          "close": 67.77
+        },
+        {
+          "date": "2026-01-19",
+          "close": 64.04
+        },
+        {
+          "date": "2026-01-26",
+          "close": 63.94
+        },
+        {
+          "date": "2026-02-02",
+          "close": 64.28
+        },
+        {
+          "date": "2026-02-09",
+          "close": 64.11
+        },
+        {
+          "date": "2026-02-16",
+          "close": 63.83
+        },
+        {
+          "date": "2026-02-23",
+          "close": 63.55
+        },
+        {
+          "date": "2026-03-02",
+          "close": 63.25
+        },
+        {
+          "date": "2026-03-09",
+          "close": 61.07
+        },
+        {
+          "date": "2026-03-16",
+          "close": 61.13
+        },
+        {
+          "date": "2026-03-23",
+          "close": 58.13
+        },
+        {
+          "date": "2026-03-30",
+          "close": 61.05
+        },
+        {
+          "date": "2026-04-06",
+          "close": 62.7
+        },
+        {
+          "date": "2026-04-13",
+          "close": 63.27
+        },
+        {
+          "date": "2026-04-20",
+          "close": 63.43
+        },
+        {
+          "date": "2026-04-27",
+          "close": 65.36
+        },
+        {
+          "date": "2026-05-04",
+          "close": 68.09
+        },
+        {
+          "date": "2026-05-11",
+          "close": 67.74
+        },
+        {
+          "date": "2026-05-18",
+          "close": 67.7
+        },
+        {
+          "date": "2026-05-25",
+          "close": 68.66
+        },
+        {
+          "date": "2026-06-01",
+          "close": 68.71
+        },
+        {
+          "date": "2026-06-08",
+          "close": 68.85
+        },
+        {
+          "date": "2026-06-15",
+          "close": 73.67
+        },
+        {
+          "date": "2026-06-22",
+          "close": 79.38
+        },
+        {
+          "date": "2026-06-29",
+          "close": 75.72
+        },
+        {
+          "date": "2026-07-06",
+          "close": 73.52
+        },
+        {
+          "date": "2026-07-13",
+          "close": 66.48
+        },
+        {
+          "date": "2026-07-20",
+          "close": 65.16
+        },
+        {
+          "date": "2026-07-27",
+          "close": 66.64
+        },
+        {
+          "date": "2026-08-03",
+          "close": 94.92
+        },
+        {
+          "date": "2026-08-10",
+          "close": 99.08
+        },
+        {
+          "date": "2026-08-17",
+          "close": 104.24
+        },
+        {
+          "date": "2026-08-24",
+          "close": 100.97
+        },
+        {
+          "date": "2026-08-31",
+          "close": 97.15
+        },
+        {
+          "date": "2026-09-07",
+          "close": 98.05
+        },
+        {
+          "date": "2026-09-14",
+          "close": 95.12
+        },
+        {
+          "date": "2026-09-21",
+          "close": 92.51
+        },
+        {
+          "date": "2026-09-28",
+          "close": 92.22
+        },
+        {
+          "date": "2026-10-05",
+          "close": 91.1
+        },
+        {
+          "date": "2026-10-12",
+          "close": 92.32
+        },
+        {
+          "date": "2026-10-19",
+          "close": 88.25
+        },
+        {
+          "date": "2026-10-26",
+          "close": 87.74
+        },
+        {
+          "date": "2026-11-02",
+          "close": 89.84
+        },
+        {
+          "date": "2026-11-09",
+          "close": 90.19
+        },
+        {
+          "date": "2026-11-16",
+          "close": 89.84
+        },
+        {
+          "date": "2026-11-23",
+          "close": 88.29
+        },
+        {
+          "date": "2026-11-30",
+          "close": 90.36
+        },
+        {
+          "date": "2026-12-07",
+          "close": 95.45
+        },
+        {
+          "date": "2026-12-14",
+          "close": 93.75
+        },
+        {
+          "date": "2026-12-21",
+          "close": 89.15
+        },
+        {
+          "date": "2026-12-28",
+          "close": 88.14
+        }
+      ],
+      "error": null
+    },
+    "WESTLIFE": {
+      "ticker": "WESTLIFE",
+      "name": "WESTLIFE FOODWORLD LTD",
+      "price": 581.55,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 9026.57,
+      "peRatio": 4473.5,
+      "debtToEquity": 2.92,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.003,
+      "profitMargin": 0.001,
+      "netIncomeCrore": {
+        "2026": 32.33,
+        "2025": 12.15,
+        "2024": 69.21,
+        "2023": 111.58
+      },
+      "revenueCrore": {
+        "2026": 2625.56,
+        "2025": 2491.19,
+        "2024": 2391.81,
+        "2023": 2278.18
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 538.28
+        },
+        {
+          "date": "2026-01-05",
+          "close": 502.25
+        },
+        {
+          "date": "2026-01-12",
+          "close": 487.16
+        },
+        {
+          "date": "2026-01-19",
+          "close": 490.86
+        },
+        {
+          "date": "2026-01-26",
+          "close": 480.37
+        },
+        {
+          "date": "2026-02-02",
+          "close": 541.88
+        },
+        {
+          "date": "2026-02-09",
+          "close": 521.44
+        },
+        {
+          "date": "2026-02-16",
+          "close": 507.4
+        },
+        {
+          "date": "2026-02-23",
+          "close": 494.51
+        },
+        {
+          "date": "2026-03-02",
+          "close": 490.66
+        },
+        {
+          "date": "2026-03-09",
+          "close": 459.13
+        },
+        {
+          "date": "2026-03-16",
+          "close": 437.25
+        },
+        {
+          "date": "2026-03-23",
+          "close": 442.09
+        },
+        {
+          "date": "2026-03-30",
+          "close": 459.63
+        },
+        {
+          "date": "2026-04-06",
+          "close": 466.03
+        },
+        {
+          "date": "2026-04-13",
+          "close": 464.03
+        },
+        {
+          "date": "2026-04-20",
+          "close": 462.43
+        },
+        {
+          "date": "2026-04-27",
+          "close": 475.52
+        },
+        {
+          "date": "2026-05-04",
+          "close": 504.85
+        },
+        {
+          "date": "2026-05-11",
+          "close": 472.87
+        },
+        {
+          "date": "2026-05-18",
+          "close": 471.02
+        },
+        {
+          "date": "2026-05-25",
+          "close": 449.59
+        },
+        {
+          "date": "2026-06-01",
+          "close": 443.89
+        },
+        {
+          "date": "2026-06-08",
+          "close": 445.54
+        },
+        {
+          "date": "2026-06-15",
+          "close": 466.78
+        },
+        {
+          "date": "2026-06-22",
+          "close": 485.96
+        },
+        {
+          "date": "2026-06-29",
+          "close": 507.45
+        },
+        {
+          "date": "2026-07-06",
+          "close": 507.25
+        },
+        {
+          "date": "2026-07-13",
+          "close": 458.78
+        },
+        {
+          "date": "2026-07-20",
+          "close": 458.83
+        },
+        {
+          "date": "2026-07-27",
+          "close": 506.75
+        },
+        {
+          "date": "2026-08-03",
+          "close": 594.85
+        },
+        {
+          "date": "2026-08-10",
+          "close": 582.9
+        },
+        {
+          "date": "2026-08-17",
+          "close": 588.15
+        },
+        {
+          "date": "2026-08-24",
+          "close": 555.75
+        },
+        {
+          "date": "2026-08-31",
+          "close": 530.6
+        },
+        {
+          "date": "2026-09-07",
+          "close": 569.6
+        },
+        {
+          "date": "2026-09-14",
+          "close": 564.4
+        },
+        {
+          "date": "2026-09-21",
+          "close": 578.1
+        },
+        {
+          "date": "2026-09-28",
+          "close": 588.05
+        },
+        {
+          "date": "2026-10-05",
+          "close": 580.6
+        },
+        {
+          "date": "2026-10-12",
+          "close": 579.15
+        },
+        {
+          "date": "2026-10-19",
+          "close": 567.9
+        },
+        {
+          "date": "2026-10-26",
+          "close": 593.8
+        },
+        {
+          "date": "2026-11-02",
+          "close": 663.3
+        },
+        {
+          "date": "2026-11-09",
+          "close": 659.05
+        },
+        {
+          "date": "2026-11-16",
+          "close": 658.3
+        },
+        {
+          "date": "2026-11-23",
+          "close": 612.3
+        },
+        {
+          "date": "2026-11-30",
+          "close": 619.4
+        },
+        {
+          "date": "2026-12-07",
+          "close": 630.85
+        },
+        {
+          "date": "2026-12-14",
+          "close": 575.4
+        },
+        {
+          "date": "2026-12-21",
+          "close": 572.6
+        },
+        {
+          "date": "2026-12-28",
+          "close": 581.55
+        }
+      ],
+      "error": null
+    },
+    "ABFRL": {
+      "ticker": "ABFRL",
+      "name": "ADITYA BIRLA FASHION & RT",
+      "price": 33.62,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 4090.89,
+      "peRatio": null,
+      "debtToEquity": 1.06,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": -0.15,
+      "profitMargin": -0.102,
+      "netIncomeCrore": {
+        "2026": -775.89,
+        "2025": -375.82,
+        "2024": -628.02,
+        "2023": -36.0
+      },
+      "revenueCrore": {
+        "2026": 8176.92,
+        "2025": 7354.73,
+        "2024": 6441.49,
+        "2023": 12417.9
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 78.16
+        },
+        {
+          "date": "2026-01-05",
+          "close": 74.54
+        },
+        {
+          "date": "2026-01-12",
+          "close": 71.3
+        },
+        {
+          "date": "2026-01-19",
+          "close": 61.64
+        },
+        {
+          "date": "2026-01-26",
+          "close": 64.78
+        },
+        {
+          "date": "2026-02-02",
+          "close": 68.82
+        },
+        {
+          "date": "2026-02-09",
+          "close": 73.8
+        },
+        {
+          "date": "2026-02-16",
+          "close": 69.85
+        },
+        {
+          "date": "2026-02-23",
+          "close": 66.93
+        },
+        {
+          "date": "2026-03-02",
+          "close": 62.42
+        },
+        {
+          "date": "2026-03-09",
+          "close": 59.28
+        },
+        {
+          "date": "2026-03-16",
+          "close": 59.98
+        },
+        {
+          "date": "2026-03-23",
+          "close": 57.05
+        },
+        {
+          "date": "2026-03-30",
+          "close": 57.66
+        },
+        {
+          "date": "2026-04-06",
+          "close": 60.33
+        },
+        {
+          "date": "2026-04-13",
+          "close": 64.11
+        },
+        {
+          "date": "2026-04-20",
+          "close": 61.79
+        },
+        {
+          "date": "2026-04-27",
+          "close": 64.2
+        },
+        {
+          "date": "2026-05-04",
+          "close": 66.33
+        },
+        {
+          "date": "2026-05-11",
+          "close": 62.66
+        },
+        {
+          "date": "2026-05-18",
+          "close": 67.35
+        },
+        {
+          "date": "2026-05-25",
+          "close": 64.61
+        },
+        {
+          "date": "2026-06-01",
+          "close": 60.09
+        },
+        {
+          "date": "2026-06-08",
+          "close": 59.9
+        },
+        {
+          "date": "2026-06-15",
+          "close": 60.64
+        },
+        {
+          "date": "2026-06-22",
+          "close": 60.12
+        },
+        {
+          "date": "2026-06-29",
+          "close": 62.47
+        },
+        {
+          "date": "2026-07-06",
+          "close": 60.02
+        },
+        {
+          "date": "2026-07-13",
+          "close": 57.85
+        },
+        {
+          "date": "2026-07-20",
+          "close": 56.25
+        },
+        {
+          "date": "2026-07-27",
+          "close": 60.24
+        },
+        {
+          "date": "2026-08-03",
+          "close": 63.33
+        },
+        {
+          "date": "2026-08-10",
+          "close": 55.98
+        },
+        {
+          "date": "2026-08-17",
+          "close": 54.35
+        },
+        {
+          "date": "2026-08-24",
+          "close": 52.49
+        },
+        {
+          "date": "2026-08-31",
+          "close": 52.97
+        },
+        {
+          "date": "2026-09-07",
+          "close": 50.44
+        },
+        {
+          "date": "2026-09-14",
+          "close": 50.16
+        },
+        {
+          "date": "2026-09-21",
+          "close": 49.14
+        },
+        {
+          "date": "2026-09-28",
+          "close": 44.53
+        },
+        {
+          "date": "2026-10-05",
+          "close": 43.65
+        },
+        {
+          "date": "2026-10-12",
+          "close": 44.83
+        },
+        {
+          "date": "2026-10-19",
+          "close": 39.77
+        },
+        {
+          "date": "2026-10-26",
+          "close": 38.78
+        },
+        {
+          "date": "2026-11-02",
+          "close": 39.88
+        },
+        {
+          "date": "2026-11-09",
+          "close": 39.29
+        },
+        {
+          "date": "2026-11-16",
+          "close": 37.75
+        },
+        {
+          "date": "2026-11-23",
+          "close": 38.36
+        },
+        {
+          "date": "2026-11-30",
+          "close": 38.37
+        },
+        {
+          "date": "2026-12-07",
+          "close": 36.33
+        },
+        {
+          "date": "2026-12-14",
+          "close": 35.26
+        },
+        {
+          "date": "2026-12-21",
+          "close": 32.97
+        },
+        {
+          "date": "2026-12-28",
+          "close": 33.62
+        }
+      ],
+      "error": null
+    },
+    "KALYANKJIL": {
+      "ticker": "KALYANKJIL",
+      "name": "KALYAN JEWELLERS IND LTD",
+      "price": 720.85,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 74449.5,
+      "peRatio": 46.5,
+      "debtToEquity": 0.97,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.267,
+      "profitMargin": 0.039,
+      "netIncomeCrore": {
+        "2026": 1350.39,
+        "2025": 714.8,
+        "2024": 597.35,
+        "2023": 433.11
+      },
+      "revenueCrore": {
+        "2026": 35742.86,
+        "2025": 25045.07,
+        "2024": 18515.55,
+        "2023": 14071.45
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 493.69
+        },
+        {
+          "date": "2026-01-05",
+          "close": 504.84
+        },
+        {
+          "date": "2026-01-12",
+          "close": 465.6
+        },
+        {
+          "date": "2026-01-19",
+          "close": 365.71
+        },
+        {
+          "date": "2026-01-26",
+          "close": 367.4
+        },
+        {
+          "date": "2026-02-02",
+          "close": 378.7
+        },
+        {
+          "date": "2026-02-09",
+          "close": 416.35
+        },
+        {
+          "date": "2026-02-16",
+          "close": 399.57
+        },
+        {
+          "date": "2026-02-23",
+          "close": 408.43
+        },
+        {
+          "date": "2026-03-02",
+          "close": 393.94
+        },
+        {
+          "date": "2026-03-09",
+          "close": 377.46
+        },
+        {
+          "date": "2026-03-16",
+          "close": 381.14
+        },
+        {
+          "date": "2026-03-23",
+          "close": 386.77
+        },
+        {
+          "date": "2026-03-30",
+          "close": 392.75
+        },
+        {
+          "date": "2026-04-06",
+          "close": 447.32
+        },
+        {
+          "date": "2026-04-13",
+          "close": 425.12
+        },
+        {
+          "date": "2026-04-20",
+          "close": 403.65
+        },
+        {
+          "date": "2026-04-27",
+          "close": 411.07
+        },
+        {
+          "date": "2026-05-04",
+          "close": 422.82
+        },
+        {
+          "date": "2026-05-11",
+          "close": 351.62
+        },
+        {
+          "date": "2026-05-18",
+          "close": 350.97
+        },
+        {
+          "date": "2026-05-25",
+          "close": 353.61
+        },
+        {
+          "date": "2026-06-01",
+          "close": 370.34
+        },
+        {
+          "date": "2026-06-08",
+          "close": 343.35
+        },
+        {
+          "date": "2026-06-15",
+          "close": 381.94
+        },
+        {
+          "date": "2026-06-22",
+          "close": 376.26
+        },
+        {
+          "date": "2026-06-29",
+          "close": 380.5
+        },
+        {
+          "date": "2026-07-06",
+          "close": 474.22
+        },
+        {
+          "date": "2026-07-13",
+          "close": 572.07
+        },
+        {
+          "date": "2026-07-20",
+          "close": 571.22
+        },
+        {
+          "date": "2026-07-27",
+          "close": 610.11
+        },
+        {
+          "date": "2026-08-03",
+          "close": 603.84
+        },
+        {
+          "date": "2026-08-10",
+          "close": 605.78
+        },
+        {
+          "date": "2026-08-17",
+          "close": 601.1
+        },
+        {
+          "date": "2026-08-24",
+          "close": 613.3
+        },
+        {
+          "date": "2026-08-31",
+          "close": 596.37
+        },
+        {
+          "date": "2026-09-07",
+          "close": 601.15
+        },
+        {
+          "date": "2026-09-14",
+          "close": 581.85
+        },
+        {
+          "date": "2026-09-21",
+          "close": 573.0
+        },
+        {
+          "date": "2026-09-28",
+          "close": 528.5
+        },
+        {
+          "date": "2026-10-05",
+          "close": 554.0
+        },
+        {
+          "date": "2026-10-12",
+          "close": 558.0
+        },
+        {
+          "date": "2026-10-19",
+          "close": 512.0
+        },
+        {
+          "date": "2026-10-26",
+          "close": 498.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 592.0
+        },
+        {
+          "date": "2026-11-09",
+          "close": 697.0
+        },
+        {
+          "date": "2026-11-16",
+          "close": 638.7
+        },
+        {
+          "date": "2026-11-23",
+          "close": 659.5
+        },
+        {
+          "date": "2026-11-30",
+          "close": 677.5
+        },
+        {
+          "date": "2026-12-07",
+          "close": 689.4
+        },
+        {
+          "date": "2026-12-14",
+          "close": 725.8
+        },
+        {
+          "date": "2026-12-21",
+          "close": 717.3
+        },
+        {
+          "date": "2026-12-28",
+          "close": 720.85
+        }
+      ],
+      "error": null
+    },
+    "LUXIND": {
+      "ticker": "LUXIND",
+      "name": "LUX INDUSTRIES LIMITED",
+      "price": 1102.7,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 3316.0,
+      "peRatio": 32.3,
+      "debtToEquity": 0.34,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.059,
+      "profitMargin": 0.036,
+      "netIncomeCrore": {
+        "2026": 103.8,
+        "2025": 165.31,
+        "2024": 129.52,
+        "2023": 142.03
+      },
+      "revenueCrore": {
+        "2026": 2928.74,
+        "2025": 2583.06,
+        "2024": 2345.29,
+        "2023": 2381.8
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 1108.77
+        },
+        {
+          "date": "2026-01-05",
+          "close": 1017.44
+        },
+        {
+          "date": "2026-01-12",
+          "close": 937.4
+        },
+        {
+          "date": "2026-01-19",
+          "close": 892.48
+        },
+        {
+          "date": "2026-01-26",
+          "close": 906.86
+        },
+        {
+          "date": "2026-02-02",
+          "close": 976.87
+        },
+        {
+          "date": "2026-02-09",
+          "close": 977.72
+        },
+        {
+          "date": "2026-02-16",
+          "close": 931.26
+        },
+        {
+          "date": "2026-02-23",
+          "close": 899.02
+        },
+        {
+          "date": "2026-03-02",
+          "close": 892.93
+        },
+        {
+          "date": "2026-03-09",
+          "close": 862.09
+        },
+        {
+          "date": "2026-03-16",
+          "close": 939.29
+        },
+        {
+          "date": "2026-03-23",
+          "close": 875.32
+        },
+        {
+          "date": "2026-03-30",
+          "close": 909.8
+        },
+        {
+          "date": "2026-04-06",
+          "close": 1344.42
+        },
+        {
+          "date": "2026-04-13",
+          "close": 1482.9
+        },
+        {
+          "date": "2026-04-20",
+          "close": 1650.93
+        },
+        {
+          "date": "2026-04-27",
+          "close": 1395.52
+        },
+        {
+          "date": "2026-05-04",
+          "close": 1560.1
+        },
+        {
+          "date": "2026-05-11",
+          "close": 1364.48
+        },
+        {
+          "date": "2026-05-18",
+          "close": 1310.98
+        },
+        {
+          "date": "2026-05-25",
+          "close": 1377.65
+        },
+        {
+          "date": "2026-06-01",
+          "close": 1340.82
+        },
+        {
+          "date": "2026-06-08",
+          "close": 1264.07
+        },
+        {
+          "date": "2026-06-15",
+          "close": 1243.81
+        },
+        {
+          "date": "2026-06-22",
+          "close": 1217.66
+        },
+        {
+          "date": "2026-06-29",
+          "close": 1242.21
+        },
+        {
+          "date": "2026-07-06",
+          "close": 1274.05
+        },
+        {
+          "date": "2026-07-13",
+          "close": 1275.75
+        },
+        {
+          "date": "2026-07-20",
+          "close": 1224.25
+        },
+        {
+          "date": "2026-07-27",
+          "close": 1245.21
+        },
+        {
+          "date": "2026-08-03",
+          "close": 1266.96
+        },
+        {
+          "date": "2026-08-10",
+          "close": 1185.82
+        },
+        {
+          "date": "2026-08-17",
+          "close": 1201.09
+        },
+        {
+          "date": "2026-08-24",
+          "close": 1197.2
+        },
+        {
+          "date": "2026-08-31",
+          "close": 1172.85
+        },
+        {
+          "date": "2026-09-07",
+          "close": 1096.49
+        },
+        {
+          "date": "2026-09-14",
+          "close": 1139.2
+        },
+        {
+          "date": "2026-09-21",
+          "close": 1174.7
+        },
+        {
+          "date": "2026-09-28",
+          "close": 1092.0
+        },
+        {
+          "date": "2026-10-05",
+          "close": 1130.2
+        },
+        {
+          "date": "2026-10-12",
+          "close": 1177.9
+        },
+        {
+          "date": "2026-10-19",
+          "close": 1014.6
+        },
+        {
+          "date": "2026-10-26",
+          "close": 1122.6
+        },
+        {
+          "date": "2026-11-02",
+          "close": 1169.3
+        },
+        {
+          "date": "2026-11-09",
+          "close": 1187.6
+        },
+        {
+          "date": "2026-11-16",
+          "close": 1144.5
+        },
+        {
+          "date": "2026-11-23",
+          "close": 1134.9
+        },
+        {
+          "date": "2026-11-30",
+          "close": 1140.4
+        },
+        {
+          "date": "2026-12-07",
+          "close": 1175.1
+        },
+        {
+          "date": "2026-12-14",
+          "close": 1167.2
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1126.4
+        },
+        {
+          "date": "2026-12-28",
+          "close": 1102.7
+        }
+      ],
+      "error": null
+    },
+    "RUPA": {
+      "ticker": "RUPA",
+      "name": "RUPA & COMPANY LTD",
+      "price": 107.45,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 854.71,
+      "peRatio": 10.9,
+      "debtToEquity": 0.24,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.075,
+      "profitMargin": 0.061,
+      "netIncomeCrore": {
+        "2026": 72.49,
+        "2025": 83.29,
+        "2024": 69.78,
+        "2023": 53.73
+      },
+      "revenueCrore": {
+        "2026": 1259.1,
+        "2025": 1239.32,
+        "2024": 1216.51,
+        "2023": 1143.08
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 158.23
+        },
+        {
+          "date": "2026-01-05",
+          "close": 158.17
+        },
+        {
+          "date": "2026-01-12",
+          "close": 154.66
+        },
+        {
+          "date": "2026-01-19",
+          "close": 147.2
+        },
+        {
+          "date": "2026-01-26",
+          "close": 145.42
+        },
+        {
+          "date": "2026-02-02",
+          "close": 144.09
+        },
+        {
+          "date": "2026-02-09",
+          "close": 143.19
+        },
+        {
+          "date": "2026-02-16",
+          "close": 140.07
+        },
+        {
+          "date": "2026-02-23",
+          "close": 135.47
+        },
+        {
+          "date": "2026-03-02",
+          "close": 131.5
+        },
+        {
+          "date": "2026-03-09",
+          "close": 123.82
+        },
+        {
+          "date": "2026-03-16",
+          "close": 121.28
+        },
+        {
+          "date": "2026-03-23",
+          "close": 112.37
+        },
+        {
+          "date": "2026-03-30",
+          "close": 119.8
+        },
+        {
+          "date": "2026-04-06",
+          "close": 131.72
+        },
+        {
+          "date": "2026-04-13",
+          "close": 139.5
+        },
+        {
+          "date": "2026-04-20",
+          "close": 153.44
+        },
+        {
+          "date": "2026-04-27",
+          "close": 148.58
+        },
+        {
+          "date": "2026-05-04",
+          "close": 149.19
+        },
+        {
+          "date": "2026-05-11",
+          "close": 139.36
+        },
+        {
+          "date": "2026-05-18",
+          "close": 143.15
+        },
+        {
+          "date": "2026-05-25",
+          "close": 151.25
+        },
+        {
+          "date": "2026-06-01",
+          "close": 149.62
+        },
+        {
+          "date": "2026-06-08",
+          "close": 146.32
+        },
+        {
+          "date": "2026-06-15",
+          "close": 157.33
+        },
+        {
+          "date": "2026-06-22",
+          "close": 163.61
+        },
+        {
+          "date": "2026-06-29",
+          "close": 171.78
+        },
+        {
+          "date": "2026-07-06",
+          "close": 166.1
+        },
+        {
+          "date": "2026-07-13",
+          "close": 161.61
+        },
+        {
+          "date": "2026-07-20",
+          "close": 159.7
+        },
+        {
+          "date": "2026-07-27",
+          "close": 157.61
+        },
+        {
+          "date": "2026-08-03",
+          "close": 161.33
+        },
+        {
+          "date": "2026-08-10",
+          "close": 147.82
+        },
+        {
+          "date": "2026-08-17",
+          "close": 150.25
+        },
+        {
+          "date": "2026-08-24",
+          "close": 146.3
+        },
+        {
+          "date": "2026-08-31",
+          "close": 141.4
+        },
+        {
+          "date": "2026-09-07",
+          "close": 137.48
+        },
+        {
+          "date": "2026-09-14",
+          "close": 137.16
+        },
+        {
+          "date": "2026-09-21",
+          "close": 136.07
+        },
+        {
+          "date": "2026-09-28",
+          "close": 130.58
+        },
+        {
+          "date": "2026-10-05",
+          "close": 124.74
+        },
+        {
+          "date": "2026-10-12",
+          "close": 135.95
+        },
+        {
+          "date": "2026-10-19",
+          "close": 117.86
+        },
+        {
+          "date": "2026-10-26",
+          "close": 119.06
+        },
+        {
+          "date": "2026-11-02",
+          "close": 124.51
+        },
+        {
+          "date": "2026-11-09",
+          "close": 123.59
+        },
+        {
+          "date": "2026-11-16",
+          "close": 118.84
+        },
+        {
+          "date": "2026-11-23",
+          "close": 118.61
+        },
+        {
+          "date": "2026-11-30",
+          "close": 116.22
+        },
+        {
+          "date": "2026-12-07",
+          "close": 118.49
+        },
+        {
+          "date": "2026-12-14",
+          "close": 113.09
+        },
+        {
+          "date": "2026-12-21",
+          "close": 109.68
+        },
+        {
+          "date": "2026-12-28",
+          "close": 107.45
+        }
+      ],
+      "error": null
+    },
+    "AXISBANK": {
+      "ticker": "AXISBANK",
+      "name": "AXIS BANK LIMITED",
+      "price": 1402.5,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 437045.11,
+      "peRatio": 14.6,
+      "debtToEquity": 1.3,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.139,
+      "profitMargin": 0.37,
+      "netIncomeCrore": {
+        "2026": 26384.85,
+        "2025": 28055.11,
+        "2024": 26386.2,
+        "2023": 10818.45
+      },
+      "revenueCrore": {
+        "2026": 88067.31,
+        "2025": 84668.33,
+        "2024": 76603.04,
+        "2023": 62415.84
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 1265.92
+        },
+        {
+          "date": "2026-01-05",
+          "close": 1271.02
+        },
+        {
+          "date": "2026-01-12",
+          "close": 1293.2
+        },
+        {
+          "date": "2026-01-19",
+          "close": 1257.03
+        },
+        {
+          "date": "2026-01-26",
+          "close": 1339.37
+        },
+        {
+          "date": "2026-02-02",
+          "close": 1340.57
+        },
+        {
+          "date": "2026-02-09",
+          "close": 1331.27
+        },
+        {
+          "date": "2026-02-16",
+          "close": 1367.25
+        },
+        {
+          "date": "2026-02-23",
+          "close": 1382.83
+        },
+        {
+          "date": "2026-03-02",
+          "close": 1314.79
+        },
+        {
+          "date": "2026-03-09",
+          "close": 1196.38
+        },
+        {
+          "date": "2026-03-16",
+          "close": 1202.97
+        },
+        {
+          "date": "2026-03-23",
+          "close": 1204.27
+        },
+        {
+          "date": "2026-03-30",
+          "close": 1196.98
+        },
+        {
+          "date": "2026-04-06",
+          "close": 1349.76
+        },
+        {
+          "date": "2026-04-13",
+          "close": 1358.05
+        },
+        {
+          "date": "2026-04-20",
+          "close": 1364.85
+        },
+        {
+          "date": "2026-04-27",
+          "close": 1267.32
+        },
+        {
+          "date": "2026-05-04",
+          "close": 1267.32
+        },
+        {
+          "date": "2026-05-11",
+          "close": 1243.84
+        },
+        {
+          "date": "2026-05-18",
+          "close": 1284.41
+        },
+        {
+          "date": "2026-05-25",
+          "close": 1285.61
+        },
+        {
+          "date": "2026-06-01",
+          "close": 1271.32
+        },
+        {
+          "date": "2026-06-08",
+          "close": 1355.25
+        },
+        {
+          "date": "2026-06-15",
+          "close": 1356.85
+        },
+        {
+          "date": "2026-06-22",
+          "close": 1376.14
+        },
+        {
+          "date": "2026-06-29",
+          "close": 1341.07
+        },
+        {
+          "date": "2026-07-06",
+          "close": 1323.7
+        },
+        {
+          "date": "2026-07-13",
+          "close": 1328.5
+        },
+        {
+          "date": "2026-07-20",
+          "close": 1227.3
+        },
+        {
+          "date": "2026-07-27",
+          "close": 1229.5
+        },
+        {
+          "date": "2026-08-03",
+          "close": 1238.0
+        },
+        {
+          "date": "2026-08-10",
+          "close": 1217.4
+        },
+        {
+          "date": "2026-08-17",
+          "close": 1245.8
+        },
+        {
+          "date": "2026-08-24",
+          "close": 1265.0
+        },
+        {
+          "date": "2026-08-31",
+          "close": 1273.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 1246.0
+        },
+        {
+          "date": "2026-09-14",
+          "close": 1257.0
+        },
+        {
+          "date": "2026-09-21",
+          "close": 1222.4
+        },
+        {
+          "date": "2026-09-28",
+          "close": 1217.1
+        },
+        {
+          "date": "2026-10-05",
+          "close": 1259.1
+        },
+        {
+          "date": "2026-10-12",
+          "close": 1290.0
+        },
+        {
+          "date": "2026-10-19",
+          "close": 1217.5
+        },
+        {
+          "date": "2026-10-26",
+          "close": 1217.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 1314.7
+        },
+        {
+          "date": "2026-11-09",
+          "close": 1331.0
+        },
+        {
+          "date": "2026-11-16",
+          "close": 1446.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 1380.1
+        },
+        {
+          "date": "2026-11-30",
+          "close": 1443.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 1467.5
+        },
+        {
+          "date": "2026-12-14",
+          "close": 1405.4
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1393.3
+        },
+        {
+          "date": "2026-12-28",
+          "close": 1402.5
+        }
+      ],
+      "error": null
+    },
+    "BANKBARODA": {
+      "ticker": "BANKBARODA",
+      "name": "BANK OF BARODA",
+      "price": 290.75,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 150357.36,
+      "peRatio": 7.6,
+      "debtToEquity": 0.94,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.119,
+      "profitMargin": 0.284,
+      "netIncomeCrore": {
+        "2026": 19846.43,
+        "2025": 20716.33,
+        "2024": 18767.38,
+        "2023": 14905.2
+      },
+      "revenueCrore": {
+        "2026": 74870.21,
+        "2025": 74546.64,
+        "2024": 67901.27,
+        "2023": 55791.06
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 295.49
+        },
+        {
+          "date": "2026-01-05",
+          "close": 291.23
+        },
+        {
+          "date": "2026-01-12",
+          "close": 298.59
+        },
+        {
+          "date": "2026-01-19",
+          "close": 286.87
+        },
+        {
+          "date": "2026-01-26",
+          "close": 270.94
+        },
+        {
+          "date": "2026-02-02",
+          "close": 280.14
+        },
+        {
+          "date": "2026-02-09",
+          "close": 278.44
+        },
+        {
+          "date": "2026-02-16",
+          "close": 299.37
+        },
+        {
+          "date": "2026-02-23",
+          "close": 311.86
+        },
+        {
+          "date": "2026-03-02",
+          "close": 286.1
+        },
+        {
+          "date": "2026-03-09",
+          "close": 272.24
+        },
+        {
+          "date": "2026-03-16",
+          "close": 271.18
+        },
+        {
+          "date": "2026-03-23",
+          "close": 252.14
+        },
+        {
+          "date": "2026-03-30",
+          "close": 241.74
+        },
+        {
+          "date": "2026-04-06",
+          "close": 267.54
+        },
+        {
+          "date": "2026-04-13",
+          "close": 271.65
+        },
+        {
+          "date": "2026-04-20",
+          "close": 265.54
+        },
+        {
+          "date": "2026-04-27",
+          "close": 255.21
+        },
+        {
+          "date": "2026-05-04",
+          "close": 255.63
+        },
+        {
+          "date": "2026-05-11",
+          "close": 253.21
+        },
+        {
+          "date": "2026-05-18",
+          "close": 257.08
+        },
+        {
+          "date": "2026-05-25",
+          "close": 260.09
+        },
+        {
+          "date": "2026-06-01",
+          "close": 263.7
+        },
+        {
+          "date": "2026-06-08",
+          "close": 274.75
+        },
+        {
+          "date": "2026-06-15",
+          "close": 281.05
+        },
+        {
+          "date": "2026-06-22",
+          "close": 279.15
+        },
+        {
+          "date": "2026-06-29",
+          "close": 252.2
+        },
+        {
+          "date": "2026-07-06",
+          "close": 250.95
+        },
+        {
+          "date": "2026-07-13",
+          "close": 246.8
+        },
+        {
+          "date": "2026-07-20",
+          "close": 246.45
+        },
+        {
+          "date": "2026-07-27",
+          "close": 242.6
+        },
+        {
+          "date": "2026-08-03",
+          "close": 250.7
+        },
+        {
+          "date": "2026-08-10",
+          "close": 248.22
+        },
+        {
+          "date": "2026-08-17",
+          "close": 247.0
+        },
+        {
+          "date": "2026-08-24",
+          "close": 241.9
+        },
+        {
+          "date": "2026-08-31",
+          "close": 239.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 238.13
+        },
+        {
+          "date": "2026-09-14",
+          "close": 234.94
+        },
+        {
+          "date": "2026-09-21",
+          "close": 235.26
+        },
+        {
+          "date": "2026-09-28",
+          "close": 230.82
+        },
+        {
+          "date": "2026-10-05",
+          "close": 235.8
+        },
+        {
+          "date": "2026-10-12",
+          "close": 230.4
+        },
+        {
+          "date": "2026-10-19",
+          "close": 230.9
+        },
+        {
+          "date": "2026-10-26",
+          "close": 238.6
+        },
+        {
+          "date": "2026-11-02",
+          "close": 248.9
+        },
+        {
+          "date": "2026-11-09",
+          "close": 273.84
+        },
+        {
+          "date": "2026-11-16",
+          "close": 287.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 274.9
+        },
+        {
+          "date": "2026-11-30",
+          "close": 289.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 300.75
+        },
+        {
+          "date": "2026-12-14",
+          "close": 303.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 294.5
+        },
+        {
+          "date": "2026-12-28",
+          "close": 290.75
+        }
+      ],
+      "error": null
+    },
+    "INDUSINDBK": {
+      "ticker": "INDUSINDBK",
+      "name": "INDUSIND BANK LIMITED",
+      "price": 998.7,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 77813.18,
+      "peRatio": 26.0,
+      "debtToEquity": 0.65,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.045,
+      "profitMargin": 0.157,
+      "netIncomeCrore": {
+        "2026": 889.34,
+        "2025": 2575.54,
+        "2024": 8977.3,
+        "2023": 7443.5
+      },
+      "revenueCrore": {
+        "2026": 25128.2,
+        "2025": 26496.85,
+        "2024": 29465.38,
+        "2023": 25467.68
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 900.99
+        },
+        {
+          "date": "2026-01-05",
+          "close": 880.82
+        },
+        {
+          "date": "2026-01-12",
+          "close": 952.31
+        },
+        {
+          "date": "2026-01-19",
+          "close": 891.01
+        },
+        {
+          "date": "2026-01-26",
+          "close": 894.15
+        },
+        {
+          "date": "2026-02-02",
+          "close": 902.14
+        },
+        {
+          "date": "2026-02-09",
+          "close": 924.55
+        },
+        {
+          "date": "2026-02-16",
+          "close": 924.55
+        },
+        {
+          "date": "2026-02-23",
+          "close": 955.2
+        },
+        {
+          "date": "2026-03-02",
+          "close": 916.37
+        },
+        {
+          "date": "2026-03-09",
+          "close": 813.08
+        },
+        {
+          "date": "2026-03-16",
+          "close": 817.28
+        },
+        {
+          "date": "2026-03-23",
+          "close": 791.27
+        },
+        {
+          "date": "2026-03-30",
+          "close": 777.44
+        },
+        {
+          "date": "2026-04-06",
+          "close": 829.56
+        },
+        {
+          "date": "2026-04-13",
+          "close": 852.52
+        },
+        {
+          "date": "2026-04-20",
+          "close": 846.58
+        },
+        {
+          "date": "2026-04-27",
+          "close": 914.57
+        },
+        {
+          "date": "2026-05-04",
+          "close": 949.21
+        },
+        {
+          "date": "2026-05-11",
+          "close": 884.97
+        },
+        {
+          "date": "2026-05-18",
+          "close": 908.68
+        },
+        {
+          "date": "2026-05-25",
+          "close": 912.87
+        },
+        {
+          "date": "2026-06-01",
+          "close": 903.34
+        },
+        {
+          "date": "2026-06-08",
+          "close": 915.87
+        },
+        {
+          "date": "2026-06-15",
+          "close": 945.92
+        },
+        {
+          "date": "2026-06-22",
+          "close": 918.95
+        },
+        {
+          "date": "2026-06-29",
+          "close": 974.35
+        },
+        {
+          "date": "2026-07-06",
+          "close": 1015.8
+        },
+        {
+          "date": "2026-07-13",
+          "close": 1027.2
+        },
+        {
+          "date": "2026-07-20",
+          "close": 996.05
+        },
+        {
+          "date": "2026-07-27",
+          "close": 1012.45
+        },
+        {
+          "date": "2026-08-03",
+          "close": 1022.0
+        },
+        {
+          "date": "2026-08-10",
+          "close": 1020.8
+        },
+        {
+          "date": "2026-08-17",
+          "close": 1005.6
+        },
+        {
+          "date": "2026-08-24",
+          "close": 994.0
+        },
+        {
+          "date": "2026-08-31",
+          "close": 1008.5
+        },
+        {
+          "date": "2026-09-07",
+          "close": 978.2
+        },
+        {
+          "date": "2026-09-14",
+          "close": 966.3
+        },
+        {
+          "date": "2026-09-21",
+          "close": 912.2
+        },
+        {
+          "date": "2026-09-28",
+          "close": 886.85
+        },
+        {
+          "date": "2026-10-05",
+          "close": 861.65
+        },
+        {
+          "date": "2026-10-12",
+          "close": 877.0
+        },
+        {
+          "date": "2026-10-19",
+          "close": 835.0
+        },
+        {
+          "date": "2026-10-26",
+          "close": 838.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 903.0
+        },
+        {
+          "date": "2026-11-09",
+          "close": 914.4
+        },
+        {
+          "date": "2026-11-16",
+          "close": 1003.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 958.4
+        },
+        {
+          "date": "2026-11-30",
+          "close": 919.35
+        },
+        {
+          "date": "2026-12-07",
+          "close": 974.75
+        },
+        {
+          "date": "2026-12-14",
+          "close": 1015.45
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1015.2
+        },
+        {
+          "date": "2026-12-28",
+          "close": 998.7
+        }
+      ],
+      "error": null
+    },
+    "SBILIFE": {
+      "ticker": "SBILIFE",
+      "name": "SBI LIFE INSURANCE CO LTD",
+      "price": 1731.9,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 173789.09,
+      "peRatio": 65.3,
+      "debtToEquity": null,
+      "debtToEquitySource": null,
+      "returnOnEquity": 0.137,
+      "profitMargin": 0.022,
+      "netIncomeCrore": {
+        "2026": 2470.3,
+        "2025": 2413.3,
+        "2024": 1893.78,
+        "2023": 1720.57
+      },
+      "revenueCrore": {
+        "2026": 110478.16,
+        "2025": 115412.45,
+        "2024": 130925.56,
+        "2023": 80639.04
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 2064.53
+        },
+        {
+          "date": "2026-01-05",
+          "close": 2067.13
+        },
+        {
+          "date": "2026-01-12",
+          "close": 2078.11
+        },
+        {
+          "date": "2026-01-19",
+          "close": 1999.82
+        },
+        {
+          "date": "2026-01-26",
+          "close": 1971.56
+        },
+        {
+          "date": "2026-02-02",
+          "close": 1993.93
+        },
+        {
+          "date": "2026-02-09",
+          "close": 2031.38
+        },
+        {
+          "date": "2026-02-16",
+          "close": 2077.11
+        },
+        {
+          "date": "2026-02-23",
+          "close": 2034.37
+        },
+        {
+          "date": "2026-03-02",
+          "close": 1941.6
+        },
+        {
+          "date": "2026-03-09",
+          "close": 1904.4
+        },
+        {
+          "date": "2026-03-16",
+          "close": 1896.9
+        },
+        {
+          "date": "2026-03-23",
+          "close": 1837.6
+        },
+        {
+          "date": "2026-03-30",
+          "close": 1774.0
+        },
+        {
+          "date": "2026-04-06",
+          "close": 1923.2
+        },
+        {
+          "date": "2026-04-13",
+          "close": 1970.9
+        },
+        {
+          "date": "2026-04-20",
+          "close": 1768.9
+        },
+        {
+          "date": "2026-04-27",
+          "close": 1819.0
+        },
+        {
+          "date": "2026-05-04",
+          "close": 1872.1
+        },
+        {
+          "date": "2026-05-11",
+          "close": 1864.5
+        },
+        {
+          "date": "2026-05-18",
+          "close": 1870.7
+        },
+        {
+          "date": "2026-05-25",
+          "close": 1830.1
+        },
+        {
+          "date": "2026-06-01",
+          "close": 1782.8
+        },
+        {
+          "date": "2026-06-08",
+          "close": 1706.0
+        },
+        {
+          "date": "2026-06-15",
+          "close": 1800.2
+        },
+        {
+          "date": "2026-06-22",
+          "close": 1744.9
+        },
+        {
+          "date": "2026-06-29",
+          "close": 1788.7
+        },
+        {
+          "date": "2026-07-06",
+          "close": 1862.9
+        },
+        {
+          "date": "2026-07-13",
+          "close": 1829.4
+        },
+        {
+          "date": "2026-07-20",
+          "close": 1858.6
+        },
+        {
+          "date": "2026-07-27",
+          "close": 1882.0
+        },
+        {
+          "date": "2026-08-03",
+          "close": 1855.5
+        },
+        {
+          "date": "2026-08-10",
+          "close": 1795.0
+        },
+        {
+          "date": "2026-08-17",
+          "close": 1792.9
+        },
+        {
+          "date": "2026-08-24",
+          "close": 1761.1
+        },
+        {
+          "date": "2026-08-31",
+          "close": 1775.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 1684.7
+        },
+        {
+          "date": "2026-09-14",
+          "close": 1731.0
+        },
+        {
+          "date": "2026-09-21",
+          "close": 1742.0
+        },
+        {
+          "date": "2026-09-28",
+          "close": 1721.6
+        },
+        {
+          "date": "2026-10-05",
+          "close": 1684.6
+        },
+        {
+          "date": "2026-10-12",
+          "close": 1656.8
+        },
+        {
+          "date": "2026-10-19",
+          "close": 1640.0
+        },
+        {
+          "date": "2026-10-26",
+          "close": 1658.6
+        },
+        {
+          "date": "2026-11-02",
+          "close": 1764.2
+        },
+        {
+          "date": "2026-11-09",
+          "close": 1789.9
+        },
+        {
+          "date": "2026-11-16",
+          "close": 1826.5
+        },
+        {
+          "date": "2026-11-23",
+          "close": 1856.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 1825.3
+        },
+        {
+          "date": "2026-12-07",
+          "close": 1787.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 1809.7
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1739.5
+        },
+        {
+          "date": "2026-12-28",
+          "close": 1731.9
+        }
+      ],
+      "error": null
+    },
+    "ICICIPRULI": {
+      "ticker": "ICICIPRULI",
+      "name": "ICICI LIFE INSURANCE LTD",
+      "price": 431.0,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 62528.71,
+      "peRatio": 35.6,
+      "debtToEquity": 0.19,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.129,
+      "profitMargin": 0.027,
+      "netIncomeCrore": {
+        "2026": 1607.89,
+        "2025": 1185.52,
+        "2024": 850.66,
+        "2023": 813.49
+      },
+      "revenueCrore": {
+        "2026": 62206.48,
+        "2025": 69886.07,
+        "2024": 89136.38,
+        "2023": 48683.54
+      },
+      "priceHistory": [
+        {
+          "date": "2026-07-13",
+          "close": 497.15
+        },
+        {
+          "date": "2026-07-20",
+          "close": 500.55
+        },
+        {
+          "date": "2026-07-27",
+          "close": 515.4
+        },
+        {
+          "date": "2026-08-03",
+          "close": 501.05
+        },
+        {
+          "date": "2026-08-10",
+          "close": 509.15
+        },
+        {
+          "date": "2026-08-17",
+          "close": 515.0
+        },
+        {
+          "date": "2026-08-24",
+          "close": 506.0
+        },
+        {
+          "date": "2026-08-31",
+          "close": 494.55
+        },
+        {
+          "date": "2026-09-07",
+          "close": 471.5
+        },
+        {
+          "date": "2026-09-14",
+          "close": 492.0
+        },
+        {
+          "date": "2026-09-21",
+          "close": 463.0
+        },
+        {
+          "date": "2026-09-28",
+          "close": 448.05
+        },
+        {
+          "date": "2026-10-05",
+          "close": 460.55
+        },
+        {
+          "date": "2026-10-12",
+          "close": 445.0
+        },
+        {
+          "date": "2026-10-19",
+          "close": 422.2
+        },
+        {
+          "date": "2026-10-26",
+          "close": 410.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 437.6
+        },
+        {
+          "date": "2026-11-09",
+          "close": 455.55
+        },
+        {
+          "date": "2026-11-16",
+          "close": 462.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 468.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 473.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 458.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 451.9
+        },
+        {
+          "date": "2026-12-21",
+          "close": 447.25
+        }
+      ],
+      "error": null
+    },
+    "NIVABUPA": {
+      "ticker": "NIVABUPA",
+      "name": "NIVA BUPA HEALTH INS CO L",
+      "price": 75.89,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 14044.46,
+      "peRatio": 26.4,
+      "debtToEquity": 0.08,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.133,
+      "profitMargin": 0.053,
+      "netIncomeCrore": {
+        "2026": 130.78,
+        "2025": 213.52,
+        "2024": 81.85,
+        "2023": 12.54
+      },
+      "revenueCrore": {
+        "2026": 7105.6,
+        "2025": 5690.77,
+        "2024": 4427.24,
+        "2023": 2798.52
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 75.16
+        },
+        {
+          "date": "2026-01-05",
+          "close": 79.17
+        },
+        {
+          "date": "2026-01-12",
+          "close": 78.61
+        },
+        {
+          "date": "2026-01-19",
+          "close": 77.0
+        },
+        {
+          "date": "2026-01-26",
+          "close": 77.48
+        },
+        {
+          "date": "2026-02-02",
+          "close": 77.68
+        },
+        {
+          "date": "2026-02-09",
+          "close": 76.24
+        },
+        {
+          "date": "2026-02-16",
+          "close": 76.92
+        },
+        {
+          "date": "2026-02-23",
+          "close": 75.09
+        },
+        {
+          "date": "2026-03-02",
+          "close": 71.67
+        },
+        {
+          "date": "2026-03-09",
+          "close": 72.3
+        },
+        {
+          "date": "2026-03-16",
+          "close": 70.0
+        },
+        {
+          "date": "2026-03-23",
+          "close": 69.93
+        },
+        {
+          "date": "2026-03-30",
+          "close": 72.59
+        },
+        {
+          "date": "2026-04-06",
+          "close": 73.67
+        },
+        {
+          "date": "2026-04-13",
+          "close": 80.11
+        },
+        {
+          "date": "2026-04-20",
+          "close": 77.07
+        },
+        {
+          "date": "2026-04-27",
+          "close": 78.32
+        },
+        {
+          "date": "2026-05-04",
+          "close": 81.29
+        },
+        {
+          "date": "2026-05-11",
+          "close": 79.83
+        },
+        {
+          "date": "2026-05-18",
+          "close": 85.99
+        },
+        {
+          "date": "2026-05-25",
+          "close": 83.5
+        },
+        {
+          "date": "2026-06-01",
+          "close": 82.42
+        },
+        {
+          "date": "2026-06-08",
+          "close": 83.96
+        },
+        {
+          "date": "2026-06-15",
+          "close": 86.87
+        },
+        {
+          "date": "2026-06-22",
+          "close": 84.79
+        },
+        {
+          "date": "2026-06-29",
+          "close": 86.62
+        },
+        {
+          "date": "2026-07-06",
+          "close": 86.51
+        },
+        {
+          "date": "2026-07-13",
+          "close": 86.06
+        },
+        {
+          "date": "2026-07-20",
+          "close": 86.64
+        },
+        {
+          "date": "2026-07-27",
+          "close": 87.01
+        },
+        {
+          "date": "2026-08-03",
+          "close": 86.19
+        },
+        {
+          "date": "2026-08-10",
+          "close": 82.72
+        },
+        {
+          "date": "2026-08-17",
+          "close": 82.62
+        },
+        {
+          "date": "2026-08-24",
+          "close": 81.8
+        },
+        {
+          "date": "2026-08-31",
+          "close": 80.11
+        },
+        {
+          "date": "2026-09-07",
+          "close": 79.93
+        },
+        {
+          "date": "2026-09-14",
+          "close": 79.59
+        },
+        {
+          "date": "2026-09-21",
+          "close": 77.19
+        },
+        {
+          "date": "2026-09-28",
+          "close": 72.98
+        },
+        {
+          "date": "2026-10-05",
+          "close": 77.65
+        },
+        {
+          "date": "2026-10-12",
+          "close": 75.96
+        },
+        {
+          "date": "2026-10-19",
+          "close": 71.93
+        },
+        {
+          "date": "2026-10-26",
+          "close": 72.65
+        },
+        {
+          "date": "2026-11-02",
+          "close": 77.08
+        },
+        {
+          "date": "2026-11-09",
+          "close": 78.77
+        },
+        {
+          "date": "2026-11-16",
+          "close": 74.36
+        },
+        {
+          "date": "2026-11-23",
+          "close": 75.66
+        },
+        {
+          "date": "2026-11-30",
+          "close": 72.85
+        },
+        {
+          "date": "2026-12-07",
+          "close": 72.5
+        },
+        {
+          "date": "2026-12-14",
+          "close": 71.65
+        },
+        {
+          "date": "2026-12-21",
+          "close": 73.96
+        },
+        {
+          "date": "2026-12-28",
+          "close": 75.89
+        }
+      ],
+      "error": null
+    },
+    "ICICIGI": {
+      "ticker": "ICICIGI",
+      "name": "ICICI LOMBARD GIC LIMITED",
+      "price": 1678.4,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 83876.24,
+      "peRatio": 33.0,
+      "debtToEquity": 0.0,
+      "debtToEquitySource": "Yahoo summary (percent converted to ratio)",
+      "returnOnEquity": 0.136,
+      "profitMargin": 0.088,
+      "netIncomeCrore": {
+        "2026": 2771.94,
+        "2025": 2508.29,
+        "2024": 1918.59,
+        "2023": 1729.05
+      },
+      "revenueCrore": {
+        "2026": 28140.82,
+        "2025": 24900.58,
+        "2024": 21768.14,
+        "2023": 18570.45
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 1958.0
+        },
+        {
+          "date": "2026-01-05",
+          "close": 1880.83
+        },
+        {
+          "date": "2026-01-12",
+          "close": 1855.14
+        },
+        {
+          "date": "2026-01-19",
+          "close": 1781.24
+        },
+        {
+          "date": "2026-01-26",
+          "close": 1814.47
+        },
+        {
+          "date": "2026-02-02",
+          "close": 1846.61
+        },
+        {
+          "date": "2026-02-09",
+          "close": 1900.67
+        },
+        {
+          "date": "2026-02-16",
+          "close": 1920.51
+        },
+        {
+          "date": "2026-02-23",
+          "close": 1886.19
+        },
+        {
+          "date": "2026-03-02",
+          "close": 1865.16
+        },
+        {
+          "date": "2026-03-09",
+          "close": 1822.31
+        },
+        {
+          "date": "2026-03-16",
+          "close": 1762.89
+        },
+        {
+          "date": "2026-03-23",
+          "close": 1732.93
+        },
+        {
+          "date": "2026-03-30",
+          "close": 1675.5
+        },
+        {
+          "date": "2026-04-06",
+          "close": 1771.62
+        },
+        {
+          "date": "2026-04-13",
+          "close": 1876.37
+        },
+        {
+          "date": "2026-04-20",
+          "close": 1757.83
+        },
+        {
+          "date": "2026-04-27",
+          "close": 1749.0
+        },
+        {
+          "date": "2026-05-04",
+          "close": 1813.28
+        },
+        {
+          "date": "2026-05-11",
+          "close": 1820.42
+        },
+        {
+          "date": "2026-05-18",
+          "close": 1811.49
+        },
+        {
+          "date": "2026-05-25",
+          "close": 1784.52
+        },
+        {
+          "date": "2026-06-01",
+          "close": 1750.46
+        },
+        {
+          "date": "2026-06-08",
+          "close": 1688.43
+        },
+        {
+          "date": "2026-06-15",
+          "close": 1862.08
+        },
+        {
+          "date": "2026-06-22",
+          "close": 1805.83
+        },
+        {
+          "date": "2026-06-29",
+          "close": 1765.2
+        },
+        {
+          "date": "2026-07-06",
+          "close": 1818.37
+        },
+        {
+          "date": "2026-07-13",
+          "close": 1605.29
+        },
+        {
+          "date": "2026-07-20",
+          "close": 1654.68
+        },
+        {
+          "date": "2026-07-27",
+          "close": 1616.74
+        },
+        {
+          "date": "2026-08-03",
+          "close": 1631.97
+        },
+        {
+          "date": "2026-08-10",
+          "close": 1623.01
+        },
+        {
+          "date": "2026-08-17",
+          "close": 1610.07
+        },
+        {
+          "date": "2026-08-24",
+          "close": 1555.3
+        },
+        {
+          "date": "2026-08-31",
+          "close": 1503.53
+        },
+        {
+          "date": "2026-09-07",
+          "close": 1453.54
+        },
+        {
+          "date": "2026-09-14",
+          "close": 1451.85
+        },
+        {
+          "date": "2026-09-21",
+          "close": 1547.04
+        },
+        {
+          "date": "2026-09-28",
+          "close": 1556.3
+        },
+        {
+          "date": "2026-10-05",
+          "close": 1682.95
+        },
+        {
+          "date": "2026-10-12",
+          "close": 1672.9
+        },
+        {
+          "date": "2026-10-19",
+          "close": 1592.0
+        },
+        {
+          "date": "2026-10-26",
+          "close": 1580.8
+        },
+        {
+          "date": "2026-11-02",
+          "close": 1633.6
+        },
+        {
+          "date": "2026-11-09",
+          "close": 1691.2
+        },
+        {
+          "date": "2026-11-16",
+          "close": 1736.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 1738.5
+        },
+        {
+          "date": "2026-11-30",
+          "close": 1686.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 1680.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 1650.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1662.5
+        },
+        {
+          "date": "2026-12-28",
+          "close": 1678.6
+        }
+      ],
+      "error": null
+    },
+    "BAJAJFINSV": {
+      "ticker": "BAJAJFINSV",
+      "name": "BAJAJ FINSERV LTD.",
+      "price": 1822.4,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 291628.59,
+      "peRatio": 27.5,
+      "debtToEquity": 4.64,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.152,
+      "profitMargin": 0.065,
+      "netIncomeCrore": {
+        "2026": 9800.97,
+        "2025": 8872.31,
+        "2024": 8147.79,
+        "2023": 6417.28
+      },
+      "revenueCrore": {
+        "2026": 150503.77,
+        "2025": 132943.25,
+        "2024": 110381.91,
+        "2023": 82071.24
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 2036.66
+        },
+        {
+          "date": "2026-01-05",
+          "close": 1990.7
+        },
+        {
+          "date": "2026-01-12",
+          "close": 2000.79
+        },
+        {
+          "date": "2026-01-19",
+          "close": 1947.34
+        },
+        {
+          "date": "2026-01-26",
+          "close": 1907.17
+        },
+        {
+          "date": "2026-02-02",
+          "close": 2022.47
+        },
+        {
+          "date": "2026-02-09",
+          "close": 2021.47
+        },
+        {
+          "date": "2026-02-16",
+          "close": 2056.74
+        },
+        {
+          "date": "2026-02-23",
+          "close": 1991.7
+        },
+        {
+          "date": "2026-03-02",
+          "close": 1867.31
+        },
+        {
+          "date": "2026-03-09",
+          "close": 1736.52
+        },
+        {
+          "date": "2026-03-16",
+          "close": 1708.84
+        },
+        {
+          "date": "2026-03-23",
+          "close": 1693.26
+        },
+        {
+          "date": "2026-03-30",
+          "close": 1639.3
+        },
+        {
+          "date": "2026-04-06",
+          "close": 1807.66
+        },
+        {
+          "date": "2026-04-13",
+          "close": 1837.33
+        },
+        {
+          "date": "2026-04-20",
+          "close": 1769.19
+        },
+        {
+          "date": "2026-04-27",
+          "close": 1745.71
+        },
+        {
+          "date": "2026-05-04",
+          "close": 1816.75
+        },
+        {
+          "date": "2026-05-11",
+          "close": 1726.63
+        },
+        {
+          "date": "2026-05-18",
+          "close": 1764.49
+        },
+        {
+          "date": "2026-05-25",
+          "close": 1782.08
+        },
+        {
+          "date": "2026-06-01",
+          "close": 1701.75
+        },
+        {
+          "date": "2026-06-08",
+          "close": 1687.66
+        },
+        {
+          "date": "2026-06-15",
+          "close": 1767.89
+        },
+        {
+          "date": "2026-06-22",
+          "close": 1763.1
+        },
+        {
+          "date": "2026-06-29",
+          "close": 1895.6
+        },
+        {
+          "date": "2026-07-06",
+          "close": 1916.0
+        },
+        {
+          "date": "2026-07-13",
+          "close": 1854.0
+        },
+        {
+          "date": "2026-07-20",
+          "close": 1876.7
+        },
+        {
+          "date": "2026-07-27",
+          "close": 2029.1
+        },
+        {
+          "date": "2026-08-03",
+          "close": 2008.9
+        },
+        {
+          "date": "2026-08-10",
+          "close": 2008.3
+        },
+        {
+          "date": "2026-08-17",
+          "close": 2032.5
+        },
+        {
+          "date": "2026-08-24",
+          "close": 2002.0
+        },
+        {
+          "date": "2026-08-31",
+          "close": 1970.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 1913.5
+        },
+        {
+          "date": "2026-09-14",
+          "close": 1852.5
+        },
+        {
+          "date": "2026-09-21",
+          "close": 1771.0
+        },
+        {
+          "date": "2026-09-28",
+          "close": 1732.6
+        },
+        {
+          "date": "2026-10-05",
+          "close": 1734.7
+        },
+        {
+          "date": "2026-10-12",
+          "close": 1729.0
+        },
+        {
+          "date": "2026-10-19",
+          "close": 1655.0
+        },
+        {
+          "date": "2026-10-26",
+          "close": 1667.6
+        },
+        {
+          "date": "2026-11-02",
+          "close": 1855.1
+        },
+        {
+          "date": "2026-11-09",
+          "close": 1865.0
+        },
+        {
+          "date": "2026-11-16",
+          "close": 1892.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 1849.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 1776.6
+        },
+        {
+          "date": "2026-12-07",
+          "close": 1865.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 1860.1
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1823.7
+        },
+        {
+          "date": "2026-12-28",
+          "close": 1822.3
+        }
+      ],
+      "error": null
+    },
+    "SHRIRAMFIN": {
+      "ticker": "SHRIRAMFIN",
+      "name": "SHRIRAM FINANCE LIMITED",
+      "price": 860.0,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 202372.25,
+      "peRatio": 14.3,
+      "debtToEquity": 2.76,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.147,
+      "profitMargin": 0.519,
+      "netIncomeCrore": {
+        "2026": 10024.16,
+        "2025": 9553.82,
+        "2024": 7366.38,
+        "2023": 6011.04
+      },
+      "revenueCrore": {
+        "2026": 48132.95,
+        "2025": 41834.42,
+        "2024": 34964.41
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 996.82
+        },
+        {
+          "date": "2026-01-05",
+          "close": 962.34
+        },
+        {
+          "date": "2026-01-12",
+          "close": 982.12
+        },
+        {
+          "date": "2026-01-19",
+          "close": 990.11
+        },
+        {
+          "date": "2026-01-26",
+          "close": 984.24
+        },
+        {
+          "date": "2026-02-02",
+          "close": 989.08
+        },
+        {
+          "date": "2026-02-09",
+          "close": 1051.53
+        },
+        {
+          "date": "2026-02-16",
+          "close": 1045.12
+        },
+        {
+          "date": "2026-02-23",
+          "close": 1064.95
+        },
+        {
+          "date": "2026-03-02",
+          "close": 994.01
+        },
+        {
+          "date": "2026-03-09",
+          "close": 990.16
+        },
+        {
+          "date": "2026-03-16",
+          "close": 926.03
+        },
+        {
+          "date": "2026-03-23",
+          "close": 891.7
+        },
+        {
+          "date": "2026-03-30",
+          "close": 879.66
+        },
+        {
+          "date": "2026-04-06",
+          "close": 1013.79
+        },
+        {
+          "date": "2026-04-13",
+          "close": 1023.07
+        },
+        {
+          "date": "2026-04-20",
+          "close": 997.76
+        },
+        {
+          "date": "2026-04-27",
+          "close": 924.8
+        },
+        {
+          "date": "2026-05-04",
+          "close": 994.26
+        },
+        {
+          "date": "2026-05-11",
+          "close": 925.34
+        },
+        {
+          "date": "2026-05-18",
+          "close": 928.4
+        },
+        {
+          "date": "2026-05-25",
+          "close": 934.47
+        },
+        {
+          "date": "2026-06-01",
+          "close": 910.94
+        },
+        {
+          "date": "2026-06-08",
+          "close": 942.16
+        },
+        {
+          "date": "2026-06-15",
+          "close": 988.49
+        },
+        {
+          "date": "2026-06-22",
+          "close": 1017.99
+        },
+        {
+          "date": "2026-06-29",
+          "close": 1055.3
+        },
+        {
+          "date": "2026-07-06",
+          "close": 1035.95
+        },
+        {
+          "date": "2026-07-13",
+          "close": 1026.82
+        },
+        {
+          "date": "2026-07-20",
+          "close": 997.25
+        },
+        {
+          "date": "2026-07-27",
+          "close": 1038.53
+        },
+        {
+          "date": "2026-08-03",
+          "close": 1106.29
+        },
+        {
+          "date": "2026-08-10",
+          "close": 1113.24
+        },
+        {
+          "date": "2026-08-17",
+          "close": 1121.18
+        },
+        {
+          "date": "2026-08-24",
+          "close": 1078.41
+        },
+        {
+          "date": "2026-08-31",
+          "close": 1032.87
+        },
+        {
+          "date": "2026-09-07",
+          "close": 1020.57
+        },
+        {
+          "date": "2026-09-14",
+          "close": 1002.11
+        },
+        {
+          "date": "2026-09-21",
+          "close": 986.34
+        },
+        {
+          "date": "2026-09-28",
+          "close": 937.62
+        },
+        {
+          "date": "2026-10-05",
+          "close": 933.11
+        },
+        {
+          "date": "2026-10-12",
+          "close": 932.61
+        },
+        {
+          "date": "2026-10-19",
+          "close": 858.25
+        },
+        {
+          "date": "2026-10-26",
+          "close": 823.15
+        },
+        {
+          "date": "2026-11-02",
+          "close": 960.05
+        },
+        {
+          "date": "2026-11-09",
+          "close": 970.0
+        },
+        {
+          "date": "2026-11-16",
+          "close": 972.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 923.5
+        },
+        {
+          "date": "2026-11-30",
+          "close": 903.95
+        },
+        {
+          "date": "2026-12-07",
+          "close": 905.85
+        },
+        {
+          "date": "2026-12-14",
+          "close": 889.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 872.3
+        },
+        {
+          "date": "2026-12-28",
+          "close": 859.95
+        }
+      ],
+      "error": null
+    },
+    "DRREDDY": {
+      "ticker": "DRREDDY",
+      "name": "DR. REDDY S LABORATORIES",
+      "price": 1361.5,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 113507.2,
+      "peRatio": 40.5,
+      "debtToEquity": 0.21,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.073,
+      "profitMargin": 0.085,
+      "netIncomeCrore": {
+        "2026": 4285.0,
+        "2025": 5654.4,
+        "2024": 5568.4,
+        "2023": 4506.7
+      },
+      "revenueCrore": {
+        "2026": 33593.3,
+        "2025": 32553.5,
+        "2024": 27916.4,
+        "2023": 24587.9
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 1248.18
+        },
+        {
+          "date": "2026-01-05",
+          "close": 1202.47
+        },
+        {
+          "date": "2026-01-12",
+          "close": 1168.09
+        },
+        {
+          "date": "2026-01-19",
+          "close": 1227.81
+        },
+        {
+          "date": "2026-01-26",
+          "close": 1171.27
+        },
+        {
+          "date": "2026-02-02",
+          "close": 1233.38
+        },
+        {
+          "date": "2026-02-09",
+          "close": 1260.11
+        },
+        {
+          "date": "2026-02-16",
+          "close": 1272.33
+        },
+        {
+          "date": "2026-02-23",
+          "close": 1278.19
+        },
+        {
+          "date": "2026-03-02",
+          "close": 1295.58
+        },
+        {
+          "date": "2026-03-09",
+          "close": 1284.16
+        },
+        {
+          "date": "2026-03-16",
+          "close": 1290.71
+        },
+        {
+          "date": "2026-03-23",
+          "close": 1273.62
+        },
+        {
+          "date": "2026-03-30",
+          "close": 1209.63
+        },
+        {
+          "date": "2026-04-06",
+          "close": 1224.43
+        },
+        {
+          "date": "2026-04-13",
+          "close": 1227.91
+        },
+        {
+          "date": "2026-04-20",
+          "close": 1308.8
+        },
+        {
+          "date": "2026-04-27",
+          "close": 1314.56
+        },
+        {
+          "date": "2026-05-04",
+          "close": 1285.75
+        },
+        {
+          "date": "2026-05-11",
+          "close": 1328.28
+        },
+        {
+          "date": "2026-05-18",
+          "close": 1298.96
+        },
+        {
+          "date": "2026-05-25",
+          "close": 1295.29
+        },
+        {
+          "date": "2026-06-01",
+          "close": 1270.15
+        },
+        {
+          "date": "2026-06-08",
+          "close": 1267.36
+        },
+        {
+          "date": "2026-06-15",
+          "close": 1264.08
+        },
+        {
+          "date": "2026-06-22",
+          "close": 1341.99
+        },
+        {
+          "date": "2026-06-29",
+          "close": 1365.44
+        },
+        {
+          "date": "2026-07-06",
+          "close": 1244.3
+        },
+        {
+          "date": "2026-07-13",
+          "close": 1211.2
+        },
+        {
+          "date": "2026-07-20",
+          "close": 1151.7
+        },
+        {
+          "date": "2026-07-27",
+          "close": 1148.1
+        },
+        {
+          "date": "2026-08-03",
+          "close": 1172.0
+        },
+        {
+          "date": "2026-08-10",
+          "close": 1200.0
+        },
+        {
+          "date": "2026-08-17",
+          "close": 1174.7
+        },
+        {
+          "date": "2026-08-24",
+          "close": 1178.0
+        },
+        {
+          "date": "2026-08-31",
+          "close": 1151.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 1165.5
+        },
+        {
+          "date": "2026-09-14",
+          "close": 1185.0
+        },
+        {
+          "date": "2026-09-21",
+          "close": 1201.0
+        },
+        {
+          "date": "2026-09-28",
+          "close": 1206.2
+        },
+        {
+          "date": "2026-10-05",
+          "close": 1197.0
+        },
+        {
+          "date": "2026-10-12",
+          "close": 1233.0
+        },
+        {
+          "date": "2026-10-19",
+          "close": 1229.5
+        },
+        {
+          "date": "2026-10-26",
+          "close": 1352.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 1370.0
+        },
+        {
+          "date": "2026-11-09",
+          "close": 1380.0
+        },
+        {
+          "date": "2026-11-16",
+          "close": 1390.2
+        },
+        {
+          "date": "2026-11-23",
+          "close": 1381.7
+        },
+        {
+          "date": "2026-11-30",
+          "close": 1383.6
+        },
+        {
+          "date": "2026-12-07",
+          "close": 1367.8
+        },
+        {
+          "date": "2026-12-14",
+          "close": 1385.7
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1329.5
+        },
+        {
+          "date": "2026-12-28",
+          "close": 1361.4
+        }
+      ],
+      "error": null
+    },
+    "CIPLA": {
+      "ticker": "CIPLA",
+      "name": "CIPLA LTD",
+      "price": 1526.6,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 123332.79,
+      "peRatio": 42.7,
+      "debtToEquity": 0.02,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.083,
+      "profitMargin": 0.104,
+      "netIncomeCrore": {
+        "2026": 3879.23,
+        "2025": 5272.52,
+        "2024": 4121.55,
+        "2023": 2801.91
+      },
+      "revenueCrore": {
+        "2026": 28162.59,
+        "2025": 27547.62,
+        "2024": 25774.09,
+        "2023": 22753.12
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 1497.55
+        },
+        {
+          "date": "2026-01-05",
+          "close": 1452.08
+        },
+        {
+          "date": "2026-01-12",
+          "close": 1384.51
+        },
+        {
+          "date": "2026-01-19",
+          "close": 1302.78
+        },
+        {
+          "date": "2026-01-26",
+          "close": 1316.55
+        },
+        {
+          "date": "2026-02-02",
+          "close": 1317.64
+        },
+        {
+          "date": "2026-02-09",
+          "close": 1319.12
+        },
+        {
+          "date": "2026-02-16",
+          "close": 1328.64
+        },
+        {
+          "date": "2026-02-23",
+          "close": 1335.67
+        },
+        {
+          "date": "2026-03-02",
+          "close": 1308.92
+        },
+        {
+          "date": "2026-03-09",
+          "close": 1302.48
+        },
+        {
+          "date": "2026-03-16",
+          "close": 1244.72
+        },
+        {
+          "date": "2026-03-23",
+          "close": 1230.75
+        },
+        {
+          "date": "2026-03-30",
+          "close": 1181.32
+        },
+        {
+          "date": "2026-04-06",
+          "close": 1218.07
+        },
+        {
+          "date": "2026-04-13",
+          "close": 1229.27
+        },
+        {
+          "date": "2026-04-20",
+          "close": 1282.96
+        },
+        {
+          "date": "2026-04-27",
+          "close": 1297.43
+        },
+        {
+          "date": "2026-05-04",
+          "close": 1334.48
+        },
+        {
+          "date": "2026-05-11",
+          "close": 1418.79
+        },
+        {
+          "date": "2026-05-18",
+          "close": 1386.2
+        },
+        {
+          "date": "2026-05-25",
+          "close": 1387.98
+        },
+        {
+          "date": "2026-06-01",
+          "close": 1401.3
+        },
+        {
+          "date": "2026-06-08",
+          "close": 1389.4
+        },
+        {
+          "date": "2026-06-15",
+          "close": 1351.8
+        },
+        {
+          "date": "2026-06-22",
+          "close": 1440.1
+        },
+        {
+          "date": "2026-06-29",
+          "close": 1458.2
+        },
+        {
+          "date": "2026-07-06",
+          "close": 1439.4
+        },
+        {
+          "date": "2026-07-13",
+          "close": 1418.7
+        },
+        {
+          "date": "2026-07-20",
+          "close": 1410.6
+        },
+        {
+          "date": "2026-07-27",
+          "close": 1473.2
+        },
+        {
+          "date": "2026-08-03",
+          "close": 1463.8
+        },
+        {
+          "date": "2026-08-10",
+          "close": 1450.0
+        },
+        {
+          "date": "2026-08-17",
+          "close": 1432.2
+        },
+        {
+          "date": "2026-08-24",
+          "close": 1423.5
+        },
+        {
+          "date": "2026-08-31",
+          "close": 1385.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 1366.0
+        },
+        {
+          "date": "2026-09-14",
+          "close": 1394.5
+        },
+        {
+          "date": "2026-09-21",
+          "close": 1399.7
+        },
+        {
+          "date": "2026-09-28",
+          "close": 1344.0
+        },
+        {
+          "date": "2026-10-05",
+          "close": 1301.0
+        },
+        {
+          "date": "2026-10-12",
+          "close": 1325.1
+        },
+        {
+          "date": "2026-10-19",
+          "close": 1338.0
+        },
+        {
+          "date": "2026-10-26",
+          "close": 1378.9
+        },
+        {
+          "date": "2026-11-02",
+          "close": 1405.8
+        },
+        {
+          "date": "2026-11-09",
+          "close": 1391.8
+        },
+        {
+          "date": "2026-11-16",
+          "close": 1415.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 1439.9
+        },
+        {
+          "date": "2026-11-30",
+          "close": 1470.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 1496.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 1589.5
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1536.6
+        },
+        {
+          "date": "2026-12-28",
+          "close": 1526.6
+        }
+      ],
+      "error": null
+    },
+    "MAXHEALTH": {
+      "ticker": "MAXHEALTH",
+      "name": "MAX HEALTHCARE INS LTD",
+      "price": 1107.4,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 107829.07,
+      "peRatio": 78.4,
+      "debtToEquity": 0.32,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.128,
+      "profitMargin": 0.151,
+      "netIncomeCrore": {
+        "2026": 1442.41,
+        "2025": 1075.88,
+        "2024": 1057.64,
+        "2023": 1103.51
+      },
+      "revenueCrore": {
+        "2026": 8373.45,
+        "2025": 7028.46,
+        "2024": 5406.02,
+        "2023": 4562.6
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 1060.71
+        },
+        {
+          "date": "2026-01-05",
+          "close": 1015.4
+        },
+        {
+          "date": "2026-01-12",
+          "close": 1035.16
+        },
+        {
+          "date": "2026-01-19",
+          "close": 989.64
+        },
+        {
+          "date": "2026-01-26",
+          "close": 974.97
+        },
+        {
+          "date": "2026-02-02",
+          "close": 1038.01
+        },
+        {
+          "date": "2026-02-09",
+          "close": 1051.73
+        },
+        {
+          "date": "2026-02-16",
+          "close": 1085.97
+        },
+        {
+          "date": "2026-02-23",
+          "close": 1090.01
+        },
+        {
+          "date": "2026-03-02",
+          "close": 1040.15
+        },
+        {
+          "date": "2026-03-09",
+          "close": 988.24
+        },
+        {
+          "date": "2026-03-16",
+          "close": 963.09
+        },
+        {
+          "date": "2026-03-23",
+          "close": 973.37
+        },
+        {
+          "date": "2026-03-30",
+          "close": 942.92
+        },
+        {
+          "date": "2026-04-06",
+          "close": 951.66
+        },
+        {
+          "date": "2026-04-13",
+          "close": 1005.86
+        },
+        {
+          "date": "2026-04-20",
+          "close": 997.63
+        },
+        {
+          "date": "2026-04-27",
+          "close": 991.29
+        },
+        {
+          "date": "2026-05-04",
+          "close": 1010.7
+        },
+        {
+          "date": "2026-05-11",
+          "close": 1048.24
+        },
+        {
+          "date": "2026-05-18",
+          "close": 1021.43
+        },
+        {
+          "date": "2026-05-25",
+          "close": 963.39
+        },
+        {
+          "date": "2026-06-01",
+          "close": 975.52
+        },
+        {
+          "date": "2026-06-08",
+          "close": 1010.65
+        },
+        {
+          "date": "2026-06-15",
+          "close": 1092.81
+        },
+        {
+          "date": "2026-06-22",
+          "close": 1121.36
+        },
+        {
+          "date": "2026-06-29",
+          "close": 1153.4
+        },
+        {
+          "date": "2026-07-06",
+          "close": 1108.1
+        },
+        {
+          "date": "2026-07-13",
+          "close": 1089.9
+        },
+        {
+          "date": "2026-07-20",
+          "close": 1080.4
+        },
+        {
+          "date": "2026-07-27",
+          "close": 1098.5
+        },
+        {
+          "date": "2026-08-03",
+          "close": 1070.0
+        },
+        {
+          "date": "2026-08-10",
+          "close": 1008.6
+        },
+        {
+          "date": "2026-08-17",
+          "close": 1000.0
+        },
+        {
+          "date": "2026-08-24",
+          "close": 1014.1
+        },
+        {
+          "date": "2026-08-31",
+          "close": 984.8
+        },
+        {
+          "date": "2026-09-07",
+          "close": 1037.7
+        },
+        {
+          "date": "2026-09-14",
+          "close": 1049.3
+        },
+        {
+          "date": "2026-09-21",
+          "close": 1014.0
+        },
+        {
+          "date": "2026-09-28",
+          "close": 940.95
+        },
+        {
+          "date": "2026-10-05",
+          "close": 883.8
+        },
+        {
+          "date": "2026-10-12",
+          "close": 846.0
+        },
+        {
+          "date": "2026-10-19",
+          "close": 815.0
+        },
+        {
+          "date": "2026-10-26",
+          "close": 860.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 926.0
+        },
+        {
+          "date": "2026-11-09",
+          "close": 947.1
+        },
+        {
+          "date": "2026-11-16",
+          "close": 1081.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 1071.3
+        },
+        {
+          "date": "2026-11-30",
+          "close": 1087.8
+        },
+        {
+          "date": "2026-12-07",
+          "close": 1081.9
+        },
+        {
+          "date": "2026-12-14",
+          "close": 1142.9
+        },
+        {
+          "date": "2026-12-21",
+          "close": 1095.2
+        },
+        {
+          "date": "2026-12-28",
+          "close": 1107.4
+        }
+      ],
+      "error": null
+    },
+    "FORTIS": {
+      "ticker": "FORTIS",
+      "name": "FORTIS HEALTHCARE LTD",
+      "price": 921.1,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 69539.19,
+      "peRatio": 66.9,
+      "debtToEquity": 0.35,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.104,
+      "profitMargin": 0.105,
+      "netIncomeCrore": {
+        "2026": 1041.77,
+        "2025": 774.22,
+        "2024": 598.88,
+        "2023": 588.73
+      },
+      "revenueCrore": {
+        "2026": 9127.84,
+        "2025": 7782.75,
+        "2024": 6892.92,
+        "2023": 6297.63
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 913.78
+        },
+        {
+          "date": "2026-01-05",
+          "close": 902.09
+        },
+        {
+          "date": "2026-01-12",
+          "close": 895.5
+        },
+        {
+          "date": "2026-01-19",
+          "close": 843.11
+        },
+        {
+          "date": "2026-01-26",
+          "close": 831.92
+        },
+        {
+          "date": "2026-02-02",
+          "close": 854.79
+        },
+        {
+          "date": "2026-02-09",
+          "close": 915.78
+        },
+        {
+          "date": "2026-02-16",
+          "close": 920.02
+        },
+        {
+          "date": "2026-02-23",
+          "close": 941.65
+        },
+        {
+          "date": "2026-03-02",
+          "close": 891.6
+        },
+        {
+          "date": "2026-03-09",
+          "close": 838.86
+        },
+        {
+          "date": "2026-03-16",
+          "close": 821.18
+        },
+        {
+          "date": "2026-03-23",
+          "close": 813.29
+        },
+        {
+          "date": "2026-03-30",
+          "close": 787.91
+        },
+        {
+          "date": "2026-04-06",
+          "close": 846.95
+        },
+        {
+          "date": "2026-04-13",
+          "close": 889.26
+        },
+        {
+          "date": "2026-04-20",
+          "close": 928.32
+        },
+        {
+          "date": "2026-04-27",
+          "close": 921.97
+        },
+        {
+          "date": "2026-05-04",
+          "close": 951.34
+        },
+        {
+          "date": "2026-05-11",
+          "close": 962.63
+        },
+        {
+          "date": "2026-05-18",
+          "close": 959.38
+        },
+        {
+          "date": "2026-05-25",
+          "close": 927.47
+        },
+        {
+          "date": "2026-06-01",
+          "close": 967.62
+        },
+        {
+          "date": "2026-06-08",
+          "close": 989.3
+        },
+        {
+          "date": "2026-06-15",
+          "close": 961.93
+        },
+        {
+          "date": "2026-06-22",
+          "close": 953.79
+        },
+        {
+          "date": "2026-06-29",
+          "close": 973.57
+        },
+        {
+          "date": "2026-07-06",
+          "close": 966.97
+        },
+        {
+          "date": "2026-07-13",
+          "close": 951.44
+        },
+        {
+          "date": "2026-07-20",
+          "close": 948.7
+        },
+        {
+          "date": "2026-07-27",
+          "close": 945.0
+        },
+        {
+          "date": "2026-08-03",
+          "close": 955.15
+        },
+        {
+          "date": "2026-08-10",
+          "close": 929.0
+        },
+        {
+          "date": "2026-08-17",
+          "close": 907.1
+        },
+        {
+          "date": "2026-08-24",
+          "close": 926.75
+        },
+        {
+          "date": "2026-08-31",
+          "close": 905.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 887.8
+        },
+        {
+          "date": "2026-09-14",
+          "close": 886.0
+        },
+        {
+          "date": "2026-09-21",
+          "close": 837.85
+        },
+        {
+          "date": "2026-09-28",
+          "close": 785.0
+        },
+        {
+          "date": "2026-10-05",
+          "close": 786.25
+        },
+        {
+          "date": "2026-10-12",
+          "close": 736.5
+        },
+        {
+          "date": "2026-10-19",
+          "close": 712.9
+        },
+        {
+          "date": "2026-10-26",
+          "close": 768.15
+        },
+        {
+          "date": "2026-11-02",
+          "close": 773.65
+        },
+        {
+          "date": "2026-11-09",
+          "close": 764.0
+        },
+        {
+          "date": "2026-11-16",
+          "close": 825.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 832.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 860.5
+        },
+        {
+          "date": "2026-12-07",
+          "close": 868.6
+        },
+        {
+          "date": "2026-12-14",
+          "close": 909.55
+        },
+        {
+          "date": "2026-12-21",
+          "close": 907.6
+        },
+        {
+          "date": "2026-12-28",
+          "close": 921.0
+        }
+      ],
+      "error": null
+    },
+    "TIPSMUSIC": {
+      "ticker": "TIPSMUSIC",
+      "name": "TIPS MUSIC LIMITED",
+      "price": 763.55,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 9709.27,
+      "peRatio": 43.0,
+      "debtToEquity": 0.02,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.781,
+      "profitMargin": 0.535,
+      "netIncomeCrore": {
+        "2026": 216.75,
+        "2025": 166.56,
+        "2024": 127.17,
+        "2023": 76.52
+      },
+      "revenueCrore": {
+        "2026": 375.51,
+        "2025": 310.69,
+        "2024": 241.58,
+        "2023": 186.78
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 541.84
+        },
+        {
+          "date": "2026-01-05",
+          "close": 517.43
+        },
+        {
+          "date": "2026-01-12",
+          "close": 518.61
+        },
+        {
+          "date": "2026-01-19",
+          "close": 520.14
+        },
+        {
+          "date": "2026-01-26",
+          "close": 519.3
+        },
+        {
+          "date": "2026-02-02",
+          "close": 553.6
+        },
+        {
+          "date": "2026-02-09",
+          "close": 571.49
+        },
+        {
+          "date": "2026-02-16",
+          "close": 549.19
+        },
+        {
+          "date": "2026-02-23",
+          "close": 535.01
+        },
+        {
+          "date": "2026-03-02",
+          "close": 505.92
+        },
+        {
+          "date": "2026-03-09",
+          "close": 486.63
+        },
+        {
+          "date": "2026-03-16",
+          "close": 511.07
+        },
+        {
+          "date": "2026-03-23",
+          "close": 496.1
+        },
+        {
+          "date": "2026-03-30",
+          "close": 523.91
+        },
+        {
+          "date": "2026-04-06",
+          "close": 534.76
+        },
+        {
+          "date": "2026-04-13",
+          "close": 580.46
+        },
+        {
+          "date": "2026-04-20",
+          "close": 659.37
+        },
+        {
+          "date": "2026-04-27",
+          "close": 644.05
+        },
+        {
+          "date": "2026-05-04",
+          "close": 642.72
+        },
+        {
+          "date": "2026-05-11",
+          "close": 641.03
+        },
+        {
+          "date": "2026-05-18",
+          "close": 675.13
+        },
+        {
+          "date": "2026-05-25",
+          "close": 656.69
+        },
+        {
+          "date": "2026-06-01",
+          "close": 684.95
+        },
+        {
+          "date": "2026-06-08",
+          "close": 634.69
+        },
+        {
+          "date": "2026-06-15",
+          "close": 647.33
+        },
+        {
+          "date": "2026-06-22",
+          "close": 632.31
+        },
+        {
+          "date": "2026-06-29",
+          "close": 678.7
+        },
+        {
+          "date": "2026-07-06",
+          "close": 705.37
+        },
+        {
+          "date": "2026-07-13",
+          "close": 663.19
+        },
+        {
+          "date": "2026-07-20",
+          "close": 693.37
+        },
+        {
+          "date": "2026-07-27",
+          "close": 662.24
+        },
+        {
+          "date": "2026-08-03",
+          "close": 639.74
+        },
+        {
+          "date": "2026-08-10",
+          "close": 665.07
+        },
+        {
+          "date": "2026-08-17",
+          "close": 645.29
+        },
+        {
+          "date": "2026-08-24",
+          "close": 642.42
+        },
+        {
+          "date": "2026-08-31",
+          "close": 644.1
+        },
+        {
+          "date": "2026-09-07",
+          "close": 655.8
+        },
+        {
+          "date": "2026-09-14",
+          "close": 651.98
+        },
+        {
+          "date": "2026-09-21",
+          "close": 663.14
+        },
+        {
+          "date": "2026-09-28",
+          "close": 638.6
+        },
+        {
+          "date": "2026-10-05",
+          "close": 630.82
+        },
+        {
+          "date": "2026-10-12",
+          "close": 740.41
+        },
+        {
+          "date": "2026-10-19",
+          "close": 717.05
+        },
+        {
+          "date": "2026-10-26",
+          "close": 782.05
+        },
+        {
+          "date": "2026-11-02",
+          "close": 792.25
+        },
+        {
+          "date": "2026-11-09",
+          "close": 816.45
+        },
+        {
+          "date": "2026-11-16",
+          "close": 808.05
+        },
+        {
+          "date": "2026-11-23",
+          "close": 777.5
+        },
+        {
+          "date": "2026-11-30",
+          "close": 812.85
+        },
+        {
+          "date": "2026-12-07",
+          "close": 765.5
+        },
+        {
+          "date": "2026-12-14",
+          "close": 751.5
+        },
+        {
+          "date": "2026-12-21",
+          "close": 775.3
+        },
+        {
+          "date": "2026-12-28",
+          "close": 763.55
+        }
+      ],
+      "error": null
+    },
+    "TMPV": {
+      "ticker": "TMPV",
+      "name": "TATA MOTORS PASS VEH LTD",
+      "price": 248.15,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 91394.76,
+      "peRatio": null,
+      "debtToEquity": 0.73,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": -0.019,
+      "profitMargin": -0.007,
+      "netIncomeCrore": {
+        "2026": 82390.0,
+        "2025": 27830.0,
+        "2024": 31399.0,
+        "2023": 2414.29
+      },
+      "revenueCrore": {
+        "2026": 335582.0,
+        "2025": 366094.0,
+        "2024": 434016.0,
+        "2023": 345966.97
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 367.3
+        },
+        {
+          "date": "2026-01-05",
+          "close": 351.24
+        },
+        {
+          "date": "2026-01-12",
+          "close": 350.69
+        },
+        {
+          "date": "2026-01-19",
+          "close": 341.62
+        },
+        {
+          "date": "2026-01-26",
+          "close": 341.81
+        },
+        {
+          "date": "2026-02-02",
+          "close": 366.46
+        },
+        {
+          "date": "2026-02-09",
+          "close": 377.12
+        },
+        {
+          "date": "2026-02-16",
+          "close": 374.89
+        },
+        {
+          "date": "2026-02-23",
+          "close": 379.5
+        },
+        {
+          "date": "2026-03-02",
+          "close": 347.86
+        },
+        {
+          "date": "2026-03-09",
+          "close": 311.52
+        },
+        {
+          "date": "2026-03-16",
+          "close": 311.52
+        },
+        {
+          "date": "2026-03-23",
+          "close": 300.71
+        },
+        {
+          "date": "2026-03-30",
+          "close": 300.8
+        },
+        {
+          "date": "2026-04-06",
+          "close": 339.78
+        },
+        {
+          "date": "2026-04-13",
+          "close": 357.14
+        },
+        {
+          "date": "2026-04-20",
+          "close": 347.62
+        },
+        {
+          "date": "2026-04-27",
+          "close": 338.74
+        },
+        {
+          "date": "2026-05-04",
+          "close": 352.53
+        },
+        {
+          "date": "2026-05-11",
+          "close": 353.62
+        },
+        {
+          "date": "2026-05-18",
+          "close": 360.36
+        },
+        {
+          "date": "2026-05-25",
+          "close": 390.66
+        },
+        {
+          "date": "2026-06-01",
+          "close": 394.53
+        },
+        {
+          "date": "2026-06-08",
+          "close": 386.79
+        },
+        {
+          "date": "2026-06-15",
+          "close": 359.5
+        },
+        {
+          "date": "2026-06-22",
+          "close": 353.2
+        },
+        {
+          "date": "2026-06-29",
+          "close": 344.1
+        },
+        {
+          "date": "2026-07-06",
+          "close": 337.95
+        },
+        {
+          "date": "2026-07-13",
+          "close": 335.6
+        },
+        {
+          "date": "2026-07-20",
+          "close": 323.8
+        },
+        {
+          "date": "2026-07-27",
+          "close": 339.75
+        },
+        {
+          "date": "2026-08-03",
+          "close": 347.0
+        },
+        {
+          "date": "2026-08-10",
+          "close": 334.5
+        },
+        {
+          "date": "2026-08-17",
+          "close": 317.9
+        },
+        {
+          "date": "2026-08-24",
+          "close": 319.4
+        },
+        {
+          "date": "2026-08-31",
+          "close": 311.5
+        },
+        {
+          "date": "2026-09-07",
+          "close": 301.1
+        },
+        {
+          "date": "2026-09-14",
+          "close": 303.8
+        },
+        {
+          "date": "2026-09-21",
+          "close": 290.45
+        },
+        {
+          "date": "2026-09-28",
+          "close": 279.4
+        },
+        {
+          "date": "2026-10-05",
+          "close": 279.9
+        },
+        {
+          "date": "2026-10-12",
+          "close": 286.85
+        },
+        {
+          "date": "2026-10-19",
+          "close": 264.6
+        },
+        {
+          "date": "2026-10-26",
+          "close": 265.4
+        },
+        {
+          "date": "2026-11-02",
+          "close": 295.3
+        },
+        {
+          "date": "2026-11-09",
+          "close": 287.4
+        },
+        {
+          "date": "2026-11-16",
+          "close": 266.35
+        },
+        {
+          "date": "2026-11-23",
+          "close": 258.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 259.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 266.65
+        },
+        {
+          "date": "2026-12-14",
+          "close": 257.1
+        },
+        {
+          "date": "2026-12-21",
+          "close": 249.75
+        },
+        {
+          "date": "2026-12-28",
+          "close": 248.15
+        }
+      ],
+      "error": null
+    },
+    "BAJAJ-AUTO": {
+      "ticker": "BAJAJ-AUTO",
+      "name": "BAJAJ AUTO LIMITED",
+      "price": 10448.0,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 286878.81,
+      "peRatio": 22.2,
+      "debtToEquity": 0.58,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.356,
+      "profitMargin": 0.16,
+      "netIncomeCrore": {
+        "2026": 10744.21,
+        "2025": 7324.73,
+        "2024": 7708.24,
+        "2023": 6060.21
+      },
+      "revenueCrore": {
+        "2026": 62905.0,
+        "2025": 50994.55,
+        "2024": 44870.43,
+        "2023": 36455.38
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 9370.62
+        },
+        {
+          "date": "2026-01-05",
+          "close": 9429.79
+        },
+        {
+          "date": "2026-01-12",
+          "close": 9357.31
+        },
+        {
+          "date": "2026-01-19",
+          "close": 9282.86
+        },
+        {
+          "date": "2026-01-26",
+          "close": 9367.67
+        },
+        {
+          "date": "2026-02-02",
+          "close": 9386.4
+        },
+        {
+          "date": "2026-02-09",
+          "close": 9624.55
+        },
+        {
+          "date": "2026-02-16",
+          "close": 9670.9
+        },
+        {
+          "date": "2026-02-23",
+          "close": 9834.1
+        },
+        {
+          "date": "2026-03-02",
+          "close": 9679.77
+        },
+        {
+          "date": "2026-03-09",
+          "close": 8751.83
+        },
+        {
+          "date": "2026-03-16",
+          "close": 8925.39
+        },
+        {
+          "date": "2026-03-23",
+          "close": 8777.47
+        },
+        {
+          "date": "2026-03-30",
+          "close": 8636.95
+        },
+        {
+          "date": "2026-04-06",
+          "close": 9677.31
+        },
+        {
+          "date": "2026-04-13",
+          "close": 9637.86
+        },
+        {
+          "date": "2026-04-20",
+          "close": 9443.1
+        },
+        {
+          "date": "2026-04-27",
+          "close": 9855.3
+        },
+        {
+          "date": "2026-05-04",
+          "close": 10562.85
+        },
+        {
+          "date": "2026-05-11",
+          "close": 10233.48
+        },
+        {
+          "date": "2026-05-18",
+          "close": 10403.09
+        },
+        {
+          "date": "2026-05-25",
+          "close": 10460.0
+        },
+        {
+          "date": "2026-06-01",
+          "close": 10342.0
+        },
+        {
+          "date": "2026-06-08",
+          "close": 10063.0
+        },
+        {
+          "date": "2026-06-15",
+          "close": 10066.0
+        },
+        {
+          "date": "2026-06-22",
+          "close": 9843.0
+        },
+        {
+          "date": "2026-06-29",
+          "close": 9785.5
+        },
+        {
+          "date": "2026-07-06",
+          "close": 10156.0
+        },
+        {
+          "date": "2026-07-13",
+          "close": 10443.0
+        },
+        {
+          "date": "2026-07-20",
+          "close": 11130.0
+        },
+        {
+          "date": "2026-07-27",
+          "close": 11520.5
+        },
+        {
+          "date": "2026-08-03",
+          "close": 11662.0
+        },
+        {
+          "date": "2026-08-10",
+          "close": 11700.0
+        },
+        {
+          "date": "2026-08-17",
+          "close": 11700.0
+        },
+        {
+          "date": "2026-08-24",
+          "close": 11910.0
+        },
+        {
+          "date": "2026-08-31",
+          "close": 11919.0
+        },
+        {
+          "date": "2026-09-07",
+          "close": 11678.0
+        },
+        {
+          "date": "2026-09-14",
+          "close": 11414.0
+        },
+        {
+          "date": "2026-09-21",
+          "close": 11281.0
+        },
+        {
+          "date": "2026-09-28",
+          "close": 10045.0
+        },
+        {
+          "date": "2026-10-05",
+          "close": 9778.0
+        },
+        {
+          "date": "2026-10-12",
+          "close": 10405.0
+        },
+        {
+          "date": "2026-10-19",
+          "close": 10072.0
+        },
+        {
+          "date": "2026-10-26",
+          "close": 10350.0
+        },
+        {
+          "date": "2026-11-02",
+          "close": 10910.0
+        },
+        {
+          "date": "2026-11-09",
+          "close": 10850.0
+        },
+        {
+          "date": "2026-11-16",
+          "close": 10765.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 10485.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 10027.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 10450.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 10351.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 10385.0
+        },
+        {
+          "date": "2026-12-28",
+          "close": 10448.0
+        }
+      ],
+      "error": null
+    },
+    "TVSMOTOR": {
+      "ticker": "TVSMOTOR",
+      "name": "TVS MOTOR COMPANY  LTD",
+      "price": 4302.4,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 204461.34,
+      "peRatio": 53.5,
+      "debtToEquity": 3.43,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.372,
+      "profitMargin": 0.058,
+      "netIncomeCrore": {
+        "2026": 3018.33,
+        "2025": 2235.56,
+        "2024": 1686.37,
+        "2023": 1328.67
+      },
+      "revenueCrore": {
+        "2026": 56069.52,
+        "2025": 44089.01,
+        "2024": 38778.82,
+        "2023": 31973.99
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 3834.4
+        },
+        {
+          "date": "2026-01-05",
+          "close": 3746.11
+        },
+        {
+          "date": "2026-01-12",
+          "close": 3655.02
+        },
+        {
+          "date": "2026-01-19",
+          "close": 3537.44
+        },
+        {
+          "date": "2026-01-26",
+          "close": 3581.28
+        },
+        {
+          "date": "2026-02-02",
+          "close": 3745.41
+        },
+        {
+          "date": "2026-02-09",
+          "close": 3851.14
+        },
+        {
+          "date": "2026-02-16",
+          "close": 3802.91
+        },
+        {
+          "date": "2026-02-23",
+          "close": 3856.22
+        },
+        {
+          "date": "2026-03-02",
+          "close": 3770.82
+        },
+        {
+          "date": "2026-03-09",
+          "close": 3312.92
+        },
+        {
+          "date": "2026-03-16",
+          "close": 3450.14
+        },
+        {
+          "date": "2026-03-23",
+          "close": 3433.2
+        },
+        {
+          "date": "2026-03-30",
+          "close": 3391.4
+        },
+        {
+          "date": "2026-04-06",
+          "close": 3839.9
+        },
+        {
+          "date": "2026-04-13",
+          "close": 3735.8
+        },
+        {
+          "date": "2026-04-20",
+          "close": 3488.2
+        },
+        {
+          "date": "2026-04-27",
+          "close": 3492.9
+        },
+        {
+          "date": "2026-05-04",
+          "close": 3695.2
+        },
+        {
+          "date": "2026-05-11",
+          "close": 3466.8
+        },
+        {
+          "date": "2026-05-18",
+          "close": 3417.5
+        },
+        {
+          "date": "2026-05-25",
+          "close": 3355.7
+        },
+        {
+          "date": "2026-06-01",
+          "close": 3383.9
+        },
+        {
+          "date": "2026-06-08",
+          "close": 3312.8
+        },
+        {
+          "date": "2026-06-15",
+          "close": 3442.9
+        },
+        {
+          "date": "2026-06-22",
+          "close": 3569.7
+        },
+        {
+          "date": "2026-06-29",
+          "close": 3627.4
+        },
+        {
+          "date": "2026-07-06",
+          "close": 3623.1
+        },
+        {
+          "date": "2026-07-13",
+          "close": 3618.2
+        },
+        {
+          "date": "2026-07-20",
+          "close": 3870.2
+        },
+        {
+          "date": "2026-07-27",
+          "close": 4313.1
+        },
+        {
+          "date": "2026-08-03",
+          "close": 4440.9
+        },
+        {
+          "date": "2026-08-10",
+          "close": 4307.0
+        },
+        {
+          "date": "2026-08-17",
+          "close": 4390.0
+        },
+        {
+          "date": "2026-08-24",
+          "close": 4304.2
+        },
+        {
+          "date": "2026-08-31",
+          "close": 4133.1
+        },
+        {
+          "date": "2026-09-07",
+          "close": 4125.0
+        },
+        {
+          "date": "2026-09-14",
+          "close": 4171.3
+        },
+        {
+          "date": "2026-09-21",
+          "close": 4157.3
+        },
+        {
+          "date": "2026-09-28",
+          "close": 4021.0
+        },
+        {
+          "date": "2026-10-05",
+          "close": 3866.8
+        },
+        {
+          "date": "2026-10-12",
+          "close": 4095.1
+        },
+        {
+          "date": "2026-10-19",
+          "close": 3980.2
+        },
+        {
+          "date": "2026-10-26",
+          "close": 4195.2
+        },
+        {
+          "date": "2026-11-02",
+          "close": 4479.6
+        },
+        {
+          "date": "2026-11-09",
+          "close": 4495.0
+        },
+        {
+          "date": "2026-11-16",
+          "close": 4590.0
+        },
+        {
+          "date": "2026-11-23",
+          "close": 4526.5
+        },
+        {
+          "date": "2026-11-30",
+          "close": 4375.0
+        },
+        {
+          "date": "2026-12-07",
+          "close": 4480.0
+        },
+        {
+          "date": "2026-12-14",
+          "close": 4350.3
+        },
+        {
+          "date": "2026-12-21",
+          "close": 4240.0
+        },
+        {
+          "date": "2026-12-28",
+          "close": 4302.4
+        }
+      ],
+      "error": null
+    },
+    "HINDPETRO": {
+      "ticker": "HINDPETRO",
+      "name": "HINDUSTAN PETROLEUM CORP",
+      "price": 392.1,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 83431.92,
+      "peRatio": 58.1,
+      "debtToEquity": 0.85,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.026,
+      "profitMargin": 0.003,
+      "netIncomeCrore": {
+        "2026": 18046.89,
+        "2025": 6735.7,
+        "2024": 16014.61,
+        "2023": -6980.23
+      },
+      "revenueCrore": {
+        "2026": 478866.0,
+        "2025": 466723.68,
+        "2024": 460147.32,
+        "2023": 464989.7
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 471.56
+        },
+        {
+          "date": "2026-01-05",
+          "close": 426.76
+        },
+        {
+          "date": "2026-01-12",
+          "close": 435.47
+        },
+        {
+          "date": "2026-01-19",
+          "close": 394.52
+        },
+        {
+          "date": "2026-01-26",
+          "close": 410.31
+        },
+        {
+          "date": "2026-02-02",
+          "close": 440.46
+        },
+        {
+          "date": "2026-02-09",
+          "close": 428.14
+        },
+        {
+          "date": "2026-02-16",
+          "close": 409.79
+        },
+        {
+          "date": "2026-02-23",
+          "close": 417.25
+        },
+        {
+          "date": "2026-03-02",
+          "close": 385.11
+        },
+        {
+          "date": "2026-03-09",
+          "close": 350.68
+        },
+        {
+          "date": "2026-03-16",
+          "close": 319.82
+        },
+        {
+          "date": "2026-03-23",
+          "close": 324.2
+        },
+        {
+          "date": "2026-03-30",
+          "close": 310.03
+        },
+        {
+          "date": "2026-04-06",
+          "close": 342.93
+        },
+        {
+          "date": "2026-04-13",
+          "close": 352.68
+        },
+        {
+          "date": "2026-04-20",
+          "close": 355.2
+        },
+        {
+          "date": "2026-04-27",
+          "close": 356.2
+        },
+        {
+          "date": "2026-05-04",
+          "close": 368.04
+        },
+        {
+          "date": "2026-05-11",
+          "close": 348.45
+        },
+        {
+          "date": "2026-05-18",
+          "close": 370.56
+        },
+        {
+          "date": "2026-05-25",
+          "close": 374.55
+        },
+        {
+          "date": "2026-06-01",
+          "close": 366.18
+        },
+        {
+          "date": "2026-06-08",
+          "close": 369.85
+        },
+        {
+          "date": "2026-06-15",
+          "close": 372.89
+        },
+        {
+          "date": "2026-06-22",
+          "close": 389.2
+        },
+        {
+          "date": "2026-06-29",
+          "close": 379.69
+        },
+        {
+          "date": "2026-07-06",
+          "close": 375.93
+        },
+        {
+          "date": "2026-07-13",
+          "close": 380.78
+        },
+        {
+          "date": "2026-07-20",
+          "close": 362.43
+        },
+        {
+          "date": "2026-07-27",
+          "close": 370.65
+        },
+        {
+          "date": "2026-08-03",
+          "close": 373.79
+        },
+        {
+          "date": "2026-08-10",
+          "close": 373.5
+        },
+        {
+          "date": "2026-08-17",
+          "close": 363.25
+        },
+        {
+          "date": "2026-08-24",
+          "close": 364.0
+        },
+        {
+          "date": "2026-08-31",
+          "close": 356.5
+        },
+        {
+          "date": "2026-09-07",
+          "close": 352.0
+        },
+        {
+          "date": "2026-09-14",
+          "close": 359.0
+        },
+        {
+          "date": "2026-09-21",
+          "close": 351.0
+        },
+        {
+          "date": "2026-09-28",
+          "close": 345.0
+        },
+        {
+          "date": "2026-10-05",
+          "close": 326.0
+        },
+        {
+          "date": "2026-10-12",
+          "close": 346.0
+        },
+        {
+          "date": "2026-10-19",
+          "close": 338.3
+        },
+        {
+          "date": "2026-10-26",
+          "close": 340.55
+        },
+        {
+          "date": "2026-11-02",
+          "close": 383.6
+        },
+        {
+          "date": "2026-11-09",
+          "close": 381.5
+        },
+        {
+          "date": "2026-11-16",
+          "close": 396.35
+        },
+        {
+          "date": "2026-11-23",
+          "close": 386.0
+        },
+        {
+          "date": "2026-11-30",
+          "close": 379.65
+        },
+        {
+          "date": "2026-12-07",
+          "close": 393.5
+        },
+        {
+          "date": "2026-12-14",
+          "close": 393.0
+        },
+        {
+          "date": "2026-12-21",
+          "close": 393.2
+        },
+        {
+          "date": "2026-12-28",
+          "close": 392.1
+        }
+      ],
+      "error": null
+    },
+    "EIHOTEL": {
+      "ticker": "EIHOTEL",
+      "name": "EIH LIMITED",
+      "price": 347.2,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 21712.64,
+      "peRatio": 29.6,
+      "debtToEquity": 0.05,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.147,
+      "profitMargin": 0.232,
+      "netIncomeCrore": {
+        "2026": 628.28,
+        "2025": 739.45,
+        "2024": 639.11,
+        "2023": 314.58
+      },
+      "revenueCrore": {
+        "2026": 2939.63,
+        "2025": 2743.15,
+        "2024": 2511.27,
+        "2023": 2018.81
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 365.64
+        },
+        {
+          "date": "2026-01-05",
+          "close": 345.03
+        },
+        {
+          "date": "2026-01-12",
+          "close": 339.31
+        },
+        {
+          "date": "2026-01-19",
+          "close": 320.94
+        },
+        {
+          "date": "2026-01-26",
+          "close": 315.87
+        },
+        {
+          "date": "2026-02-02",
+          "close": 346.48
+        },
+        {
+          "date": "2026-02-09",
+          "close": 328.76
+        },
+        {
+          "date": "2026-02-16",
+          "close": 325.12
+        },
+        {
+          "date": "2026-02-23",
+          "close": 312.13
+        },
+        {
+          "date": "2026-03-02",
+          "close": 327.86
+        },
+        {
+          "date": "2026-03-09",
+          "close": 316.36
+        },
+        {
+          "date": "2026-03-16",
+          "close": 308.1
+        },
+        {
+          "date": "2026-03-23",
+          "close": 283.02
+        },
+        {
+          "date": "2026-03-30",
+          "close": 286.9
+        },
+        {
+          "date": "2026-04-06",
+          "close": 310.79
+        },
+        {
+          "date": "2026-04-13",
+          "close": 320.45
+        },
+        {
+          "date": "2026-04-20",
+          "close": 324.93
+        },
+        {
+          "date": "2026-04-27",
+          "close": 317.51
+        },
+        {
+          "date": "2026-05-04",
+          "close": 333.88
+        },
+        {
+          "date": "2026-05-11",
+          "close": 314.67
+        },
+        {
+          "date": "2026-05-18",
+          "close": 317.36
+        },
+        {
+          "date": "2026-05-25",
+          "close": 294.86
+        },
+        {
+          "date": "2026-06-01",
+          "close": 290.63
+        },
+        {
+          "date": "2026-06-08",
+          "close": 294.12
+        },
+        {
+          "date": "2026-06-15",
+          "close": 320.4
+        },
+        {
+          "date": "2026-06-22",
+          "close": 324.98
+        },
+        {
+          "date": "2026-06-29",
+          "close": 327.91
+        },
+        {
+          "date": "2026-07-06",
+          "close": 328.26
+        },
+        {
+          "date": "2026-07-13",
+          "close": 337.22
+        },
+        {
+          "date": "2026-07-20",
+          "close": 324.93
+        },
+        {
+          "date": "2026-07-27",
+          "close": 327.0
+        },
+        {
+          "date": "2026-08-03",
+          "close": 306.55
+        },
+        {
+          "date": "2026-08-10",
+          "close": 300.35
+        },
+        {
+          "date": "2026-08-17",
+          "close": 302.75
+        },
+        {
+          "date": "2026-08-24",
+          "close": 297.8
+        },
+        {
+          "date": "2026-08-31",
+          "close": 291.9
+        },
+        {
+          "date": "2026-09-07",
+          "close": 286.45
+        },
+        {
+          "date": "2026-09-14",
+          "close": 317.9
+        },
+        {
+          "date": "2026-09-21",
+          "close": 294.7
+        },
+        {
+          "date": "2026-09-28",
+          "close": 297.85
+        },
+        {
+          "date": "2026-10-05",
+          "close": 291.3
+        },
+        {
+          "date": "2026-10-12",
+          "close": 302.25
+        },
+        {
+          "date": "2026-10-19",
+          "close": 288.1
+        },
+        {
+          "date": "2026-10-26",
+          "close": 286.35
+        },
+        {
+          "date": "2026-11-02",
+          "close": 312.1
+        },
+        {
+          "date": "2026-11-09",
+          "close": 316.55
+        },
+        {
+          "date": "2026-11-16",
+          "close": 334.15
+        },
+        {
+          "date": "2026-11-23",
+          "close": 337.75
+        },
+        {
+          "date": "2026-11-30",
+          "close": 351.25
+        },
+        {
+          "date": "2026-12-07",
+          "close": 363.15
+        },
+        {
+          "date": "2026-12-14",
+          "close": 362.85
+        },
+        {
+          "date": "2026-12-21",
+          "close": 347.7
+        },
+        {
+          "date": "2026-12-28",
+          "close": 347.2
+        }
+      ],
+      "error": null
+    },
+    "ITCHOTELS": {
+      "ticker": "ITCHOTELS",
+      "name": "ITC HOTELS LIMITED",
+      "price": 197.24,
+      "reportedCurrency": "INR",
+      "fxRateToInr": null,
+      "marketCapCrore": 41091.55,
+      "peRatio": 44.0,
+      "debtToEquity": 0.01,
+      "debtToEquitySource": "balance sheet: total debt / shareholders' equity",
+      "returnOnEquity": 0.082,
+      "profitMargin": 0.208,
+      "netIncomeCrore": {
+        "2026": 816.89,
+        "2025": 634.57
+      },
+      "revenueCrore": {
+        "2026": 4139.4,
+        "2025": 3559.81
+      },
+      "priceHistory": [
+        {
+          "date": "2025-12-29",
+          "close": 197.4
+        },
+        {
+          "date": "2026-01-05",
+          "close": 193.23
+        },
+        {
+          "date": "2026-01-12",
+          "close": 185.68
+        },
+        {
+          "date": "2026-01-19",
+          "close": 181.02
+        },
+        {
+          "date": "2026-01-26",
+          "close": 177.3
+        },
+        {
+          "date": "2026-02-02",
+          "close": 179.62
+        },
+        {
+          "date": "2026-02-09",
+          "close": 178.96
+        },
+        {
+          "date": "2026-02-16",
+          "close": 175.53
+        },
+        {
+          "date": "2026-02-23",
+          "close": 174.91
+        },
+        {
+          "date": "2026-03-02",
+          "close": 166.24
+        },
+        {
+          "date": "2026-03-09",
+          "close": 152.12
+        },
+        {
+          "date": "2026-03-16",
+          "close": 148.04
+        },
+        {
+          "date": "2026-03-23",
+          "close": 140.85
+        },
+        {
+          "date": "2026-03-30",
+          "close": 147.13
+        },
+        {
+          "date": "2026-04-06",
+          "close": 153.98
+        },
+        {
+          "date": "2026-04-13",
+          "close": 161.46
+        },
+        {
+          "date": "2026-04-20",
+          "close": 157.3
+        },
+        {
+          "date": "2026-04-27",
+          "close": 159.52
+        },
+        {
+          "date": "2026-05-04",
+          "close": 163.43
+        },
+        {
+          "date": "2026-05-11",
+          "close": 154.47
+        },
+        {
+          "date": "2026-05-18",
+          "close": 154.29
+        },
+        {
+          "date": "2026-05-25",
+          "close": 154.85
+        },
+        {
+          "date": "2026-06-01",
+          "close": 153.18
+        },
+        {
+          "date": "2026-06-08",
+          "close": 154.05
+        },
+        {
+          "date": "2026-06-15",
+          "close": 170.92
+        },
+        {
+          "date": "2026-06-22",
+          "close": 173.68
+        },
+        {
+          "date": "2026-06-29",
+          "close": 178.62
+        },
+        {
+          "date": "2026-07-06",
+          "close": 187.19
+        },
+        {
+          "date": "2026-07-13",
+          "close": 172.41
+        },
+        {
+          "date": "2026-07-20",
+          "close": 159.92
+        },
+        {
+          "date": "2026-07-27",
+          "close": 162.37
+        },
+        {
+          "date": "2026-08-03",
+          "close": 170.65
+        },
+        {
+          "date": "2026-08-10",
+          "close": 164.93
+        },
+        {
+          "date": "2026-08-17",
+          "close": 164.98
+        },
+        {
+          "date": "2026-08-24",
+          "close": 162.73
+        },
+        {
+          "date": "2026-08-31",
+          "close": 161.23
+        },
+        {
+          "date": "2026-09-07",
+          "close": 153.69
+        },
+        {
+          "date": "2026-09-14",
+          "close": 158.8
+        },
+        {
+          "date": "2026-09-21",
+          "close": 161.9
+        },
+        {
+          "date": "2026-09-28",
+          "close": 158.51
+        },
+        {
+          "date": "2026-10-05",
+          "close": 154.52
+        },
+        {
+          "date": "2026-10-12",
+          "close": 162.48
+        },
+        {
+          "date": "2026-10-19",
+          "close": 156.25
+        },
+        {
+          "date": "2026-10-26",
+          "close": 167.17
+        },
+        {
+          "date": "2026-11-02",
+          "close": 177.28
+        },
+        {
+          "date": "2026-11-09",
+          "close": 173.6
+        },
+        {
+          "date": "2026-11-16",
+          "close": 184.25
+        },
+        {
+          "date": "2026-11-23",
+          "close": 184.66
+        },
+        {
+          "date": "2026-11-30",
+          "close": 198.64
+        },
+        {
+          "date": "2026-12-07",
+          "close": 202.66
+        },
+        {
+          "date": "2026-12-14",
+          "close": 199.94
+        },
+        {
+          "date": "2026-12-21",
+          "close": 195.81
+        },
+        {
+          "date": "2026-12-28",
+          "close": 197.24
         }
       ],
       "error": null

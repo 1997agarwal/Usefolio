@@ -36,14 +36,14 @@ Before you open a pull request:
 1. **Check the ticker on NSE.** Companies rename and demerge. Say in the PR which page you checked.
 2. **Run the data script** and confirm the new ticker returns data: `python scripts/fetch_fundamentals.py`. Commit the regenerated `public/data/fundamentals.json` only if you ran the script yourself.
 3. **Do not list an unlisted parent.** Brands whose parent is not listed on NSE or BSE are left out on purpose. Mention them in `competitors` as "(unlisted)" instead.
-4. **Competitors** are free text. Write the name as customers would recognise it, with the parent in brackets if it helps, e.g. `"Pepsodent (HUL)"`.
+4. **Competitors** are free text. Write the name as customers would recognise it, with the parent in brackets if it helps, e.g. `"Pepsodent (HUL)"`. If the parent is listed on NSE, also add the exact same text to [`src/data/competitors.ts`](src/data/competitors.ts) with its ticker.
 
 ---
 
 ## Code changes
 
 - Run `npm run build` and make sure it passes.
-- Check the change in a browser: sign up, pick a few routine steps, check a company row and its detail popup.
+- Check the change in a browser: sign up, pick a few routine steps, check a company story and an expanded competitor, at a wide and a phone width.
 - Keep the style consistent: plain CSS in `src/styles.css`, no new dependencies without a clear reason.
 - Do not commit secrets, `.env` files or `node_modules`.
 

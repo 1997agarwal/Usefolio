@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import AuthScreen from "./components/AuthScreen";
-import Dashboard from "./components/Dashboard";
 import Onboarding from "./components/Onboarding";
+import GenZFeed from "./components/GenZFeed";
 import {
   currentAccount,
   loadProfile,
@@ -43,6 +43,7 @@ export default function App() {
     if (!account) return;
     const skippedAll = selections.length === 0;
     const next: Profile = {
+      ...profile, // keep tags and learning progress when the routine is edited
       selections: skippedAll ? DEFAULT_SELECTIONS : selections,
       assumedDefaults: skippedAll,
       completedAt: new Date().toISOString(),
@@ -52,14 +53,27 @@ export default function App() {
     setScreen("dashboard");
   }
 
-  function setTag(ticker: string, tag: MyTag | null) {
+  // Save a change that builds on the latest profile.
+  function updateProfile(change: (current: Profile) => Partial<Profile>) {
     if (!account || !profile) return;
-    const tags = { ...(profile.tags ?? {}) };
-    if (tag) tags[ticker] = tag;
-    else delete tags[ticker];
-    const next: Profile = { ...profile, tags };
+    const next = { ...profile, ...change(profile) };
     saveProfile(account.email, next);
     setProfile(next);
+  }
+
+  function setTag(ticker: string, tag: MyTag | null) {
+    updateProfile((p) => {
+      const tags = { ...p.tags };
+      if (tag) tags[ticker] = tag;
+      else delete tags[ticker];
+      return { tags };
+    });
+  }
+
+  function markLearned(ticker: string, lesson: string) {
+    updateProfile((p) => ({
+      learned: { ...p.learned, [ticker]: [...new Set([...(p.learned?.[ticker] ?? []), lesson])] },
+    }));
   }
 
   function handleLogout() {
@@ -89,13 +103,15 @@ export default function App() {
   }
 
   return (
-    <Dashboard
+    <GenZFeed
       account={account}
       selections={profile?.selections ?? []}
       assumedDefaults={profile?.assumedDefaults ?? false}
       fundamentals={fundamentals}
       tags={profile?.tags ?? {}}
-      onSetTag={setTag}
+      learned={profile?.learned ?? {}}
+      onTag={setTag}
+      onLearned={markLearned}
       onEdit={() => setScreen("edit")}
       onLogout={handleLogout}
     />

@@ -120,8 +120,8 @@ export const BRANDS: Brand[] = [
   { id: "sbi-card", brand: "SBI Card", company: "SBI Cards and Payment Services", ticker: "SBICARD", category: "health-lending", whatYouUse: "Credit cards", competitors: ["Axis Bank cards", "ICICI Bank cards"] },
 
   // Telecom, media & IT
-  { id: "airtel", brand: "Airtel", company: "Bharti Airtel", ticker: "BHARTIARTL", category: "telecom-media-it", whatYouUse: "Mobile, broadband and DTH", competitors: ["Jio (Reliance)", "Vi (Vodafone Idea)"] },
-  { id: "jio", brand: "Jio", company: "Reliance Industries", ticker: "RELIANCE", category: "telecom-media-it", whatYouUse: "Mobile and broadband (Reliance also runs retail, oil and refining)", competitors: ["Airtel", "Vi (Vodafone Idea)"] },
+  { id: "airtel", brand: "Airtel", company: "Bharti Airtel", ticker: "BHARTIARTL", category: "telecom-media-it", whatYouUse: "Mobile, broadband and DTH", competitors: ["Jio", "Vi (Vodafone Idea)"] },
+  { id: "jio", brand: "Jio", company: "Jio Platforms", ticker: "JPL", category: "telecom-media-it", whatYouUse: "Mobile and broadband", competitors: ["Airtel", "Vi (Vodafone Idea)"] },
   { id: "vi", brand: "Vi (Vodafone Idea)", company: "Vodafone Idea", ticker: "IDEA", category: "telecom-media-it", whatYouUse: "Mobile network", competitors: ["Airtel", "Jio"] },
   { id: "saregama", brand: "Saregama, Carvaan", company: "Saregama India", ticker: "SAREGAMA", category: "telecom-media-it", whatYouUse: "Music labels, music players and streaming", competitors: ["Tips Industries", "Spotify (not listed in India)"] },
   { id: "zee", brand: "Zee5, Zee TV", company: "Zee Entertainment Enterprises", ticker: "ZEEL", category: "telecom-media-it", whatYouUse: "TV channels and streaming", competitors: ["Sun TV", "JioStar (unlisted)"] },

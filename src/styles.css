@@ -446,8 +446,8 @@ summary.rival-row::after, .fold summary::after { content: "+"; color: var(--mute
 .compare-picks { display: flex; flex-wrap: wrap; gap: 6px; }
 .compare-chip { border: 1px solid var(--line); background: #fff; color: #334155; font-size: 0.8rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
 .compare-chip.on { background: var(--indigo-soft); border-color: var(--indigo); color: var(--indigo); }
-.compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.compare-table th, .compare-table td { padding: 10px 12px; vertical-align: top; }
+.compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+.compare-table th, .compare-table td { padding: 10px 12px; vertical-align: top; line-height: 1.35; }
 .compare-table thead th span { display: block; font-size: 0.84rem; color: var(--ink); line-height: 1.25; }
 .col-ticker { display: block; font-size: 0.7rem; font-weight: 500; color: var(--muted); }
 .row-hint { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }

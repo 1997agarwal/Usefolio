@@ -67,8 +67,7 @@ export const COMPETITOR_LISTINGS: Record<string, CompetitorListing> = {
 
   // Telecom, media and IT
   "Airtel": { ticker: "BHARTIARTL", company: "Bharti Airtel" },
-  "Jio": { ticker: "RELIANCE", company: "Reliance Industries" },
-  "Jio (Reliance)": { ticker: "RELIANCE", company: "Reliance Industries" },
+  "Jio": { ticker: "JPL", company: "Jio Platforms" },
   "Vi (Vodafone Idea)": { ticker: "IDEA", company: "Vodafone Idea" },
   "Tips Industries": { ticker: "TIPSMUSIC", company: "Tips Music (formerly Tips Industries)" },
   "Sun TV": { ticker: "SUNTV", company: "Sun TV Network" },

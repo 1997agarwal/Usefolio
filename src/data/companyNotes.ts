@@ -13,7 +13,12 @@ export interface CompanyNote {
 export const COMPANY_NOTES: Record<string, CompanyNote> = {
   RELIANCE: {
     whatElse:
-      "One share covers several large businesses: oil refining and petrochemicals, Jio (mobile and broadband), Reliance Retail (shops and online stores), plus media and new energy.",
+      "One share covers several large businesses: oil refining and petrochemicals, Reliance Retail (shops and online stores), media and new energy, plus its parent stake in separately listed Jio Platforms (JPL).",
+  },
+  JPL: {
+    whatElse:
+      "Jio Platforms covers Jio's mobile, broadband and digital services. Reliance Industries is its parent company.",
+    dataNote: "Listed on NSE on 28 October 2026.",
   },
   ITC: {
     whatElse:

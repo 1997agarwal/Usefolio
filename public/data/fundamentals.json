@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T12:07:29+00:00",
+  "generatedAt": "2026-12-29T19:07:53+00:00",
   "currency": "INR",
   "unitNote": "Money is in crore (1 crore = 10 million rupees). Ratios are plain numbers.",
   "source": "Yahoo Finance via yfinance (unofficial, not for redistribution)",
@@ -1312,7 +1312,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "HINDUNILVR": {
       "ticker": "HINDUNILVR",
@@ -1571,7 +1571,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "DABUR": {
       "ticker": "DABUR",
@@ -1830,7 +1830,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "GODREJCP": {
       "ticker": "GODREJCP",
@@ -2089,7 +2089,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "MARICO": {
       "ticker": "MARICO",
@@ -2098,7 +2098,7 @@
       "reportedCurrency": "INR",
       "fxRateToInr": null,
       "marketCapCrore": 122584.9,
-      "peRatio": 60.7,
+      "peRatio": 60.6,
       "profitLast12mCrore": 2018.0,
       "priceToSales": 8.3,
       "priceToBook": 25.9,
@@ -2348,7 +2348,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "BRITANNIA": {
       "ticker": "BRITANNIA",
@@ -2607,7 +2607,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "NESTLEIND": {
       "ticker": "NESTLEIND",
@@ -2867,7 +2867,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "TATACONSUM": {
       "ticker": "TATACONSUM",
@@ -3126,7 +3126,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "ITC": {
       "ticker": "ITC",
@@ -3135,7 +3135,7 @@
       "reportedCurrency": "INR",
       "fxRateToInr": null,
       "marketCapCrore": 373545.13,
-      "peRatio": 19.8,
+      "peRatio": 19.7,
       "profitLast12mCrore": 18881.69,
       "priceToSales": 4.8,
       "priceToBook": 5.2,
@@ -3385,7 +3385,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "VBL": {
       "ticker": "VBL",
@@ -3647,7 +3647,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "ETERNAL": {
       "ticker": "ETERNAL",
@@ -3906,7 +3906,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "SWIGGY": {
       "ticker": "SWIGGY",
@@ -4162,7 +4162,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "JUBLFOOD": {
       "ticker": "JUBLFOOD",
@@ -4421,7 +4421,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "DEVYANI": {
       "ticker": "DEVYANI",
@@ -4680,7 +4680,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "SAPPHIRE": {
       "ticker": "SAPPHIRE",
@@ -4939,7 +4939,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "DMART": {
       "ticker": "DMART",
@@ -5198,7 +5198,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "TRENT": {
       "ticker": "TRENT",
@@ -5460,7 +5460,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "NYKAA": {
       "ticker": "NYKAA",
@@ -5719,7 +5719,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "TITAN": {
       "ticker": "TITAN",
@@ -5978,7 +5978,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "PAGEIND": {
       "ticker": "PAGEIND",
@@ -6237,7 +6237,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "ASIANPAINT": {
       "ticker": "ASIANPAINT",
@@ -6496,7 +6496,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "LENSKART": {
       "ticker": "LENSKART",
@@ -6747,7 +6747,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "MEESHO": {
       "ticker": "MEESHO",
@@ -7003,7 +7003,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "ATOMBERG": {
       "ticker": "ATOMBERG",
@@ -7310,7 +7310,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "ICICIBANK": {
       "ticker": "ICICIBANK",
@@ -7350,8 +7350,8 @@
       "dividendLast12m": 12.0,
       "lastSplit": null,
       "nextResults": {
-        "date": "2027-01-14",
-        "estimate": true
+        "date": "2027-01-16",
+        "estimate": false
       },
       "website": "https://www.icici.bank.in",
       "priceHistory": [
@@ -7569,7 +7569,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "SBIN": {
       "ticker": "SBIN",
@@ -7828,7 +7828,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "KOTAKBANK": {
       "ticker": "KOTAKBANK",
@@ -7872,7 +7872,7 @@
       },
       "nextResults": {
         "date": "2027-01-23",
-        "estimate": true
+        "estimate": false
       },
       "website": "https://www.kotak.bank.in",
       "priceHistory": [
@@ -8090,7 +8090,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "PAYTM": {
       "ticker": "PAYTM",
@@ -8349,7 +8349,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "SUNPHARMA": {
       "ticker": "SUNPHARMA",
@@ -8608,7 +8608,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "APOLLOHOSP": {
       "ticker": "APOLLOHOSP",
@@ -8867,7 +8867,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "LICI": {
       "ticker": "LICI",
@@ -8875,7 +8875,7 @@
       "price": 403.6,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 510553.81,
+      "marketCapCrore": 510553.8,
       "peRatio": 8.2,
       "profitLast12mCrore": 67361.75,
       "priceToSales": 0.5,
@@ -9124,7 +9124,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "HDFCLIFE": {
       "ticker": "HDFCLIFE",
@@ -9378,7 +9378,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "STARHEALTH": {
       "ticker": "STARHEALTH",
@@ -9387,7 +9387,7 @@
       "reportedCurrency": "INR",
       "fxRateToInr": null,
       "marketCapCrore": 38240.35,
-      "peRatio": 36.3,
+      "peRatio": 36.7,
       "profitLast12mCrore": 921.19,
       "priceToSales": 2.1,
       "priceToBook": 4.5,
@@ -9632,7 +9632,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "BAJFINANCE": {
       "ticker": "BAJFINANCE",
@@ -9894,7 +9894,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "SBICARD": {
       "ticker": "SBICARD",
@@ -10153,7 +10153,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "BHARTIARTL": {
       "ticker": "BHARTIARTL",
@@ -10412,7 +10412,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "JPL": {
       "ticker": "JPL",
@@ -10493,7 +10493,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "IDEA": {
       "ticker": "IDEA",
@@ -10752,7 +10752,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "SAREGAMA": {
       "ticker": "SAREGAMA",
@@ -11008,7 +11008,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "ZEEL": {
       "ticker": "ZEEL",
@@ -11267,7 +11267,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "SUNTV": {
       "ticker": "SUNTV",
@@ -11526,17 +11526,17 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "INFY": {
       "ticker": "INFY",
       "name": "INFOSYS LIMITED",
       "price": 1088.5,
       "reportedCurrency": "USD",
-      "fxRateToInr": 93.5725,
+      "fxRateToInr": 93.567,
       "marketCapCrore": 440914.36,
       "peRatio": 14.5,
-      "profitLast12mCrore": 30907.0,
+      "profitLast12mCrore": 30905.18,
       "priceToSales": 2.3,
       "priceToBook": 4.5,
       "leaseShareOfDebt": 1.0,
@@ -11546,22 +11546,22 @@
       "returnOnEquity": 0.3,
       "profitMargin": 0.162,
       "netIncomeCrore": {
-        "2026": 31000.57,
-        "2025": 29550.2,
-        "2024": 29634.41,
-        "2023": 27893.96
+        "2026": 30998.75,
+        "2025": 29548.46,
+        "2024": 29632.67,
+        "2023": 27892.32
       },
       "revenueCrore": {
-        "2026": 188623.45,
-        "2025": 180379.71,
-        "2024": 173689.27,
-        "2023": 170414.24
+        "2026": 188612.36,
+        "2025": 180369.11,
+        "2024": 173679.07,
+        "2023": 170404.22
       },
       "operatingCashCrore": {
-        "2026": 37793.93,
-        "2025": 40713.39,
-        "2024": 29456.62,
-        "2023": 26696.23
+        "2026": 37791.71,
+        "2025": 40711.0,
+        "2024": 29454.89,
+        "2023": 26694.67
       },
       "dividendLast12m": 51.0,
       "lastSplit": null,
@@ -11785,7 +11785,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "TCS": {
       "ticker": "TCS",
@@ -11793,7 +11793,7 @@
       "price": 2470.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 893920.79,
+      "marketCapCrore": 893920.88,
       "peRatio": 17.3,
       "profitLast12mCrore": 51608.0,
       "priceToSales": 3.2,
@@ -12044,7 +12044,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "WIPRO": {
       "ticker": "WIPRO",
@@ -12306,7 +12306,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "MARUTI": {
       "ticker": "MARUTI",
@@ -12565,7 +12565,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "HYUNDAI": {
       "ticker": "HYUNDAI",
@@ -12821,7 +12821,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "HEROMOTOCO": {
       "ticker": "HEROMOTOCO",
@@ -13080,7 +13080,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "ATHERENERG": {
       "ticker": "ATHERENERG",
@@ -13336,7 +13336,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "OLAELEC": {
       "ticker": "OLAELEC",
@@ -13592,7 +13592,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "IOC": {
       "ticker": "IOC",
@@ -13600,8 +13600,8 @@
       "price": 147.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 207582.21,
-      "peRatio": 4.3,
+      "marketCapCrore": 202441.94,
+      "peRatio": 4.2,
       "profitLast12mCrore": 47242.13,
       "priceToSales": 0.2,
       "priceToBook": 0.9,
@@ -13851,7 +13851,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "BPCL": {
       "ticker": "BPCL",
@@ -14113,7 +14113,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "IRCTC": {
       "ticker": "IRCTC",
@@ -14372,7 +14372,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "INDIGO": {
       "ticker": "INDIGO",
@@ -14631,7 +14631,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "INDHOTEL": {
       "ticker": "INDHOTEL",
@@ -14890,7 +14890,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "PRISMOYO": {
       "ticker": "PRISMOYO",
@@ -15198,7 +15198,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "BAJAJCON": {
       "ticker": "BAJAJCON",
@@ -15454,7 +15454,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "BERGEPAINT": {
       "ticker": "BERGEPAINT",
@@ -15713,7 +15713,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "KANSAINER": {
       "ticker": "KANSAINER",
@@ -15754,7 +15754,7 @@
       "lastSplit": null,
       "nextResults": {
         "date": "2027-02-03",
-        "estimate": true
+        "estimate": false
       },
       "website": "https://www.nerolac.com",
       "priceHistory": [
@@ -15972,7 +15972,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "RBA": {
       "ticker": "RBA",
@@ -16228,7 +16228,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "WESTLIFE": {
       "ticker": "WESTLIFE",
@@ -16484,7 +16484,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "RELIANCE": {
       "ticker": "RELIANCE",
@@ -16746,7 +16746,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "ABFRL": {
       "ticker": "ABFRL",
@@ -17005,7 +17005,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "KALYANKJIL": {
       "ticker": "KALYANKJIL",
@@ -17261,7 +17261,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "LUXIND": {
       "ticker": "LUXIND",
@@ -17517,7 +17517,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "CROMPTON": {
       "ticker": "CROMPTON",
@@ -17776,7 +17776,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "HAVELLS": {
       "ticker": "HAVELLS",
@@ -18035,7 +18035,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "RUPA": {
       "ticker": "RUPA",
@@ -18291,7 +18291,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "AXISBANK": {
       "ticker": "AXISBANK",
@@ -18550,7 +18550,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "BANKBARODA": {
       "ticker": "BANKBARODA",
@@ -18809,7 +18809,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "INDUSINDBK": {
       "ticker": "INDUSINDBK",
@@ -18818,7 +18818,7 @@
       "reportedCurrency": "INR",
       "fxRateToInr": null,
       "marketCapCrore": 76979.5,
-      "peRatio": 25.7,
+      "peRatio": 25.5,
       "profitLast12mCrore": 3000.98,
       "priceToSales": 4.0,
       "priceToBook": 1.1,
@@ -18849,8 +18849,8 @@
       "dividendLast12m": 1.5,
       "lastSplit": null,
       "nextResults": {
-        "date": "2027-01-21",
-        "estimate": true
+        "date": "2027-01-23",
+        "estimate": false
       },
       "website": "https://www.indusind.bank.in",
       "priceHistory": [
@@ -19068,7 +19068,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "SBILIFE": {
       "ticker": "SBILIFE",
@@ -19322,7 +19322,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "ICICILIFE": {
       "ticker": "ICICILIFE",
@@ -19576,7 +19576,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "NIVABUPA": {
       "ticker": "NIVABUPA",
@@ -19827,7 +19827,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "ICICIGI": {
       "ticker": "ICICIGI",
@@ -20081,7 +20081,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "BAJAJFINSV": {
       "ticker": "BAJAJFINSV",
@@ -20090,7 +20090,7 @@
       "reportedCurrency": "INR",
       "fxRateToInr": null,
       "marketCapCrore": 290268.41,
-      "peRatio": 27.4,
+      "peRatio": 28.5,
       "profitLast12mCrore": 10657.83,
       "priceToSales": 1.8,
       "priceToBook": 3.5,
@@ -20340,7 +20340,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "SHRIRAMFIN": {
       "ticker": "SHRIRAMFIN",
@@ -20601,7 +20601,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "DRREDDY": {
       "ticker": "DRREDDY",
@@ -20863,7 +20863,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "CIPLA": {
       "ticker": "CIPLA",
@@ -21122,7 +21122,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "MAXHEALTH": {
       "ticker": "MAXHEALTH",
@@ -21381,7 +21381,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "FORTIS": {
       "ticker": "FORTIS",
@@ -21390,7 +21390,7 @@
       "reportedCurrency": "INR",
       "fxRateToInr": null,
       "marketCapCrore": 69527.87,
-      "peRatio": 66.9,
+      "peRatio": 65.8,
       "profitLast12mCrore": 1038.34,
       "priceToSales": 7.0,
       "priceToBook": 6.6,
@@ -21640,7 +21640,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "TIPSMUSIC": {
       "ticker": "TIPSMUSIC",
@@ -21649,7 +21649,7 @@
       "reportedCurrency": "INR",
       "fxRateToInr": null,
       "marketCapCrore": 9636.79,
-      "peRatio": 42.6,
+      "peRatio": 43.5,
       "profitLast12mCrore": 227.15,
       "priceToSales": 22.7,
       "priceToBook": 29.8,
@@ -21896,7 +21896,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "TMPV": {
       "ticker": "TMPV",
@@ -22155,7 +22155,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "BAJAJ-AUTO": {
       "ticker": "BAJAJ-AUTO",
@@ -22163,7 +22163,7 @@
       "price": 10437.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 286576.76,
+      "marketCapCrore": 286812.77,
       "peRatio": 22.3,
       "profitLast12mCrore": 13073.47,
       "priceToSales": 3.5,
@@ -22414,7 +22414,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "TVSMOTOR": {
       "ticker": "TVSMOTOR",
@@ -22422,7 +22422,7 @@
       "price": 4307.6,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 204708.46,
+      "marketCapCrore": 204593.81,
       "peRatio": 53.5,
       "profitLast12mCrore": 3826.75,
       "priceToSales": 3.1,
@@ -22673,7 +22673,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "HINDPETRO": {
       "ticker": "HINDPETRO",
@@ -22935,7 +22935,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "EIHOTEL": {
       "ticker": "EIHOTEL",
@@ -23191,7 +23191,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     },
     "ITCHOTELS": {
       "ticker": "ITCHOTELS",
@@ -23442,7 +23442,7 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T12:07:29+00:00"
+      "asOf": "2026-12-29T19:07:53+00:00"
     }
   }
 }

@@ -31,9 +31,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TICKER_FILES = [ROOT / "src" / "data" / "brands.ts", ROOT / "src" / "data" / "competitors.ts"]
 OUT_FILE = ROOT / "public" / "data" / "fundamentals.json"
+HISTORY_5Y_FILE = ROOT / "public" / "data" / "history5y.json"
 CRORE = 1e7
 PAUSE_SECONDS = 1.5  # be gentle with the free endpoint
 RETRIES = 3
+
+# A company that split in two. The old price was for both halves, so prices from before that week cannot be compared.
+# Add the week here when a refresh prints "Big weekly fall" and the reason is a demerger, not bad news.
+DEMERGED_WEEK = {
+    "TMPV": "2025-10-13",  # Tata Motors moved its trucks and buses into a separate company
+    "ABFRL": "2025-05-19",  # Aditya Birla Fashion moved Madura (Louis Philippe, Van Heusen) into a separate company
+}
 MIN_FRESH_SHARE = 0.9  # below this, the run fails and the old file stays
 GIVE_UP_AFTER = 5  # failures in a row from the start: Yahoo is blocking us, stop early
 REQUIRED = ["price", "revenueCrore", "priceHistory"]
@@ -170,12 +178,14 @@ def optional(read, fallback=None):
         return fallback
 
 
-def price_history(t) -> list[dict]:
-    """Weekly closing prices for the last 12 months, in rupees: [{'date': '2026-01-05', 'close': 1234.5}, ...].
+def price_history(t, period: str = "1y") -> list[dict]:
+    """Weekly closing prices in rupees: [{'date': '2026-01-05', 'close': 1234.5}, ...].
 
     Returns [] if Yahoo has no history. This never fails the whole ticker."""
     try:
-        hist = t.history(period="1y", interval="1wk")
+        # auto_adjust would lower past prices by later dividends, so they would not be the prices people paid.
+        # With it off, prices are still corrected for bonus issues and splits.
+        hist = t.history(period=period, interval="1wk", auto_adjust=False)
         if hist is None or hist.empty:
             return []
         out = []
@@ -183,9 +193,55 @@ def price_history(t) -> list[dict]:
             if close is None or close != close:  # NaN check
                 continue
             out.append({"date": idx.strftime("%Y-%m-%d"), "close": round(float(close), 2)})
-        return out
+        splits = [(i.strftime("%Y-%m-%d"), float(v)) for i, v in hist["Stock Splits"].items() if v and v == v] if "Stock Splits" in hist else []
+        return fix_missed_splits(out, splits)
     except Exception:  # noqa: BLE001
         return []
+
+
+def fix_missed_splits(series: list[dict], splits: list[tuple[str, float]]) -> list[dict]:
+    """Yahoo sometimes corrects only the newest prices for a bonus issue or split, which leaves a cliff in the chart.
+
+    If a week before the split falls by almost exactly the split ratio, correct the older prices too.
+    Trent, Dec 2026: the 1.5 split of June 2026 was applied from 1 January 2026 only."""
+    out = [dict(p) for p in series]
+    for when, ratio in splits:
+        if ratio < 1.4:
+            continue  # too close to an ordinary bad week to tell apart
+        for i in range(1, len(out)):
+            if out[i]["date"] > when:
+                break
+            if abs(out[i]["close"] / out[i - 1]["close"] * ratio - 1) < 0.06:
+                for p in out[:i]:
+                    p["close"] = round(p["close"] / ratio, 2)
+                break
+    return out
+
+
+def comparable(symbol: str, series: list[dict]) -> list[dict]:
+    """Drop prices from before a demerger, and point out other big falls for a person to look at."""
+    start = DEMERGED_WEEK.get(symbol, "")
+    out = [p for p in series if p["date"] >= start]
+    for a, b in zip(out, out[1:]):
+        if b["close"] < a["close"] * 0.65:
+            print(f"  Big weekly fall in {symbol}, {b['date']}: {a['close']} to {b['close']}. A demerger? See DEMERGED_WEEK.")
+    return out
+
+
+def last_year(series: list[dict]) -> list[dict]:
+    """Slice a weekly price series down to the last 365 days relative to its newest point."""
+    if not series:
+        return []
+    latest = date.fromisoformat(series[-1]["date"])
+    cutoff = (latest - timedelta(days=365)).isoformat()
+    return [p for p in series if p["date"] >= cutoff]
+
+
+def fetch_nifty_history() -> list[dict]:
+    """Weekly Nifty 50 (^NSEI) closes for up to 5 years, used for neutral benchmark context."""
+    import yfinance as yf  # imported here so the offline tests run without it
+
+    return price_history(yf.Ticker("^NSEI"), period="5y")
 
 
 def fetch_one(symbol: str) -> dict:
@@ -238,6 +294,7 @@ def fetch_one(symbol: str) -> dict:
             cash = optional(lambda: yearly_series(first_row(t.cashflow, ["Operating Cash Flow"]), fx), {})
             dividend, split = optional(lambda: payouts(t.actions, today), (None, None))
 
+            history_5y = comparable(symbol, price_history(t, period="5y"))
             return {
                 "ticker": symbol,
                 "name": info.get("shortName") or info.get("longName"),
@@ -262,7 +319,8 @@ def fetch_one(symbol: str) -> dict:
                 "lastSplit": split,
                 "nextResults": optional(lambda: next_results(t.calendar, today)),
                 "website": info.get("website"),
-                "priceHistory": price_history(t),
+                "priceHistory": last_year(history_5y),
+                "priceHistory5y": history_5y,
                 "error": None,
             }
         except Exception as exc:  # noqa: BLE001 - we want to keep going on any failure
@@ -323,6 +381,19 @@ def enough_fresh(total: int, not_fresh: int) -> bool:
     return total > 0 and (total - not_fresh) / total >= MIN_FRESH_SHARE
 
 
+def merge_history_5y(fetched: dict[str, dict], previous_5y: dict) -> dict[str, list[dict]]:
+    """Keep each ticker's previous 5Y series if a refresh fails or returns empty."""
+    old_series = previous_5y.get("series", {})
+    out: dict[str, list[dict]] = {}
+    for symbol, record in fetched.items():
+        fresh = record.get("priceHistory5y") if not record.get("error") else None
+        if fresh:
+            out[symbol] = fresh
+        elif old_series.get(symbol):
+            out[symbol] = old_series[symbol]
+    return out
+
+
 def main() -> int:
     tickers = read_tickers()
     print(f"Fetching {len(tickers)} tickers...")
@@ -339,6 +410,7 @@ def main() -> int:
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     previous = json.loads(OUT_FILE.read_text(encoding="utf-8")) if OUT_FILE.exists() else {}
+    previous_5y = json.loads(HISTORY_5Y_FILE.read_text(encoding="utf-8")) if HISTORY_5Y_FILE.exists() else {}
     stocks, not_fresh = merge(results, previous, now)
     if not_fresh:
         print(f"\nNot refreshed ({len(not_fresh)}): {', '.join(not_fresh)}. Older numbers are kept where we have them.")
@@ -347,15 +419,32 @@ def main() -> int:
         print(f"Fewer than {MIN_FRESH_SHARE:.0%} of tickers refreshed. Nothing written.")
         return 1
 
+    # Strip inline priceHistory5y so fundamentals.json stays small; lazy-load history5y.json only on 5Y toggle.
+    series_5y = merge_history_5y(results, previous_5y)
+    clean_stocks = {sym: {k: v for k, v in rec.items() if k != "priceHistory5y"} for sym, rec in stocks.items()}
+    try:
+        nifty_history = fetch_nifty_history() or previous.get("niftyHistory") or []
+    except Exception:  # noqa: BLE001 - benchmark failure must not block company refresh
+        nifty_history = previous.get("niftyHistory") or []
     payload = {
         "generatedAt": now,
         "currency": "INR",
         "unitNote": "Money is in crore (1 crore = 10 million rupees). Ratios are plain numbers.",
         "source": "Yahoo Finance via yfinance (unofficial, not for redistribution)",
-        "stocks": stocks,
+        "has5y": bool(series_5y),
+        "niftyHistory": nifty_history,
+        "stocks": clean_stocks,
     }
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    if series_5y:
+        history_payload = {
+            "generatedAt": now,
+            "source": "Yahoo Finance via yfinance (unofficial, not for redistribution)",
+            "demerged": {s: d for s, d in DEMERGED_WEEK.items() if s in series_5y},
+            "series": series_5y,
+        }
+        HISTORY_5Y_FILE.write_text(json.dumps(history_payload, ensure_ascii=False), encoding="utf-8")
     print(f"\nWrote {OUT_FILE.relative_to(ROOT)}: {len(tickers) - len(not_fresh)}/{len(tickers)} tickers refreshed.")
     return 0
 

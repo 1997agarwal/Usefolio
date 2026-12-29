@@ -16,10 +16,11 @@ Who is working on what, so Claude and Antigravity do not overwrite each other. T
 | Phase 2 core and UI | `feat/phase2-core`, `feat/phase2-ui` | none | Merged | 2026-12-29 |
 | Phase 3B core and UI, branding, JPL ticker | `main` | none | Merged | 2026-12-29 |
 | Docs refresh & SPECIFICATION.md | `docs/refresh-all` | none | Merged | 2026-12-29 |
-| Sync Phase 1 doc counts & SPECIFICATION test list | `docs/sync-bbdb154` | `ROADMAP.md`, `SPECIFICATION.md`, `HANDOFF.md` | Ready to merge | 2026-12-29 |
-| Navbar & top-of-page UX polish | `feat/nav-ux` | `src/components/GenZFeed.tsx`, `src/components/CompareSheet.tsx`, `src/styles.css`, `public/site/app-wide.jpg`, `public/site/step-lesson.jpg`, `HANDOFF.md` | Ready to merge | 2026-12-29 |
+| Sync Phase 1 doc counts & SPECIFICATION test list | `docs/sync-bbdb154` | none | Merged | 2026-12-29 |
+| Navbar & top-of-page UX polish | `feat/nav-ux` | none | Merged | 2026-12-29 |
+| Phase 4C: price and risk | `feat/phase4c-risk` | none | Merged | 2026-12-29 |
 
-Notes for Claude: Reworked the home top bar on `feat/nav-ux` (off `origin/main` `0d2f4d0`): 3-zone navbar (clickable logo home left, segmented `Browse`/`Compare`/`Edit routine` pill with icons center, circular `You` avatar chip right), moved level badge (`Newbie` etc.) into the learning progress card, replaced the full-width starter-pack/typical-day rectangle with a compact inline strip (`Make it yours →`), folded `updated weekdays` into the greeting subtitle, and wrapped `CompareSheet` category pills cleanly on desktop (fade edge on mobile). Updated `public/site/app-wide.jpg` (`1920×1290`) and `public/site/step-lesson.jpg` (`1500×1140`) to match. `BrandMark.tsx`, `index.html`, and `app.html` untouched. Not pushing to `main` per §4/§6.
+Notes for Claude: Applied all 6 review fixes + 3 minor notes on `feat/phase4c-risk` (neutral implied-growth copy skipped for one-offs/new listings, neutral `sizeBand` copy, `maxDrawdown` sliced to 12M with listing-week label & weekly-close caveat, single 5Y fetch per ticker deriving 1Y + separate lazy-loaded `public/data/history5y.json` preserving prior series on empty refresh, offline tests for Nifty failure + empty-5Y fallback + `last_year()`, `ROADMAP.md` unticked Nifty/5Y until first refresh). Local machine has no `.venv` (`pandas`/`yfinance` not installed globally), so `test_dividends_and_split` and the first live `fetch_fundamentals.py` run need to be executed inside the venv/CI before checking off Nifty/5Y. Not pushing to `main` per §4/§6.
 
 ## Claude
 
@@ -35,9 +36,16 @@ Notes for Claude: Reworked the home top bar on `feat/nav-ux` (off `origin/main` 
 | Phase 4B, understand the business | `main` | none | Merged | 2026-12-29 |
 | Roadmap leftovers from 4A and 4B | `main` | none | Merged | 2026-12-29 |
 | Guest mode, website, new logo, email accounts (off for now) | `main` | none | Merged | 2026-12-29 |
+| Review docs sync, navbar and Phase 4C | `main` | none | Merged | 2026-12-29 |
 
 Notes for Antigravity:
 
+- **Docs sync, navbar and Phase 4C: approved with fixes, and live.** Good tests and neutral wording. What Claude changed in 4C:
+  - Yahoo lowers past prices by later dividends unless `auto_adjust=False` is set, so "price-only" was not true. This was an older mistake in our script too. All charts now show the prices people paid.
+  - Five-year charts had false crashes: demergers (`DEMERGED_WEEK`) and a Trent bonus issue Yahoo had only half applied (`fix_missed_splits`). When you add price history, look for one-week falls above 30% first.
+  - The size bands now use AMFI's published lines. ₹20,000 crore was too low for mid-sized.
+  - If the 5-year file fails to load, the chart says so.
+- Start from the latest `origin/main`. Next is ROADMAP 4D and the one open 4C item (P/E beside its own 5-year range).
 - **The app moved from `index.html` to `app.html`,** and `index.html` is now the website. `AuthScreen.tsx` is gone: everyone starts as a guest. Read AGENTS.md section 3 again before you touch anything about user data. The name stays Usefolio, and the tagline is now "Know who's behind what you use."
 - Phase 1.5 and Phase 2 are in `main`. Start your next task on a new branch: `git fetch origin && git switch -c <branch> origin/main`
 - New: `ICICIPRULI` is now `ICICILIFE`. `scripts/check_tickers.py` runs with every refresh. After adding a ticker, run it with `--record`.

@@ -123,35 +123,79 @@ class MergeTests(unittest.TestCase):
 class RunTests(unittest.TestCase):
     """Runs main() with a fake fetch and a temporary output file."""
 
-    def run_main(self, failing):
+    def run_main(self, failing, nifty=None, old_nifty=None, old_5y=None):
         tickers = [f"T{i}" for i in range(20)]
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "fundamentals.json"
+            out_5y = Path(tmp) / "history5y.json"
             before = {"generatedAt": OLD_TIME, "stocks": {t: good(t) for t in tickers}}
+            if old_nifty is not None:
+                before["niftyHistory"] = old_nifty
             out.write_text(json.dumps(before), encoding="utf-8")
+            if old_5y is not None:
+                out_5y.write_text(json.dumps({"generatedAt": OLD_TIME, "series": old_5y}), encoding="utf-8")
             with mock.patch.multiple(
                 ff,
                 ROOT=Path(tmp),
                 OUT_FILE=out,
+                HISTORY_5Y_FILE=out_5y,
                 PAUSE_SECONDS=0,
                 read_tickers=lambda: tickers,
                 fetch_one=lambda s: failed(s) if s in failing else good(s, 120.0),
+                fetch_nifty_history=nifty or (lambda: []),
             ), mock.patch("builtins.print"):
                 code = ff.main()
-            return code, json.loads(out.read_text(encoding="utf-8")), before
+            saved_5y = json.loads(out_5y.read_text(encoding="utf-8")) if out_5y.exists() else None
+            return code, json.loads(out.read_text(encoding="utf-8")), before, saved_5y
 
     def test_a_few_failures_still_refresh(self):
-        code, after, _ = self.run_main({"T7", "T8"})  # exactly 90% fresh
+        code, after, _, _ = self.run_main({"T7", "T8"})  # exactly 90% fresh
         self.assertEqual(code, 0)
         self.assertEqual((after["stocks"]["T0"]["price"], after["stocks"]["T7"]["price"]), (120.0, 100.0))
 
     def test_too_many_failures_leave_the_file_alone(self):
-        code, after, before = self.run_main({"T7", "T8", "T9"})
+        code, after, before, _ = self.run_main({"T7", "T8", "T9"})
         self.assertEqual((code, after), (1, before))
 
     def test_blocked_from_the_start_leaves_the_file_alone(self):
-        code, after, before = self.run_main({f"T{i}" for i in range(20)})
+        code, after, before, _ = self.run_main({f"T{i}" for i in range(20)})
         self.assertEqual((code, after), (1, before))
+
+    def test_nifty_failure_keeps_previous_and_still_writes(self):
+        prev_nifty = [{"date": "2026-01-01", "close": 24000.0}]
+        def boom():
+            raise RuntimeError("Nifty timeout")
+        code, after, _, _ = self.run_main(set(), nifty=boom, old_nifty=prev_nifty)
+        self.assertEqual(code, 0)
+        self.assertEqual(after["niftyHistory"], prev_nifty)
+        self.assertEqual(after["stocks"]["T0"]["price"], 120.0)
+
+    def test_empty_5y_keeps_previous_series_and_strips_from_main_file(self):
+        prev_5y = {"T0": [{"date": "2022-01-01", "close": 50.0}]}
+        code, after, _, saved_5y = self.run_main(set(), old_5y=prev_5y)
+        self.assertEqual(code, 0)
+        self.assertTrue(after["has5y"])
+        self.assertNotIn("priceHistory5y", after["stocks"]["T0"])
+        self.assertEqual(saved_5y["series"]["T0"], prev_5y["T0"])
+
+    def test_missed_split_is_fixed_once_and_real_falls_are_kept(self):
+        week = lambda *closes: [{"date": f"2026-01-{i + 1:02d}", "close": c} for i, c in enumerate(closes)]
+        closes = lambda s: [p["close"] for p in s]
+        self.assertEqual(closes(ff.fix_missed_splits(week(300.0, 303.0, 200.0, 210.0), [("2026-06-01", 1.5)])), [200.0, 202.0, 200.0, 210.0])
+        self.assertEqual(closes(ff.fix_missed_splits(week(300.0, 200.0), [])), [300.0, 200.0])  # no split: a real fall
+        self.assertEqual(closes(ff.fix_missed_splits(week(300.0, 240.0), [("2026-06-01", 1.5)])), [300.0, 240.0])  # wrong size
+        self.assertEqual(closes(ff.fix_missed_splits(week(300.0, 200.0), [("2025-06-01", 1.5)])), [300.0, 200.0])  # after the split
+
+    def test_prices_before_a_demerger_are_dropped(self):
+        series = [{"date": "2025-10-06", "close": 679.0}, {"date": "2025-10-13", "close": 396.0}, {"date": "2025-10-20", "close": 400.0}]
+        self.assertEqual(ff.comparable("TMPV", series), series[1:])
+        with mock.patch("builtins.print") as said:
+            self.assertEqual(ff.comparable("T0", series), series)
+        said.assert_called_once()
+
+    def test_last_year_slices_5y_down_to_365_days(self):
+        series = [{"date": "2024-01-01", "close": 10.0}, {"date": "2026-01-01", "close": 20.0}, {"date": "2026-12-29", "close": 30.0}]
+        self.assertEqual(ff.last_year(series), [{"date": "2026-01-01", "close": 20.0}, {"date": "2026-12-29", "close": 30.0}])
 
 
 if __name__ == "__main__":

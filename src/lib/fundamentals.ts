@@ -34,7 +34,32 @@ export interface FundamentalsFile {
   currency: string;
   unitNote: string;
   source: string;
+  has5y?: boolean; // true once scripts/fetch_fundamentals.py has written public/data/history5y.json
+  niftyHistory?: { date: string; close: number }[]; // optional ^NSEI weekly closes for comparison
   stocks: Record<string, StockFundamentals>;
+}
+
+export interface History5yFile {
+  generatedAt: string;
+  source: string;
+  demerged?: Record<string, string>; // ticker -> the week it split in two; older prices are left out
+  series: Record<string, { date: string; close: number }[]>;
+}
+
+let history5yCache: Promise<History5yFile | null> | null = null;
+
+// Lazy-loaded only when a user opens the 5Y chart view, so initial page load stays small.
+export function loadHistory5y(): Promise<History5yFile | null> {
+  if (!history5yCache) {
+    history5yCache = fetch(`${import.meta.env.BASE_URL}data/history5y.json`)
+      .then((res) => (res.ok ? (res.json() as Promise<History5yFile>) : null))
+      .catch(() => null)
+      .then((file) => {
+        if (!file) history5yCache = null; // so tapping 5Y again tries again
+        return file;
+      });
+  }
+  return history5yCache;
 }
 
 export async function loadFundamentals(): Promise<FundamentalsFile | null> {

@@ -8,6 +8,7 @@ import type { WatchItem } from "../lib/watchlist";
 import type { LessonId } from "../data/lessons";
 import { brandShort, fmtPct, fmtPrice, headline, hueFor, pctChange, Spark, toneOf } from "./StockBits";
 import { GrowthAndCash, HowItEarns, InsideShare, LendingOrClaims, PayoutsAndDates, WhoOwnsIt } from "./BusinessBits";
+import { PriceAndRisk } from "./RiskBits";
 import PriceChart from "./PriceChart";
 
 // Everything about one company: price, numbers to decode, and its competitors.
@@ -88,7 +89,9 @@ export default function CompanyStory({
 
       {(!data || data.error) && <p className="gz-caution">We have no numbers for this company yet.</p>}
 
-      <PriceChart points={data?.priceHistory} title="Share price" />
+      <PriceChart points={data?.priceHistory} ticker={item.ticker} has5y={fundamentals?.has5y} title="Share price" />
+
+      <PriceAndRisk ticker={item.ticker} data={data} niftyHistory={fundamentals?.niftyHistory} />
 
       {cautions.length > 0 && (
         <section className="gz-caution care" aria-label="Read these numbers with care">

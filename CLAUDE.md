@@ -73,9 +73,10 @@ Usefolio/
 │   │   ├── CompareSheet.tsx  # up to three companies in one category, never ranked
 │   │   ├── CompanyStory.tsx  # one company: price chart, numbers to decode, expandable competitors, tag
 │   │   ├── BusinessBits.tsx  # company page: how it earns, what is inside, growth and cash, dividends and links
+│   │   ├── RiskBits.tsx      # price and risk: biggest fall, Nifty 50, size, what a P/E expects
 │   │   ├── CityPicker.tsx    # state and city dropdown
 │   │   ├── Commodities.tsx   # everyday prices: the strip on home and one story each
-│   │   ├── PriceChart.tsx    # 1M / 6M / 12M weekly price chart
+│   │   ├── PriceChart.tsx    # 1M / 6M / 12M / 5Y weekly price chart
 │   │   └── StockBits.tsx     # shared sparkline, avatar and formatting helpers
 │   ├── data/
 │   │   ├── cities.ts         # states and cities in the picker, official or estimated
@@ -98,6 +99,7 @@ Usefolio/
 │       ├── commodities.ts    # loads commodities.json, picks the price for a city
 │       ├── watchlist.ts      # routine choices -> companies, grouped by ticker
 │       ├── compare.ts        # rows for the comparison table
+│       ├── risk.ts           # arithmetic behind RiskBits, and AMFI's size cut-offs
 │       ├── priceRange.ts     # cuts the price history to 1, 6 or 12 months
 │       ├── peers.ts          # competitor names -> listed companies, using competitors.ts
 │       └── fundamentals.ts   # loads the JSON, formats numbers, plain-language cautions
@@ -121,6 +123,9 @@ Usefolio/
 - **Tags are user data.** `currentTags` converts the old Track/Hold/Buy/Sell labels. They live in the profile (`tags`) and are saved only in the browser.
 - **Only email, first name, picks and the product-email choice may go to the server.** Everything else stays in the browser. If that changes, change `privacy.html` first.
 - **Label each year's number with its own year** (`yearEndLabel(data, year)`): Yahoo can have newer sales than profit.
+- **Prices are corrected for bonus issues and splits, not dividends** (`auto_adjust=False`), so they are the prices people paid.
+- **Demergers break a price chart.** The refresh prints "Big weekly fall" when one may have happened. Check the news, then add the week to `DEMERGED_WEEK` in `fetch_fundamentals.py`.
+- **Update AMFI's cut-offs in `risk.ts`** every January and July.
 - **Starter packs are lists of products, not stock picks.** Never use a persona to say which shares suit someone.
 - **Gold, silver and crude are estimates:** world price x exchange rate x import duty. Gold and silver also show one NSE-traded fund (`FUNDS`) as a real rupee price to compare with. The duty rates are in `IMPORT_DUTY` in `fetch_commodities.py` and mentioned in `src/data/commodities.ts`. Update both when the government changes them.
 - **State fuel tax lives in `scripts/fuel_tax.py`,** next to the exact PPAC wording. If the refresh run fails with "the tax wording changed", update that state's wording and numbers together.

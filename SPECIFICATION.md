@@ -83,6 +83,9 @@ Generated strictly by `scripts/fetch_fundamentals.py` (never hand-edited):
 - Safety rule: incomplete or failed tickers retain previous complete data and original `asOf`. If fewer than **90%** refresh, nothing is written and the script exits non-zero. A new listing without yearly profit is accepted until Yahoo has it.
 - History: years that Yahoo drops are kept from the last file, up to six year-ends (`keep_older_years`).
 
+### 4.1b `public/data/history5y.json`
+Written by the same script, and loaded only when someone taps 5Y: `generatedAt`, `source`, `demerged` (ticker to week; older prices are left out) and `series` (weekly closes by ticker). An empty answer keeps the old series. `fundamentals.json` also carries `has5y` and `niftyHistory`.
+
 ### 4.2 `public/data/commodities.json`
 Generated strictly by `scripts/fetch_commodities.py`:
 - Top-level: `generatedAt`, `sources: { fuel, estimates }`, `items` (`petrol`, `diesel`, `gold`, `silver`, `crude`, `fuelByState`).

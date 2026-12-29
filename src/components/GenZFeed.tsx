@@ -214,7 +214,7 @@ export default function GenZFeed(props: Props) {
           type="button"
           className="gz-home-btn"
           aria-label="Usefolio home"
-          onClick={() => { setPart("all"); setCommodityId(null); setPreviewBrand(null); setSelected(null); setSelectedPart(null); }}
+          onClick={() => { setPart("all"); setCommodityId(null); setPreviewBrand(null); setSelected(null); setSelectedPart(null); window.scrollTo(0, 0); }}
         >
           <BrandMark size="sm" />
         </button>
@@ -248,7 +248,7 @@ export default function GenZFeed(props: Props) {
           </button>
         </nav>
 
-        <button type="button" className="gz-you-btn" aria-label="You and settings" onClick={onAccount}>
+        <button type="button" className="gz-you-btn" aria-label="You and your data" onClick={onAccount}>
           <span className="gz-you-avatar" aria-hidden="true">
             {initial || (
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -276,7 +276,7 @@ export default function GenZFeed(props: Props) {
             <div className="gz-context-strip">
               <span>
                 {assumedDefaults || !persona
-                  ? "Showing a typical day."
+                  ? "Showing a typical day, not yours."
                   : <>Using the <strong>{packName(persona)}</strong> starter pack.</>}
               </span>
               <button type="button" className="gz-context-btn" onClick={onEdit}>Make it yours →</button>

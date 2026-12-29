@@ -1,11 +1,12 @@
-// Cuts a weekly price series down to the last 1, 6 or 12 months, and says when the data is too short.
+// Cuts a weekly price series down to the last 1, 6 or 12 months (or 5 years), and says when the data is too short.
 
-export type PriceRange = "1m" | "6m" | "12m";
+export type PriceRange = "1m" | "6m" | "12m" | "5y";
 
 export const PRICE_RANGES: { id: PriceRange; label: string; days: number }[] = [
   { id: "1m", label: "1M", days: 35 }, // about five weekly closes
   { id: "6m", label: "6M", days: 185 },
   { id: "12m", label: "12M", days: 365 },
+  { id: "5y", label: "5Y", days: 1825 },
 ];
 
 // How much shorter than the range the history may be before we call it partial.

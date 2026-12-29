@@ -48,10 +48,12 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
 - **Compare side by side:** Pick up to **3 unique companies** in any category with neutral layout (no winner highlights, no ranking) and the same cautions shown on each company's page.
 
 ### 4. Company Story & Decoding
-- **1M / 6M / 12M price chart** (weekly closes; day labels on `1M`; honest partial-history notice with no fake 12M % on newer listings).
+- **1M / 6M / 12M / 5Y price chart** (weekly closes, corrected for bonus issues and splits but not dividends; day labels on `1M`; honest partial-history notice with no fake 12M % on newer listings).
 - **5 interactive Decode lessons** with saved progress: **P/E**, **Debt-to-equity** (replaced by **price-to-book** for banks, insurers, and lenders), **Revenue**, **Profit**, and **Return on equity (ROE)**—plus **price-to-sales** and sales growth for loss-making companies.
 - **Period labels & "Read these numbers with care":** Every metric names its period. Cautions flag negative equity, profit swings, loss-to-profit turnarounds, extreme P/Es, large gaps between trailing and full-year P/E, lease-heavy debt (showing debt-to-equity with and without leases), cyclical industries, and sourced one-off profits.
 - **Separate Revenue & Profit charts** with independent scales and a signed zero baseline for losses.
+
+- **Price and risk:** the biggest fall in 12 months, the change beside the Nifty 50, company size, and what a high P/E expects from future profit. Arithmetic only, never a forecast.
 
 ### 5. Understand the Business *(Phase 4B)*
 - **How it makes money** and what its costs depend on for all **56 everyday brands**.
@@ -133,7 +135,7 @@ python -m unittest discover -s scripts    # offline Python tests (no network)
 | Document | Purpose |
 |---|---|
 | [SPECIFICATION.md](./SPECIFICATION.md) | Master PRD, architecture, data contracts, safety invariants, and UI spec |
-| [ROADMAP.md](./ROADMAP.md) | Shipped milestones (Phases 1–4B), upcoming work (4C–4D), and launch checklist |
+| [ROADMAP.md](./ROADMAP.md) | Shipped milestones (Phases 1–4C), upcoming work (4D), and launch checklist |
 | [AGENTS.md](./AGENTS.md) | Non-negotiable product, data, privacy, and multi-agent review rules |
 | [docs/ACCOUNTS.md](./docs/ACCOUNTS.md) | How to turn on email accounts |
 | [CLAUDE.md](./CLAUDE.md) | Developer commands, repo layout, conventions, and known limits |

@@ -145,6 +145,17 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 .review-row p { margin: 2px 0 0; }
 
+.choice { border: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.choice legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+.persona-note { background: #f1f5f9; border-radius: 12px; padding: 12px 14px; margin-top: 22px; font-size: 0.88rem; color: #334155; }
+.pack-part h2 { font-size: 0.95rem; margin: 16px 0 0; text-transform: capitalize; }
+.pack-part .options { margin: 8px 0 0; gap: 8px; }
+.option:not(.on) .tick { background: #fff; }
+.pack-companies { background: #eef2ff; border-radius: 16px; padding: 14px; margin-top: 20px; }
+.pack-companies ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 0.88rem; }
+.pack-companies li { display: inline-flex; align-items: center; gap: 6px; }
+.pack-companies .gz-avatar { width: 24px; height: 24px; border-radius: 8px; font-size: 0.75rem; }
+
 /* ---------- Home ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .gz { max-width: 1240px; margin: 0 auto; padding: 0 16px 40px; }

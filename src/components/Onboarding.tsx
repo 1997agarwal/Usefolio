@@ -1,22 +1,33 @@
 import { useMemo, useState } from "react";
 import { ROUTINE_STEPS } from "../data/routines";
+import { packFor, packName, WORK_OPTIONS, type Persona } from "../data/personas";
+import { buildWatchlist } from "../lib/watchlist";
+import { Avatar, brandShort } from "./StockBits";
 
 interface Props {
   firstName: string;
   initialSelections: string[];
+  initialPersona?: Persona;
   isEditing: boolean;
-  onFinish: (selections: string[]) => void;
+  onFinish: (selections: string[], persona?: Persona) => void;
   onCancel?: () => void;
 }
 
-// Screens: 0 = welcome, 1..N = routine steps, N+1 = review.
-export default function Onboarding({ firstName, initialSelections, isEditing, onFinish, onCancel }: Props) {
+type Stage = "welcome" | "persona" | "pack" | "steps";
+
+// Welcome -> who are you -> starter pack -> done, or fine-tune in the routine steps.
+// Within "steps", screens 1..N are the routine steps and N+1 is the review.
+export default function Onboarding({ firstName, initialSelections, initialPersona, isEditing, onFinish, onCancel }: Props) {
   const steps = ROUTINE_STEPS;
   const reviewIndex = steps.length + 1;
-  const [screen, setScreen] = useState(isEditing ? 1 : 0);
+  const [stage, setStage] = useState<Stage>(isEditing ? "steps" : "welcome");
+  const [screen, setScreen] = useState(1);
+  const [persona, setPersona] = useState<Partial<Persona>>(initialPersona ?? {});
   const [selected, setSelected] = useState<Set<string>>(new Set(initialSelections));
 
-  const current = screen >= 1 && screen <= steps.length ? steps[screen - 1] : null;
+  const current = stage === "steps" && screen <= steps.length ? steps[screen - 1] : null;
+  // A persona only counts once the user has said what they do.
+  const fullPersona = persona.work ? (persona as Persona) : undefined;
   const chosenInStep = (stepIdx: number) =>
     steps[stepIdx].options.filter((o) => selected.has(o.id)).length;
 
@@ -33,8 +44,23 @@ export default function Onboarding({ firstName, initialSelections, isEditing, on
   }
 
   function finish() {
-    onFinish([...selected]);
+    onFinish([...selected], fullPersona);
   }
+
+  function openPack() {
+    if (!fullPersona) return;
+    setSelected(new Set(packFor(fullPersona)));
+    setStage("pack");
+  }
+
+  function pickMyself() {
+    setPersona(initialPersona ?? {}); // nothing was applied, so keep what was saved
+    if (!isEditing) setSelected(new Set());
+    setScreen(1);
+    setStage("steps");
+  }
+
+  const packCompanies = useMemo(() => buildWatchlist([...selected]), [selected]);
 
   // Used by the review screen to show what each step contributed.
   const reviewGroups = useMemo(
@@ -53,35 +79,112 @@ export default function Onboarding({ firstName, initialSelections, isEditing, on
         <span className="brand-mark">Usefolio</span>
         {onCancel && (
           <button className="link" type="button" onClick={onCancel}>
-            Back to dashboard
+            Back to home
           </button>
         )}
       </div>
 
-      {screen > 0 && screen <= reviewIndex && (
+      {stage === "steps" && (
         <div className="progress" aria-label={`Step ${screen} of ${reviewIndex}`}>
           <div className="progress-bar" style={{ width: `${progress}%` }} />
         </div>
       )}
 
-      {screen === 0 && (
+      {stage === "welcome" && (
         <section className="onboard-card">
           <p className="eyebrow">Welcome, {firstName}</p>
           <h1>Let's find the companies you already use.</h1>
           <p className="lede">
-            Answer five quick questions about your day. We will show you the listed companies behind what you
-            use, and explain their numbers in plain words. Every step is optional, and you can skip them all.
+            Tell us a bit about your life and we'll fill in a typical day for you. Then see the listed companies
+            behind what you use, with their numbers in plain words.
           </p>
           <ul className="bullets">
-            <li>Takes about 2 minutes</li>
+            <li>Start with a ready-made pack, or pick everything yourself</li>
             <li>No money or bank details needed</li>
             <li>You can change your answers any time</li>
           </ul>
           <div className="actions">
             <span />
-            <button className="primary" type="button" onClick={() => setScreen(1)}>
+            <button className="primary" type="button" onClick={() => setStage("persona")}>
               Start
             </button>
+          </div>
+        </section>
+      )}
+
+      {stage === "persona" && (
+        <section className="onboard-card">
+          <p className="eyebrow">About you</p>
+          <h1>So, who are you?</h1>
+          <Choice
+            label="What do you do?"
+            options={WORK_OPTIONS.map((w) => ({ value: w.id, label: `${w.emoji} ${w.label}` }))}
+            value={persona.work}
+            onPick={(work) => setPersona((p) => ({ ...p, work }))}
+          />
+          <Choice
+            label="Single or married?"
+            optional
+            options={[{ value: "single" as const, label: "Single" }, { value: "married" as const, label: "Married" }]}
+            value={persona.home}
+            onPick={(home) => setPersona((p) => ({ ...p, home: p.home === home ? undefined : home }))}
+          />
+          <Choice
+            label="Any kids?"
+            optional
+            options={[{ value: true, label: "Yes" }, { value: false, label: "No" }]}
+            value={persona.kids}
+            onPick={(kids) => setPersona((p) => ({ ...p, kids: p.kids === kids ? undefined : kids }))}
+          />
+          <p className="persona-note">
+            <strong>Why we ask:</strong> to guess the products in your day, so your list starts close to real life.
+            It stays in this browser. We don't use it to judge which shares suit you, and this isn't investment advice.
+          </p>
+          <div className="actions">
+            <button type="button" className="ghost" onClick={pickMyself}>
+              {isEditing ? "Keep my current picks" : "Skip, I'll pick myself"}
+            </button>
+            <button type="button" className="primary" disabled={!fullPersona} onClick={openPack}>
+              See my starter pack
+            </button>
+          </div>
+        </section>
+      )}
+
+      {stage === "pack" && fullPersona && (
+        <section className="onboard-card">
+          <p className="eyebrow">Your starter pack</p>
+          <h1>{packName(fullPersona)}</h1>
+          <p className="lede">Our guess at your day. Tap anything you don't use to drop it.</p>
+          {steps.map((step) => {
+            const inPack = step.options.filter((o) => selected.has(o.id) || packFor(fullPersona).includes(o.id));
+            if (inPack.length === 0) return null;
+            return (
+              <div key={step.id} className="pack-part">
+                <h2>{step.title.replace("Your ", "").replace(" routine", "")}</h2>
+                <div className="options">
+                  {inPack.map((o) => (
+                    <OptionButton key={o.id} label={o.label} on={selected.has(o.id)} onToggle={() => toggle(o.id)} />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+          <div className="pack-companies" aria-live="polite">
+            <strong>{packCompanies.length} listed {packCompanies.length === 1 ? "company" : "companies"} behind this</strong>
+            <ul>
+              {packCompanies.map((c) => (
+                <li key={c.ticker}><Avatar ticker={c.ticker} label={brandShort(c.brands[0])} />{brandShort(c.brands[0])}</li>
+              ))}
+            </ul>
+          </div>
+          {isEditing && <p className="muted small">Using this pack replaces your current picks. Your tags and progress stay.</p>}
+          <div className="actions">
+            <button type="button" className="ghost" onClick={() => setStage("persona")}>Back</button>
+            <div className="actions-right">
+              <button type="button" className="ghost" onClick={() => { setScreen(1); setStage("steps"); }}>Add more</button>
+              <button type="button" className="primary" disabled={totalChosen === 0} onClick={finish}>Use this pack</button>
+            </div>
           </div>
         </section>
       )}
@@ -97,28 +200,22 @@ export default function Onboarding({ firstName, initialSelections, isEditing, on
           <p className="muted small">{current.hint}</p>
 
           <div className="options">
-            {current.options.map((o) => {
-              const on = selected.has(o.id);
-              return (
-                <button
-                  key={o.id}
-                  type="button"
-                  className={`option ${on ? "on" : ""}`}
-                  aria-pressed={on}
-                  onClick={() => toggle(o.id)}
-                >
-                  <span className="tick" aria-hidden="true">{on ? "✓" : ""}</span>
-                  {o.label}
-                </button>
-              );
-            })}
+            {current.options.map((o) => (
+              <OptionButton key={o.id} label={o.label} on={selected.has(o.id)} onToggle={() => toggle(o.id)} />
+            ))}
           </div>
 
           <div className="actions">
             {isEditing && screen === 1 ? (
-              <span />
+              <button type="button" className="ghost" onClick={() => setStage("persona")}>
+                Try a starter pack
+              </button>
             ) : (
-              <button type="button" className="ghost" onClick={() => setScreen(screen - 1)}>
+              <button
+                type="button"
+                className="ghost"
+                onClick={() => (screen > 1 ? setScreen(screen - 1) : setStage(fullPersona ? "pack" : "persona"))}
+              >
                 Back
               </button>
             )}
@@ -136,15 +233,15 @@ export default function Onboarding({ firstName, initialSelections, isEditing, on
         </section>
       )}
 
-      {screen === reviewIndex && (
+      {stage === "steps" && screen === reviewIndex && (
         <section className="onboard-card">
           <p className="eyebrow">Almost there</p>
           <h1>Here is what we heard</h1>
 
           {totalChosen === 0 ? (
             <div className="notice">
-              <strong>You skipped everything.</strong> That is fine. We will assume a typical day for someone
-              your age, show you those companies, and you can change any of it from your dashboard.
+              <strong>You skipped everything.</strong> That is fine. We will assume a typical day, show you
+              those companies, and you can change any of it later.
             </div>
           ) : (
             <div className="review">
@@ -179,5 +276,33 @@ export default function Onboarding({ firstName, initialSelections, isEditing, on
         Usefolio is for learning. It does not tell you what to buy.
       </p>
     </div>
+  );
+}
+
+function OptionButton({ label, on, onToggle }: { label: string; on: boolean; onToggle: () => void }) {
+  return (
+    <button type="button" className={`option ${on ? "on" : ""}`} aria-pressed={on} onClick={onToggle}>
+      <span className="tick" aria-hidden="true">{on ? "✓" : ""}</span>
+      {label}
+    </button>
+  );
+}
+
+function Choice<T extends string | boolean>({ label, optional, options, value, onPick }: {
+  label: string;
+  optional?: boolean;
+  options: { value: T; label: string }[];
+  value?: T;
+  onPick: (value: T) => void;
+}) {
+  return (
+    <fieldset className="choice">
+      <legend>{label}{optional && <span className="optional"> · optional</span>}</legend>
+      {options.map((o) => (
+        <button key={o.label} type="button" className={`option ${value === o.value ? "on" : ""}`} aria-pressed={value === o.value} onClick={() => onPick(o.value)}>
+          {o.label}
+        </button>
+      ))}
+    </fieldset>
   );
 }

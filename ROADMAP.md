@@ -10,6 +10,8 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 
 ### Account and onboarding
 - [x] Sign up and log in (browser-only demo, passwords hashed with SHA-256; not secure storage)
+- [x] "Who are you?" step (work, plus optional marriage and kids) with a note on why it is asked
+- [x] Editable starter pack of products for each of the nine personas
 - [x] Welcome screen, then five routine steps: morning, noon, evening, daily, miscellaneous
 - [x] Every step is optional, with a "Skip this step" button
 - [x] Review screen with "Change" links back to any step
@@ -66,7 +68,7 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 
 ## Before public launch
 
-- [ ] Legal review of the wording with a SEBI-registered adviser. The tags, the "typical day" wording and the competitor comparison must all be reviewed.
+- [ ] Legal review of the wording with a SEBI-registered adviser. The tags, the starter packs, the "typical day" wording and the competitor comparison must all be reviewed.
 - [ ] Decide whether the user-set tags stay in the product at all, after that review
 - [ ] Review the Yahoo Finance data terms. The data is unofficial and not licensed for redistribution. Decide whether to keep it, switch sources, or keep it for personal use only.
 

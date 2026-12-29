@@ -13,6 +13,7 @@ import {
 } from "./lib/account";
 import { loadFundamentals, type FundamentalsFile } from "./lib/fundamentals";
 import { DEFAULT_SELECTIONS } from "./data/routines";
+import type { Persona } from "./data/personas";
 
 type Screen = "auth" | "onboard" | "edit" | "dashboard";
 
@@ -39,13 +40,14 @@ export default function App() {
     setScreen(!isNew && existing?.completedAt ? "dashboard" : "onboard");
   }
 
-  function finishOnboarding(selections: string[]) {
+  function finishOnboarding(selections: string[], persona?: Persona) {
     if (!account) return;
     const skippedAll = selections.length === 0;
     const next: Profile = {
       ...profile, // keep tags and learning progress when the routine is edited
       selections: skippedAll ? DEFAULT_SELECTIONS : selections,
       assumedDefaults: skippedAll,
+      persona,
       completedAt: new Date().toISOString(),
     };
     saveProfile(account.email, next);
@@ -95,6 +97,7 @@ export default function App() {
         key={isEditing ? "edit" : "new"}
         firstName={account.name.split(" ")[0]}
         initialSelections={isEditing ? initial : []}
+        initialPersona={isEditing ? profile?.persona : undefined}
         isEditing={isEditing}
         onFinish={finishOnboarding}
         onCancel={isEditing ? () => setScreen("dashboard") : undefined}
@@ -108,6 +111,7 @@ export default function App() {
       selections={profile?.selections ?? []}
       assumedDefaults={profile?.assumedDefaults ?? false}
       fundamentals={fundamentals}
+      persona={profile?.persona}
       tags={profile?.tags ?? {}}
       learned={profile?.learned ?? {}}
       onTag={setTag}

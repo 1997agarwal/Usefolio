@@ -4,6 +4,7 @@ import { buildWatchlist, type WatchItem } from "../lib/watchlist";
 import { cautionsFor, formatCrore, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
 import { ROUTINE_STEPS, type RoutineStep } from "../data/routines";
 import { LESSONS, LEVELS, type Lesson, type LessonId } from "../data/lessons";
+import { packFor, packName, type Persona } from "../data/personas";
 import CompanyStory from "./CompanyStory";
 import { Avatar, brandShort, fmtPct, fmtPrice, headline, pctChange, Spark, toneOf } from "./StockBits";
 
@@ -16,6 +17,7 @@ interface Props {
   selections: string[];
   assumedDefaults: boolean;
   fundamentals: FundamentalsFile | null;
+  persona?: Persona;
   tags: Record<string, MyTag>;
   learned: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
   onTag: (ticker: string, tag: MyTag | null) => void;
@@ -43,7 +45,7 @@ function partName(step: RoutineStep): string {
 }
 
 export default function GenZFeed(props: Props) {
-  const { account, selections, assumedDefaults, fundamentals, tags, learned, onTag, onLearned, onEdit, onLogout } = props;
+  const { account, selections, assumedDefaults, fundamentals, persona, tags, learned, onTag, onLearned, onEdit, onLogout } = props;
   const wide = useIsWide();
   const [part, setPart] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
@@ -86,6 +88,7 @@ export default function GenZFeed(props: Props) {
     };
   }, [fullScreen]);
 
+  const onUntouchedPack = persona != null && [...packFor(persona)].sort().join() === [...selections].sort().join();
   const termCount = new Set(Object.values(learned).flat()).size;
   const level = [...LEVELS].reverse().find((l) => termCount >= l.at) ?? LEVELS[0];
 
@@ -111,6 +114,7 @@ export default function GenZFeed(props: Props) {
       </header>
 
       {assumedDefaults && <p className="gz-notice">Typical day, not yours. Tap Edit to make it yours.</p>}
+      {onUntouchedPack && <p className="gz-notice">This is the <strong>{packName(persona)}</strong> starter pack. Tap Edit to make it yours.</p>}
       {!fundamentals && <p className="gz-notice">Company numbers have not loaded.</p>}
 
       <div className="gz-hello">

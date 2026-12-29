@@ -15,8 +15,8 @@ P/E, profit, debt and return on equity mean in plain language.
 ## What it does (phase 1)
 
 1. **Create an account** (saved in your browser for now).
-2. **Five-step routine:** morning, noon, evening, daily, and an optional miscellaneous step. Every step can be skipped.
-3. **Skip everything?** We assume a typical day and show it to you so you can edit it.
+2. **Who are you?** Student, corporate employee or business owner, plus optional questions on marriage and kids. The answers pick a starter pack of everyday products and stay in your browser. They are not used to judge which shares suit you.
+3. **Edit the pack,** or skip it and pick products yourself in five steps: morning, noon, evening, daily and miscellaneous. If you skip everything, we assume a typical day that you can edit.
 4. **Your day:** the companies behind your routine, grouped by part of the day. On a wide screen the list sits on the left and the selected company on the right. On a phone it is a feed of cards.
 5. **Each company** shows its share price chart, P/E, debt-to-equity and yearly profit. Tap a number to decode it in plain words. Warnings appear when a number can mislead.
 6. **Competitors** sit below, and each one expands into a side-by-side comparison.
@@ -46,6 +46,7 @@ Every push to `main` builds the app and publishes it to GitHub Pages
 ## Data
 
 - The brand-to-company map lives in `src/data/brands.ts`, and competitor tickers in `src/data/competitors.ts`. Both are hand-curated.
+- Starter packs live in `src/data/personas.ts`. They are hand-made guesses about products, not stock picks.
 - Routine options and the default "typical day" live in `src/data/routines.ts`.
 - Refresh the numbers with `python scripts/fetch_fundamentals.py` (needs `pip install -r scripts/requirements.txt`).
 - **Every NSE ticker must be verified before publishing.** Companies rename and

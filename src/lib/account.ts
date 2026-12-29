@@ -11,6 +11,8 @@ export interface Account {
   createdAt: string;
 }
 
+import type { Persona } from "../data/personas";
+
 // A label the user sets for themselves. Usefolio never sets these and never recommends one.
 export type MyTag = "Track" | "Hold" | "Buy" | "Sell";
 export const MY_TAGS: MyTag[] = ["Track", "Hold", "Buy", "Sell"];
@@ -19,6 +21,7 @@ export interface Profile {
   selections: string[]; // routine option ids
   assumedDefaults: boolean; // true when the user skipped everything
   completedAt: string | null;
+  persona?: Persona; // who the user said they are; only used to pre-fill products
   tags?: Record<string, MyTag>; // ticker -> the user's own label
   learned?: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
 }

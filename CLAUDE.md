@@ -45,7 +45,7 @@ Usefolio/
 │   ├── styles.css            # all styles (one file, plain CSS)
 │   ├── components/
 │   │   ├── AuthScreen.tsx    # sign up / log in
-│   │   ├── Onboarding.tsx    # the five routine steps and review
+│   │   ├── Onboarding.tsx    # persona, starter pack, five routine steps and review
 │   │   ├── GenZFeed.tsx      # home: list + story side by side when wide, card feed on phones
 │   │   ├── CompanyStory.tsx  # one company: price chart, numbers to decode, expandable competitors, tag
 │   │   └── StockBits.tsx     # shared sparkline, avatar and formatting helpers
@@ -53,6 +53,7 @@ Usefolio/
 │   │   ├── competitors.ts    # competitor name -> NSE ticker (explicit table)
 │   │   ├── lessons.ts        # the three terms users can decode, and the levels
 │   │   ├── brands.ts         # products -> listed company, ticker, competitors (the source of truth)
+│   │   ├── personas.ts       # who the user is -> starter pack of routine option ids
 │   │   └── routines.ts       # routine steps and options, and the typical-day defaults
 │   └── lib/
 │       ├── account.ts        # local accounts, profile, user tags
@@ -72,6 +73,7 @@ Usefolio/
 - **Copy is plain English for a beginner.** Explain a term the first time it appears, and say what a number means, not just its value.
 - **Money in the data is in crore.** Non-INR reporting companies are converted to rupees with the rate stored in `fxRateToInr`.
 - **Tags are user data.** They live in the profile (`tags`) and are saved only in the browser.
+- **Starter packs are lists of products, not stock picks.** Never use a persona to say which shares suit someone.
 - **Competitors are linked by an explicit table** (`src/data/competitors.ts`), never by fuzzy matching. A name that is not in the table is shown as having no NSE share.
 - **Ratios that mislead get a caution,** not a hidden value (see `cautionsFor`).
 - **Adding a product:** see [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -82,7 +84,8 @@ Usefolio/
 
 1. `npm run build` must pass.
 2. Open the app in a browser, sign up, pick a few routine steps, check the part-of-day filters, a company story, its price chart and an expanded competitor. Do this at a wide and a phone width.
-3. Check a user with no routine picks (the typical-day path).
+3. Check the persona step: pick a starter pack, drop a product, and edit it later from home.
+4. Check a user with no routine picks (the typical-day path).
 
 ## Known limits
 

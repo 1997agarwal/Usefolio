@@ -46,9 +46,13 @@ export function median(values: number[]): number | null {
 
 export function formatCrore(value: number | null | undefined): string {
   if (value == null) return "not available";
-  if (value >= 100000) return `₹${(value / 100000).toFixed(2)} lakh crore`;
-  if (value >= 1000) return `₹${(value / 1000).toFixed(1)}k crore`;
-  return `₹${value.toFixed(0)} crore`;
+  const abs = Math.abs(value);
+  let text: string;
+  if (abs >= 100000) text = `₹${(abs / 100000).toFixed(2)} lakh crore`;
+  else if (abs >= 1000) text = `₹${(abs / 1000).toFixed(1)}k crore`;
+  else text = `₹${abs.toFixed(0)} crore`;
+  // A loss gets a leading minus sign (−), never "₹-4154". A tiny loss that rounds to ₹0 gets no sign.
+  return value < 0 && text !== "₹0 crore" ? `−${text}` : text;
 }
 
 export function formatRatio(value: number | null | undefined, digits = 2): string {
@@ -83,6 +87,10 @@ export function cautionsFor(data?: StockFundamentals): string[] {
       const pct = Math.round(((latest - prev) / prev) * 100);
       out.push(
         `Profit changed by ${pct > 0 ? "+" : ""}${pct}% in the latest year. One-off gains or losses can make the P/E look unusually low or high, so read the profit trend too.`,
+      );
+    } else if (prev <= 0 && latest > 0) {
+      out.push(
+        "The company moved from a loss to a profit in the latest year. Right after a turnaround like this, the P/E can look unusual, so read the profit trend too.",
       );
     }
   }

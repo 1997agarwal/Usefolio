@@ -62,7 +62,7 @@ export default function Onboarding({ firstName, initialSelections, initialPerson
 
   function pickMyself() {
     setPersona(initialPersona ?? {}); // nothing was applied, so keep what was saved
-    if (!isEditing) setSelected(new Set());
+    setSelected(new Set(isEditing ? initialSelections : [])); // undo a previewed starter pack
     setScreen(1);
     setStage("steps");
   }

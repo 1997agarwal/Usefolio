@@ -28,8 +28,6 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yfinance as yf
-
 ROOT = Path(__file__).resolve().parent.parent
 TICKER_FILES = [ROOT / "src" / "data" / "brands.ts", ROOT / "src" / "data" / "competitors.ts"]
 OUT_FILE = ROOT / "public" / "data" / "fundamentals.json"
@@ -75,6 +73,8 @@ def fx_to_inr(currency: str | None) -> float:
     if not currency or currency == "INR":
         return 1.0
     if currency not in _fx_cache:
+        import yfinance as yf  # imported here so the offline tests run without it
+
         rate = yf.Ticker(f"{currency}INR=X").info.get("regularMarketPrice")
         if rate is None:
             hist = yf.Ticker(f"{currency}INR=X").history(period="5d")
@@ -116,6 +116,8 @@ def price_history(t) -> list[dict]:
 
 
 def fetch_one(symbol: str) -> dict:
+    import yfinance as yf  # imported here so the offline tests run without it
+
     ns = f"{symbol}.NS"
     last_error = "no data returned"
     for attempt in range(RETRIES):

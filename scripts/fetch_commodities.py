@@ -29,9 +29,6 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
-import yfinance as yf
-from pypdf import PdfReader
-
 ROOT = Path(__file__).resolve().parent.parent
 OUT_FILE = ROOT / "public" / "data" / "commodities.json"
 
@@ -127,6 +124,8 @@ def download(url: str) -> bytes:
 
 
 def fetch_fuel(today: date) -> dict[str, dict]:
+    from pypdf import PdfReader  # imported here so the offline tests run without it
+
     page = download(PPAC_PAGE).decode("utf-8", "replace")
     link = re.search(r"""["']([^"']+Metro[^"']*\.pdf)["']""", page)
     if not link:
@@ -147,6 +146,8 @@ def fetch_fuel(today: date) -> dict[str, dict]:
 
 
 def yahoo_daily(symbol: str) -> Series:
+    import yfinance as yf  # imported here so the offline tests run without it
+
     closes = yf.Ticker(symbol).history(period="1y")["Close"].dropna()
     if len(closes) < 200:
         raise ValueError(f"only {len(closes)} days of prices for {symbol}")

@@ -9,7 +9,6 @@ import { clearDevice, joinPicks, MY_TAGS, NAME_MAX, type MyTag, type Picks, type
 import { accountsOpen, cleanEmail, deleteAccount, sendCode, setProductEmails, signIn, signOut, type SavedAccount } from "../lib/cloud";
 import { buildWatchlist } from "../lib/watchlist";
 import CityPicker from "./CityPicker";
-import { brandShort } from "./StockBits";
 
 interface Props {
   name: string;
@@ -41,7 +40,7 @@ const CHECK_LABEL = new Map<string, string>(CHECKLIST_QUESTIONS.map((q) => [q.id
 
 function companyLabel(ticker: string): { name: string; clickable: boolean } {
   const brand = BRAND_BY_TICKER.get(ticker);
-  if (brand) return { name: brandShort(brand), clickable: true };
+  if (brand) return { name: brand.company, clickable: true }; // the share, not one of its products
   return { name: RIVAL_BY_TICKER.get(ticker) ?? ticker, clickable: false };
 }
 
@@ -171,8 +170,10 @@ function SetupSection({ profile, onCity, onEdit }: { profile: Profile; onCity: (
   const cityNote = place.kind === "metro"
     ? `Official daily petrol and diesel prices for ${place.label}.`
     : place.kind === "state"
-      ? `Estimated petrol and diesel prices from ${place.label}'s state tax.`
-      : "No city picked yet — showing Delhi by default.";
+      ? `Petrol and diesel prices estimated from the state tax in ${place.state}.`
+      : profile.city
+        ? "We have no fuel prices for your state yet, so you see Delhi's."
+        : "No city picked yet, so you see Delhi's fuel prices.";
 
   return (
     <section className="profile-section" aria-label="Your setup">

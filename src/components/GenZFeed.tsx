@@ -43,7 +43,8 @@ interface Props {
   onToggleCheck: (ticker: string, id: ChecklistId) => void;
   onEdit: () => void;
   onAccount: () => void;
-  openCompanyRequest?: { ticker: string; id: number } | null;
+  companyToOpen: string | null;
+  onCompanyOpened: () => void;
 }
 
 const WIDE = "(min-width: 900px)";
@@ -65,7 +66,7 @@ function partName(step: RoutineStep): string {
 }
 
 export default function GenZFeed(props: Props) {
-  const { name, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onLearned, onNote, onToggleCheck, onEdit, onAccount, openCompanyRequest } = props;
+  const { name, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onLearned, onNote, onToggleCheck, onEdit, onAccount, companyToOpen, onCompanyOpened } = props;
   const wide = useIsWide();
   const [part, setPart] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
@@ -150,19 +151,11 @@ export default function GenZFeed(props: Props) {
   }
 
   useEffect(() => {
-    if (!openCompanyRequest) return;
-    const { ticker } = openCompanyRequest;
-    if (routineTickers.has(ticker)) {
-      openCompany(ticker);
-      return;
-    }
-    const brand = BRANDS.find((b) => b.ticker === ticker);
-    if (!brand) return;
-    setCommodityId(null);
-    setSelected(null);
-    setSelectedPart(null);
-    setPreviewBrand(brand);
-  }, [openCompanyRequest]);
+    if (!companyToOpen) return;
+    const brand = BRANDS.find((b) => b.ticker === companyToOpen);
+    if (brand) openFromCatalog(brand);
+    onCompanyOpened(); // or it would open again after the routine is edited
+  }, [companyToOpen]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

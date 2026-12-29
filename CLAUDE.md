@@ -65,7 +65,7 @@ Usefolio/
 │   ├── App.tsx               # screen flow: onboard -> home; saves tags and learning progress
 │   ├── styles.css            # all styles (one file, plain CSS)
 │   ├── components/
-│   │   ├── AccountSheet.tsx  # "You": what is saved, email account, delete
+│   │   ├── AccountSheet.tsx  # "You": name, setup, progress, saved tags and notes, email account, delete
 │   │   ├── Onboarding.tsx    # persona, starter pack, five routine steps and review
 │   │   ├── GenZFeed.tsx      # home: list + story side by side when wide, card feed on phones
 │   │   ├── CatalogSheet.tsx  # Browse: search every brand, in the routine or not

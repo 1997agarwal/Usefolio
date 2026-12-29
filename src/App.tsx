@@ -29,7 +29,7 @@ export default function App() {
   const [email, setEmail] = useState(signedInEmail); // null for a guest
   const [productEmails, setProductEmails] = useState<boolean | null>(null);
   const [accountOpen, setAccountOpen] = useState(false);
-  const [openCompanyRequest, setOpenCompanyRequest] = useState<{ ticker: string; id: number } | null>(null);
+  const [companyToOpen, setCompanyToOpen] = useState<string | null>(null); // asked for in the "You" sheet, cleared once it is open
   const closeAccount = useCallback(() => setAccountOpen(false), []);
   const latest = useRef(profile); // so a slow answer from the account never replaces newer picks
   const [fundamentals, setFundamentals] = useState<FundamentalsFile | null>(null);
@@ -168,11 +168,7 @@ export default function App() {
       onName={handleName}
       onCity={(city) => updateProfile(() => ({ city }))}
       onEdit={() => setScreen("edit")}
-      onOpenCompany={
-        screen === "dashboard"
-          ? (ticker) => setOpenCompanyRequest((prev) => ({ ticker, id: (prev?.id ?? 0) + 1 }))
-          : undefined
-      }
+      onOpenCompany={screen === "dashboard" ? setCompanyToOpen : undefined}
       onSignedIn={handleSignedIn}
       onSignedOut={() => setEmail(null)}
       onProductEmails={setProductEmails}
@@ -226,7 +222,8 @@ export default function App() {
       onToggleCheck={toggleCheck}
       onEdit={() => setScreen("edit")}
       onAccount={() => setAccountOpen(true)}
-      openCompanyRequest={openCompanyRequest}
+      companyToOpen={companyToOpen}
+      onCompanyOpened={() => setCompanyToOpen(null)}
     />
     {accountSheet}
     </>

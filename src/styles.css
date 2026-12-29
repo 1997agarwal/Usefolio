@@ -124,6 +124,9 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .account-sheet a { color: var(--accent-ink); font-weight: 600; }
 .account-clear { justify-self: start; padding-inline: 0; }
 .account-confirm { background: #fff1f2; border-radius: 14px; padding: 12px 14px; display: grid; gap: 10px; }
+/* The sheet is long, so keep Close in reach. */
+.gz-sheet.account-sheet { padding-top: 0; }
+.account-sheet .account-head { position: sticky; top: 0; z-index: 1; flex-wrap: nowrap; background: #fff; padding: 18px 0 10px; margin-bottom: -6px; }
 .profile-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .profile-avatar {
   flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;

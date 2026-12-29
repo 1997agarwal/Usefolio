@@ -1,5 +1,5 @@
-// The five terms a beginner can "decode" on any company.
-export type LessonId = "pe" | "debt" | "profit" | "revenue" | "roe";
+// The five terms a beginner can "decode" on any company, plus two that stand in where a usual one does not work.
+export type LessonId = "pe" | "debt" | "profit" | "revenue" | "roe" | "pb" | "ps";
 
 export interface Lesson {
   id: LessonId;
@@ -45,6 +45,26 @@ export const LESSONS: Lesson[] = [
       "Return on equity shows how much yearly profit a company makes for every ₹100 its owners have in the business. An ROE of 15% means about ₹15 of profit for every ₹100. Be careful: a company that borrows heavily, or whose owners' equity is tiny or negative, can show an ROE that looks very high or makes no sense. Read it next to debt-to-equity.",
   },
 ];
+
+// Shown instead of a core term, so they do not count towards the five.
+export const STAND_IN_LESSONS: Lesson[] = [
+  {
+    id: "pb",
+    title: "Price-to-book (P/B)",
+    hook: "For banks, insurers and lenders",
+    body:
+      "Book value is what would be left for the owners if the company paid back everything it owes. P/B compares the share price with that. A P/B of 2 means people pay ₹2 for every ₹1 of book value. It is a common starting point for banks and lenders, because money is what they work with. It says nothing about how many of their loans may go bad, so never read it alone.",
+  },
+  {
+    id: "ps",
+    title: "Price-to-sales (P/S)",
+    hook: "When there is no profit to compare with",
+    body:
+      "P/S compares the value of the whole company with one year of its sales. A P/S of 2 means people pay ₹2 for every ₹1 of yearly sales. It is used when a company makes a loss, because P/E needs a profit. Sales are not profit: a company can sell more every year and still lose money on each sale.",
+  },
+];
+
+export const lessonFor = (id: LessonId): Lesson => [...LESSONS, ...STAND_IN_LESSONS].find((l) => l.id === id)!;
 
 export const LEVELS = [
   { at: 0, name: "Newbie", note: "Open a company and decode a number." },

@@ -3,7 +3,7 @@ import type { Account, MyTag } from "../lib/account";
 import { buildWatchlist, type WatchItem } from "../lib/watchlist";
 import { cautionsFor, formatCrore, formatPercent, isFinancial, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
 import { ROUTINE_STEPS, type RoutineStep } from "../data/routines";
-import { LESSONS, LEVELS, type Lesson, type LessonId } from "../data/lessons";
+import { LESSONS, LEVELS, lessonFor, type Lesson, type LessonId } from "../data/lessons";
 import { packFor, packName, type Persona } from "../data/personas";
 import { COMMODITIES, type CommodityId } from "../data/commodities";
 import type { City } from "../data/cities";
@@ -167,7 +167,7 @@ export default function GenZFeed(props: Props) {
   }, [fullScreen, catalogOpen, compareState]);
 
   const onUntouchedPack = persona != null && [...packFor(persona)].sort().join() === [...selections].sort().join();
-  const termCount = new Set(Object.values(learned).flat()).size;
+  const termCount = new Set(Object.values(learned).flat().filter((id) => LESSONS.some((l) => l.id === id))).size;
   const level = [...LEVELS].reverse().find((l) => termCount >= l.at) ?? LEVELS[0];
 
   const storyView = commodity && commodities ? (
@@ -306,7 +306,7 @@ export default function GenZFeed(props: Props) {
 
       {lesson && lessonItem && (
         <LessonSheet
-          lesson={LESSONS.find((l) => l.id === lesson.id)!}
+          lesson={lessonFor(lesson.id)}
           item={lessonItem}
           data={fundamentals?.stocks[lesson.ticker]}
           onClose={() => setLesson(null)}
@@ -380,6 +380,16 @@ function exampleFor(id: LessonId, name: string, data?: StockFundamentals): strin
     return data?.peRatio != null
       ? `${name}: P/E ${data.peRatio.toFixed(1)}. That's about ₹${data.peRatio.toFixed(0)} paid for every ₹1 of yearly profit.`
       : `${name} has no P/E right now, usually because it made a loss.`;
+  }
+  if (id === "pb") {
+    return data?.priceToBook != null
+      ? `${name}: ${data.priceToBook.toFixed(1)}. That's about ₹${data.priceToBook.toFixed(1)} paid for every ₹1 of book value.`
+      : `We don't have this number for ${name}.`;
+  }
+  if (id === "ps") {
+    return data?.priceToSales != null
+      ? `${name}: ${data.priceToSales.toFixed(1)}. That's about ₹${data.priceToSales.toFixed(1)} paid for every ₹1 of yearly sales.`
+      : `We don't have this number for ${name}.`;
   }
   if (id === "debt") {
     const de = data?.debtToEquity;

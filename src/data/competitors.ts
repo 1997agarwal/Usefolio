@@ -14,6 +14,7 @@ export const COMPETITOR_LISTINGS: Record<string, CompetitorListing> = {
   "Lux (HUL)": { ticker: "HINDUNILVR", company: "Hindustan Unilever" },
   "Dabur Red": { ticker: "DABUR", company: "Dabur India" },
   "Dabur Amla": { ticker: "DABUR", company: "Dabur India" },
+  "Patanjali": { ticker: "PATANJALI", company: "Patanjali Foods" },
   "Godrej No.1": { ticker: "GODREJCP", company: "Godrej Consumer Products" },
   "Bajaj Almond Drops": { ticker: "BAJAJCON", company: "Bajaj Consumer Care" },
   "Berger Paints": { ticker: "BERGEPAINT", company: "Berger Paints India" },

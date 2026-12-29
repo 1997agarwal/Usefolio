@@ -77,7 +77,7 @@ Usefolio/
 │   │   ├── checklist.ts      # what a user can tick as checked; never ticked or scored by the app
 │   │   ├── companyNotes.ts   # what else is inside a share (facts only, no judging words)
 │   │   ├── competitors.ts    # competitor name -> NSE ticker (explicit table)
-│   │   ├── lessons.ts        # the five terms users can decode, and the levels
+│   │   ├── lessons.ts        # the five terms users can decode, two stand-ins (P/B, P/S), and the levels
 │   │   ├── brands.ts         # products -> listed company, ticker, competitors (the source of truth)
 │   │   ├── personas.ts       # who the user is -> starter pack of routine option ids
 │   │   └── routines.ts       # routine steps and options, and the typical-day defaults
@@ -106,12 +106,15 @@ Usefolio/
 
 - **Copy is plain English for a beginner.** Explain a term the first time it appears, and say what a number means, not just its value.
 - **Money in the data is in crore.** Non-INR reporting companies are converted to rupees with the rate stored in `fxRateToInr`.
-- **Tags are user data.** They live in the profile (`tags`) and are saved only in the browser.
+- **Tags are user data.** `currentTags` converts the old Track/Hold/Buy/Sell labels. They live in the profile (`tags`) and are saved only in the browser.
 - **Starter packs are lists of products, not stock picks.** Never use a persona to say which shares suit someone.
 - **Gold, silver and crude are estimates:** world price x exchange rate x import duty. Gold and silver also show one NSE-traded fund (`FUNDS`) as a real rupee price to compare with. The duty rates are in `IMPORT_DUTY` in `fetch_commodities.py` and mentioned in `src/data/commodities.ts`. Update both when the government changes them.
 - **State fuel tax lives in `scripts/fuel_tax.py`,** next to the exact PPAC wording. If the refresh run fails with "the tax wording changed", update that state's wording and numbers together.
 - **Competitors are linked by an explicit table** (`src/data/competitors.ts`), never by fuzzy matching. A name that is not in the table is shown as having no NSE share.
-- **Ratios that mislead get a caution,** not a hidden value (see `cautionsFor`).
+- **Ratios that mislead get a caution,** not a hidden value (see `cautionsFor`). One exception: debt-to-equity is not shown for banks, insurers and lenders (`debtFor`), who get price-to-book instead.
+- **One-off profits need a source.** `oneOff` in `companyNotes.ts` names the year it explains and links a report. It disappears when a newer year arrives.
+- **Yahoo's P/E and company size are cross-checked** against price, profit and share count (`checked_size`). If nothing agrees, the P/E is "n/a".
+- **P/E uses the last 12 months, the charts use full years.** Label the period of every number.
 - **Adding a product:** see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---

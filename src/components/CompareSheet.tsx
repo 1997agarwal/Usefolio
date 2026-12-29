@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { CATEGORIES, type Brand, type CategoryId } from "../data/brands";
 import { brandsInCategory, buildCompareRows } from "../lib/compare";
 import { cautionsFor, isFinancial, type FundamentalsFile } from "../lib/fundamentals";
+import { oneOffFor } from "../data/companyNotes";
 import { brandShort } from "./StockBits";
 
 interface Props {
@@ -50,9 +51,9 @@ export default function CompareSheet({ initialCategory, initialTicker, fundament
       ),
     [activeBrands, fundamentals],
   );
-  // The same warnings as on each company's page. The lender note is already in the table.
+  // The same warnings as on each company's page.
   const cautions = activeBrands
-    .map((b) => ({ brand: b, notes: cautionsFor(fundamentals?.stocks[b.ticker]) }))
+    .map((b) => ({ brand: b, notes: [...cautionsFor(fundamentals?.stocks[b.ticker], b.ticker), ...oneOffFor(b.ticker, fundamentals?.stocks[b.ticker])] }))
     .filter((c) => c.notes.length > 0);
   const hasFinancial = activeBrands.some((b) => isFinancial(b.ticker));
 
@@ -140,7 +141,7 @@ export default function CompareSheet({ initialCategory, initialTicker, fundament
                       {r.label}
                       {r.label === "Profit margin" && <small className="row-hint">Profit per ₹100 of sales</small>}
                       {r.label === "Debt-to-equity" && hasFinancial && (
-                        <small className="row-hint">Works differently for banks, insurers and lenders</small>
+                        <small className="row-hint">Not used for banks, insurers and lenders</small>
                       )}
                     </th>
                     {r.values.map((v, i) => {

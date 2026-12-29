@@ -9,7 +9,7 @@ This file governs any AI agent (coding assistant, bot or script) that changes th
 ## 1. Non-negotiable product rules
 
 1. **No investment advice.** Never add copy, a score, a rating, a ranking or a colour that tells a user to buy, sell or hold a share. The app describes numbers. It does not judge them.
-2. **User tags stay user-set.** The Track / Hold / Buy / Sell tags are labels a user picks for themselves. The app must never assign, suggest or pre-select a tag.
+2. **User tags stay user-set.** The Curious / Studying / I own this / Not for me tags are labels a user picks for themselves. The app must never assign, suggest or pre-select a tag. Do not bring back "Buy", "Sell" or "Hold" as tag names.
 3. **Keep the disclaimer.** The footer disclaimer in `src/components/GenZFeed.tsx` and the "Not investment advice" note in `src/components/CompanyStory.tsx` must stay on every screen that shows company numbers.
 4. **Say where numbers come from.** Every number shown should carry its source or date, or a plain warning when it is missing or misleading (see `cautionsFor` in `src/lib/fundamentals.ts`).
 5. **Missing is not zero.** If data is unavailable, show "n/a" or "not available". Never guess or fill a gap.

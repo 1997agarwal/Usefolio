@@ -1,8 +1,8 @@
 import { MY_TAGS, type MyTag } from "../lib/account";
 import { CHECKLIST_QUESTIONS, knownChecks, type ChecklistId } from "../data/checklist";
-import { companyNoteFor } from "../data/companyNotes";
+import { companyNoteFor, oneOffFor } from "../data/companyNotes";
 import type { CategoryId } from "../data/brands";
-import { cautionsFor, debtShort, formatCrore, formatPercent, isFinancial, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
+import { cautionsFor, debtFor, debtShort, formatCrore, formatPercent, isFinancial, madeLoss, yearEndLabel, type FundamentalsFile, type StockFundamentals } from "../lib/fundamentals";
 import { competitorsFor, type ListedCompetitor } from "../lib/peers";
 import type { WatchItem } from "../lib/watchlist";
 import type { LessonId } from "../data/lessons";
@@ -55,13 +55,20 @@ export default function CompanyStory({
   const latestProfit = profitEntries[profitEntries.length - 1] ?? null;
   const latestRevenue = revenueEntries[revenueEntries.length - 1] ?? null;
   const financial = isFinancial(item.ticker);
+  const yearEnd = yearEndLabel(data);
+  const oneOff = oneOffFor(item.ticker, data);
+  const cautions = [...oneOff, ...cautionsFor(data, item.ticker)];
 
   const tiles: { id: LessonId; label: string; value: string; note?: string }[] = [
-    { id: "pe", label: "P/E", value: data?.peRatio != null ? data.peRatio.toFixed(1) : "n/a" },
-    { id: "debt", label: "Debt-to-equity", value: debtShort(data?.debtToEquity), note: financial ? "Works differently here" : undefined },
-    { id: "profit", label: latestProfit ? `Profit ${latestProfit[0]}` : "Profit", value: latestProfit ? formatCrore(latestProfit[1]) : "n/a" },
-    { id: "revenue", label: latestRevenue ? `Revenue ${latestRevenue[0]}` : "Revenue", value: latestRevenue ? formatCrore(latestRevenue[1]) : "n/a" },
-    { id: "roe", label: "ROE", value: data?.returnOnEquity != null ? formatPercent(data.returnOnEquity) : "n/a" },
+    madeLoss(data)
+      ? { id: "ps", label: "Price-to-sales", value: data?.priceToSales?.toFixed(1) ?? "n/a", note: "No P/E: made a loss" }
+      : { id: "pe", label: "P/E", value: data?.peRatio?.toFixed(1) ?? "n/a", note: "Last 12 months" },
+    financial
+      ? { id: "pb", label: "Price-to-book", value: data?.priceToBook?.toFixed(1) ?? "n/a", note: "Latest results" }
+      : { id: "debt", label: "Debt-to-equity", value: debtShort(data?.debtToEquity), note: yearEnd ? `At ${yearEnd}` : undefined },
+    { id: "profit", label: latestProfit ? `Profit ${latestProfit[0]}` : "Profit", value: latestProfit ? formatCrore(latestProfit[1]) : "n/a", note: yearEnd ? `Full year to ${yearEnd}` : undefined },
+    { id: "revenue", label: latestRevenue ? `Revenue ${latestRevenue[0]}` : "Revenue", value: latestRevenue ? formatCrore(latestRevenue[1]) : "n/a", note: yearEnd ? `Full year to ${yearEnd}` : undefined },
+    { id: "roe", label: "ROE", value: data?.returnOnEquity != null ? formatPercent(data.returnOnEquity) : "n/a", note: "Last 12 months" },
   ];
 
   return (
@@ -82,9 +89,21 @@ export default function CompanyStory({
 
       <PriceChart points={data?.priceHistory} title="Share price" />
 
-      {cautionsFor(data, item.ticker).map((c) => (
-        <p key={c} className="gz-caution">{c}</p>
-      ))}
+      {cautions.length > 0 && (
+        <section className="gz-caution care" aria-label="Read these numbers with care">
+          <strong>Read these numbers with care</strong>
+          <ul>
+            {cautions.map((c) => (
+              <li key={c}>
+                {c}
+                {oneOff.includes(c) && companyNote?.oneOff && (
+                  <> <a href={companyNote.oneOff.url} target="_blank" rel="noreferrer">Source: {companyNote.oneOff.source}</a></>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {companyNote?.whatElse && (
         <section className="inside-note" aria-label="What's inside this share">
@@ -120,9 +139,10 @@ export default function CompanyStory({
               <YearBars title="Profit" entries={profitEntries} tone="prof" />
             )}
           </div>
-          {revenueEntries.length > 0 && profitEntries.length > 0 && (
-            <p className="fine-print">Each chart uses its own scale so the profit trend stays readable.</p>
-          )}
+          <p className="fine-print">
+            {yearEnd && `Full financial years. The newest one ended in ${yearEnd}. `}
+            {revenueEntries.length > 0 && profitEntries.length > 0 && "Each chart uses its own scale so the profit trend stays readable."}
+          </p>
         </details>
       )}
 
@@ -246,7 +266,7 @@ function Competition({ item, stocks, onCompare }: { item: WatchItem; stocks: Rec
               </div>
             </div>
             {listed.map((l) => (
-              <Rival key={l.ticker} rival={l} ownName={ownName} own={own} data={stocks[l.ticker]} scale={scale} />
+              <Rival key={l.ticker} rival={l} ownName={ownName} ownTicker={item.ticker} own={own} data={stocks[l.ticker]} scale={scale} />
             ))}
           </div>
         </>
@@ -274,9 +294,10 @@ function PeBar({ pe, scale }: { pe?: number | null; scale: number }) {
   );
 }
 
-function Rival({ rival, ownName, own, data, scale }: {
+function Rival({ rival, ownName, ownTicker, own, data, scale }: {
   rival: ListedCompetitor;
   ownName: string;
+  ownTicker: string;
   own?: StockFundamentals;
   data?: StockFundamentals;
   scale: number;
@@ -286,10 +307,13 @@ function Rival({ rival, ownName, own, data, scale }: {
     ["Share price", fmtPrice(own?.price), fmtPrice(data?.price)],
     ["Last 12 months", fmtPct(pctChange(own)), fmtPct(pctChange(data))],
     ["P/E", own?.peRatio?.toFixed(1) ?? "n/a", data?.peRatio?.toFixed(1) ?? "n/a"],
-    ["Debt-to-equity", debtShort(own?.debtToEquity), debtShort(data?.debtToEquity)],
+    ...(madeLoss(own) || madeLoss(data) ? [["Price-to-sales", own?.priceToSales?.toFixed(1) ?? "n/a", data?.priceToSales?.toFixed(1) ?? "n/a"] as [string, string, string]] : []),
+    ...(isFinancial(ownTicker) || isFinancial(rival.ticker) ? [["Price-to-book", own?.priceToBook?.toFixed(1) ?? "n/a", data?.priceToBook?.toFixed(1) ?? "n/a"] as [string, string, string]] : []),
+    ["Debt-to-equity", debtFor(ownTicker, own), debtFor(rival.ticker, data)],
     ["Profit per ₹100 of sales", formatPercent(own?.profitMargin), formatPercent(data?.profitMargin)],
     ["Company size", formatCrore(own?.marketCapCrore), formatCrore(data?.marketCapCrore)],
   ];
+  const rivalNote = companyNoteFor(rival.ticker)?.oneOff;
   return (
     <details className="rival">
       <summary className="rival-row">
@@ -308,8 +332,13 @@ function Rival({ rival, ownName, own, data, scale }: {
             ))}
           </tbody>
         </table>
-        {/* The bank and lender note already shows above when both are financial. */}
-        {cautionsFor(data, own && isFinancial(own.ticker) ? undefined : rival.ticker).map((c) => <p key={c} className="gz-caution">{c}</p>)}
+        {/* Skip any note that already shows above for this company, such as the one for banks. */}
+        {[...oneOffFor(rival.ticker, data), ...cautionsFor(data, rival.ticker)].filter((c) => !cautionsFor(own, ownTicker).includes(c)).map((c) => (
+          <p key={c} className="gz-caution care">
+            {c}
+            {rivalNote && c === rivalNote.text && <> <a href={rivalNote.url} target="_blank" rel="noreferrer">Source: {rivalNote.source}</a></>}
+          </p>
+        ))}
         <p className="fine-print">
           NSE: {rival.ticker}. {label !== rival.company && `Numbers cover all of ${rival.company}, not just ${label}. `}
           A lower share price does not mean a cheaper company.

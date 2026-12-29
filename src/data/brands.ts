@@ -77,7 +77,7 @@ export const BRANDS: Brand[] = [
   // Personal care & home
   { id: "colgate", brand: "Colgate", company: "Colgate-Palmolive (India)", ticker: "COLPAL", category: "personal-care", whatYouUse: "Toothpaste", competitors: ["Pepsodent (HUL)", "Dabur Red"] },
   { id: "lux-dove", brand: "Lux, Dove, Surf Excel", company: "Hindustan Unilever", ticker: "HINDUNILVR", category: "personal-care", whatYouUse: "Soap, shampoo and detergent", competitors: ["Godrej No.1", "Santoor (unlisted)"] },
-  { id: "dabur", brand: "Dabur Honey, Chyawanprash", company: "Dabur India", ticker: "DABUR", category: "personal-care", whatYouUse: "Honey, juices and Ayurvedic products", competitors: ["Patanjali (unlisted)", "Baidyanath (unlisted)"] },
+  { id: "dabur", brand: "Dabur Honey, Chyawanprash", company: "Dabur India", ticker: "DABUR", category: "personal-care", whatYouUse: "Honey, juices and Ayurvedic products", competitors: ["Patanjali", "Baidyanath (unlisted)"] },
   { id: "godrej-no1", brand: "Godrej No.1, Cinthol", company: "Godrej Consumer Products", ticker: "GODREJCP", category: "personal-care", whatYouUse: "Soap and household insecticides", competitors: ["Lux (HUL)", "Santoor (unlisted)"] },
   { id: "parachute", brand: "Parachute, Saffola", company: "Marico", ticker: "MARICO", category: "personal-care", whatYouUse: "Coconut oil and cooking oil", competitors: ["Dabur Amla", "Bajaj Almond Drops"] },
 

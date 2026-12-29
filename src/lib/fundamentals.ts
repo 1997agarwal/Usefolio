@@ -8,6 +8,11 @@ export interface StockFundamentals {
   fxRateToInr?: number | null;
   marketCapCrore?: number | null;
   peRatio?: number | null;
+  profitLast12mCrore?: number | null; // can differ a lot from the last full year
+  priceToSales?: number | null;
+  priceToBook?: number | null;
+  leaseShareOfDebt?: number | null; // 0 to 1: how much of the debt is long-term rent
+  fiscalYearEnd?: string | null; // last day of the newest year in revenueCrore and netIncomeCrore
   debtToEquity?: number | null;
   debtToEquitySource?: string | null;
   returnOnEquity?: number | null;
@@ -84,6 +89,51 @@ export function isFinancial(ticker: string): boolean {
   return FINANCIAL_TICKERS.has(ticker);
 }
 
+// Industries where profit rises and falls with prices or demand. An explicit list, never a guess.
+// Paint and food companies are left out: their costs move, but their sales are steadier.
+const CYCLES: { tickers: string[]; why: string }[] = [
+  { tickers: ["IOC", "BPCL", "HINDPETRO"], why: "Oil refining profit rises and falls with crude and fuel prices" },
+  { tickers: ["MARUTI", "HYUNDAI", "TMPV", "HEROMOTOCO", "BAJAJ-AUTO", "TVSMOTOR"], why: "Vehicle sales come in good and bad spells" },
+  { tickers: ["INDIGO"], why: "Airline profit swings with fuel prices, the rupee and travel demand" },
+  { tickers: ["INDHOTEL", "EIHOTEL", "ITCHOTELS"], why: "Hotel profit swings with travel demand and room prices" },
+];
+export const CYCLICAL_TICKERS = CYCLES.flatMap((c) => c.tickers);
+
+// "Mar 2026" for the newest full year. Falls back to the plain year when the month is unknown.
+export function yearEndLabel(data?: StockFundamentals): string | null {
+  const end = data?.fiscalYearEnd;
+  if (!end) return null;
+  return new Date(`${end}T00:00:00`).toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+}
+
+export function madeLoss(data?: StockFundamentals): boolean {
+  return data?.profitLast12mCrore != null && data.profitLast12mCrore < 0;
+}
+
+// Debt-to-equity is not shown for banks, insurers and lenders: it leaves out most of what they owe.
+export function debtFor(ticker: string, data?: StockFundamentals): string {
+  return isFinancial(ticker) ? "not used" : debtShort(data?.debtToEquity);
+}
+
+const newest = (byYear?: Record<string, number>) => Object.entries(byYear ?? {}).sort(([a], [b]) => a.localeCompare(b));
+
+const PE_GAP = 1.4; // the two P/E figures must differ by this much before we point it out
+
+// P/E uses the last 12 months. The yearly charts use full years. Say so when that changes the picture.
+function periodNote(data: StockFundamentals): string | null {
+  const [year, profit] = newest(data.netIncomeCrore).pop() ?? [];
+  if (!year || profit == null || data.profitLast12mCrore == null) return null;
+  const end = yearEndLabel(data) ?? year;
+  const last12 = formatCrore(data.profitLast12mCrore);
+  if (data.profitLast12mCrore < 0) {
+    return profit > 0 ? `The company lost ${last12.replace("−", "")} in the last 12 months, but made ${formatCrore(profit)} in the full year to ${end}. The yearly chart does not show the recent loss yet.` : null;
+  }
+  if (data.peRatio == null || data.marketCapCrore == null || profit <= 0) return null;
+  const yearPe = data.marketCapCrore / profit;
+  if (Math.max(yearPe / data.peRatio, data.peRatio / yearPe) < PE_GAP) return null;
+  return `P/E here uses profit from the last 12 months (${last12}). On the full year to ${end} (${formatCrore(profit)}) it would be about ${yearPe.toFixed(yearPe < 10 ? 1 : 0)}. Profit has changed a lot since then, so don't rely on either number alone.`;
+}
+
 // Plain-language warnings that stop a beginner trusting a misleading number.
 export function cautionsFor(data?: StockFundamentals, ticker?: string): string[] {
   if (!data) return [];
@@ -98,17 +148,38 @@ export function cautionsFor(data?: StockFundamentals, ticker?: string): string[]
   }
   if (ticker && isFinancial(ticker)) {
     out.push(
-      "Banks, insurers and lenders borrow money as part of their business, so debt-to-equity works differently here than for other companies.",
+      "Banks, insurers and lenders work with other people's money, and debt-to-equity leaves most of it out (such as customer deposits). So we show price-to-book instead.",
     );
+  }
+  if (!(ticker && isFinancial(ticker)) && data.debtToEquity != null && data.debtToEquity >= 1 && (data.leaseShareOfDebt ?? 0) >= 0.5) {
+    const share = data.leaseShareOfDebt!;
+    out.push(
+      `About ${Math.round(share * 100)}% of this company's debt is long-term rent, such as for shops or planes, not loans. Without it, debt-to-equity would be about ${(data.debtToEquity * (1 - share)).toFixed(2)}. The rent still has to be paid.`,
+    );
+  }
+  if (madeLoss(data)) {
+    const sales = newest(data.revenueCrore);
+    const [before, now] = [sales[sales.length - 2]?.[1], sales[sales.length - 1]?.[1]];
+    const growth = before && now ? Math.round((now / before - 1) * 100) : null;
+    const salesText = growth == null ? "" : ` Sales ${growth >= 0 ? "grew" : "fell"} ${Math.abs(growth)}% in the last full year.${growth > 0 ? " Sales growth does not mean profit will follow." : ""}`;
+    out.push(`There is no P/E because the company made a loss in the last 12 months, so we show price-to-sales instead.${salesText}`);
+  }
+  const period = periodNote(data);
+  if (period) out.push(period);
+  const cycle = CYCLES.find((c) => ticker && c.tickers.includes(ticker));
+  if (cycle) {
+    out.push(`${cycle.why}. In businesses like this, P/E can look lowest just when profit is at its highest, so look at several years.`);
   }
   const years = data.netIncomeCrore ? Object.keys(data.netIncomeCrore).sort() : [];
   if (years.length >= 2) {
     const prev = data.netIncomeCrore![years[years.length - 2]];
     const latest = data.netIncomeCrore![years[years.length - 1]];
-    if (prev > 0 && Math.abs((latest - prev) / prev) > 0.5) {
+    if (prev > 0 && latest < 0) {
+      out.push("The company moved from a profit to a loss in the latest full year. Look for the reason before reading anything else into the numbers.");
+    } else if (prev > 0 && Math.abs((latest - prev) / prev) > 0.5) {
       const pct = Math.round(((latest - prev) / prev) * 100);
       out.push(
-        `Profit changed by ${pct > 0 ? "+" : ""}${pct}% in the latest year. One-off gains or losses can make the P/E look unusually low or high, so read the profit trend too.`,
+        `Yearly profit changed by ${pct > 0 ? "+" : ""}${pct}% in the latest year. One-off gains or losses can make the P/E look unusually low or high, so read the profit trend too.`,
       );
     } else if (prev <= 0 && latest > 0) {
       out.push(

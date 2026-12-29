@@ -27,7 +27,7 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [x] Warnings for misleading numbers: negative equity, big profit swings, very low or very high P/E
 - [x] 12-month share price chart (weekly closes)
 - [x] Competitors: P/E bars side by side. Each one expands to compare price, 12-month change, debt, margin and size
-- [x] Your own tag (Track, Hold, Buy, Sell), saved in the browser. The app never sets or recommends a tag.
+- [x] Your own tag (Curious, Studying, I own this, Not for me), saved in the browser. The app never sets or recommends a tag.
 - [x] Disclaimer on every screen with company numbers
 
 ### Prices around you
@@ -80,15 +80,16 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 From a market review of the whole app on 29 Dec 2026. The app explains single numbers well. It does not yet explain the business, the risk, or how one share fits with everything else someone owns. Everything here describes. Nothing scores, ranks or suggests a share.
 
 ### 4A. Fix numbers that can mislead (do first)
-- [ ] **Say which period each number covers.** P/E uses the last 12 months, while the profit bars use financial years. Hindustan Petroleum shows a P/E of 58, but about 5 on its last full year. Label both and explain a large gap.
-- [ ] **Warn about cycles.** Oil refiners, carmakers and paint makers can look cheapest when profit is at its peak. Add a note for these industries, from an explicit list.
-- [ ] **Give banks, lenders and insurers their own numbers.** HDFC Bank's debt-to-equity of 0.81 leaves out customer deposits, so it looks safer than it should. Hide that ratio for them. Show price-to-book first, then bad loans and interest margin for banks, and claims and solvency for insurers, once a source allows it.
-- [ ] **Separate rent from borrowing.** Airlines, restaurants and shops carry long leases that count as debt (IndiGo shows 11.15). Say so on those companies.
-- [ ] **Flag one-off profits.** Vi and Tata Motors Passenger Vehicles show very large profits in the latest year. Check the filings and add a sourced note on what caused them.
-- [ ] **Explain companies with no P/E.** Loss-making companies such as Swiggy only show "n/a". Say why, and show sales growth and price-to-sales instead.
-- [ ] **Check who owns each product, not only the ticker.** `check_tickers.py` confirms a symbol is real, but could not tell us Jio had moved out of Reliance. Look through new NSE listings and demergers every quarter. First to check: Patanjali is marked unlisted, but Patanjali Foods is listed.
+- [x] **Say which period each number covers.** Every tile names its period. When the last 12 months and the last full year give very different P/Es (Hindustan Petroleum: 58 and about 5), the page quotes both.
+- [x] **Warn about cycles.** Oil refiners, vehicle makers, airlines and hotels carry a note, from an explicit list. Paint makers were left out: their costs move with crude, but their sales are steadier.
+- [x] **Give banks, lenders and insurers price-to-book** instead of debt-to-equity, which leaves out customer deposits.
+- [ ] Bad loans and interest margin for banks, claims and solvency for insurers. Needs a source we may use.
+- [x] **Separate rent from borrowing.** Where at least half of a large debt figure is leases, the page says so and gives debt-to-equity without them (IndiGo: 11.15, about 0.2 without).
+- [x] **Flag one-off profits.** Sourced notes for Vi, Tata Motors Passenger Vehicles and Hindustan Unilever. Each disappears when a newer year arrives.
+- [x] **Explain companies with no P/E.** Loss-making companies show price-to-sales and sales growth, and say why.
+- [ ] **Check who owns each product, not only the ticker.** `check_tickers.py` confirms a symbol is real, but could not tell us Jio had moved out of Reliance. Look through new NSE listings and demergers every quarter. Done so far: Patanjali now links to Patanjali Foods.
 - [ ] Add well-known brands now on NSE: OYO (`PRISMOYO`), Lenskart, Meesho, Ather, Ola Electric and Atomberg. New listings need a note that they have little history.
-- [ ] Fill in company size where Yahoo has none (TCS, Indian Oil, TVS Motor, Jubilant FoodWorks)
+- [x] Fill in company size where Yahoo has none, and cross-check Yahoo's P/E and size (it had Varun Beverages' P/E at 144 instead of about 40, and LIC at half its size)
 
 ### 4B. Understand the business
 - [ ] **"How much of this company is the thing you use?"** You buy Sunfeast biscuits, but an ITC share is also cigarettes, paper and farming. Show each segment's share of sales from the annual report, with a link. This is the most useful idea for this app.
@@ -127,8 +128,8 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 
 ## Before public launch
 
-- [ ] **Decide on 30-day-old prices (owner's decision).** From 1 July 2026, a [SEBI circular](https://www.livelawbiz.com/pdf_upload/2026/05/08/sebi-norms-for-sharing-and-usage-of-price-data-for-educational-purposes-672734.pdf) (HO/47/17/12(11)2025-MRD-POD3/I/11107/2026) says a person engaged solely in education should not use the last 30 days of price data to display a security in a way that indicates its future price, or gives advice or a recommendation. It is addressed to exchanges and registered intermediaries, so whether it covers a free site like this one is unclear. Usefolio shows current prices next to Buy and Sell tags. Ask an adviser. The cautious choice is to show prices 30 days late.
-- [ ] Rename the Buy and Sell tags to something that is not a trading call, such as "Curious", "Studying", "I own this" and "Not for me"
+- [ ] **Decide on 30-day-old prices (owner's decision).** From 1 July 2026, a [SEBI circular](https://www.livelawbiz.com/pdf_upload/2026/05/08/sebi-norms-for-sharing-and-usage-of-price-data-for-educational-purposes-672734.pdf) (HO/47/17/12(11)2025-MRD-POD3/I/11107/2026) says a person engaged solely in education should not use the last 30 days of price data to display a security in a way that indicates its future price, or gives advice or a recommendation. It is addressed to exchanges and registered intermediaries, so whether it covers a free site like this one is unclear. Usefolio shows current prices. (Its Buy and Sell tags were renamed on 29 Dec 2026.) Ask an adviser. The cautious choice is to show prices 30 days late.
+- [x] Rename the Buy and Sell tags to something that is not a trading call: "Curious", "Studying", "I own this" and "Not for me"
 - [ ] Legal review of the wording with a SEBI-registered adviser. The tags, the starter packs, the "typical day" wording and the competitor comparison must all be reviewed.
 - [ ] Decide whether the user-set tags stay in the product at all, after that review
 - [ ] Review the Yahoo Finance data terms. The data is unofficial and not licensed for redistribution. Decide whether to keep it, switch sources, or keep it for personal use only.

@@ -3,7 +3,7 @@
 // Missing values stay "n/a" or "not available", never zero.
 
 import { BRANDS, type Brand, type CategoryId } from "../data/brands";
-import { debtShort, formatCrore, formatPercent, type StockFundamentals } from "./fundamentals";
+import { debtFor, formatCrore, formatPercent, isFinancial, madeLoss, type StockFundamentals } from "./fundamentals";
 import { rangePctChange, slicePriceRange } from "./priceRange";
 
 // Brands in a category, in the order brands.ts lists them.
@@ -35,7 +35,9 @@ export function buildCompareRows(items: { ticker: string; data?: StockFundamenta
     row("Share price", (d) => price(d?.price)),
     row("Last 12 months", twelveMonths),
     row("P/E", (d) => (d?.peRatio != null ? d.peRatio.toFixed(1) : "n/a")),
-    row("Debt-to-equity", (d) => debtShort(d?.debtToEquity)),
+    ...(items.some((i) => madeLoss(i.data)) ? [row("Price-to-sales", (d) => d?.priceToSales?.toFixed(1) ?? "n/a")] : []),
+    ...(items.some((i) => isFinancial(i.ticker)) ? [row("Price-to-book", (d) => d?.priceToBook?.toFixed(1) ?? "n/a")] : []),
+    { label: "Debt-to-equity", values: items.map((i) => debtFor(i.ticker, i.data)) },
     row("ROE", (d) => formatPercent(d?.returnOnEquity)),
     row("Profit margin", (d) => formatPercent(d?.profitMargin)),
     row("Company size", (d) => formatCrore(d?.marketCapCrore)),

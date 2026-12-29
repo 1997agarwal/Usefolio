@@ -30,6 +30,31 @@ def failed(symbol):
     return {"ticker": symbol, "error": "blocked"}
 
 
+class CheckedSizeTests(unittest.TestCase):
+    """Real cases from 29 Dec 2026, in crore. checked_size works in any one unit."""
+
+    def test_yahoo_is_kept_when_everything_agrees(self):
+        self.assertEqual(ff.checked_size(846.0, 18.5, 1305922, 80102, 1543.6, 1539.0), (18.5, 1305922))
+
+    def test_wrong_yahoo_pe_is_replaced(self):  # Varun Beverages
+        pe, cap = ff.checked_size(415.8, 143.8, 140613, 3470, 338.2, 338.2)
+        self.assertEqual((round(pe, 1), cap), (40.5, 140613))
+
+    def test_share_count_from_before_a_bonus_issue_is_not_used(self):  # LIC
+        pe, cap = ff.checked_size(401.85, 8.2, 254107, 67362, 632.5, 1265.0)
+        self.assertEqual((pe, round(cap)), (8.2, 508340))
+
+    def test_loss_has_no_pe(self):
+        self.assertEqual(ff.checked_size(209.0, 12.0, 54872, -3578, 262.3, 261.0), (None, 54872))
+
+    def test_missing_size_is_worked_out(self):  # TCS, when Yahoo leaves it out
+        pe, cap = ff.checked_size(2462.6, 17.3, None, 51608, 361.8, 362.0)
+        self.assertEqual((pe, round(cap)), (17.3, 890969))
+
+    def test_no_agreement_shows_nothing(self):
+        self.assertEqual(ff.checked_size(100.0, 50.0, 1000, 100, 10.0, 30.0), (None, 1000))
+
+
 class MergeTests(unittest.TestCase):
     def test_fresh_record_replaces_old(self):
         stocks, bad = ff.merge({"A": good("A", 120.0)}, {"generatedAt": OLD_TIME, "stocks": {"A": good("A")}}, NOW)

@@ -307,6 +307,8 @@ button.cx-company:hover { border-color: #a5b4fc; }
 .story-sub { margin: 0; color: #475569; font-size: 0.88rem; }
 .story-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .story-price strong { font-size: 1.8rem; font-weight: 800; }
+.care ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.care a { color: inherit; font-weight: 700; }
 .gz-caution { margin: 0; font-size: 0.86rem; color: var(--warn-ink); background: var(--warn-soft); padding: 10px 12px; border-radius: 12px; }
 
 .chart { --tone: #0d9488; }

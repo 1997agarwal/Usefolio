@@ -7,12 +7,13 @@ import assert from "node:assert/strict";
 import { BRANDS } from "../src/data/brands";
 import { COMPETITOR_LISTINGS } from "../src/data/competitors";
 import { ROUTINE_STEPS } from "../src/data/routines";
-import { LESSONS, LEVELS } from "../src/data/lessons";
+import { LESSONS, LEVELS, STAND_IN_LESSONS } from "../src/data/lessons";
 import { competitorsFor } from "../src/lib/peers";
 import { buildWatchlist } from "../src/lib/watchlist";
-import { cautionsFor, formatCrore, isFinancial, FINANCIAL_TICKERS, type StockFundamentals } from "../src/lib/fundamentals";
+import { cautionsFor, CYCLICAL_TICKERS, debtFor, formatCrore, isFinancial, FINANCIAL_TICKERS, yearEndLabel, type StockFundamentals } from "../src/lib/fundamentals";
+import { currentTags } from "../src/lib/account";
 import { fmtDay } from "../src/lib/commodities";
-import { COMPANY_NOTES, companyNoteFor } from "../src/data/companyNotes";
+import { COMPANY_NOTES, companyNoteFor, oneOffFor } from "../src/data/companyNotes";
 import { rangePctChange, slicePriceRange } from "../src/lib/priceRange";
 import { CHECKLIST_QUESTIONS, knownChecks } from "../src/data/checklist";
 import { brandsInCategory, buildCompareRows } from "../src/lib/compare";
@@ -94,10 +95,12 @@ test("cautionsFor: negative debt-to-equity, and ROE only when it is shown", () =
 
 test("cautionsFor: profit swing vs. loss-to-profit turnaround", () => {
   const swing = cautionsFor({ ...base, netIncomeCrore: { "2025": 100, "2026": 300 } });
-  assert.ok(has(swing, "Profit changed by +200%"));
+  assert.ok(has(swing, "Yearly profit changed by +200%"));
   const turnaround = cautionsFor({ ...base, netIncomeCrore: { "2025": -27384, "2026": 34552 } });
   assert.ok(has(turnaround, "moved from a loss to a profit"));
   assert.ok(!has(turnaround, "%"));
+  const slump = cautionsFor({ ...base, netIncomeCrore: { "2025": 100, "2026": -33 } });
+  assert.ok(has(slump, "from a profit to a loss") && !has(slump, "%"));
   assert.deepEqual(cautionsFor({ ...base, netIncomeCrore: { "2025": -10, "2026": -5 } }), []);
 });
 
@@ -141,12 +144,54 @@ test("fmtDay: a date-only string keeps its day west of UTC", () => {
 test("company notes: keyed by known tickers, each with some text, and no judging words", () => {
   for (const [ticker, note] of Object.entries(COMPANY_NOTES)) {
     assert.ok(knownTickers.has(ticker), `${ticker} is not in brands.ts or competitors.ts`);
-    const text = `${note.whatElse ?? ""} ${note.dataNote ?? ""}`;
+    const text = `${note.whatElse ?? ""} ${note.dataNote ?? ""} ${note.oneOff?.text ?? ""}`;
     assert.ok(text.trim(), `${ticker} has no note`);
     assert.doesNotMatch(text, /\b(buy|sell|undervalued|overvalued|cheap|expensive)\b|%/i, `${ticker} note judges or quotes a share`);
   }
   assert.equal(companyNoteFor("ETERNAL"), COMPANY_NOTES.ETERNAL);
   assert.equal(companyNoteFor("NOPE"), undefined);
+});
+
+test("tags: old labels move to the new ones, unknown ones are dropped", () => {
+  assert.deepEqual(currentTags({ A: "Buy", B: "Sell", C: "Hold", D: "Track", E: "Studying", F: "junk" }), {
+    A: "Curious", B: "Not for me", C: "I own this", D: "Studying", E: "Studying",
+  });
+  assert.deepEqual(currentTags(undefined), {});
+});
+
+test("cautionsFor: P/E on the full year is quoted only when it differs a lot", () => {
+  const d = { ...base, peRatio: 58, marketCapCrore: 58000, profitLast12mCrore: 1000, fiscalYearEnd: "2026-03-31" };
+  const far = cautionsFor({ ...d, netIncomeCrore: { "2026": 12000 } });
+  assert.ok(has(far, "Mar 2026") && has(far, "about 4.8"));
+  assert.ok(!has(cautionsFor({ ...d, netIncomeCrore: { "2026": 1100 } }), "last 12 months"));
+  assert.equal(yearEndLabel({ ...d, fiscalYearEnd: "2025-12-31" }), "Dec 2025");
+});
+
+test("cautionsFor: long-term rent is separated from borrowing", () => {
+  const d = { ...base, debtToEquity: 11.15, leaseShareOfDebt: 0.98 };
+  assert.ok(has(cautionsFor(d), "about 0.22"));
+  assert.ok(!has(cautionsFor({ ...d, debtToEquity: 0.4 }), "rent"));
+  assert.ok(!has(cautionsFor(d, "HDFCBANK"), "rent"));
+});
+
+test("cautionsFor: a loss-maker explains the missing P/E and gives sales growth", () => {
+  const c = cautionsFor({ ...base, peRatio: null, profitLast12mCrore: -500, revenueCrore: { "2025": 1000, "2026": 1300 } });
+  assert.ok(has(c, "no P/E") && has(c, "Sales grew 30%"));
+});
+
+test("cyclical and financial lists hold known tickers and do not overlap", () => {
+  for (const t of CYCLICAL_TICKERS) assert.ok(knownTickers.has(t) && !isFinancial(t), t);
+  assert.ok(has(cautionsFor(base, "BPCL"), "look at several years"));
+  assert.equal(debtFor("HDFCBANK", { ...base, debtToEquity: 1 }), "not used");
+});
+
+test("one-off notes show only while their year is the newest", () => {
+  assert.equal(oneOffFor("IDEA", { netIncomeCrore: { "2025": -1, "2026": 1 } }).length, 1);
+  assert.equal(oneOffFor("IDEA", { netIncomeCrore: { "2026": 1, "2027": -1 } }).length, 0);
+});
+
+test("stand-in lessons do not count towards the five terms", () => {
+  assert.equal(STAND_IN_LESSONS.filter((s) => LESSONS.some((l) => l.id === s.id)).length, 0);
 });
 
 // Weekly points, oldest first, ending on 29 Dec 2026.

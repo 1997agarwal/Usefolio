@@ -97,6 +97,43 @@ def yearly_series(row, fx: float = 1.0) -> dict[str, float]:
     return out
 
 
+def latest(frame, names: list[str]) -> float | None:
+    """Newest value of a statement row, or None."""
+    row = first_row(frame, names)
+    if row is None or len(row) == 0 or row.iloc[0] is None or row.iloc[0] != row.iloc[0]:
+        return None
+    return float(row.iloc[0])
+
+
+def close_to(a: float | None, b: float | None, tolerance: float = 0.25) -> bool:
+    return bool(a and b and abs(a / b - 1) <= tolerance)
+
+
+def checked_size(price, yahoo_pe, yahoo_cap, profit_12m, shares_now, shares_filed) -> tuple[float | None, float | None]:
+    """(P/E, market value in rupees), after checking Yahoo's figures against each other.
+
+    Yahoo sometimes gives a P/E that does not match its own profit figure (Varun Beverages:
+    144 instead of 40), or a share count from before a bonus issue, which halves the company's
+    size (LIC). So work both out from price, profit and the two share counts it gives.
+    All amounts are in plain rupees."""
+    cap_now = price * shares_now if price and shares_now else None
+    cap_filed = price * shares_filed if price and shares_filed else None
+    cap = yahoo_cap or cap_now or cap_filed
+    if not profit_12m or profit_12m <= 0:
+        return None, cap  # no profit, no P/E
+    pe_now = cap_now / profit_12m if cap_now else None
+    pe_filed = cap_filed / profit_12m if cap_filed else None
+    if yahoo_pe is None:
+        return (pe_now if close_to(pe_now, pe_filed, 0.1) else None), cap
+    if close_to(yahoo_pe, pe_now):
+        return yahoo_pe, cap
+    if close_to(yahoo_pe, pe_filed):
+        return yahoo_pe, cap_filed  # the current share count is the odd one out
+    if close_to(pe_now, pe_filed, 0.1):
+        return pe_now, cap  # both share counts agree, so Yahoo's P/E is the odd one out
+    return None, cap  # nothing agrees: show "n/a", never a guess
+
+
 def price_history(t) -> list[dict]:
     """Weekly closing prices for the last 12 months, in rupees: [{'date': '2026-01-05', 'close': 1234.5}, ...].
 
@@ -148,14 +185,32 @@ def fetch_one(symbol: str) -> dict:
             net_income = yearly_series(first_row(income, ["Net Income", "Net Income Common Stockholders"]), fx)
             revenue = yearly_series(first_row(income, ["Total Revenue", "Operating Revenue"]), fx)
 
+            profit_12m = info.get("netIncomeToCommon")
+            profit_12m = profit_12m * fx if profit_12m is not None else None
+            revenue_12m = info.get("totalRevenue")
+            revenue_12m = revenue_12m * fx if revenue_12m else None
+            price = info.get("currentPrice") or info.get("regularMarketPrice")
+            pe, cap = checked_size(
+                price, info.get("trailingPE"), info.get("marketCap"), profit_12m,
+                info.get("sharesOutstanding"), latest(bs, ["Ordinary Shares Number", "Share Issued"]),
+            )
+            total_debt = latest(bs, ["Total Debt"])
+            leases = latest(bs, ["Capital Lease Obligations"])
+            book = info.get("priceToBook")
+
             return {
                 "ticker": symbol,
                 "name": info.get("shortName") or info.get("longName"),
-                "price": info.get("currentPrice") or info.get("regularMarketPrice"),
+                "price": price,
                 "reportedCurrency": reported,
                 "fxRateToInr": round(fx, 4) if reported != "INR" else None,
-                "marketCapCrore": to_crore(info.get("marketCap")),
-                "peRatio": round(info["trailingPE"], 1) if info.get("trailingPE") else None,
+                "marketCapCrore": to_crore(cap),
+                "peRatio": round(pe, 1) if pe else None,
+                "profitLast12mCrore": to_crore(profit_12m),
+                "priceToSales": round(cap / revenue_12m, 1) if cap and revenue_12m else None,
+                "priceToBook": round(book, 1) if book and book > 0 else None,
+                "leaseShareOfDebt": round(leases / total_debt, 2) if leases is not None and total_debt else None,
+                "fiscalYearEnd": income.columns[0].strftime("%Y-%m-%d") if income is not None and not income.empty else None,
                 "debtToEquity": debt_to_equity,
                 "debtToEquitySource": de_source,
                 "returnOnEquity": round(info["returnOnEquity"], 3) if info.get("returnOnEquity") is not None else None,

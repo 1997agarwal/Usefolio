@@ -8,9 +8,27 @@
 export interface CompanyNote {
   whatElse?: string; // other businesses inside the same share, in plain English
   dataNote?: string; // a corporate action or reporting quirk that affects the numbers
+  // Something that will not repeat and changed one year's profit. Shown only while `year` is the newest year.
+  oneOff?: { year: string; text: string; source: string; url: string };
 }
 
 export const COMPANY_NOTES: Record<string, CompanyNote> = {
+  HINDUNILVR: {
+    oneOff: {
+      year: "2026",
+      text: "The 2026 profit includes a one-time paper gain of about ₹4,600 crore, booked when the ice cream business (Kwality Wall's) was split off into its own company. It will not repeat.",
+      source: "Outlook Business",
+      url: "https://www.outlookbusiness.com/corporate/hul-net-profit-soars-136-in-q3-boosted-by-4611-cr-kwality-walls-demerger-gain",
+    },
+  },
+  IDEA: {
+    oneOff: {
+      year: "2026",
+      text: "The 2026 profit is a one-time accounting gain. The government cut the old dues (called AGR) that Vi has to pay. Without that, Vi made a loss.",
+      source: "Business Standard",
+      url: "https://www.business-standard.com/companies/quarterly-results/vodafone-idea-posts-51-970-crore-q4-profit-on-agr-dues-relief-boost-126051601057_1.html",
+    },
+  },
   RELIANCE: {
     whatElse:
       "One share covers several large businesses: oil refining and petrochemicals, Reliance Retail (shops and online stores), media and new energy, plus its parent stake in separately listed Jio Platforms (JPL).",
@@ -66,11 +84,24 @@ export const COMPANY_NOTES: Record<string, CompanyNote> = {
       "Indian Hotels runs several hotel brands, including Taj, Vivanta, SeleQtions and Ginger. Some of its hotels are owned by others and only managed by the company.",
   },
   TMPV: {
+    oneOff: {
+      year: "2026",
+      text: "Most of the 2026 profit is a one-time paper gain of about ₹82,600 crore, booked when the truck and bus business was split off. It is not money earned from selling cars.",
+      source: "Free Press Journal",
+      url: "https://www.freepressjournal.in/business/tata-motors-pv-reports-jump-in-net-profit-to-76170-crore-driven-by-82616-crore-one-time-gain-from-the-commercial-vehicles-business-demerger",
+    },
     whatElse: "This is the passenger-vehicle part of Tata Motors, including Jaguar Land Rover. Trucks and buses are a separate listed company.",
     dataNote:
       "This listing comes from the 2025 split of Tata Motors. Older yearly numbers may cover the company before the split, so read the profit chart carefully.",
   },
 };
+
+// The one-off note as a warning, only while the year it explains is still the newest one on the page.
+export function oneOffFor(ticker: string, data?: { netIncomeCrore?: Record<string, number> }): string[] {
+  const note = COMPANY_NOTES[ticker]?.oneOff;
+  const latest = Object.keys(data?.netIncomeCrore ?? {}).sort().pop();
+  return note && note.year === latest ? [note.text] : [];
+}
 
 export function companyNoteFor(ticker: string): CompanyNote | undefined {
   return COMPANY_NOTES[ticker];

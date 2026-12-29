@@ -15,8 +15,21 @@ import type { City } from "../data/cities";
 import type { Persona } from "../data/personas";
 
 // A label the user sets for themselves. Usefolio never sets these and never recommends one.
-export type MyTag = "Track" | "Hold" | "Buy" | "Sell";
-export const MY_TAGS: MyTag[] = ["Track", "Hold", "Buy", "Sell"];
+// None of them is a trading call: "Buy" and "Sell" next to a price can read like advice.
+export type MyTag = "Curious" | "Studying" | "I own this" | "Not for me";
+export const MY_TAGS: MyTag[] = ["Curious", "Studying", "I own this", "Not for me"];
+
+// Labels used before 29 Dec 2026, so tags people already saved are not lost.
+const OLD_TAGS: Record<string, MyTag> = { Track: "Studying", Hold: "I own this", Buy: "Curious", Sell: "Not for me" };
+
+export function currentTags(saved: Record<string, string> | undefined): Record<string, MyTag> {
+  const out: Record<string, MyTag> = {};
+  for (const [ticker, tag] of Object.entries(saved ?? {})) {
+    const now = OLD_TAGS[tag] ?? MY_TAGS.find((t) => t === tag);
+    if (now) out[ticker] = now;
+  }
+  return out;
+}
 
 export interface Profile {
   selections: string[]; // routine option ids
@@ -103,7 +116,8 @@ export function currentAccount(): Account | null {
 }
 
 export function loadProfile(email: string): Profile | null {
-  return readJson<Profile | null>(profileKey(email), null);
+  const profile = readJson<Profile | null>(profileKey(email), null);
+  return profile && { ...profile, tags: currentTags(profile.tags) };
 }
 
 export function saveProfile(email: string, profile: Profile) {

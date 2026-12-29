@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T07:16:39+00:00",
+  "generatedAt": "2026-12-29T07:24:50+00:00",
   "sources": {
     "fuel": "Petroleum Planning & Analysis Cell (PPAC), Government of India. Indian Oil pump prices.",
     "estimates": "International futures prices from Yahoo Finance (unofficial), converted to rupees. Not MCX prices."
@@ -1753,9 +1753,9 @@
     },
     "gold": {
       "asOf": "2026-12-29",
-      "price": 125732.62,
-      "usdPrice": 3631.5,
-      "usdInr": 93.64,
+      "price": 125723.28,
+      "usdPrice": 3632.2,
+      "usdInr": 93.62,
       "dutyPercent": 15.0,
       "priceHistory": [
         {
@@ -1968,14 +1968,14 @@
         },
         {
           "date": "2026-12-29",
-          "close": 125732.62
+          "close": 125723.28
         }
       ],
       "fund": {
         "ticker": "GOLDBEES",
         "name": "Nippon India ETF Gold BeES",
         "asOf": "2026-12-29",
-        "price": 102.72,
+        "price": 102.74,
         "priceHistory": [
           {
             "date": "2025-12-30",
@@ -2187,16 +2187,16 @@
           },
           {
             "date": "2026-12-29",
-            "close": 102.72
+            "close": 102.74
           }
         ]
       }
     },
     "silver": {
       "asOf": "2026-12-29",
-      "price": 148375.91,
-      "usdPrice": 42.85,
-      "usdInr": 93.64,
+      "price": 148232.46,
+      "usdPrice": 42.83,
+      "usdInr": 93.62,
       "dutyPercent": 15.0,
       "priceHistory": [
         {
@@ -2409,14 +2409,14 @@
         },
         {
           "date": "2026-12-29",
-          "close": 148375.91
+          "close": 148232.46
         }
       ],
       "fund": {
         "ticker": "SILVERBEES",
         "name": "Nippon India Silver ETF",
         "asOf": "2026-12-29",
-        "price": 141.81,
+        "price": 141.87,
         "priceHistory": [
           {
             "date": "2025-12-30",
@@ -2628,16 +2628,16 @@
           },
           {
             "date": "2026-12-29",
-            "close": 141.81
+            "close": 141.87
           }
         ]
       }
     },
     "crude": {
       "asOf": "2026-12-29",
-      "price": 8306.09,
-      "usdPrice": 88.7,
-      "usdInr": 93.64,
+      "price": 8315.11,
+      "usdPrice": 88.82,
+      "usdInr": 93.62,
       "dutyPercent": 0.0,
       "priceHistory": [
         {
@@ -2850,7 +2850,7 @@
         },
         {
           "date": "2026-12-29",
-          "close": 8306.09
+          "close": 8315.11
         }
       ]
     },

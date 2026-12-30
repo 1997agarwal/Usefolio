@@ -132,6 +132,7 @@ export default function CompareSheet({ initialCategory, initialTicker, fundament
           })}
         </div>
 
+        {activeBrands.length >= 3 && <p className="compare-swipe-hint">Swipe sideways to see all {activeBrands.length} companies →</p>}
         <div className="compare-scroll">
           {activeBrands.length < 2 ? (
             <p className="muted small">Pick at least 2 companies above to compare them side by side.</p>

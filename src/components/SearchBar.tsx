@@ -5,7 +5,7 @@ import BrandRow, { type MyCompanies } from "./BrandRow";
 import { BrowseIcon, SearchIcon } from "./Icons";
 import { LockIcon } from "./SignUp";
 
-const PROMPT = "Search a brand, company or product";
+const PROMPT = "Search brands or companies";
 
 // The search bar on the home page. Matches drop down as you type, and "Browse" opens the full list by category.
 export default function SearchBar({ mine, onPick, onBrowse, onLocked }: {

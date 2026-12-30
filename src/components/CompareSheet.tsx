@@ -5,6 +5,19 @@ import { cautionsFor, isFinancial, type FundamentalsFile } from "../lib/fundamen
 import { newListingNote, oneOffFor } from "../data/companyNotes";
 import { brandShort } from "./StockBits";
 import { CloseIcon } from "./Icons";
+import MetricHint from "./MetricHint";
+
+const ROW_HINTS: Record<string, string> = {
+  "Share price": "Price of one share on NSE. A lower price does not mean a cheaper company—compare company size and P/E instead.",
+  "Last 12 months": "Percentage change in the share price over the past year, excluding dividends.",
+  "P/E": "Rupees paid today for ₹1 of yearly profit. Compare only within the same space.",
+  "Price-to-sales": "Used when a company made a loss (so P/E does not work). Compares company value with yearly sales.",
+  "Price-to-book": "Compares share price with book value (what owners would have left after paying debts). Common for banks and insurers.",
+  "Debt-to-equity": "Borrowing divided by owners' equity. Not used for banks, insurers and lenders.",
+  ROE: "Return on equity: profit earned per ₹100 of owners' money over the last 12 months.",
+  "Profit margin": "How many rupees of profit are kept from every ₹100 of sales.",
+  "Company size": "Market cap: share price multiplied by all shares in issue.",
+};
 
 interface Props {
   initialCategory?: CategoryId;
@@ -140,6 +153,7 @@ export default function CompareSheet({ initialCategory, initialTicker, fundament
                   <tr key={r.label}>
                     <th scope="row" className="sticky-col">
                       {r.label}
+                      {ROW_HINTS[r.label] && <MetricHint label={r.label} text={ROW_HINTS[r.label]} />}
                       {r.label === "Profit margin" && <small className="row-hint">Profit per ₹100 of sales</small>}
                       {r.label === "Debt-to-equity" && hasFinancial && (
                         <small className="row-hint">Not used for banks, insurers and lenders</small>

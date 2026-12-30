@@ -15,7 +15,8 @@ import BrandMark from "./BrandMark";
 import CatalogSheet from "./CatalogSheet";
 import CompareSheet from "./CompareSheet";
 import CompanyStory from "./CompanyStory";
-import { CompareIcon, RoutineIcon, ThemeButton } from "./Icons";
+import WholePictureSheet from "./WholePictureSheet";
+import { CompareIcon, PictureIcon, RoutineIcon, ThemeButton } from "./Icons";
 import SearchBar from "./SearchBar";
 import { LockIcon } from "./SignUp";
 import { Avatar, brandShort, fmtPct, fmtPrice, headline, pctChange, Spark, toneOf } from "./StockBits";
@@ -37,6 +38,7 @@ interface Props {
   tags: Record<string, MyTag>;
   learned: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
   notes: Record<string, string>; // ticker -> user's short note
+  noteDates?: Record<string, string>; // ticker -> YYYY-MM-DD when the note was saved (local only)
   checks: Record<string, string[]>; // ticker -> checklist ids ticked
   showIntro: boolean;
   onIntroSeen: () => void;
@@ -71,7 +73,7 @@ function partName(step: RoutineStep): string {
 }
 
 export default function GenZFeed(props: Props) {
-  const { name, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, checks, showIntro, onIntroSeen, onTag, onToggleCompany, onLearned, onNote, onToggleCheck, onSignUp, onEdit, onAccount, companyToOpen, onCompanyOpened } = props;
+  const { name, selections, assumedDefaults, fundamentals, fundamentalsStatus, commodities, persona, city, onCity, tags, learned, notes, noteDates, checks, showIntro, onIntroSeen, onTag, onToggleCompany, onLearned, onNote, onToggleCheck, onSignUp, onEdit, onAccount, companyToOpen, onCompanyOpened } = props;
   const wide = useIsWide();
   const locked = onSignUp != null;
   const edit = onSignUp ? () => onSignUp("Pick the products you really use, and see the companies behind your own day.") : onEdit;
@@ -82,7 +84,9 @@ export default function GenZFeed(props: Props) {
   const [catalogQuery, setCatalogQuery] = useState<string | null>(null); // the full list is open, starting with this search
   const catalogOpen = catalogQuery != null;
   const [compareState, setCompareState] = useState<{ category?: CategoryId; ticker?: string } | null>(null);
+  const [pictureOpen, setPictureOpen] = useState(false);
   const compareBtnRef = useRef<HTMLButtonElement>(null);
+  const pictureBtnRef = useRef<HTMLButtonElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   const [previewBrand, setPreviewBrand] = useState<Brand | null>(null);
   const [lesson, setLesson] = useState<{ id: LessonId; ticker: string } | null>(null);
@@ -144,6 +148,10 @@ export default function GenZFeed(props: Props) {
     const target = restoreFocusRef.current?.isConnected ? restoreFocusRef.current : compareBtnRef.current;
     requestAnimationFrame(() => target?.focus());
   }
+  function closePicture() {
+    setPictureOpen(false);
+    requestAnimationFrame(() => pictureBtnRef.current?.focus());
+  }
   function openFromCatalog(brand: Brand) {
     setCatalogQuery(null);
     if (routineTickers.has(brand.ticker)) {
@@ -185,21 +193,22 @@ export default function GenZFeed(props: Props) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       if (lesson) setLesson(null);
+      else if (pictureOpen) closePicture();
       else if (compareState) closeCompare();
       else if (catalogOpen) closeCatalog();
       else if (fullScreen) closeStory();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [lesson, compareState, catalogOpen, fullScreen]);
+  }, [lesson, pictureOpen, compareState, catalogOpen, fullScreen]);
 
   // Stop the feed scrolling behind the full-screen story or sheets.
   useEffect(() => {
-    document.body.style.overflow = fullScreen || catalogOpen || compareState ? "hidden" : "";
+    document.body.style.overflow = fullScreen || catalogOpen || compareState || pictureOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [fullScreen, catalogOpen, compareState]);
+  }, [fullScreen, catalogOpen, compareState, pictureOpen]);
 
   const onUntouchedPack = persona != null && [...packFor(persona)].sort().join() === selections.filter((id) => !isAdded(id)).sort().join();
   const termCount = new Set(Object.values(learned).flat().filter((id) => LESSONS.some((l) => l.id === id))).size;
@@ -314,6 +323,9 @@ export default function GenZFeed(props: Props) {
         <button ref={compareBtnRef} type="button" className="gz-tool" data-tip={locked ? "Sign up to compare" : undefined} onClick={onSignUp ? () => onSignUp("Put up to three companies side by side.") : () => openCompare({})}>
           <span className="gz-tool-icon compare"><CompareIcon /></span>Compare{locked && <LockIcon />}
         </button>
+        <button ref={pictureBtnRef} type="button" className="gz-tool" onClick={() => setPictureOpen(true)}>
+          <span className="gz-tool-icon picture"><PictureIcon /></span>Big picture
+        </button>
         <button type="button" className="gz-tool" data-tip={locked ? "Sign up to pick your own" : undefined} onClick={edit}>
           <span className="gz-tool-icon routine"><RoutineIcon /></span>Edit routine{locked && <LockIcon />}
         </button>
@@ -405,6 +417,20 @@ export default function GenZFeed(props: Props) {
           initialTicker={compareState.ticker}
           fundamentals={fundamentals}
           onClose={closeCompare}
+        />
+      )}
+
+      {pictureOpen && (
+        <WholePictureSheet
+          watchlist={watchlist}
+          assumedDefaults={assumedDefaults}
+          notes={notes}
+          noteDates={noteDates}
+          onOpenCompany={(ticker) => {
+            const brand = BRANDS.find((b) => b.ticker === ticker);
+            if (brand) openFromCatalog(brand);
+          }}
+          onClose={closePicture}
         />
       )}
 

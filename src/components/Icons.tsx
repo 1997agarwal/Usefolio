@@ -30,6 +30,11 @@ export const RoutineIcon = () => (
   <Icon size={20}><path d="m3 6 1.4 1.4L7 4.8M3 13l1.4 1.4L7 11.8M11 6h9M11 13h4M3 20h6" /><path d="m13 20.5.6-2.8 5.2-5.2a1.5 1.5 0 0 1 2.2 2.2l-5.2 5.2-2.8.6Z" /></Icon>
 );
 
+// A compass for stepping back to see the whole picture.
+export const PictureIcon = () => (
+  <Icon size={20}><circle cx="12" cy="12" r="9" /><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8" /></Icon>
+);
+
 export function ThemeButton() {
   return (
     <button type="button" className="theme-btn" aria-label="Switch between light and dark" onClick={switchTheme}>

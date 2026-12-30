@@ -162,11 +162,18 @@ export default function App() {
 
   function setNote(ticker: string, text: string) {
     const clean = text.slice(0, 500);
+    const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD local date
     updateProfile((p) => {
       const notes = { ...p.notes };
-      if (clean.trim()) notes[ticker] = clean;
-      else delete notes[ticker];
-      return { notes };
+      const noteDates = { ...p.noteDates };
+      if (clean.trim()) {
+        notes[ticker] = clean;
+        noteDates[ticker] = today;
+      } else {
+        delete notes[ticker];
+        delete noteDates[ticker];
+      }
+      return { notes, noteDates };
     });
   }
 
@@ -244,6 +251,7 @@ export default function App() {
       tags={shown?.tags ?? {}}
       learned={shown?.learned ?? {}}
       notes={shown?.notes ?? {}}
+      noteDates={shown?.noteDates}
       checks={shown?.checks ?? {}}
       showIntro={!shown?.introSeen}
       onIntroSeen={() => updateProfile(() => ({ introSeen: true }))}

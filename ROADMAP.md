@@ -67,9 +67,9 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 
 ## Phase 3: Learning support
 
-- [ ] "What is this number?" tooltips on every metric
+- [x] "What is this number?" tooltips on every metric
 - [x] A checklist and a private note on each company: profit trend, debt, valuation, what could go wrong. The app never ticks it or scores it.
-- [ ] Company page: what it sells, its main competitors and who its customers are
+- [x] Company page: what it sells, its main competitors and who its customers are
 - [x] Compare up to three companies in the same category, with the same warnings as their own pages and no ranking
 - [x] Price chart with a choice of 1 month, 6 months and 12 months
 - [x] "What's inside this share": the other businesses behind 16 companies
@@ -115,13 +115,13 @@ From a market review of the whole app on 29 Dec 2026. The app explains single nu
 - [x] 5-year price history that includes at least one bad market
 
 ### 4D. The whole picture, not one share
-- [ ] **"Your day by industry."** Show how much of the user's list sits in one industry. A routine leans heavily towards household brands and banks, and leaves out most of the market. Explain why spreading out matters.
-- [ ] What your day does not show: power, engineering, metals, chemicals and other companies you never meet as a shopper
-- [ ] Index funds explained as the other way to own these companies, without naming a fund to buy
-- [ ] Before the first share: emergency savings, costly loans, insurance, and money you will not need for years
-- [ ] What it costs: tax on gains, transaction tax, brokerage and other charges, with the date each rate was checked
-- [ ] **Staying safe.** Tip groups, guaranteed returns, fake trading apps, and how to check a SEBI registration. Include SEBI's finding that [87.7% of individual F&O traders lost money in FY26](https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf), and 89% of those under 30.
-- [ ] Look back: show the user's own note again after 3, 6 and 12 months, with what changed in the business. Judge the reasoning, not only the price.
+- [x] **"Your day by industry."** Show how much of the user's list sits in one industry. A routine leans heavily towards household brands and banks, and leaves out most of the market. Explain why spreading out matters.
+- [x] What your day does not show: power, engineering, metals, chemicals and other companies you never meet as a shopper
+- [x] Index funds explained as the other way to own these companies, without naming a fund to buy
+- [x] Before the first share: emergency savings, costly loans, insurance, and money you will not need for years
+- [x] What it costs: tax on gains, transaction tax, brokerage and other charges, with the date each rate was checked
+- [x] **Staying safe.** Tip groups, guaranteed returns, fake trading apps, and how to check a SEBI registration. Include SEBI's finding that [87.7% of individual F&O traders lost money in FY26](https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf), and 89% of those under 30.
+- [x] Look back: show the user's own note again after 3, 6 and 12 months, with what changed in the business. Judge the reasoning, not only the price.
 
 ---
 

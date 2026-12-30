@@ -32,6 +32,7 @@ export interface Profile {
   tags?: Record<string, MyTag>; // ticker -> the user's own label
   learned?: Record<string, string[]>; // ticker -> lesson ids marked "Got it"
   notes?: Record<string, string>; // ticker -> the user's own short note, never leaves this browser
+  noteDates?: Record<string, string>; // ticker -> YYYY-MM-DD when the note was saved (for look-backs), never leaves this browser
   checks?: Record<string, string[]>; // ticker -> checklist ids the user ticked themselves (see data/checklist.ts)
 }
 

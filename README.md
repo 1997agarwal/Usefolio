@@ -59,15 +59,19 @@ Beginner investors often hit a wall of candlesticks, jargon, and screeners full 
 - **Price and risk:** the biggest fall in 12 months, the change beside the Nifty 50, company size, and what a high P/E expects from future profit. Arithmetic only, never a forecast.
 
 ### 5. Understand the Business *(Phase 4B)*
-- **How it makes money** and what its costs depend on for all **56 everyday brands**.
+- **How it makes money**, who its customers are, and what its costs depend on for all **56 everyday brands**.
 - **What's inside this share:** Business-mix notes for multi-business companies and **audited segment splits** (share of sales and profit, with filing links) for **11 companies** (`ITC`, `HINDUNILVR`, `TITAN`, `ETERNAL`, `SWIGGY`, `TATACONSUM`, `APOLLOHOSP`, `NYKAA`, `BHARTIARTL`, `GODREJCP`, `VBL`).
 - **Who owns it:** promoters, Indian funds, foreign funds and everyone else for **13 companies**, and whether promoter shares are pledged. Others link to NSE.
 - **Bank and insurer checks:** bad loans and lending margin for 6 banks and lenders, and solvency and customer retention for 2 insurers. Both this and ownership are read by hand from each company's own published results, with the date and a link.
 - **Growth & cash check:** 2–5 year average sales/profit growth and operating cash vs. profit (excluded where customer money distorts it: banks, insurers, lenders, `PAYTM`).
 - **Dividends, bonus/splits, next results date** (estimates marked), and direct links to the **NSE quote page** (shareholding pattern & filings) and company website.
 
-### 6. Personal Learning Tools *(all local, never scored)*
-- **Quick check & personal note:** 4 neutral reflection prompts (*Profit trend*, *Debt in context*, *Price vs. profit*, *What could go wrong*) plus a 500-character private note per company.
+### 6. The Big Picture *(Phase 4D)*
+- **Big picture** sheet on the home page (open to everyone, including guests): **Your day by industry** breakdown, industries your day leaves out, an **index funds** explainer (no fund named), **before the first share** guide, dated Indian equity delivery **taxes & charges**, **staying safe** with SEBI's FY26 F&O study and official verification links, and **Look back** reminders for your own 3/6/12-month notes.
+
+### 7. Personal Learning Tools *(all local, never scored)*
+- **Inline `"?"` metric explainers** alongside the 5 decode lessons, on risk metrics, lending/insurance checks, dividends, and every row of the comparison table.
+- **Quick check & personal note:** 4 neutral reflection prompts (*Profit trend*, *Debt in context*, *Price vs. profit*, *What could go wrong*) plus a 500-character private note per company (dated locally for 3/6/12-month look-backs).
 - **Self-set study tags:** **`Curious`**, **`Studying`**, **`I own this`**, and **`Not for me`** (older `Track / Hold / Buy / Sell` saved tags migrate automatically). Usefolio never assigns or suggests a tag.
 
 ---

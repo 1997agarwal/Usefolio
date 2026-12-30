@@ -2,6 +2,7 @@ import { newListingNote, oneOffFor } from "../data/companyNotes";
 import { benchmarkCompare, impliedGrowth, maxDrawdown, sizeBand } from "../lib/risk";
 import { isFinancial, type StockFundamentals } from "../lib/fundamentals";
 import { slicePriceRange } from "../lib/priceRange";
+import MetricHint from "./MetricHint";
 import { fmtPct, fmtPrice, type PricePoint } from "./StockBits";
 
 const shortDay = (iso: string) =>
@@ -38,7 +39,7 @@ export function PriceAndRisk({
       <dl className="facts risk-facts">
         {dd && (
           <div>
-            <dt>{ddLabel}</dt>
+            <dt>{ddLabel} <MetricHint label="biggest fall" text="Also called max drawdown: the largest percentage drop from a peak to a later low inside this period, showing how bumpy the ride was." /></dt>
             <dd>
               {dd.dropPct < -0.5 ? (
                 <>
@@ -55,7 +56,7 @@ export function PriceAndRisk({
         )}
         {vsNifty && (
           <div>
-            <dt>Compared with Nifty 50 (12 months)</dt>
+            <dt>Compared with Nifty 50 (12 months) <MetricHint label="Nifty 50 comparison" text="Nifty 50 tracks 50 large NSE companies. Comparing shows whether this share moved more or less than the broader market over the same window." /></dt>
             <dd>
               <strong>{fmtPct(vsNifty.stockPct)}</strong> vs. Nifty 50 <strong>{fmtPct(vsNifty.benchmarkPct)}</strong>{" "}
               <span className="risk-detail">
@@ -68,7 +69,7 @@ export function PriceAndRisk({
         )}
         {band && (
           <div>
-            <dt>Company size band</dt>
+            <dt>Company size band <MetricHint label="company size band" text="Based on market cap (share price × total shares). Larger companies usually move more steadily; smaller ones can swing sharper and be harder to sell quickly." /></dt>
             <dd>
               <strong>{band.label}.</strong> <span className="risk-detail">{band.note}</span>
             </dd>

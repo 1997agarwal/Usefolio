@@ -26,6 +26,8 @@ import { CHECKLIST_QUESTIONS, knownChecks } from "../src/data/checklist";
 import { brandsInCategory, buildCompareRows } from "../src/lib/compare";
 import { benchmarkCompare, impliedGrowth, maxDrawdown, sizeBand } from "../src/lib/risk";
 import { CATEGORIES } from "../src/data/brands";
+import { industryBreakdown, lookBackNotes } from "../src/lib/wholePicture";
+import { COSTS_CHECKED_ON, DELIVERY_COSTS, SEBI_FO_STUDY, SEBI_LINKS } from "../src/data/wholePicture";
 
 const allCompetitorNames = new Set(BRANDS.flatMap((b) => b.competitors));
 const knownTickers = new Set([...BRANDS.map((b) => b.ticker), ...Object.values(COMPETITOR_LISTINGS).map((l) => l.ticker)]);
@@ -195,11 +197,12 @@ test("cyclical and financial lists hold known tickers and do not overlap", () =>
   assert.equal(debtFor("HDFCBANK", { ...base, debtToEquity: 1 }), "not used");
 });
 
-test("business: every company has an explanation, with no judging words", () => {
+test("business: every company has an explanation, customers and costs, with no judging words", () => {
   assert.deepEqual([...new Set(BRANDS.map((b) => b.ticker))].filter((t) => !BUSINESS[t]), []);
   for (const [t, b] of Object.entries(BUSINESS)) {
     assert.ok(knownTickers.has(t), t);
-    assert.doesNotMatch(`${b.earns} ${b.costs}`, /\b(undervalued|overvalued|cheap|expensive|best|leading|strong)\b|%/i, t);
+    assert.ok(b.customers.trim().length > 10, `${t}: missing customers`);
+    assert.doesNotMatch(`${b.earns} ${b.customers} ${b.costs}`, /\b(undervalued|overvalued|cheap|expensive|best|leading|strong)\b|%/i, t);
   }
 });
 
@@ -519,4 +522,57 @@ test("added companies: join the list, come out again, and survive signing in", (
   // Added on a typical day here, then signing in to an account with its own picks.
   const joined = joinPicks({ selections: ["x", addedPick(titan)], assumedDefaults: true }, { selections: ["m-toothpaste"], assumedDefaults: false });
   assert.deepEqual(joined, { selections: ["m-toothpaste", addedPick(titan)], assumedDefaults: false });
+});
+
+test("industryBreakdown: neutral counts, percentages sum to 100%, and empty list is safe", () => {
+  const empty = industryBreakdown([]);
+  assert.equal(empty.totalCompanies, 0);
+  assert.equal(empty.top, null);
+  assert.equal(empty.missing.length, CATEGORIES.length);
+
+  const list = buildWatchlist(["m-toothpaste", "m-soap-shampoo", "d-bank"]);
+  const s = industryBreakdown(list);
+  assert.equal(s.totalCompanies, list.length);
+  const sumPct = s.present.reduce((a, b) => a + b.pct, 0);
+  assert.ok(Math.abs(sumPct - 100) < 0.01, `expected ~100%, got ${sumPct}`);
+  assert.equal(s.present.length + s.missing.length, CATEGORIES.length);
+  assert.equal(s.top?.count, s.present[0].count);
+});
+
+test("lookBackNotes: sorts due milestones oldest first, ignores blanks, handles missing dates", () => {
+  const now = new Date("2026-12-30T00:00:00Z");
+  const out = lookBackNotes(
+    {
+      ITC: "Watching cigarette tax risk.",
+      HDFCBANK: "Check loan growth.",
+      TITAN: "Gold price impact on margins.",
+      DMART: "Store rollout pace.",
+      SWIGGY: "Old note with no date.",
+      EMPTY: "   ",
+    },
+    {
+      ITC: "2025-11-01", // 12m+
+      HDFCBANK: "2026-06-01", // 6m+
+      TITAN: "2026-09-15", // 3m+
+      DMART: "2026-12-20", // recent
+    },
+    now,
+  );
+  assert.deepEqual(out.map((n) => [n.ticker, n.stage]), [
+    ["ITC", "12m"],
+    ["HDFCBANK", "6m"],
+    ["TITAN", "3m"],
+    ["DMART", "recent"],
+    ["SWIGGY", "undated"],
+  ]);
+  assert.deepEqual(lookBackNotes(undefined, undefined, now), []);
+});
+
+test("wholePicture data: costs are dated and SEBI links use official domains", () => {
+  assert.match(COSTS_CHECKED_ON, /\d{1,2} \w{3} 20\d\d/);
+  assert.ok(DELIVERY_COSTS.length >= 6);
+  assert.equal(new URL(SEBI_FO_STUDY.url).hostname, "www.sebi.gov.in");
+  for (const link of SEBI_LINKS) {
+    assert.match(new URL(link.url).hostname, /(^|\.)sebi\.gov\.in$/);
+  }
 });

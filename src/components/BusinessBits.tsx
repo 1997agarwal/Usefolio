@@ -5,6 +5,7 @@ import { everyoneElse, OWNERS } from "../data/owners";
 import { SEGMENTS, segmentShares } from "../data/segments";
 import { cashCheck, growthOf, nseLink, splitText } from "../lib/business";
 import type { StockFundamentals } from "../lib/fundamentals";
+import MetricHint from "./MetricHint";
 
 // The "understand the business" parts of a company page. Facts and sources only.
 
@@ -18,6 +19,7 @@ export function HowItEarns({ ticker }: { ticker: string }) {
     <section className="earns">
       <h3>How it makes money</h3>
       <p>{b.earns}</p>
+      <p><strong>Who its customers are:</strong> {b.customers}</p>
       <p><strong>What its costs depend on:</strong> {b.costs}</p>
     </section>
   );
@@ -78,9 +80,9 @@ export function LendingOrClaims({ ticker }: { ticker: string }) {
       {h.kind === "lender" ? (
         <>
           <dl className="facts">
-            <div><dt>Bad loans</dt><dd>{two(h.badLoans)}%{h.badLoansBefore && <small> ({two(h.badLoansBefore.value)}% {h.badLoansBefore.when})</small>}</dd></div>
-            <div><dt>Bad loans not yet covered</dt><dd>{two(h.badLoansNet)}%</dd></div>
-            <div><dt>Lending margin{h.marginPeriod && `, ${h.marginPeriod}`}</dt><dd>{h.margin != null ? `${two(h.margin)}% a year` : "n/a"}</dd></div>
+            <div><dt>Bad loans <MetricHint label="bad loans" text="Loans where repayments are overdue (usually 90+ days). Shown as a share of total loans given." /></dt><dd>{two(h.badLoans)}%{h.badLoansBefore && <small> ({two(h.badLoansBefore.value)}% {h.badLoansBefore.when})</small>}</dd></div>
+            <div><dt>Bad loans not yet covered <MetricHint label="bad loans not yet covered" text="Bad loans minus the money the lender has already set aside as a buffer for expected losses." /></dt><dd>{two(h.badLoansNet)}%</dd></div>
+            <div><dt>Lending margin{h.marginPeriod && `, ${h.marginPeriod}`} <MetricHint label="lending margin" text="Net interest margin (NIM): interest earned on loans minus interest paid on deposits/borrowing, as a % of earning assets." /></dt><dd>{h.margin != null ? `${two(h.margin)}% a year` : "n/a"}</dd></div>
           </dl>
           <p className="small">
             Of every ₹100 lent, about ₹{two(h.badLoans)} is a bad loan, usually one not paid for 90 days or more. The company has already set money aside for part of that, which leaves ₹{two(h.badLoansNet)}.
@@ -90,9 +92,9 @@ export function LendingOrClaims({ ticker }: { ticker: string }) {
       ) : (
         <>
           <dl className="facts">
-            <div><dt>Solvency ratio</dt><dd>{two(h.solvency)} <small>(the law asks for 1.50)</small></dd></div>
-            <div><dt>Still paying after 13 months</dt><dd>{h.kept13.toFixed(0)}%</dd></div>
-            <div><dt>Still paying after 61 months</dt><dd>{h.kept61.toFixed(0)}%</dd></div>
+            <div><dt>Solvency ratio <MetricHint label="solvency ratio" text="Shows whether the insurer holds enough cushion above the minimum required by law (1.50) to pay future claims." /></dt><dd>{two(h.solvency)} <small>(the law asks for 1.50)</small></dd></div>
+            <div><dt>Still paying after 13 months <MetricHint label="13-month persistency" text="Share of policies (by premium) where customers kept paying into the second year." /></dt><dd>{h.kept13.toFixed(0)}%</dd></div>
+            <div><dt>Still paying after 61 months <MetricHint label="61-month persistency" text="Share of policies (by premium) still active after five years—shows long-term customer stickiness." /></dt><dd>{h.kept61.toFixed(0)}%</dd></div>
           </dl>
           <p className="small">
             Solvency compares the money an insurer has with the money the rules say it must keep for claims. "Still paying" (called persistency) is the share of premium that customers keep paying. When people stop early, both they and the insurer usually lose out.
@@ -190,7 +192,7 @@ export function PayoutsAndDates({ ticker, data }: { ticker: string; data?: Stock
       <dl className="facts">
         {paid != null && (
           <div>
-            <dt>Dividends in the last 12 months</dt>
+            <dt>Dividends in the last 12 months <MetricHint label="dividends" text="Cash paid out to shareholders per share over the last 12 months. The percentage compares that payout with today's share price (dividend yield)." /></dt>
             <dd>{paid > 0 ? `₹${paid} a share${data.price ? `, ${((paid / data.price) * 100).toFixed(1)}% of today's price` : ""}` : "None"}</dd>
           </div>
         )}

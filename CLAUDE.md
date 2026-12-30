@@ -76,8 +76,10 @@ Usefolio/
 │   │   ├── BrandMark.tsx     # logo (public/logo.svg) and wordmark
 │   │   ├── CompareSheet.tsx  # up to three companies in one category, never ranked
 │   │   ├── CompanyStory.tsx  # one company: price chart, numbers to decode, expandable competitors, tag
-│   │   ├── BusinessBits.tsx  # company page: how it earns, what is inside, growth and cash, dividends and links
+│   │   ├── BusinessBits.tsx  # company page: how it earns, who its customers are, what is inside, growth and cash, dividends and links
 │   │   ├── RiskBits.tsx      # price and risk: biggest fall, Nifty 50, size, what a P/E expects
+│   │   ├── WholePictureSheet.tsx # Big picture guide: industry mix, missing industries, index funds, taxes/costs, safety, look-back notes
+│   │   ├── MetricHint.tsx    # compact "?" plain-language toggle on metrics outside the 5 decode tiles
 │   │   ├── CityPicker.tsx    # state and city dropdown
 │   │   ├── Commodities.tsx   # everyday prices: the strip on home and one story each
 │   │   ├── PriceChart.tsx    # 1M / 6M / 12M / 5Y weekly price chart
@@ -86,7 +88,8 @@ Usefolio/
 │   │   ├── cities.ts         # states and cities in the picker, official or estimated
 │   │   ├── commodities.ts    # plain-language notes and linked companies for each everyday price
 │   │   ├── checklist.ts      # what a user can tick as checked; never ticked or scored by the app
-│   │   ├── business.ts       # how each company makes money and what its costs depend on
+│   │   ├── business.ts       # how each company makes money, who its customers are, and what its costs depend on
+│   │   ├── wholePicture.ts   # missing industries, index fund explainer, dated delivery costs, safety red flags and SEBI study link
 │   │   ├── segments.ts       # share of sales and profit by business, from audited results only
 │   │   ├── lenders.ts        # bad loans, margin, solvency: read by hand from company results
 │   │   ├── owners.ts         # who owns each company: read by hand from company websites
@@ -104,6 +107,7 @@ Usefolio/
 │       ├── watchlist.ts      # routine choices -> companies, grouped by ticker
 │       ├── compare.ts        # rows for the comparison table
 │       ├── risk.ts           # arithmetic behind RiskBits, and AMFI's size cut-offs
+│       ├── wholePicture.ts   # industry mix breakdown and 3/6/12-month look-back note timing
 │       ├── priceRange.ts     # cuts the price history to 1, 6 or 12 months
 │       ├── peers.ts          # competitor names -> listed companies, using competitors.ts
 │       └── fundamentals.ts   # loads the JSON, formats numbers, plain-language cautions

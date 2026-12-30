@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T19:07:53+00:00",
+  "generatedAt": "2026-12-30T18:46:06+00:00",
   "currency": "INR",
   "unitNote": "Money is in crore (1 crore = 10 million rupees). Ratios are plain numbers.",
   "source": "Yahoo Finance via yfinance (unofficial, not for redistribution)",
@@ -1051,21 +1051,21 @@
     },
     {
       "date": "2026-12-28",
-      "close": 25274.85
+      "close": 25078.65
     }
   ],
   "stocks": {
     "COLPAL": {
       "ticker": "COLPAL",
       "name": "COLGATE PALMOLIVE LTD.",
-      "price": 1593.8,
+      "price": 1577.4,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 43349.07,
-      "peRatio": 31.8,
+      "marketCapCrore": 42903.01,
+      "peRatio": 31.5,
       "profitLast12mCrore": 1361.83,
-      "priceToSales": 6.8,
-      "priceToBook": 26.8,
+      "priceToSales": 6.7,
+      "priceToBook": 26.5,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.03,
@@ -1308,23 +1308,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1593.8
+          "close": 1577.4
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "HINDUNILVR": {
       "ticker": "HINDUNILVR",
       "name": "HINDUSTAN UNILEVER LTD.",
-      "price": 2149.8,
+      "price": 2103.6,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 505115.15,
-      "peRatio": 47.7,
+      "marketCapCrore": 494260.03,
+      "peRatio": 46.7,
       "profitLast12mCrore": 10585.0,
-      "priceToSales": 7.4,
-      "priceToBook": 10.3,
+      "priceToSales": 7.2,
+      "priceToBook": 10.1,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.03,
@@ -1567,23 +1567,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2149.8
+          "close": 2103.6
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "DABUR": {
       "ticker": "DABUR",
       "name": "DABUR INDIA LTD",
-      "price": 375.7,
+      "price": 365.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 66664.54,
-      "peRatio": 33.0,
+      "marketCapCrore": 64765.92,
+      "peRatio": 32.0,
       "profitLast12mCrore": 2024.95,
-      "priceToSales": 4.8,
-      "priceToBook": 5.8,
+      "priceToSales": 4.7,
+      "priceToBook": 5.6,
       "leaseShareOfDebt": 0.17,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.11,
@@ -1611,8 +1611,8 @@
       "dividendLast12m": 9.0,
       "lastSplit": null,
       "nextResults": {
-        "date": "2027-01-28",
-        "estimate": true
+        "date": "2027-01-29",
+        "estimate": false
       },
       "website": "https://www.dabur.com",
       "priceHistory": [
@@ -1826,20 +1826,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 375.7
+          "close": 365.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "GODREJCP": {
       "ticker": "GODREJCP",
       "name": "GODREJ CONSUMER PRODUCTS",
-      "price": 835.0,
+      "price": 840.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 85459.1,
-      "peRatio": 43.1,
+      "marketCapCrore": 85970.83,
+      "peRatio": 43.3,
       "profitLast12mCrore": 1977.12,
       "priceToSales": 5.2,
       "priceToBook": 6.8,
@@ -2085,23 +2085,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 835.0
+          "close": 840.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "MARICO": {
       "ticker": "MARICO",
       "name": "MARICO LIMITED",
-      "price": 944.35,
+      "price": 926.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 122584.9,
-      "peRatio": 60.6,
+      "marketCapCrore": 120215.9,
+      "peRatio": 59.4,
       "profitLast12mCrore": 2018.0,
-      "priceToSales": 8.3,
-      "priceToBook": 25.9,
+      "priceToSales": 8.1,
+      "priceToBook": 25.4,
       "leaseShareOfDebt": 0.36,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.13,
@@ -2344,23 +2344,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 944.35
+          "close": 926.1
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "BRITANNIA": {
       "ticker": "BRITANNIA",
       "name": "BRITANNIA INDUSTRIES LTD",
-      "price": 4713.8,
+      "price": 4519.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 113540.49,
-      "peRatio": 42.5,
+      "marketCapCrore": 108870.05,
+      "peRatio": 40.8,
       "profitLast12mCrore": 2670.62,
-      "priceToSales": 5.6,
-      "priceToBook": 26.7,
+      "priceToSales": 5.4,
+      "priceToBook": 25.6,
       "leaseShareOfDebt": 0.02,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.27,
@@ -2603,20 +2603,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 4713.8
+          "close": 4519.9
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "NESTLEIND": {
       "ticker": "NESTLEIND",
       "name": "NESTLE INDIA LIMITED",
-      "price": 1288.9,
+      "price": 1290.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 248540.46,
-      "peRatio": 60.9,
+      "marketCapCrore": 248771.82,
+      "peRatio": 61.0,
       "profitLast12mCrore": 4077.61,
       "priceToSales": 9.7,
       "priceToBook": 43.0,
@@ -2863,23 +2863,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1288.9
+          "close": 1290.1
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "TATACONSUM": {
       "ticker": "TATACONSUM",
       "name": "TATA CONSUMER PRODUCT LTD",
-      "price": 1095.8,
+      "price": 1057.2,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 108452.74,
-      "peRatio": 63.8,
+      "marketCapCrore": 104632.44,
+      "peRatio": 61.6,
       "profitLast12mCrore": 1699.97,
-      "priceToSales": 5.0,
-      "priceToBook": 4.9,
+      "priceToSales": 4.9,
+      "priceToBook": 4.7,
       "leaseShareOfDebt": 0.25,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.13,
@@ -3122,20 +3122,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1095.8
+          "close": 1057.2
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "ITC": {
       "ticker": "ITC",
       "name": "ITC LTD",
-      "price": 298.05,
+      "price": 293.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 373545.13,
-      "peRatio": 19.7,
+      "marketCapCrore": 367341.34,
+      "peRatio": 19.4,
       "profitLast12mCrore": 18881.69,
       "priceToSales": 4.8,
       "priceToBook": 5.2,
@@ -3381,23 +3381,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 298.05
+          "close": 293.1
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "VBL": {
       "ticker": "VBL",
       "name": "VARUN BEVERAGES LIMITED",
-      "price": 417.85,
+      "price": 410.05,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 141339.96,
-      "peRatio": 40.7,
+      "marketCapCrore": 138701.57,
+      "peRatio": 40.0,
       "profitLast12mCrore": 3470.5,
-      "priceToSales": 5.5,
-      "priceToBook": 6.5,
+      "priceToSales": 5.4,
+      "priceToBook": 6.4,
       "leaseShareOfDebt": 0.19,
       "fiscalYearEnd": "2025-12-31",
       "debtToEquity": 0.13,
@@ -3643,20 +3643,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 417.85
+          "close": 410.05
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "ETERNAL": {
       "ticker": "ETERNAL",
       "name": "ETERNAL LIMITED",
-      "price": 412.35,
+      "price": 413.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 379888.76,
-      "peRatio": 778.0,
+      "marketCapCrore": 380948.21,
+      "peRatio": 780.2,
       "profitLast12mCrore": 493.0,
       "priceToSales": 4.9,
       "priceToBook": 11.8,
@@ -3902,23 +3902,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 412.35
+          "close": 413.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "SWIGGY": {
       "ticker": "SWIGGY",
       "name": "SWIGGY LIMITED",
-      "price": 207.6,
+      "price": 202.46,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 54450.4,
+      "marketCapCrore": 53102.25,
       "peRatio": null,
       "profitLast12mCrore": -3578.0,
       "priceToSales": 2.0,
-      "priceToBook": 3.3,
+      "priceToBook": 3.2,
       "leaseShareOfDebt": 0.96,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.14,
@@ -4158,23 +4158,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 207.6
+          "close": 202.46
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "JUBLFOOD": {
       "ticker": "JUBLFOOD",
       "name": "JUBILANT FOODWORKS LTD",
-      "price": 405.4,
+      "price": 402.35,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 26662.13,
-      "peRatio": 71.8,
+      "marketCapCrore": 26461.54,
+      "peRatio": 71.2,
       "profitLast12mCrore": 374.68,
       "priceToSales": 2.6,
-      "priceToBook": 10.7,
+      "priceToBook": 10.6,
       "leaseShareOfDebt": 0.64,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 2.14,
@@ -4417,23 +4417,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 405.4
+          "close": 402.35
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "DEVYANI": {
       "ticker": "DEVYANI",
       "name": "DEVYANI INTERNATIONAL LTD",
-      "price": 120.08,
+      "price": 118.37,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 14805.14,
+      "marketCapCrore": 14594.31,
       "peRatio": null,
       "profitLast12mCrore": -8.59,
-      "priceToSales": 2.5,
-      "priceToBook": 9.2,
+      "priceToSales": 2.4,
+      "priceToBook": 9.0,
       "leaseShareOfDebt": 0.65,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 2.45,
@@ -4676,19 +4676,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 120.08
+          "close": 118.37
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "SAPPHIRE": {
       "ticker": "SAPPHIRE",
       "name": "SAPPHIRE FOODS INDIA LTD",
-      "price": 192.75,
+      "price": 190.99,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 6201.89,
+      "marketCapCrore": 6145.26,
       "peRatio": null,
       "profitLast12mCrore": -4.85,
       "priceToSales": 1.8,
@@ -4935,23 +4935,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 192.75
+          "close": 190.99
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "DMART": {
       "ticker": "DMART",
       "name": "AVENUE SUPERMARTS LIMITED",
-      "price": 3409.5,
+      "price": 3520.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 222413.14,
-      "peRatio": 71.3,
+      "marketCapCrore": 229621.42,
+      "peRatio": 73.6,
       "profitLast12mCrore": 3116.69,
-      "priceToSales": 3.0,
-      "priceToBook": 8.5,
+      "priceToSales": 3.1,
+      "priceToBook": 8.8,
       "leaseShareOfDebt": 0.6,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.1,
@@ -5194,23 +5194,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 3409.5
+          "close": 3520.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "TRENT": {
       "ticker": "TRENT",
       "name": "TRENT LTD",
-      "price": 3264.0,
+      "price": 3309.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 174047.02,
-      "peRatio": 91.8,
+      "marketCapCrore": 176473.23,
+      "peRatio": 93.1,
       "profitLast12mCrore": 1895.88,
-      "priceToSales": 7.9,
-      "priceToBook": 22.4,
+      "priceToSales": 8.0,
+      "priceToBook": 22.7,
       "leaseShareOfDebt": 0.8,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.37,
@@ -5456,23 +5456,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 3264.0
+          "close": 3309.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "NYKAA": {
       "ticker": "NYKAA",
       "name": "FSN E COMMERCE VENTURES",
-      "price": 374.0,
+      "price": 383.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 107173.65,
-      "peRatio": 333.9,
+      "marketCapCrore": 109981.94,
+      "peRatio": 342.7,
       "profitLast12mCrore": 322.51,
-      "priceToSales": 9.5,
-      "priceToBook": 65.1,
+      "priceToSales": 9.7,
+      "priceToBook": 66.8,
       "leaseShareOfDebt": 0.4,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.86,
@@ -5715,23 +5715,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 374.0
+          "close": 383.8
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "TITAN": {
       "ticker": "TITAN",
       "name": "TITAN COMPANY LIMITED",
-      "price": 4772.0,
+      "price": 4795.2,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 423425.45,
-      "peRatio": 60.2,
+      "marketCapCrore": 425484.01,
+      "peRatio": 60.5,
       "profitLast12mCrore": 7032.0,
       "priceToSales": 4.5,
-      "priceToBook": 23.2,
+      "priceToBook": 23.3,
       "leaseShareOfDebt": 0.1,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 1.95,
@@ -5974,23 +5974,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 4772.0
+          "close": 4795.2
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "PAGEIND": {
       "ticker": "PAGEIND",
       "name": "PAGE INDUSTRIES LTD",
-      "price": 29185.0,
+      "price": 29510.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 32552.58,
-      "peRatio": 42.6,
+      "marketCapCrore": 32915.08,
+      "peRatio": 43.1,
       "profitLast12mCrore": 763.62,
-      "priceToSales": 5.9,
-      "priceToBook": 21.6,
+      "priceToSales": 6.0,
+      "priceToBook": 21.8,
       "leaseShareOfDebt": 0.96,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.18,
@@ -6233,23 +6233,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 29185.0
+          "close": 29510.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "ASIANPAINT": {
       "ticker": "ASIANPAINT",
       "name": "ASIAN PAINTS LIMITED",
-      "price": 2450.0,
+      "price": 2419.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 234823.82,
-      "peRatio": 48.6,
+      "marketCapCrore": 231938.82,
+      "peRatio": 48.0,
       "profitLast12mCrore": 4838.87,
-      "priceToSales": 6.1,
-      "priceToBook": 10.8,
+      "priceToSales": 6.0,
+      "priceToBook": 10.7,
       "leaseShareOfDebt": 0.42,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.18,
@@ -6492,23 +6492,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2450.0
+          "close": 2419.9
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "LENSKART": {
       "ticker": "LENSKART",
       "name": "LENSKART SOLUTIONS LTD",
-      "price": 715.5,
+      "price": 745.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 123965.34,
-      "peRatio": 158.6,
+      "marketCapCrore": 129076.42,
+      "peRatio": 165.2,
       "profitLast12mCrore": 780.23,
-      "priceToSales": 11.9,
-      "priceToBook": 13.3,
+      "priceToSales": 12.4,
+      "priceToBook": 13.9,
       "leaseShareOfDebt": 0.93,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.35,
@@ -6743,23 +6743,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 715.5
+          "close": 745.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "MEESHO": {
       "ticker": "MEESHO",
       "name": "MEESHO LIMITED",
-      "price": 264.95,
+      "price": 274.35,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 122760.11,
+      "marketCapCrore": 127115.43,
       "peRatio": null,
       "profitLast12mCrore": -922.3,
-      "priceToSales": 8.2,
-      "priceToBook": 29.8,
+      "priceToSales": 8.5,
+      "priceToBook": 30.9,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.01,
@@ -6999,11 +6999,11 @@
         },
         {
           "date": "2026-12-28",
-          "close": 264.95
+          "close": 274.35
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "ATOMBERG": {
       "ticker": "ATOMBERG",
@@ -7053,14 +7053,14 @@
     "HDFCBANK": {
       "ticker": "HDFCBANK",
       "name": "HDFC BANK LTD",
-      "price": 850.75,
+      "price": 831.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1313255.14,
-      "peRatio": 18.6,
+      "marketCapCrore": 1284003.02,
+      "peRatio": 18.2,
       "profitLast12mCrore": 80102.13,
       "priceToSales": 4.3,
-      "priceToBook": 2.2,
+      "priceToBook": 2.1,
       "leaseShareOfDebt": 0.03,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.81,
@@ -7092,7 +7092,7 @@
       },
       "nextResults": {
         "date": "2027-01-16",
-        "estimate": true
+        "estimate": false
       },
       "website": "https://www.hdfc.bank.in",
       "priceHistory": [
@@ -7306,22 +7306,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 850.75
+          "close": 831.8
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "ICICIBANK": {
       "ticker": "ICICIBANK",
       "name": "ICICI BANK LTD.",
-      "price": 1642.1,
+      "price": 1612.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1180248.73,
-      "peRatio": 20.2,
+      "marketCapCrore": 1158707.31,
+      "peRatio": 19.8,
       "profitLast12mCrore": 59066.28,
-      "priceToSales": 5.6,
+      "priceToSales": 5.5,
       "priceToBook": 3.0,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
@@ -7565,22 +7565,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1642.1
+          "close": 1612.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "SBIN": {
       "ticker": "SBIN",
       "name": "STATE BANK OF INDIA",
-      "price": 1085.1,
+      "price": 1071.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1001614.27,
-      "peRatio": 11.1,
+      "marketCapCrore": 989245.26,
+      "peRatio": 10.9,
       "profitLast12mCrore": 90434.14,
-      "priceToSales": 2.6,
+      "priceToSales": 2.5,
       "priceToBook": 1.5,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
@@ -7824,22 +7824,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1085.1
+          "close": 1071.7
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "KOTAKBANK": {
       "ticker": "KOTAKBANK",
       "name": "KOTAK MAHINDRA BANK LTD",
-      "price": 516.0,
+      "price": 506.3,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 513429.84,
-      "peRatio": 23.9,
+      "marketCapCrore": 503778.12,
+      "peRatio": 23.5,
       "profitLast12mCrore": 21473.28,
-      "priceToSales": 6.9,
+      "priceToSales": 6.7,
       "priceToBook": 2.6,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
@@ -8086,23 +8086,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 516.0
+          "close": 506.3
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "PAYTM": {
       "ticker": "PAYTM",
       "name": "ONE 97 COMMUNICATIONS LTD",
-      "price": 1624.8,
+      "price": 1700.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 104404.59,
-      "peRatio": 123.3,
+      "marketCapCrore": 109236.7,
+      "peRatio": 129.0,
       "profitLast12mCrore": 855.0,
-      "priceToSales": 10.9,
-      "priceToBook": 6.3,
+      "priceToSales": 11.4,
+      "priceToBook": 6.6,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.01,
@@ -8345,23 +8345,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1624.8
+          "close": 1700.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "SUNPHARMA": {
       "ticker": "SUNPHARMA",
       "name": "SUN PHARMACEUTICAL IND L",
-      "price": 2167.5,
+      "price": 2206.2,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 520055.84,
-      "peRatio": 47.4,
+      "marketCapCrore": 529341.25,
+      "peRatio": 48.3,
       "profitLast12mCrore": 10966.16,
-      "priceToSales": 8.4,
-      "priceToBook": 5.8,
+      "priceToSales": 8.6,
+      "priceToBook": 5.9,
       "leaseShareOfDebt": 0.12,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.06,
@@ -8604,23 +8604,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2167.5
+          "close": 2206.2
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "APOLLOHOSP": {
       "ticker": "APOLLOHOSP",
       "name": "APOLLO HOSPITALS ENTER. L",
-      "price": 9460.0,
+      "price": 9373.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 136020.28,
-      "peRatio": 60.5,
+      "marketCapCrore": 134776.55,
+      "peRatio": 59.8,
       "profitLast12mCrore": 2237.5,
-      "priceToSales": 4.9,
-      "priceToBook": 12.8,
+      "priceToSales": 4.8,
+      "priceToBook": 12.7,
       "leaseShareOfDebt": 0.33,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.9,
@@ -8863,23 +8863,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 9460.0
+          "close": 9373.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "LICI": {
       "ticker": "LICI",
       "name": "LIFE INSURA CORP OF INDIA",
-      "price": 403.6,
+      "price": 388.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 510553.8,
-      "peRatio": 8.2,
+      "marketCapCrore": 491452.31,
+      "peRatio": 7.9,
       "profitLast12mCrore": 67361.75,
       "priceToSales": 0.5,
-      "priceToBook": 3.0,
+      "priceToBook": 2.9,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": null,
@@ -9120,23 +9120,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 403.6
+          "close": 388.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "HDFCLIFE": {
       "ticker": "HDFCLIFE",
       "name": "HDFC LIFE INS CO LTD",
-      "price": 587.3,
+      "price": 578.05,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 127581.85,
-      "peRatio": 62.7,
+      "marketCapCrore": 125572.43,
+      "peRatio": 61.8,
       "profitLast12mCrore": 2048.47,
       "priceToSales": 1.2,
-      "priceToBook": 6.7,
+      "priceToBook": 6.6,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.17,
@@ -9374,23 +9374,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 587.3
+          "close": 578.05
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "STARHEALTH": {
       "ticker": "STARHEALTH",
       "name": "STAR HEALTH & AL INS CO L",
-      "price": 649.9,
+      "price": 619.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 38240.35,
-      "peRatio": 36.7,
+      "marketCapCrore": 36469.25,
+      "peRatio": 35.0,
       "profitLast12mCrore": 921.19,
-      "priceToSales": 2.1,
-      "priceToBook": 4.5,
+      "priceToSales": 2.0,
+      "priceToBook": 4.3,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.06,
@@ -9628,23 +9628,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 649.9
+          "close": 619.8
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "BAJFINANCE": {
       "ticker": "BAJFINANCE",
       "name": "BAJAJ FINANCE LIMITED",
-      "price": 1090.3,
+      "price": 1115.4,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 691037.64,
-      "peRatio": 31.3,
+      "marketCapCrore": 706946.11,
+      "peRatio": 32.1,
       "profitLast12mCrore": 21694.37,
-      "priceToSales": 13.9,
-      "priceToBook": 5.5,
+      "priceToSales": 14.3,
+      "priceToBook": 5.6,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 3.1,
@@ -9890,20 +9890,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1090.3
+          "close": 1115.4
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "SBICARD": {
       "ticker": "SBICARD",
       "name": "SBI CARDS & PAY SER LTD",
-      "price": 530.0,
+      "price": 520.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 50441.87,
-      "peRatio": 19.3,
+      "marketCapCrore": 49556.75,
+      "peRatio": 19.0,
       "profitLast12mCrore": 2608.03,
       "priceToSales": 3.8,
       "priceToBook": 2.9,
@@ -10149,19 +10149,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 530.0
+          "close": 520.7
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "BHARTIARTL": {
       "ticker": "BHARTIARTL",
       "name": "BHARTI AIRTEL LIMITED",
-      "price": 1954.0,
+      "price": 1957.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1219188.12,
+      "marketCapCrore": 1221059.94,
       "peRatio": 38.5,
       "profitLast12mCrore": 31010.5,
       "priceToSales": 5.3,
@@ -10408,23 +10408,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1954.0
+          "close": 1957.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "JPL": {
       "ticker": "JPL",
       "name": "JIO PLATFORMS LIMITED",
-      "price": 1371.9,
+      "price": 1358.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1263386.96,
-      "peRatio": 39.8,
+      "marketCapCrore": 1250678.43,
+      "peRatio": 39.4,
       "profitLast12mCrore": 31724.3,
       "priceToSales": 8.1,
-      "priceToBook": 3.5,
+      "priceToBook": 3.4,
       "leaseShareOfDebt": 0.16,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.25,
@@ -10489,22 +10489,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1371.9
+          "close": 1358.1
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "IDEA": {
       "ticker": "IDEA",
       "name": "VODAFONE IDEA LIMITED",
-      "price": 10.54,
+      "price": 9.97,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 114193.56,
-      "peRatio": 3.1,
+      "marketCapCrore": 108018.01,
+      "peRatio": 2.9,
       "profitLast12mCrore": 36955.0,
-      "priceToSales": 2.5,
+      "priceToSales": 2.3,
       "priceToBook": null,
       "leaseShareOfDebt": 0.22,
       "fiscalYearEnd": "2026-03-31",
@@ -10748,23 +10748,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 10.54
+          "close": 9.97
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "SAREGAMA": {
       "ticker": "SAREGAMA",
       "name": "SAREGAMA INDIA LIMITED",
-      "price": 549.55,
+      "price": 520.75,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 10549.13,
-      "peRatio": 43.7,
+      "marketCapCrore": 9996.29,
+      "peRatio": 41.4,
       "profitLast12mCrore": 242.81,
-      "priceToSales": 9.4,
-      "priceToBook": 5.8,
+      "priceToSales": 8.9,
+      "priceToBook": 5.5,
       "leaseShareOfDebt": 0.03,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.04,
@@ -11004,22 +11004,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 549.55
+          "close": 520.75
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "ZEEL": {
       "ticker": "ZEEL",
       "name": "ZEE ENTERTAINMENT ENT LTD",
-      "price": 57.69,
+      "price": 53.83,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 5541.24,
-      "peRatio": 31.5,
+      "marketCapCrore": 5170.48,
+      "peRatio": 29.4,
       "profitLast12mCrore": 177.0,
-      "priceToSales": 0.7,
+      "priceToSales": 0.6,
       "priceToBook": 0.4,
       "leaseShareOfDebt": 0.33,
       "fiscalYearEnd": "2026-03-31",
@@ -11263,22 +11263,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 57.69
+          "close": 53.83
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "SUNTV": {
       "ticker": "SUNTV",
       "name": "SUN TV NETWORK LIMITED",
-      "price": 539.4,
+      "price": 556.6,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 21256.92,
-      "peRatio": 13.8,
+      "marketCapCrore": 21934.75,
+      "peRatio": 14.2,
       "profitLast12mCrore": 1539.28,
-      "priceToSales": 5.1,
+      "priceToSales": 5.3,
       "priceToBook": 1.6,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
@@ -11522,21 +11522,21 @@
         },
         {
           "date": "2026-12-28",
-          "close": 539.4
+          "close": 556.6
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "INFY": {
       "ticker": "INFY",
       "name": "INFOSYS LIMITED",
-      "price": 1088.5,
+      "price": 1088.0,
       "reportedCurrency": "USD",
-      "fxRateToInr": 93.567,
-      "marketCapCrore": 440914.36,
+      "fxRateToInr": 93.675,
+      "marketCapCrore": 440711.83,
       "peRatio": 14.5,
-      "profitLast12mCrore": 30905.18,
+      "profitLast12mCrore": 30940.85,
       "priceToSales": 2.3,
       "priceToBook": 4.5,
       "leaseShareOfDebt": 1.0,
@@ -11546,22 +11546,22 @@
       "returnOnEquity": 0.3,
       "profitMargin": 0.162,
       "netIncomeCrore": {
-        "2026": 30998.75,
-        "2025": 29548.46,
-        "2024": 29632.67,
-        "2023": 27892.32
+        "2026": 31034.53,
+        "2025": 29582.56,
+        "2024": 29666.87,
+        "2023": 27924.52
       },
       "revenueCrore": {
-        "2026": 188612.36,
-        "2025": 180369.11,
-        "2024": 173679.07,
-        "2023": 170404.22
+        "2026": 188830.07,
+        "2025": 180577.3,
+        "2024": 173879.54,
+        "2023": 170600.91
       },
       "operatingCashCrore": {
-        "2026": 37791.71,
-        "2025": 40711.0,
-        "2024": 29454.89,
-        "2023": 26694.67
+        "2026": 37835.33,
+        "2025": 40757.99,
+        "2024": 29488.89,
+        "2023": 26725.48
       },
       "dividendLast12m": 51.0,
       "lastSplit": null,
@@ -11781,23 +11781,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1088.5
+          "close": 1088.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "TCS": {
       "ticker": "TCS",
       "name": "TATA CONSULTANCY SERV LT",
-      "price": 2470.7,
+      "price": 2432.4,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 893920.88,
-      "peRatio": 17.3,
+      "marketCapCrore": 880063.61,
+      "peRatio": 17.1,
       "profitLast12mCrore": 51608.0,
-      "priceToSales": 3.2,
-      "priceToBook": 7.5,
+      "priceToSales": 3.1,
+      "priceToBook": 7.4,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.11,
@@ -12040,20 +12040,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2470.7
+          "close": 2432.4
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "WIPRO": {
       "ticker": "WIPRO",
       "name": "WIPRO LTD",
-      "price": 183.18,
+      "price": 187.94,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 181245.65,
-      "peRatio": 14.4,
+      "marketCapCrore": 185955.4,
+      "peRatio": 14.8,
       "profitLast12mCrore": 13173.4,
       "priceToSales": 1.9,
       "priceToBook": 2.3,
@@ -12302,22 +12302,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 183.18
+          "close": 187.94
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "MARUTI": {
       "ticker": "MARUTI",
       "name": "MARUTI SUZUKI INDIA LTD.",
-      "price": 12963.0,
+      "price": 12802.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 407560.05,
-      "peRatio": 30.3,
+      "marketCapCrore": 402498.15,
+      "peRatio": 29.9,
       "profitLast12mCrore": 13451.1,
-      "priceToSales": 2.0,
+      "priceToSales": 1.9,
       "priceToBook": 3.7,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
@@ -12561,11 +12561,11 @@
         },
         {
           "date": "2026-12-28",
-          "close": 12963.0
+          "close": 12802.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "HYUNDAI": {
       "ticker": "HYUNDAI",
@@ -12821,18 +12821,18 @@
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "HEROMOTOCO": {
       "ticker": "HEROMOTOCO",
       "name": "HERO MOTOCORP LIMITED",
-      "price": 5261.0,
+      "price": 5208.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 105305.14,
-      "peRatio": 17.6,
+      "marketCapCrore": 104244.27,
+      "peRatio": 17.4,
       "profitLast12mCrore": 6001.24,
-      "priceToSales": 2.0,
+      "priceToSales": 1.9,
       "priceToBook": 4.5,
       "leaseShareOfDebt": 0.36,
       "fiscalYearEnd": "2026-03-31",
@@ -13076,23 +13076,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 5261.0
+          "close": 5208.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "ATHERENERG": {
       "ticker": "ATHERENERG",
       "name": "ATHER ENERGY LIMITED",
-      "price": 2160.0,
+      "price": 2100.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 85832.52,
+      "marketCapCrore": 83457.99,
       "peRatio": null,
       "profitLast12mCrore": -234.7,
-      "priceToSales": 17.8,
-      "priceToBook": 21.2,
+      "priceToSales": 17.4,
+      "priceToBook": 20.6,
       "leaseShareOfDebt": 0.23,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.26,
@@ -13332,23 +13332,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 2160.0
+          "close": 2100.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "OLAELEC": {
       "ticker": "OLAELEC",
       "name": "OLA ELECTRIC MOBILITY LTD",
-      "price": 28.92,
+      "price": 27.24,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 13849.65,
+      "marketCapCrore": 13045.11,
       "peRatio": null,
       "profitLast12mCrore": -1685.0,
-      "priceToSales": 8.6,
-      "priceToBook": 3.9,
+      "priceToSales": 8.1,
+      "priceToBook": 3.7,
       "leaseShareOfDebt": 0.1,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.82,
@@ -13588,19 +13588,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 28.92
+          "close": 27.24
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "IOC": {
       "ticker": "IOC",
       "name": "INDIAN OIL CORP LTD",
-      "price": 147.0,
+      "price": 146.57,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 202441.94,
+      "marketCapCrore": 201849.77,
       "peRatio": 4.2,
       "profitLast12mCrore": 47242.13,
       "priceToSales": 0.2,
@@ -13629,7 +13629,7 @@
         "2024": 71146.41,
         "2023": 29643.72
       },
-      "dividendLast12m": 3.25,
+      "dividendLast12m": 6.25,
       "lastSplit": null,
       "nextResults": {
         "date": "2027-02-04",
@@ -13847,20 +13847,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 147.0
+          "close": 146.57
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "BPCL": {
       "ticker": "BPCL",
       "name": "BHARAT PETROLEUM CORP  LT",
-      "price": 293.3,
+      "price": 296.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 127248.37,
-      "peRatio": 7.9,
+      "marketCapCrore": 128419.77,
+      "peRatio": 8.0,
       "profitLast12mCrore": 15803.29,
       "priceToSales": 0.2,
       "priceToBook": 1.2,
@@ -14109,23 +14109,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 293.3
+          "close": 296.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "IRCTC": {
       "ticker": "IRCTC",
       "name": "INDIAN RAIL TOUR CORP LTD",
-      "price": 426.65,
+      "price": 428.8,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 34132.0,
-      "peRatio": 26.0,
+      "marketCapCrore": 34304.0,
+      "peRatio": 26.1,
       "profitLast12mCrore": 1314.45,
       "priceToSales": 6.1,
-      "priceToBook": 7.0,
+      "priceToBook": 7.1,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.02,
@@ -14368,23 +14368,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 426.65
+          "close": 428.8
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "INDIGO": {
       "ticker": "INDIGO",
       "name": "INTERGLOBE AVIATION LTD",
-      "price": 5300.0,
+      "price": 5363.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 204933.82,
+      "marketCapCrore": 207369.82,
       "peRatio": null,
       "profitLast12mCrore": -4102.7,
       "priceToSales": 2.2,
-      "priceToBook": 41.0,
+      "priceToBook": 41.5,
       "leaseShareOfDebt": 0.98,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 11.15,
@@ -14627,22 +14627,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 5300.0
+          "close": 5363.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "INDHOTEL": {
       "ticker": "INDHOTEL",
       "name": "THE INDIAN HOTELS CO. LTD",
-      "price": 911.0,
+      "price": 907.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 129674.67,
-      "peRatio": 58.7,
+      "marketCapCrore": 129105.3,
+      "peRatio": 58.4,
       "profitLast12mCrore": 2210.48,
-      "priceToSales": 12.1,
+      "priceToSales": 12.0,
       "priceToBook": 9.5,
       "leaseShareOfDebt": 0.98,
       "fiscalYearEnd": "2026-03-31",
@@ -14886,11 +14886,11 @@
         },
         {
           "date": "2026-12-28",
-          "close": 911.0
+          "close": 907.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "PRISMOYO": {
       "ticker": "PRISMOYO",
@@ -14941,14 +14941,14 @@
     "PATANJALI": {
       "ticker": "PATANJALI",
       "name": "PATANJALI FOODS LIMITED",
-      "price": 297.0,
+      "price": 228.45,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 32316.82,
-      "peRatio": 17.3,
+      "marketCapCrore": 24857.84,
+      "peRatio": 13.3,
       "profitLast12mCrore": 1872.92,
-      "priceToSales": 0.7,
-      "priceToBook": 2.4,
+      "priceToSales": 0.6,
+      "priceToBook": 1.8,
       "leaseShareOfDebt": 0.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.21,
@@ -15194,23 +15194,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 297.0
+          "close": 228.45
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "BAJAJCON": {
       "ticker": "BAJAJCON",
       "name": "BAJAJ CONSUMER CARE LTD",
-      "price": 324.3,
+      "price": 315.15,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 4235.95,
-      "peRatio": 17.1,
+      "marketCapCrore": 4116.44,
+      "peRatio": 16.6,
       "profitLast12mCrore": 250.51,
-      "priceToSales": 3.3,
-      "priceToBook": 4.7,
+      "priceToSales": 3.2,
+      "priceToBook": 4.6,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.02,
@@ -15450,23 +15450,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 324.3
+          "close": 315.15
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "BERGEPAINT": {
       "ticker": "BERGEPAINT",
       "name": "BERGER PAINTS (I) LTD",
-      "price": 420.9,
+      "price": 414.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 49077.06,
-      "peRatio": 40.0,
+      "marketCapCrore": 48330.82,
+      "peRatio": 39.4,
       "profitLast12mCrore": 1227.17,
-      "priceToSales": 3.9,
-      "priceToBook": 6.9,
+      "priceToSales": 3.8,
+      "priceToBook": 6.8,
       "leaseShareOfDebt": 0.78,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.09,
@@ -15709,23 +15709,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 420.9
+          "close": 414.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "KANSAINER": {
       "ticker": "KANSAINER",
       "name": "KANSAI NEROLAC PAINTS LTD",
-      "price": 175.92,
+      "price": 169.08,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 14229.77,
-      "peRatio": 23.3,
+      "marketCapCrore": 13676.5,
+      "peRatio": 22.4,
       "profitLast12mCrore": 611.57,
       "priceToSales": 1.6,
-      "priceToBook": 2.1,
+      "priceToBook": 2.0,
       "leaseShareOfDebt": 0.73,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.05,
@@ -15968,19 +15968,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 175.92
+          "close": 169.08
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "RBA": {
       "ticker": "RBA",
       "name": "RESTAURANT BRAND ASIA LTD",
-      "price": 88.11,
+      "price": 86.86,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 6275.44,
+      "marketCapCrore": 6186.41,
       "peRatio": null,
       "profitLast12mCrore": -134.47,
       "priceToSales": 2.0,
@@ -16224,23 +16224,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 88.11
+          "close": 86.86
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "WESTLIFE": {
       "ticker": "WESTLIFE",
       "name": "WESTLIFE FOODWORLD LTD",
-      "price": 579.9,
+      "price": 575.4,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 9000.96,
-      "peRatio": 4460.8,
+      "marketCapCrore": 8931.12,
+      "peRatio": 4426.2,
       "profitLast12mCrore": 1.94,
       "priceToSales": 3.2,
-      "priceToBook": 14.9,
+      "priceToBook": 14.8,
       "leaseShareOfDebt": 0.83,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 2.92,
@@ -16480,19 +16480,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 579.9
+          "close": 575.4
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "RELIANCE": {
       "ticker": "RELIANCE",
       "name": "RELIANCE INDUSTRIES LTD",
-      "price": 1221.0,
+      "price": 1220.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 1652322.99,
+      "marketCapCrore": 1651916.98,
       "peRatio": 20.1,
       "profitLast12mCrore": 82110.0,
       "priceToSales": 1.4,
@@ -16742,19 +16742,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1221.0
+          "close": 1220.7
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "ABFRL": {
       "ticker": "ABFRL",
       "name": "ADITYA BIRLA FASHION & RT",
-      "price": 33.12,
+      "price": 32.37,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 4030.05,
+      "marketCapCrore": 3938.79,
       "peRatio": null,
       "profitLast12mCrore": -858.66,
       "priceToSales": 0.5,
@@ -17001,23 +17001,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 33.12
+          "close": 32.37
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "KALYANKJIL": {
       "ticker": "KALYANKJIL",
       "name": "KALYAN JEWELLERS IND LTD",
-      "price": 726.0,
+      "price": 715.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 74981.4,
-      "peRatio": 46.9,
+      "marketCapCrore": 73845.32,
+      "peRatio": 46.2,
       "profitLast12mCrore": 1601.56,
       "priceToSales": 1.8,
-      "priceToBook": 11.3,
+      "priceToBook": 11.1,
       "leaseShareOfDebt": 0.33,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.97,
@@ -17257,20 +17257,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 726.0
+          "close": 715.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "LUXIND": {
       "ticker": "LUXIND",
       "name": "LUX INDUSTRIES LIMITED",
-      "price": 1156.8,
+      "price": 1181.4,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 3478.69,
-      "peRatio": 33.8,
+      "marketCapCrore": 3552.67,
+      "peRatio": 34.6,
       "profitLast12mCrore": 102.8,
       "priceToSales": 1.2,
       "priceToBook": 1.9,
@@ -17513,23 +17513,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1156.8
+          "close": 1181.4
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "CROMPTON": {
       "ticker": "CROMPTON",
       "name": "CROMPT GREA CON ELEC LTD",
-      "price": 218.69,
+      "price": 210.39,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 14081.77,
+      "marketCapCrore": 13547.33,
       "peRatio": null,
       "profitLast12mCrore": -175.81,
       "priceToSales": 1.6,
-      "priceToBook": 4.7,
+      "priceToBook": 4.5,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.07,
@@ -17772,23 +17772,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 218.69
+          "close": 210.39
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "HAVELLS": {
       "ticker": "HAVELLS",
       "name": "HAVELLS INDIA LIMITED",
-      "price": 1029.7,
+      "price": 1015.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 64620.02,
-      "peRatio": 38.9,
+      "marketCapCrore": 63697.51,
+      "peRatio": 38.3,
       "profitLast12mCrore": 1663.74,
-      "priceToSales": 2.6,
-      "priceToBook": 6.6,
+      "priceToSales": 2.5,
+      "priceToBook": 6.5,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.03,
@@ -18031,20 +18031,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1029.7
+          "close": 1015.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "RUPA": {
       "ticker": "RUPA",
       "name": "RUPA & COMPANY LTD",
-      "price": 107.22,
+      "price": 104.93,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 852.88,
-      "peRatio": 11.0,
+      "marketCapCrore": 834.66,
+      "peRatio": 10.6,
       "profitLast12mCrore": 77.83,
       "priceToSales": 0.7,
       "priceToBook": 0.8,
@@ -18287,19 +18287,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 107.22
+          "close": 104.93
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "AXISBANK": {
       "ticker": "AXISBANK",
       "name": "AXIS BANK LIMITED",
-      "price": 1394.9,
+      "price": 1395.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 434708.7,
+      "marketCapCrore": 434908.85,
       "peRatio": 14.6,
       "profitLast12mCrore": 29950.26,
       "priceToSales": 5.4,
@@ -18546,20 +18546,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1394.9
+          "close": 1395.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "BANKBARODA": {
       "ticker": "BANKBARODA",
       "name": "BANK OF BARODA",
-      "price": 290.5,
+      "price": 293.85,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 150228.08,
-      "peRatio": 7.6,
+      "marketCapCrore": 151960.49,
+      "peRatio": 7.7,
       "profitLast12mCrore": 19764.27,
       "priceToSales": 2.2,
       "priceToBook": 0.9,
@@ -18805,23 +18805,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 290.5
+          "close": 293.85
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "INDUSINDBK": {
       "ticker": "INDUSINDBK",
       "name": "INDUSIND BANK LIMITED",
-      "price": 988.0,
+      "price": 1020.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 76979.5,
-      "peRatio": 25.5,
+      "marketCapCrore": 79472.76,
+      "peRatio": 26.4,
       "profitLast12mCrore": 3000.98,
-      "priceToSales": 4.0,
-      "priceToBook": 1.1,
+      "priceToSales": 4.2,
+      "priceToBook": 1.2,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.65,
@@ -19064,23 +19064,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 988.0
+          "close": 1020.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "SBILIFE": {
       "ticker": "SBILIFE",
       "name": "SBI LIFE INSURANCE CO LTD",
-      "price": 1724.5,
+      "price": 1732.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 173046.52,
-      "peRatio": 65.2,
+      "marketCapCrore": 173799.13,
+      "peRatio": 65.5,
       "profitLast12mCrore": 2655.51,
       "priceToSales": 1.4,
-      "priceToBook": 8.4,
+      "priceToBook": 8.5,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": null,
@@ -19318,23 +19318,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1724.5
+          "close": 1732.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "ICICILIFE": {
       "ticker": "ICICILIFE",
       "name": "ICICI LIFE INSURANCE LTD",
-      "price": 444.2,
+      "price": 436.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 64463.67,
-      "peRatio": 36.7,
+      "marketCapCrore": 63273.66,
+      "peRatio": 36.0,
       "profitLast12mCrore": 1607.89,
       "priceToSales": 1.0,
-      "priceToBook": 4.7,
+      "priceToBook": 4.6,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.19,
@@ -19357,8 +19357,8 @@
       "dividendLast12m": 1.65,
       "lastSplit": null,
       "nextResults": {
-        "date": "2027-01-12",
-        "estimate": true
+        "date": "2027-01-13",
+        "estimate": false
       },
       "website": "https://www.icicilife.com",
       "priceHistory": [
@@ -19572,20 +19572,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 444.2
+          "close": 436.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "NIVABUPA": {
       "ticker": "NIVABUPA",
       "name": "NIVA BUPA HEALTH INS CO L",
-      "price": 77.07,
+      "price": 75.97,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 14262.84,
-      "peRatio": 26.9,
+      "marketCapCrore": 14059.27,
+      "peRatio": 26.5,
       "profitLast12mCrore": 507.62,
       "priceToSales": 1.5,
       "priceToBook": 3.7,
@@ -19823,23 +19823,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 77.07
+          "close": 75.97
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "ICICIGI": {
       "ticker": "ICICIGI",
       "name": "ICICI LOMBARD GIC LIMITED",
-      "price": 1705.0,
+      "price": 1683.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 85195.4,
-      "peRatio": 33.5,
+      "marketCapCrore": 84101.1,
+      "peRatio": 33.1,
       "profitLast12mCrore": 2554.89,
       "priceToSales": 2.9,
-      "priceToBook": 4.1,
+      "priceToBook": 4.0,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.0,
@@ -20077,20 +20077,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1705.0
+          "close": 1683.1
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "BAJAJFINSV": {
       "ticker": "BAJAJFINSV",
       "name": "BAJAJ FINSERV LTD.",
-      "price": 1813.9,
+      "price": 1819.7,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 290268.41,
-      "peRatio": 28.5,
+      "marketCapCrore": 291196.53,
+      "peRatio": 28.6,
       "profitLast12mCrore": 10657.83,
       "priceToSales": 1.8,
       "priceToBook": 3.5,
@@ -20336,23 +20336,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1813.9
+          "close": 1819.7
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "SHRIRAMFIN": {
       "ticker": "SHRIRAMFIN",
       "name": "SHRIRAM FINANCE LIMITED",
-      "price": 852.6,
+      "price": 818.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 200630.89,
-      "peRatio": 14.2,
+      "marketCapCrore": 192488.94,
+      "peRatio": 13.6,
       "profitLast12mCrore": 12687.62,
-      "priceToSales": 8.2,
-      "priceToBook": 1.8,
+      "priceToSales": 7.9,
+      "priceToBook": 1.7,
       "leaseShareOfDebt": null,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 2.76,
@@ -20597,22 +20597,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 852.6
+          "close": 818.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "DRREDDY": {
       "ticker": "DRREDDY",
       "name": "DR. REDDY S LABORATORIES",
-      "price": 1358.0,
+      "price": 1324.9,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 113215.42,
-      "peRatio": 40.4,
+      "marketCapCrore": 110455.89,
+      "peRatio": 39.4,
       "profitLast12mCrore": 2798.6,
-      "priceToSales": 3.4,
+      "priceToSales": 3.3,
       "priceToBook": 2.9,
       "leaseShareOfDebt": 0.19,
       "fiscalYearEnd": "2026-03-31",
@@ -20859,19 +20859,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1358.0
+          "close": 1324.9
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "CIPLA": {
       "ticker": "CIPLA",
       "name": "CIPLA LTD",
-      "price": 1513.0,
+      "price": 1513.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 122234.05,
+      "marketCapCrore": 122274.45,
       "peRatio": 42.2,
       "profitLast12mCrore": 2897.03,
       "priceToSales": 4.4,
@@ -21118,22 +21118,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1513.0
+          "close": 1513.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "MAXHEALTH": {
       "ticker": "MAXHEALTH",
       "name": "MAX HEALTHCARE INS LTD",
-      "price": 1108.9,
+      "price": 1102.1,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 107975.13,
-      "peRatio": 78.5,
+      "marketCapCrore": 107312.99,
+      "peRatio": 78.0,
       "profitLast12mCrore": 1380.57,
-      "priceToSales": 11.8,
+      "priceToSales": 11.7,
       "priceToBook": 9.5,
       "leaseShareOfDebt": 0.16,
       "fiscalYearEnd": "2026-03-31",
@@ -21377,23 +21377,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 1108.9
+          "close": 1102.1
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "FORTIS": {
       "ticker": "FORTIS",
       "name": "FORTIS HEALTHCARE LTD",
-      "price": 920.95,
+      "price": 908.55,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 69527.87,
-      "peRatio": 65.8,
+      "marketCapCrore": 68591.72,
+      "peRatio": 64.9,
       "profitLast12mCrore": 1038.34,
-      "priceToSales": 7.0,
-      "priceToBook": 6.6,
+      "priceToSales": 6.9,
+      "priceToBook": 6.5,
       "leaseShareOfDebt": 0.17,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.35,
@@ -21636,20 +21636,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 920.95
+          "close": 908.55
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "TIPSMUSIC": {
       "ticker": "TIPSMUSIC",
       "name": "TIPS MUSIC LIMITED",
-      "price": 757.85,
+      "price": 757.3,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 9636.79,
-      "peRatio": 43.5,
+      "marketCapCrore": 9629.8,
+      "peRatio": 43.4,
       "profitLast12mCrore": 227.15,
       "priceToSales": 22.7,
       "priceToBook": 29.8,
@@ -21892,19 +21892,19 @@
         },
         {
           "date": "2026-12-28",
-          "close": 757.85
+          "close": 757.3
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "TMPV": {
       "ticker": "TMPV",
       "name": "TATA MOTORS PASS VEH LTD",
-      "price": 247.3,
+      "price": 249.45,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 91081.7,
+      "marketCapCrore": 91873.56,
       "peRatio": null,
       "profitLast12mCrore": -2460.0,
       "priceToSales": 0.2,
@@ -22151,23 +22151,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 247.3
+          "close": 249.45
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "BAJAJ-AUTO": {
       "ticker": "BAJAJ-AUTO",
       "name": "BAJAJ AUTO LIMITED",
-      "price": 10437.0,
+      "price": 10400.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 286812.77,
-      "peRatio": 22.3,
+      "marketCapCrore": 285795.99,
+      "peRatio": 22.2,
       "profitLast12mCrore": 13073.47,
       "priceToSales": 3.5,
-      "priceToBook": 7.9,
+      "priceToBook": 7.8,
       "leaseShareOfDebt": 0.03,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 0.58,
@@ -22410,23 +22410,23 @@
         },
         {
           "date": "2026-12-28",
-          "close": 10437.0
+          "close": 10400.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "TVSMOTOR": {
       "ticker": "TVSMOTOR",
       "name": "TVS MOTOR COMPANY  LTD",
-      "price": 4307.6,
+      "price": 4349.0,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 204593.81,
-      "peRatio": 53.5,
+      "marketCapCrore": 206560.14,
+      "peRatio": 54.0,
       "profitLast12mCrore": 3826.75,
       "priceToSales": 3.1,
-      "priceToBook": 18.0,
+      "priceToBook": 18.2,
       "leaseShareOfDebt": 0.04,
       "fiscalYearEnd": "2026-03-31",
       "debtToEquity": 3.43,
@@ -22669,20 +22669,20 @@
         },
         {
           "date": "2026-12-28",
-          "close": 4307.6
+          "close": 4349.0
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "HINDPETRO": {
       "ticker": "HINDPETRO",
       "name": "HINDUSTAN PETROLEUM CORP",
-      "price": 394.4,
+      "price": 394.95,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 83921.32,
-      "peRatio": 58.4,
+      "marketCapCrore": 84038.35,
+      "peRatio": 58.5,
       "profitLast12mCrore": 1437.21,
       "priceToSales": 0.2,
       "priceToBook": 1.6,
@@ -22931,22 +22931,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 394.4
+          "close": 394.95
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "EIHOTEL": {
       "ticker": "EIHOTEL",
       "name": "EIH LIMITED",
-      "price": 347.7,
+      "price": 343.5,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 21743.91,
-      "peRatio": 29.6,
+      "marketCapCrore": 21481.26,
+      "peRatio": 29.3,
       "profitLast12mCrore": 734.22,
-      "priceToSales": 6.9,
+      "priceToSales": 6.8,
       "priceToBook": 4.0,
       "leaseShareOfDebt": 1.0,
       "fiscalYearEnd": "2026-03-31",
@@ -23187,22 +23187,22 @@
         },
         {
           "date": "2026-12-28",
-          "close": 347.7
+          "close": 343.5
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     },
     "ITCHOTELS": {
       "ticker": "ITCHOTELS",
       "name": "ITC HOTELS LIMITED",
-      "price": 197.48,
+      "price": 199.83,
       "reportedCurrency": "INR",
       "fxRateToInr": null,
-      "marketCapCrore": 41141.55,
-      "peRatio": 44.1,
+      "marketCapCrore": 41631.13,
+      "peRatio": 44.6,
       "profitLast12mCrore": 932.29,
-      "priceToSales": 9.2,
+      "priceToSales": 9.3,
       "priceToBook": 3.5,
       "leaseShareOfDebt": 0.98,
       "fiscalYearEnd": "2026-03-31",
@@ -23438,11 +23438,11 @@
         },
         {
           "date": "2026-12-28",
-          "close": 197.48
+          "close": 199.83
         }
       ],
       "error": null,
-      "asOf": "2026-12-29T19:07:53+00:00"
+      "asOf": "2026-12-30T18:46:06+00:00"
     }
   }
 }

@@ -165,3 +165,7 @@ Usefolio is for learning only. Company names and numbers are for education. Past
 ## License
 
 MIT. See [LICENSE](./LICENSE).
+
+---
+
+**Author:** [Harshit Agarwal (@1997agarwal)](https://github.com/1997agarwal) · [harshit.buzz](https://harshit.buzz) · [hello@harshit.buzz](mailto:hello@harshit.buzz)

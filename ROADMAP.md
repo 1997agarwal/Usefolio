@@ -54,7 +54,7 @@ Status key: **[x]** built in the repo, **[ ]** not started or not finished.
 - [x] Check every NSE ticker against NSE. All 89 checked on 29 Dec 2026 (`scripts/nse_checked.json`). ICICI Prudential Life became ICICI Life (`ICICILIFE`) on 23 Oct 2026, Jio now points to Jio Platforms (`JPL`, listed 28 Oct 2026), and Patanjali links to Patanjali Foods (`PATANJALI`).
 - [x] Repeat that check with every weekday refresh, so a renamed share turns the run red
 - [x] A real rupee price beside the gold and silver estimates: one NSE-traded fund for each
-- [ ] Commit `package-lock.json` once `npm install` runs with normal network access
+- [x] Commit `package-lock.json` (generated cleanly and verified with `npm ci --dry-run`)
 - [x] Link competitors to listed companies with an explicit table instead of name matching
 - [x] Weekday data refresh with a scheduled GitHub Action that commits the updated JSON. Each company shows the date of its numbers.
 - [ ] MCX prices, and gold and silver by city (MCX and IBJA do not allow their prices to be copied without permission or a paid licence)

@@ -19,6 +19,10 @@
 
 > **Educational only. Not investment advice.** Usefolio describes numbers and businesses. It never scores, ranks, or tells you to buy, sell, or hold any share.
 
+<p align="center">
+  <img src="./docs/screenshots/preview.png" alt="Usefolio live app preview" width="880" />
+</p>
+
 ---
 
 ## Why Usefolio
